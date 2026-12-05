@@ -1,6 +1,6 @@
 ﻿'    The simultaneous adjust solver's Newton iteration: full steps under a backtracking line search, the Jacobian by
-'    central differences once and then updated by Broyden's rule, and a step cap that holds for negative manipulated
-'    variables too.
+'    differences once and then updated by Broyden's rule. Nothing in it has a unit of its own: the errors are weighed
+'    by their tolerances, and a step is measured against the size of the variable it moves.
 '
 '    This file is part of DWSIM.
 '
@@ -22,11 +22,16 @@ Imports DWSIM.Localization
 
 ''' <summary>
 ''' Solves the simultaneous adjusts' errors F(x) = 0 for their manipulated variables x, each evaluation of F a solve of
-''' the whole flowsheet. The Jacobian is built by central differences of 1 % once (2n flowsheet solves) and then updated
-''' by Broyden's rule from every step taken, so later iterations cost one or two flowsheet solves instead of 1 + 2n; it is
-''' built again only when its step no longer lowers the errors. Steps are taken whole and halved, four times at most,
-''' while they do not lower the sum of squared errors; no variable moves by more than its own size (1 near zero) in
-''' one step, the whole step shortened along its direction.
+''' the whole flowsheet. The Jacobian is built by differences of 1 % once (2n flowsheet solves) and then updated by
+''' Broyden's rule from every step taken, so later iterations cost one or two flowsheet solves instead of 1 + 2n; it is
+''' built again only when its step no longer lowers the errors. The whole Newton step is tried first; when the
+''' flowsheet cannot be solved there or the errors do not come down, the step is shortened until no variable moves by
+''' more than its own size, and then halved, four times at most.
+'''
+''' The manipulated variables arrive in SI (a duty in kW, a pressure in Pa, a flow in kg/s) and the errors in the
+''' flowsheet's units, each adjust in its own, so neither can be added up or compared as plain numbers. The errors are
+''' weighed by their tolerances - a step is accepted when the sum of (error / tolerance)^2 comes down, the measure the
+''' convergence test already uses - and a step and Broyden's update are measured against each variable's own size.
 ''' </summary>
 Public NotInheritable Class SimultaneousAdjustSolver
 
@@ -34,10 +39,10 @@ Public NotInheritable Class SimultaneousAdjustSolver
     ''' Returns x where every |F_i| is below its tolerance; F was last evaluated there, so the flowsheet is left in that
     ''' state. Throws when the iterations run out or no step lowers the errors from a fresh Jacobian.
     ''' </summary>
-    ''' <param name="x0">The manipulated variables' current values.</param>
+    ''' <param name="x0">The manipulated variables' current values, in SI.</param>
     ''' <param name="tols">Each adjust's tolerance, in the units of its error.</param>
-    ''' <param name="F">The adjusts' errors after a flowsheet solve at x.</param>
-    ''' <param name="report">Called at each iteration with its number and the sum of squared errors.</param>
+    ''' <param name="F">The adjusts' errors after a flowsheet solve at x, each in its own units.</param>
+    ''' <param name="report">Called at each iteration with its number and the sum of squared errors, as given.</param>
     ''' <param name="maxIterations">Iterations allowed.</param>
     ''' <param name="tags">The adjusts' tags, named in the messages of a solve that stops short of the targets.</param>
     Public Shared Function Solve(x0 As Double(), tols As Double(), F As Func(Of Double(), Double()),
@@ -48,6 +53,7 @@ Public NotInheritable Class SimultaneousAdjustSolver
         Dim x = CType(x0.Clone(), Double())
         Dim fx = F(x)
         Dim err = SumSq(fx)
+        Dim merit = Weighed(fx, tols)
         If Converged(fx, tols) Then Return x
 
         Dim J = Gradient(F, x)
@@ -68,20 +74,21 @@ Public NotInheritable Class SimultaneousAdjustSolver
                 Continue For
             End If
 
-            ' The whole Newton step is tried first, uncapped: a variable that starts at zero or far from its answer gets
-            ' there in one step when the adjust is near linear (a pressure of 300 bar is 3e7 Pa). Only when that step
-            ' fails or does not lower the errors is it capped - no variable moves by more than its own size, 1 near
-            ' zero, which protects small and negative values - and then halved, four times at most.
+            ' The whole Newton step is tried first: a variable that starts at zero or far from its answer gets there in
+            ' one step when the adjust is near linear (a pressure of 300 bar is 3e7 Pa). Only when that step fails or
+            ' does not lower the errors is it shortened, until no variable moves by more than its own size - the larger
+            ' of its value now and its starting one, so that 0.002 kg/s is not measured against 1 kg/s; a variable that
+            ' is and started at zero has no size and does not shorten the step - and then halved, four times at most.
             Dim worst As Double = 0.0
             For i = 0 To n - 1
-                worst = Math.Max(worst, Math.Abs(dx(i)) / Math.Max(Math.Abs(x(i)), 1.0))
+                Dim size = Math.Max(Math.Abs(x(i)), Math.Abs(x0(i)))
+                If size > 0.0 Then worst = Math.Max(worst, Math.Abs(dx(i)) / size)
             Next
             Dim trials As New List(Of Double())
             trials.Add(dx)
             Dim capped = If(worst > 1.0, dx.Select(Function(v) v / worst).ToArray(), dx)
             Dim t As Double = If(worst > 1.0, 1.0, 0.5)
-            For k = 1 To 5
-                If worst <= 1.0 AndAlso k = 5 Then Exit For
+            For k = 1 To If(worst > 1.0, 5, 4)
                 trials.Add(capped.Select(Function(v) v * t).ToArray())
                 t *= 0.5
             Next
@@ -102,7 +109,7 @@ Public NotInheritable Class SimultaneousAdjustSolver
                 Catch exf As Exception
                     ft = Nothing
                 End Try
-                If ft IsNot Nothing AndAlso SumSq(ft) < err Then
+                If ft IsNot Nothing AndAlso Weighed(ft, tols) < merit Then
                     accepted = True
                     Exit For
                 End If
@@ -127,13 +134,17 @@ Public NotInheritable Class SimultaneousAdjustSolver
                 Continue For
             End If
 
-            ' Broyden's update with the step taken: J += (y - J s) s' / (s' s)
-            Dim s(n - 1), y(n - 1) As Double
+            ' Broyden's update with the step taken, in variables divided by their sizes d (a duty in kW beside a
+            ' pressure in Pa): J += (y - J s) (s / d^2)' / sum((s / d)^2). J s = y after it, whatever d is.
+            Dim s(n - 1), y(n - 1), sd(n - 1) As Double
             Dim ss As Double = 0.0
             For i = 0 To n - 1
                 s(i) = xt(i) - x(i)
                 y(i) = ft(i) - fx(i)
-                ss += s(i) * s(i)
+                Dim d = Math.Max(Math.Max(Math.Abs(xt(i)), Math.Abs(x(i))), Math.Abs(x0(i)))
+                If d = 0.0 Then d = 1.0
+                sd(i) = s(i) / (d * d)
+                ss += s(i) * sd(i)
             Next
             If ss > 0.0 Then
                 For r = 0 To n - 1
@@ -141,9 +152,9 @@ Public NotInheritable Class SimultaneousAdjustSolver
                     For c = 0 To n - 1
                         Js += J(r, c) * s(c)
                     Next
-                    Dim d = (y(r) - Js) / ss
+                    Dim k = (y(r) - Js) / ss
                     For c = 0 To n - 1
-                        J(r, c) += d * s(c)
+                        J(r, c) += k * sd(c)
                     Next
                 Next
             End If
@@ -152,6 +163,7 @@ Public NotInheritable Class SimultaneousAdjustSolver
             x = CType(xt.Clone(), Double())
             fx = ft
             err = SumSq(fx)
+            merit = Weighed(fx, tols)
             If Converged(fx, tols) Then Return x
 
         Next
@@ -167,6 +179,19 @@ Public NotInheritable Class SimultaneousAdjustSolver
         Return True
     End Function
 
+    ''' <summary>
+    ''' The sum of (error / tolerance)^2: the errors as the convergence test measures them, so that an error in Pa
+    ''' and one in K can be added. A tolerance that is not positive weighs its error as it is.
+    ''' </summary>
+    Private Shared Function Weighed(fx As Double(), tols As Double()) As Double
+        Dim s As Double = 0.0
+        For i = 0 To fx.Length - 1
+            Dim e = If(tols(i) > 0.0, fx(i) / tols(i), fx(i))
+            s += e * e
+        Next
+        Return s
+    End Function
+
     Private Shared Function SumSq(v As Double()) As Double
         Dim s As Double = 0.0
         For Each e In v
@@ -175,18 +200,25 @@ Public NotInheritable Class SimultaneousAdjustSolver
         Return s
     End Function
 
-    ''' <summary>Central differences of 1 % of each variable (0.01 where it is zero), as the solver took them before.</summary>
+    ''' <summary>
+    ''' The Jacobian by differences, at the points the solver took them at before: 1 % above and below each variable,
+    ''' and, where a variable is zero, at zero and 0.01 above it - never below, because a flow, a pressure or a split
+    ''' fraction that starts at zero cannot be solved at a negative value.
+    ''' </summary>
     Private Shared Function Gradient(F As Func(Of Double(), Double()), x As Double()) As Double(,)
         Dim n = x.Length
         Dim g(n - 1, n - 1) As Double
         For i = 0 To n - 1
             Dim x2 = CType(x.Clone(), Double()), x3 = CType(x.Clone(), Double())
-            Dim h = If(x(i) <> 0.0, 0.01 * Math.Abs(x(i)), 0.01)
-            x2(i) += h
-            x3(i) -= h
+            If x(i) <> 0.0 Then
+                x2(i) = x(i) * 1.01
+                x3(i) = x(i) * 0.99
+            Else
+                x2(i) = 0.01
+            End If
             Dim f2 = F(x2), f3 = F(x3)
             For k = 0 To n - 1
-                g(k, i) = (f2(k) - f3(k)) / (2.0 * h)
+                g(k, i) = (f2(k) - f3(k)) / (x2(i) - x3(i))
             Next
         Next
         Return g
