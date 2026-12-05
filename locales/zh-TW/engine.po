@@ -13692,6 +13692,11 @@ msgstr "流程圖求解已被使用者停止。"
 
 #: engine/DWSIM.FlowsheetSolver/FlowsheetSolver.vb engine/DWSIM.FlowsheetSolver/FlowsheetSolver2.vb
 #, csharp-format
+msgid "Error in '{0}': {1}"
+msgstr "「{0}」中出錯：{1}"
+
+#: engine/DWSIM.FlowsheetSolver/FlowsheetSolver.vb engine/DWSIM.FlowsheetSolver/FlowsheetSolver2.vb
+#, csharp-format
 msgid "{0}: Iteration #{1}, NSSE: {2}"
 msgstr "{0}：迭代#{1}，NSSE：{2}"
 
@@ -19727,6 +19732,15 @@ msgstr "不支援所選的反應基準。"
 msgid "{0}: the convergence tolerances were too loose for the solver to move from its starting point and were reset to 0.001 (internal) and 0.01 (external)."
 msgstr "{0}：收斂容差過於寬鬆，求解器無法離開初始點，已重置為0.001（內層）和0.01（外層）。"
 
+#: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb
+msgid "Invalid solution"
+msgstr "無效解"
+
+#: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
+#, csharp-format
+msgid "The adiabatic outlet temperature loop did not converge after {0} iterations (last temperature change: {1:F2} K)."
+msgstr "絕熱出口溫度迴圈在{0}次迭代後未收斂（最後一次溫度變化：{1:F2} K）。"
+
 #: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format
 msgid "Enthalpy of Formation data for compound '{0}' is missing or equal to 0, may impact equilibrium/composition calculations."
@@ -19740,10 +19754,6 @@ msgstr "組分'{0}'的吉布斯生成能資料缺失或等於0，可能影響平
 #: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb
 msgid "Solution led to negative mole fractions."
 msgstr "解導致了負的摩爾分數。"
-
-#: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb
-msgid "Invalid solution"
-msgstr "無效解"
 
 #: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format
@@ -19789,11 +19799,6 @@ msgstr "元素矩陣為空，因為參與反應的組分的分子式中沒有任
 #: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 msgid "The Element Matrix is invalid. Check reacting components with zero flow at the reactor inlet."
 msgstr "元素矩陣無效。請檢查反應器入口處流量為零的反應組分。"
-
-#: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
-#, csharp-format
-msgid "The adiabatic outlet temperature loop did not converge after {0} iterations (last temperature change: {1:F2} K)."
-msgstr "絕熱出口溫度迴圈在{0}次迭代後未收斂（最後一次溫度變化：{1:F2} K）。"
 
 #: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format

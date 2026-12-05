@@ -13692,6 +13692,11 @@ msgstr "Resolución del diagrama de flujo detenida por el usuario."
 
 #: engine/DWSIM.FlowsheetSolver/FlowsheetSolver.vb engine/DWSIM.FlowsheetSolver/FlowsheetSolver2.vb
 #, csharp-format
+msgid "Error in '{0}': {1}"
+msgstr "Error en '{0}': {1}"
+
+#: engine/DWSIM.FlowsheetSolver/FlowsheetSolver.vb engine/DWSIM.FlowsheetSolver/FlowsheetSolver2.vb
+#, csharp-format
 msgid "{0}: Iteration #{1}, NSSE: {2}"
 msgstr "{0}: Iteración #{1}, NSSE: {2}"
 
@@ -19727,6 +19732,15 @@ msgstr "La base de reacción seleccionada no es compatible."
 msgid "{0}: the convergence tolerances were too loose for the solver to move from its starting point and were reset to 0.001 (internal) and 0.01 (external)."
 msgstr "{0}: las tolerancias de convergencia eran demasiado holgadas para que el solver se moviera de su punto inicial y se restablecieron a 0.001 (interna) y 0.01 (externa)."
 
+#: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb
+msgid "Invalid solution"
+msgstr "Solución no válida"
+
+#: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
+#, csharp-format
+msgid "The adiabatic outlet temperature loop did not converge after {0} iterations (last temperature change: {1:F2} K)."
+msgstr "El lazo de la temperatura de salida adiabática no convergió después de {0} iteraciones (último cambio de temperatura: {1:F2} K)."
+
 #: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format
 msgid "Enthalpy of Formation data for compound '{0}' is missing or equal to 0, may impact equilibrium/composition calculations."
@@ -19740,10 +19754,6 @@ msgstr "Los datos de energía de Gibbs de formación del compuesto '{0}' faltan 
 #: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb
 msgid "Solution led to negative mole fractions."
 msgstr "La solución condujo a fracciones molares negativas."
-
-#: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb
-msgid "Invalid solution"
-msgstr "Solución no válida"
 
 #: engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format
@@ -19789,11 +19799,6 @@ msgstr "La matriz de elementos está vacía porque los compuestos reaccionantes 
 #: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 msgid "The Element Matrix is invalid. Check reacting components with zero flow at the reactor inlet."
 msgstr "La matriz de elementos no es válida. Revise los compuestos reaccionantes con flujo cero en la entrada del reactor."
-
-#: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
-#, csharp-format
-msgid "The adiabatic outlet temperature loop did not converge after {0} iterations (last temperature change: {1:F2} K)."
-msgstr "El lazo de la temperatura de salida adiabática no convergió después de {0} iteraciones (último cambio de temperatura: {1:F2} K)."
 
 #: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format

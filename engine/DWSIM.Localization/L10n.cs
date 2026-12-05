@@ -30,10 +30,11 @@ namespace DWSIM.Localization
     /// <see cref="Key"/>.
     /// <para>
     /// The catalogs live in <c>locales/&lt;language&gt;/&lt;domain&gt;.po</c> under each catalog
-    /// folder: the <c>locales</c> folder next to the application, the folders that extensions add
-    /// with <see cref="AddFolder"/>, and <c>%APPDATA%/DWSIM/locales</c>, in that order. When two
-    /// folders carry the same entry, the later folder wins, so that the user can try a corrected
-    /// file without reinstalling DWSIM. The templates (<c>locales/templates/*.pot</c>) feed the
+    /// folder: the folders that extensions add with <see cref="AddFolder"/>, the <c>locales</c>
+    /// folder next to the application, and <c>%APPDATA%/DWSIM/locales</c>, in that order. When two
+    /// folders carry the same entry, the later folder wins: an extension adds the texts of its own
+    /// but doesn't change the ones that DWSIM translates, and the user can try a corrected file
+    /// without reinstalling DWSIM. The templates (<c>locales/templates/*.pot</c>) feed the
     /// pseudo-language <see cref="PseudoLanguage"/>.
     /// </para>
     /// <para>
@@ -61,6 +62,7 @@ namespace DWSIM.Localization
 
         private static readonly object _lock = new object();
         private static readonly List<string> _folders = new List<string>();
+        private static int _extensionFolders;
         private static readonly Dictionary<string, Translator> _cache = new Dictionary<string, Translator>(StringComparer.OrdinalIgnoreCase);
         private static string _userFolder;
         private static bool _defaultsAdded;
@@ -103,7 +105,9 @@ namespace DWSIM.Localization
 
         /// <summary>
         /// Adds a catalog folder (one that holds language folders), for an extension that ships its
-        /// own catalogs. The folder wins over the application's folder and loses to the user's.
+        /// own catalogs. The folder comes before the application's folder, so that the extension's
+        /// catalogs add texts but don't change the ones that DWSIM's catalogs translate; the folders
+        /// added later win over the ones added before.
         /// </summary>
         public static void AddFolder(string path)
         {
@@ -113,7 +117,8 @@ namespace DWSIM.Localization
                 EnsureDefaults();
                 var full = Path.GetFullPath(path);
                 if (_folders.Any(f => string.Equals(f, full, StringComparison.OrdinalIgnoreCase))) return;
-                _folders.Add(full);
+                _folders.Insert(_extensionFolders, full);
+                _extensionFolders++;
                 Reload();
             }
         }
@@ -128,6 +133,7 @@ namespace DWSIM.Localization
             {
                 _folders.Clear();
                 _folders.AddRange(folders.Select(Path.GetFullPath));
+                _extensionFolders = 0;
                 _userFolder = null;
                 _defaultsAdded = true;
                 Reload();

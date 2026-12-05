@@ -259,6 +259,20 @@ msgstr[1] ""{0} arquivos""
         }
 
         [Test]
+        public void AnExtensionAddsItsTextsButDoesntChangeTheOnesOfDwsim()
+        {
+            Write("ext/pt-BR/plugin.po", "msgid \"Pressure\"\nmsgstr \"Pressão do plug-in\"\n\n" +
+                                         "msgid \"Tolerance\"\nmsgstr \"Tolerância\"\n\n" +
+                                         "msgid \"Temperature\"\nmsgstr \"Temperatura do plug-in\"\n");
+            L10n.AddFolder(Path.Combine(_root, "ext"));
+            L10n.SetLanguage("pt-BR");
+            Assert.That(L10n.T("Tolerance"), Is.EqualTo("Tolerância"));
+            Assert.That(L10n.T("Pressure"), Is.EqualTo("Pressão"));
+            Assert.That(L10n.T("Temperature"), Is.EqualTo("Temperatura (usuário)"));
+            Assert.That(L10n.Folders[0], Is.EqualTo(Path.GetFullPath(Path.Combine(_root, "ext"))));
+        }
+
+        [Test]
         public void FuzzyEmptyAndUnknownTextsStayInEnglish()
         {
             L10n.SetLanguage("pt-BR");

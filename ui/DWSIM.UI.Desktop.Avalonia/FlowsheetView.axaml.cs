@@ -3420,9 +3420,10 @@ public partial class FlowsheetView : UserControl
                     Tag = name
                 };
 
-                // Hover tooltip: the object description, as in the classic UI.
+                // Hover tooltip: the object description, as in the classic UI. A plug-in describes
+                // itself in English, and its catalogs translate the description here.
                 if (!string.IsNullOrWhiteSpace(tip))
-                    global::Avalonia.Controls.ToolTip.SetTip(cell, tip);
+                    global::Avalonia.Controls.ToolTip.SetTip(cell, L10n.T(tip));
 
                 // Icon
                 Control iconCtrl;
@@ -3461,10 +3462,11 @@ public partial class FlowsheetView : UserControl
                 }
                 cell.Children.Add(WithLevelBadge(iconCtrl, pit.level));
 
-                // Label
+                // Label: the name stays the key of the object (AddPaletteObject); the label shows
+                // its translation
                 cell.Children.Add(new TextBlock
                 {
-                    Text = name,
+                    Text = L10n.T(name),
                     FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(10),
                     TextAlignment = TextAlignment.Center,
                     TextWrapping = TextWrapping.Wrap,
