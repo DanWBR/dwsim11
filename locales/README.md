@@ -54,7 +54,10 @@ its language is English. If the language is pt-BR, the translator looks
 in the pt-BR catalogs first, then in the pt catalogs, and gives back the English text when neither
 has it. Fuzzy and empty entries count as missing.
 
-DWSIM reads the catalogs of the folders that extensions add with `L10n.AddFolder`, then the
+DWSIM reads the catalogs of the extensions first: the `locales` folders that plug-ins install in
+`unitops` and `extenders` next to the application (and one level below them, `unitops/<Vendor>/locales`)
+and in `extenders` of the user's configuration folder, which DWSIM finds by itself
+(`L10n.PluginFolders`), and the folders that extensions add with `L10n.AddFolder`. Then it reads the
 `locales` folder next to the application, and then `%APPDATA%/DWSIM/locales`. When two folders
 carry the same entry, the later folder wins. So an extension's catalogs add the texts of the
 extension but don't change the ones that DWSIM translates, and a translator can try a corrected
