@@ -1168,6 +1168,92 @@ Namespace Reactors
 
         End Sub
 
+        ''' <summary>
+        ''' Finds the adiabatic outlet temperature from <paramref name="residual"/>, which minimises the Gibbs energy at
+        ''' the temperature it is given and returns that temperature less the one the product reaches by the energy
+        ''' balance (a flash at the product's enthalpy). The residual grows with the temperature at a slope of at least
+        ''' one (a hotter guess gives a product that releases less heat, or takes up more), so the iteration is a
+        ''' secant on it, kept inside the bracket once the residual has changed sign (regula falsi, Illinois); its first
+        ''' step is the plain substitution. Each step costs one minimisation. The last temperature evaluated is the one
+        ''' returned, so the composition the reactor holds belongs to it.
+        ''' </summary>
+        Private Function SolveAdiabaticTemperature(residual As Func(Of Double, Double), Tstart As Double) As Double
+
+            Const MaxStep As Double = 1500.0 ' K, the longest step taken without a bracket
+            Const TLow As Double = 50.0 ' K
+            Const TolT As Double = 0.01 ' K
+            Const MaxIter As Integer = 100
+
+            Dim Tc As Double = Tstart
+            Dim Fc As Double = residual(Tc)
+            Dim Tp As Double = Double.NaN, Fp As Double = Double.NaN
+
+            ' the cold end (residual below zero) and the hot end (above zero) of the bracket, with the residuals the
+            ' regula falsi uses (halved when the other end has moved twice in a row)
+            Dim hasLo, hasHi As Boolean
+            Dim Tlo, Flo, Thi, Fhi As Double
+            Dim lastSide As Integer = 0
+
+            For iter As Integer = 1 To MaxIter
+
+                FlowSheet.CheckStatus()
+
+                If Math.Abs(Fc) <= TolT Then Return Tc
+
+                If Fc < 0.0 Then
+                    Tlo = Tc : Flo = Fc : hasLo = True
+                    If lastSide = -1 AndAlso hasHi Then Fhi /= 2.0
+                    lastSide = -1
+                Else
+                    Thi = Tc : Fhi = Fc : hasHi = True
+                    If lastSide = 1 AndAlso hasLo Then Flo /= 2.0
+                    lastSide = 1
+                End If
+
+                Dim Tn As Double
+
+                If hasLo AndAlso hasHi Then
+                    If Math.Abs(Thi - Tlo) < TolT Then Return Tc
+                    Tn = (Tlo * Fhi - Thi * Flo) / (Fhi - Flo)
+                    If Not (Tn > Math.Min(Tlo, Thi) AndAlso Tn < Math.Max(Tlo, Thi)) Then Tn = (Tlo + Thi) / 2.0
+                Else
+                    If Not Double.IsNaN(Tp) AndAlso Fc <> Fp AndAlso Tc <> Tp Then
+                        Tn = Tc - Fc * (Tc - Tp) / (Fc - Fp)
+                    Else
+                        Tn = Tc - Fc
+                    End If
+                    ' the residual grows with the temperature: never step the other way
+                    If Math.Sign(Tn - Tc) <> -Math.Sign(Fc) Then Tn = Tc - Fc
+                    Tn = Tc + Math.Max(-MaxStep, Math.Min(MaxStep, Tn - Tc))
+                    Tn = Math.Max(TLow, Tn)
+                End If
+
+                If Math.Abs(Tn - Tc) < TolT * 0.01 Then Return Tc
+
+                ' if the minimisation fails at the new point, try halfway back towards the newest one
+                Dim Fn As Double, ok As Boolean = False
+                Dim lastError As Exception = Nothing
+                For attempt As Integer = 0 To 5
+                    Try
+                        Fn = residual(Tn)
+                        ok = True
+                        Exit For
+                    Catch ex As Exception
+                        lastError = ex
+                        Tn = (Tn + Tc) / 2.0
+                    End Try
+                Next
+                If Not ok Then Throw lastError
+
+                Tp = Tc : Fp = Fc
+                Tc = Tn : Fc = Fn
+
+            Next
+
+            Throw New Exception(L10n.T("The adiabatic outlet temperature loop did not converge after {0} iterations (last temperature change: {1:F2} K).", MaxIter, Math.Abs(Tc - Tp)))
+
+        End Function
+
         ''' <summary>Solves the Gibbs minimisation using IPOPT or simplex subject to elemental balance constraints.</summary>
         Public Sub Calculate_GibbsMin(Optional ByVal args As Object = Nothing)
 
@@ -1338,6 +1424,8 @@ Namespace Reactors
             tms = ims.Clone()
             tms.DefinedFlow = FlowSpec.Mass
             tms.SetFlowsheet(ims.FlowSheet)
+            'the flashes inside the objective function run at the temperature being tried, whatever the inlet's specification
+            tms.SpecType = StreamSpec.Temperature_and_Pressure
 
             Dim ids = tms.Phases(0).Compounds.Keys.ToList()
 
@@ -1680,11 +1768,11 @@ Namespace Reactors
 
                                     ims.Calculate(True, True)
 
+                                    'the temperature the product would reach with the composition found at T; the loop
+                                    'below drives the difference to zero
                                     Qerror = T - ims.GetTemperature()
 
-                                    T = T / 2 + ims.GetTemperature() / 2
-
-                                    Me.DeltaT = T - T0
+                                    Me.DeltaT = ims.GetTemperature() - T0
 
                                     CalcFinished = True
 
@@ -1727,20 +1815,14 @@ Namespace Reactors
 
                             cnt += 1
 
-                            Return Qerror ^ 2
+                            Return Qerror
 
                         End Function
 
             If ReactorOperationMode = OperationMode.Adiabatic Then
-                Dim adberror As Double
-                Dim adbcount As Integer = 0
-                Do
-                    adberror = gfunc.Invoke(T)
-                    adbcount += 1
-                    If adbcount >= 100 Then
-                        Throw New Exception(L10n.T("The adiabatic outlet temperature loop did not converge after {0} iterations (last temperature change: {1:F2} K).", adbcount, Math.Sqrt(adberror)))
-                    End If
-                Loop Until adberror <= 0.1
+                T = SolveAdiabaticTemperature(Function(Tx As Double) CDbl(gfunc.Invoke(Tx)), T)
+                ' the next run (a recycle pass) starts from this temperature instead of the inlet's
+                Tab = T
             Else
                 gfunc.Invoke(T)
             End If
