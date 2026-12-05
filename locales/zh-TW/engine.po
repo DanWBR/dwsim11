@@ -13870,7 +13870,7 @@ msgstr "機構"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Built with DWSIM"
-msgstr "使用 DWSIM 建置"
+msgstr "使用 DWSIM 構建"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Reference"
@@ -13910,7 +13910,7 @@ msgstr "輸送"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Refrigeration cycle"
-msgstr "製冷循環"
+msgstr "製冷迴圈"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "3D model"
@@ -13919,7 +13919,7 @@ msgstr "3D 模型"
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 #, csharp-format
 msgid "saved {0}"
-msgstr "儲存於 {0}"
+msgstr "保存於 {0}"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Classic UI"
@@ -13939,7 +13939,7 @@ msgstr "Patreon Edition 元件"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Process"
-msgstr "製程"
+msgstr "工藝"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Key compounds"
@@ -13981,7 +13981,7 @@ msgstr "使用 DWSIM {0} 儲存"
 #, csharp-format
 msgid "{0} item placed in the 3D window"
 msgid_plural "{0} items placed in the 3D window"
-msgstr[0] "3D 視窗中放置了 {0} 個項目"
+msgstr[0] "3D 視窗中放置了 {0} 個專案"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 #, csharp-format
