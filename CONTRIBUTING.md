@@ -47,7 +47,7 @@ An extension that lives outside this repository keeps its own catalogs:
   `locales/<language>/<domain>.po`. If your code creates its controls through functions of its own
   (`Number("Caption", ...)`, `Choice("Mode", options)`), list them in `calls` (and the arguments that hold
   lists of texts in `listArgs`), so that the extractor finds their texts. The extractor reads C# and VB.
-- Install the catalogs in a `locales` folder that DWSIM reads by itself, with no code in the extension:
+- Install the catalogs in a `locales` folder that DWSIM reads by itself, without any code in the extension:
   `unitops\locales` or `extenders\locales` next to DWSIM, a folder one level below them
   (`unitops\<Vendor>\locales`), or `extenders\<Vendor>\locales` in the user's configuration folder. DWSIM
   loads unit operations only from the root of `unitops`, so the DLLs stay there and the vendor's folder holds

@@ -126,7 +126,7 @@ namespace DWSIM.Localization
         /// <summary>
         /// The folders, next to the application, where plug-ins install their DLLs. Their catalog
         /// folders are read without the plug-in calling <see cref="AddFolder"/>, so that a plug-in
-        /// needs no reference to this library and the same DLL runs on a DWSIM that has no catalogs.
+        /// doesn't need a reference to this library and the same DLL runs on a DWSIM that doesn't have catalogs.
         /// </summary>
         public static readonly IReadOnlyCollection<string> PluginRoots = new[] { "unitops", "extenders" };
 
@@ -176,7 +176,7 @@ namespace DWSIM.Localization
 
         /// <summary>
         /// The user's configuration folder (<c>GlobalSettings.Settings.GetConfigFileDir()</c>), read
-        /// through reflection because this library references no other DWSIM assembly; null where
+        /// through reflection because this library doesn't reference any other DWSIM assembly; null where
         /// DWSIM.GlobalSettings isn't loaded (the tests and the tools).
         /// </summary>
         private static string ConfigFolder()

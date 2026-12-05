@@ -249,7 +249,7 @@ msgstr[1] ""{0} arquivos""
                 .Select(f => f.Substring(_root.Length + 1).Replace('\\', '/')).ToList();
 
             // two levels below, a root other than unitops and extenders, and unitops in the user's
-            // configuration folder (DWSIM loads no unit operation from there) are not read
+            // configuration folder (DWSIM doesn't load unit operations from there) are not read
             Assert.That(found, Is.EqualTo(new[]
             {
                 "dwsim/unitops/locales", "dwsim/unitops/Vendor/locales", "dwsim/Extenders/Tool/locales",
