@@ -82,6 +82,13 @@ LABELS = {
         "dark": "Mudar para o modo escuro", "light": "Mudar para o modo claro",
         "FIG": "Figura", "TAB": "Tabela", "EQ": "Equação",
     },
+    "es": {
+        "site_name": "Guía del Usuario de DWSIM",
+        "site_description": "Guía del usuario de DWSIM, el simulador de procesos químicos de código abierto",
+        "home": "Inicio", "overview": "Descripción general",
+        "dark": "Cambiar al modo oscuro", "light": "Cambiar al modo claro",
+        "FIG": "Figura", "TAB": "Tabla", "EQ": "Ecuación",
+    },
 }
 
 
