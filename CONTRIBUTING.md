@@ -47,11 +47,16 @@ An extension that lives outside this repository keeps its own catalogs:
   `locales/<language>/<domain>.po`. If your code creates its controls through functions of its own
   (`Number("Caption", ...)`, `Choice("Mode", options)`), list them in `calls` (and the arguments that hold
   lists of texts in `listArgs`), so that the extractor finds their texts. The extractor reads C# and VB.
-- Ship the `locales` folder next to the extension's assembly, and call
-  `L10n.AddFolder(Path.Combine(<folder of the assembly>, "locales"))` when the extension loads, before it
-  shows its first text. DWSIM then reads its catalogs together with its own. If several extensions share a
-  folder (`unitops`, `extenders`), they also share its `locales` folder, so each one ships only the files of
-  its own domain.
+- Install the catalogs in a `locales` folder that DWSIM reads by itself, with no code in the extension:
+  `unitops\locales` or `extenders\locales` next to DWSIM, a folder one level below them
+  (`unitops\<Vendor>\locales`), or `extenders\<Vendor>\locales` in the user's configuration folder. DWSIM
+  loads unit operations only from the root of `unitops`, so the DLLs stay there and the vendor's folder holds
+  only its catalogs. Several extensions share these folders, so each one ships only the files of its own
+  domain, and the name of the file is the domain: prefix it with your name (`pt-BR\<Vendor>.<Extension>.po`)
+  so that two vendors don't overwrite each other. Ship `templates\<domain>.pot` too: the pseudo-language
+  `qps` is built from the templates.
+- A catalog folder anywhere else is added with `L10n.AddFolder(<folder>)` when the extension loads, before it
+  shows its first text.
 - DWSIM reads the extensions' catalogs before its own. If an extension translates a text that DWSIM's catalogs
   also translate ("Pressure", "Tolerance"), DWSIM's translation is the one shown, everywhere. An extension's
   catalogs add the texts that DWSIM doesn't have, and they can't change the ones it has.
@@ -90,7 +95,9 @@ that must run in both versions can still be translated in DWSIM 11 without that 
    DWSIM 11 translates an English text that isn't one of its own keys, and DWSIM 10 gives the text back as it
    is. Don't use a text that is also a key of DWSIM's old resources (a single word such as "Pressure"),
    because DWSIM 10 gives back its own text for it. This path doesn't have plural forms.
-2. Register the catalogs by reflection when the plug-in loads, so that DWSIM 10 skips the call:
+2. Install the catalogs in one of the plug-in folders that DWSIM reads by itself (the section "Extensions"):
+   DWSIM 11 reads them, and DWSIM 10 doesn't look for them. Only a catalog folder elsewhere needs to be
+   registered, by reflection when the plug-in loads, so that DWSIM 10 skips the call:
 
    ```csharp
    var folder = Path.Combine(Path.GetDirectoryName(typeof(MyUnitOperation).Assembly.Location), "locales");
