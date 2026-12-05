@@ -219,9 +219,9 @@ func _show_card(s: Dictionary, t: float, dur: float) -> void:
 		return
 	if not _card.visible or _title.get_meta("id", "") != id:
 		var d: Dictionary = main.entries[id]["data"]
-		_title.text = str(d.get("tag", ""))
+		_title.text = main.shown_tag(d)
 		_title.set_meta("id", id)
-		_sub.text = str(d.get("desc", ""))
+		_sub.text = tr(str(d.get("desc", "")))
 		_step.text = tr("Unit %d of %d, in process order") % [int(s["k"]), int(s["n"])]
 		for c in _rows.get_children():
 			c.queue_free()
@@ -231,8 +231,8 @@ func _show_card(s: Dictionary, t: float, dur: float) -> void:
 			for key in props.keys():
 				if str(key).begins_with("Composition"):
 					continue
-				_text(_rows, 18, Color(0.7, 0.76, 0.83)).text = str(key)
-				_text(_rows, 18, Color(1, 1, 1)).text = str(props[key])
+				_text(_rows, 18, Color(0.7, 0.76, 0.83)).text = main.prop_label(str(key))
+				_text(_rows, 18, Color(1, 1, 1)).text = main.prop_value(str(props[key]))
 				shown += 1
 				if shown == 8:
 					break
