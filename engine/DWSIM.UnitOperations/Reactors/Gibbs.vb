@@ -1170,12 +1170,12 @@ Namespace Reactors
 
         ''' <summary>
         ''' Finds the adiabatic outlet temperature from <paramref name="residual"/>, which minimises the Gibbs energy at
-        ''' the temperature it is given and returns that temperature less the one the product reaches by the energy
-        ''' balance (a flash at the product's enthalpy). The residual grows with the temperature at a slope of at least
-        ''' one (a hotter guess gives a product that releases less heat, or takes up more), so the iteration is a
-        ''' secant on it, kept inside the bracket once the residual has changed sign (regula falsi, Illinois); its first
-        ''' step is the plain substitution. Each step costs one minimisation. The last temperature evaluated is the one
-        ''' returned, so the composition the reactor holds belongs to it.
+        ''' the temperature it is given, flashes the product at that temperature and returns the energy balance divided
+        ''' by the product's heat capacity flow (K). The residual grows with the temperature at a slope of about one or
+        ''' more (the equilibrium shifts to take up heat as the temperature rises), so the iteration is a secant on it,
+        ''' kept inside the bracket once the residual has changed sign (regula falsi, Illinois); its first step is
+        ''' Newton's with the heat capacity of the product. Each step costs one minimisation. The last temperature
+        ''' evaluated is the one returned, so the composition the reactor holds belongs to it.
         ''' </summary>
         Private Function SolveAdiabaticTemperature(residual As Func(Of Double, Double), Tstart As Double) As Double
 
@@ -1758,21 +1758,23 @@ Namespace Reactors
 
                                     Me.DeltaQ = 0.0#
 
+                                    'the product is flashed at T and P, which is always defined; a PH flash of the
+                                    'composition found at a guess far from the answer can ask for a temperature that
+                                    'does not exist (an endothermic product at the inlet's enthalpy)
                                     ims.SetTemperature(T)
-                                    ims.SpecType = StreamSpec.Pressure_and_Enthalpy
-
-                                    'Products Enthalpy (kJ/kg * kg/s = kW)
-                                    Dim Hp = ims.Phases(0).Properties.enthalpy.GetValueOrDefault * ims.Phases(0).Properties.massflow.GetValueOrDefault
-
-                                    ims.SetMassEnthalpy((Hr0 + Qin - DHr) / W0)
-
+                                    ims.SpecType = StreamSpec.Temperature_and_Pressure
                                     ims.Calculate(True, True)
 
-                                    'the temperature the product would reach with the composition found at T; the loop
-                                    'below drives the difference to zero
-                                    Qerror = T - ims.GetTemperature()
+                                    'Products Enthalpy (kJ/kg * kg/s = kW) and heat capacity flow (kW/K)
+                                    Dim Hp = ims.Phases(0).Properties.enthalpy.GetValueOrDefault * ims.Phases(0).Properties.massflow.GetValueOrDefault
+                                    Dim WCp = ims.Phases(0).Properties.heatCapacityCp.GetValueOrDefault * ims.Phases(0).Properties.massflow.GetValueOrDefault
+                                    If Not (WCp > 0.0) Then WCp = Math.Max(0.000001, Math.Abs(Hr0) * 0.001)
 
-                                    Me.DeltaT = ims.GetTemperature() - T0
+                                    'the energy balance (kW), divided by the heat capacity flow so that the loop below
+                                    'works on a temperature: the product is that much hotter than the energy balance allows
+                                    Qerror = (Hp + DHr - Hr0 - Qin) / WCp
+
+                                    Me.DeltaT = T - T0
 
                                     CalcFinished = True
 

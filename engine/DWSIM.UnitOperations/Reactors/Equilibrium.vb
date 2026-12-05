@@ -1182,8 +1182,19 @@ Namespace Reactors
             Dim x As Double() = x0.Clone()
 
             ' the newest point and the one before it
+            ' the first point is the estimate the reactor starts from (the outlet temperature of an earlier run, which
+            ' may be far from the answer); if the extents do not converge there, it is the inlet temperature
             Dim Tc As Double = T
-            Dim Rc As Double = EnergyResidualAt(Tc, x, estimate, IObj2, DRW, errval, WCp)
+            Dim Rc As Double
+            Try
+                Rc = EnergyResidualAt(Tc, x, estimate, IObj2, DRW, errval, WCp)
+            Catch ex As Exception
+                If Tc = T0 Then Throw
+                DRW?.AppendLine(String.Format("[Adiabatic Iteration 0] T = {0} K: the extents did not converge ({1}); starting from the inlet temperature", Tc, ex.Message))
+                Tc = T0
+                x = x0.Clone()
+                Rc = EnergyResidualAt(Tc, x, estimate, IObj2, DRW, errval, WCp)
+            End Try
             Dim xc As Double() = x.Clone()
             Dim Tp As Double = Double.NaN, Rp As Double = Double.NaN
 
