@@ -1013,10 +1013,6 @@ msgid "Title block"
 msgstr "Schriftfeld"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
-msgid "3D model"
-msgstr "3D-Modell"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Photorealistic picture"
 msgstr "Fotorealistisches Bild"
 
@@ -1714,10 +1710,6 @@ msgid "The lines between the items, with the stream table's values. Correct wher
 msgstr "Die Leitungen zwischen den Elementen mit den Werten der Stromtabelle. Korrigieren Sie, woher jede Leitung kommt und wohin sie führt; die Skizze zeigt die Verbindungen."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Process"
-msgstr "Prozess"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "The kind of process, inferred from the drawing's text, and the compounds, property package and units of the flowsheet."
 msgstr "Die Art des Prozesses, aus dem Text der Zeichnung abgeleitet, sowie die Komponenten, das Stoffdatenpaket und die Einheiten des Fließbilds."
 
@@ -1979,11 +1971,6 @@ msgstr "die Modelldatei „{0}“ wurde nicht gefunden"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "a plant model is being imported already"
 msgstr "es wird bereits ein Anlagenmodell importiert"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-#, csharp-format
-msgid "Reading {0}..."
-msgstr "{0} wird gelesen..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
@@ -3473,6 +3460,16 @@ msgstr "3D-Überflugvideo aufnehmen (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "The 3D view of this flowsheet is open already."
 msgstr "Die 3D-Ansicht dieses Fließbilds ist bereits geöffnet."
+
+#~ msgid "3D model"
+#~ msgstr "3D-Modell"
+
+#~ msgid "Process"
+#~ msgstr "Prozess"
+
+#, csharp-format
+#~ msgid "Reading {0}..."
+#~ msgstr "{0} wird gelesen..."
 
 #, csharp-format
 #~ msgid "{0} was not found on this computer: choose the folder that holds {1}."

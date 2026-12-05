@@ -13813,6 +13813,14 @@ msgstr "体积"
 msgid "The Case Library could not be reached: {0}."
 msgstr "无法访问案例库：{0}。"
 
+#: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
+msgid "[needs a newer DWSIM Patreon Edition]"
+msgstr "[需要更新版本的 DWSIM Patreon Edition]"
+
+#: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
+msgid "[needs DWSIM Patreon Edition]"
+msgstr "[需要 DWSIM Patreon Edition]"
+
 #: engine/DWSIM.SharedClasses/Misc/ExpressionEvaluator.vb
 msgid "A logical value cannot be used as a number."
 msgstr "逻辑值不能用作数字。"
@@ -13838,9 +13846,35 @@ msgid "invalid double"
 msgstr "无效的double值"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Category"
+msgstr "类别"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 #, csharp-format
 msgid "The case description couldn't be downloaded ({0})."
 msgstr "无法下载案例说明（{0}）。"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "This case needs a newer DWSIM Patreon Edition ({0}) and doesn't open here."
+msgstr "此案例需要更新版本的 DWSIM Patreon Edition（{0}），无法在此打开。"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "This case needs DWSIM Patreon Edition ({0}) and doesn't open here."
+msgstr "此案例需要 DWSIM Patreon Edition（{0}），无法在此打开。"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Institution"
+msgstr "机构"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Built with DWSIM"
+msgstr "使用 DWSIM 构建"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Reference"
+msgstr "参考"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "The file doesn't exist."
@@ -13857,6 +13891,120 @@ msgstr "文件不包含模拟。"
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "The file is protected with a password."
 msgstr "文件受密码保护。"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Physical separation"
+msgstr "物理分离"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Chemical separation"
+msgstr "化学分离"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Transformation"
+msgstr "转化"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Transportation"
+msgstr "输送"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Refrigeration cycle"
+msgstr "制冷循环"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "3D model"
+msgstr "3D 模型"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "saved {0}"
+msgstr "保存于 {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Classic UI"
+msgstr "经典界面"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Cross-Platform UI"
+msgstr "跨平台界面"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "About"
+msgstr "关于"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Patreon Edition components"
+msgstr "Patreon Edition 组件"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Process"
+msgstr "工艺"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Key compounds"
+msgstr "关键组分"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Reactants"
+msgstr "反应物"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Products"
+msgstr "产物"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "+{0} more"
+msgstr "另外 {0} 个"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "Compounds ({0})"
+msgstr "组分（{0}）"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Flowsheet"
+msgstr "流程图"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "modified {0}"
+msgstr "修改于 {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "Saved with DWSIM {0}"
+msgstr "使用 DWSIM {0} 保存"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} item placed in the 3D window"
+msgid_plural "{0} items placed in the 3D window"
+msgstr[0] "3D 窗口中放置了 {0} 个项目"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} site object"
+msgid_plural "{0} site objects"
+msgstr[0] "{0} 个场地对象"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
+msgid "Property package"
+msgid_plural "Property packages"
+msgstr[0] "物性包"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} material stream"
+msgid_plural "{0} material streams"
+msgstr[0] "{0} 股物料流"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} energy stream"
+msgid_plural "{0} energy streams"
+msgstr[0] "{0} 股能量流"
 
 #: engine/DWSIM.SharedClasses/Misc/LightEnds.vb
 msgid "There aren't any pseudocomponents to combine the light ends with."
@@ -21782,10 +21930,6 @@ msgstr "溶解度来源"
 #: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
 msgid "Correlation (A, B, C)"
 msgstr "关联式（A、B、C）"
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
-msgid "Property package"
-msgstr "物性包"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
 msgid "Solute Compound"

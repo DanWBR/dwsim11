@@ -1010,10 +1010,6 @@ msgid "Title block"
 msgstr "Blok judul"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
-msgid "3D model"
-msgstr "Model 3D"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Photorealistic picture"
 msgstr "Gambar fotorealistis"
 
@@ -1711,10 +1707,6 @@ msgid "The lines between the items, with the stream table's values. Correct wher
 msgstr "Jalur di antara item, dengan nilai dari tabel aliran. Perbaiki asal dan tujuan setiap jalur; sketsa menunjukkan sambungannya."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Process"
-msgstr "Proses"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "The kind of process, inferred from the drawing's text, and the compounds, property package and units of the flowsheet."
 msgstr "Jenis proses, yang disimpulkan dari teks gambar, serta senyawa, paket properti, dan satuan diagram alir."
 
@@ -1976,11 +1968,6 @@ msgstr "file model '{0}' tidak ditemukan"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "a plant model is being imported already"
 msgstr "model pabrik sedang diimpor"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-#, csharp-format
-msgid "Reading {0}..."
-msgstr "Membaca {0}..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
@@ -3447,6 +3434,16 @@ msgstr "Rekam Video Terbang Lintas 3D (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "The 3D view of this flowsheet is open already."
 msgstr "Tampilan 3D diagram alir ini sudah terbuka."
+
+#~ msgid "3D model"
+#~ msgstr "Model 3D"
+
+#~ msgid "Process"
+#~ msgstr "Proses"
+
+#, csharp-format
+#~ msgid "Reading {0}..."
+#~ msgstr "Membaca {0}..."
 
 #, csharp-format
 #~ msgid "{0} was not found on this computer: choose the folder that holds {1}."

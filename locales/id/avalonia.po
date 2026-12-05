@@ -5832,8 +5832,25 @@ msgid "Error loading simulation: {0}"
 msgstr "Kesalahan saat memuat simulasi: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+msgid "Loading Simulation"
+msgstr "Memuat Simulasi"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Reading {0}..."
+msgstr "Membaca {0}..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Script execution complete."
 msgstr "Eksekusi skrip selesai."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+msgid "New Simulation"
+msgstr "Simulasi Baru"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+msgid "Loading databases..."
+msgstr "Memuat basis data..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "New simulation created."
@@ -5873,6 +5890,14 @@ msgstr "Perhitungan dimulai (urutan perhitungan kustom)."
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Solve started."
 msgstr "Perhitungan dimulai."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+msgid "Solving Flowsheet"
+msgstr "Menyelesaikan Flowsheet"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+msgid "Running calculation order. This may take a while for large flowsheets."
+msgstr "Menjalankan urutan perhitungan. Ini dapat memakan waktu untuk flowsheet yang besar."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Solve complete."
@@ -6846,8 +6871,8 @@ msgid "Quick Create New Black Oil"
 msgstr "Buat Cepat Black Oil Baru"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml
-msgid "Create New (with Wizard)"
-msgstr "Buat Baru (dengan Wisaya)"
+msgid "Create New Compound with Wizard"
+msgstr "Buat Senyawa Baru dengan Wizard"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml
 msgid "Manage User Databases..."
@@ -15427,3 +15452,6 @@ msgstr "Konversi dari [{0}]"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "Salin sebagai [{0}]"
+
+#~ msgid "Create New (with Wizard)"
+#~ msgstr "Buat Baru (dengan Wisaya)"

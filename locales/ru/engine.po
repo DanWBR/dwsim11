@@ -13813,6 +13813,14 @@ msgstr "Объем"
 msgid "The Case Library could not be reached: {0}."
 msgstr "Не удалось подключиться к библиотеке кейсов: {0}."
 
+#: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
+msgid "[needs a newer DWSIM Patreon Edition]"
+msgstr "[нужна более новая версия DWSIM Patreon Edition]"
+
+#: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
+msgid "[needs DWSIM Patreon Edition]"
+msgstr "[нужна DWSIM Patreon Edition]"
+
 #: engine/DWSIM.SharedClasses/Misc/ExpressionEvaluator.vb
 msgid "A logical value cannot be used as a number."
 msgstr "Логическое значение нельзя использовать как число."
@@ -13838,9 +13846,35 @@ msgid "invalid double"
 msgstr "недопустимое значение double"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Category"
+msgstr "Категория"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 #, csharp-format
 msgid "The case description couldn't be downloaded ({0})."
 msgstr "Не удалось загрузить описание кейса ({0})."
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "This case needs a newer DWSIM Patreon Edition ({0}) and doesn't open here."
+msgstr "Для этого примера нужна более новая версия DWSIM Patreon Edition ({0}), здесь он не откроется."
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "This case needs DWSIM Patreon Edition ({0}) and doesn't open here."
+msgstr "Для этого примера нужна DWSIM Patreon Edition ({0}), здесь он не откроется."
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Institution"
+msgstr "Организация"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Built with DWSIM"
+msgstr "Создано в DWSIM"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Reference"
+msgstr "Ссылка"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "The file doesn't exist."
@@ -13857,6 +13891,130 @@ msgstr "Файл не содержит моделирования."
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "The file is protected with a password."
 msgstr "Файл защищен паролем."
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Physical separation"
+msgstr "Физическое разделение"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Chemical separation"
+msgstr "Химическое разделение"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Transformation"
+msgstr "Превращение"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Transportation"
+msgstr "Транспорт"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Refrigeration cycle"
+msgstr "Холодильный цикл"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "3D model"
+msgstr "3D-модель"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "saved {0}"
+msgstr "сохранено {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Classic UI"
+msgstr "Классический интерфейс"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Cross-Platform UI"
+msgstr "Кроссплатформенный интерфейс"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "About"
+msgstr "Сведения"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Patreon Edition components"
+msgstr "Компоненты Patreon Edition"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Process"
+msgstr "Процесс"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Key compounds"
+msgstr "Основные компоненты"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Reactants"
+msgstr "Реагенты"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Products"
+msgstr "Продукты"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "+{0} more"
+msgstr "+ещё {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "Compounds ({0})"
+msgstr "Компоненты ({0})"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Flowsheet"
+msgstr "Схема"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "modified {0}"
+msgstr "изменено {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "Saved with DWSIM {0}"
+msgstr "Сохранено в DWSIM {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} item placed in the 3D window"
+msgid_plural "{0} items placed in the 3D window"
+msgstr[0] "{0} объект размещён в окне 3D"
+msgstr[1] "{0} объекта размещены в окне 3D"
+msgstr[2] "{0} объектов размещено в окне 3D"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} site object"
+msgid_plural "{0} site objects"
+msgstr[0] "{0} объект площадки"
+msgstr[1] "{0} объекта площадки"
+msgstr[2] "{0} объектов площадки"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
+msgid "Property package"
+msgid_plural "Property packages"
+msgstr[0] "Пакет свойств"
+msgstr[1] ""
+msgstr[2] ""
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} material stream"
+msgid_plural "{0} material streams"
+msgstr[0] "{0} материальный поток"
+msgstr[1] "{0} материальных потока"
+msgstr[2] "{0} материальных потоков"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} energy stream"
+msgid_plural "{0} energy streams"
+msgstr[0] "{0} энергетический поток"
+msgstr[1] "{0} энергетических потока"
+msgstr[2] "{0} энергетических потоков"
 
 #: engine/DWSIM.SharedClasses/Misc/LightEnds.vb
 msgid "There aren't any pseudocomponents to combine the light ends with."
@@ -21782,10 +21940,6 @@ msgstr "Источник растворимости"
 #: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
 msgid "Correlation (A, B, C)"
 msgstr "Корреляция (A, B, C)"
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
-msgid "Property package"
-msgstr "Пакет свойств"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
 msgid "Solute Compound"

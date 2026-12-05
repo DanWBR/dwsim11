@@ -13813,6 +13813,14 @@ msgstr "Volume"
 msgid "The Case Library could not be reached: {0}."
 msgstr "Pustaka Kasus tidak dapat dijangkau: {0}."
 
+#: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
+msgid "[needs a newer DWSIM Patreon Edition]"
+msgstr "[memerlukan DWSIM Patreon Edition yang lebih baru]"
+
+#: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
+msgid "[needs DWSIM Patreon Edition]"
+msgstr "[memerlukan DWSIM Patreon Edition]"
+
 #: engine/DWSIM.SharedClasses/Misc/ExpressionEvaluator.vb
 msgid "A logical value cannot be used as a number."
 msgstr "Nilai logika tidak dapat digunakan sebagai angka."
@@ -13838,9 +13846,35 @@ msgid "invalid double"
 msgstr "double tidak valid"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Category"
+msgstr "Kategori"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 #, csharp-format
 msgid "The case description couldn't be downloaded ({0})."
 msgstr "Deskripsi kasus tidak dapat diunduh ({0})."
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "This case needs a newer DWSIM Patreon Edition ({0}) and doesn't open here."
+msgstr "Kasus ini memerlukan DWSIM Patreon Edition yang lebih baru ({0}) dan tidak dapat dibuka di sini."
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "This case needs DWSIM Patreon Edition ({0}) and doesn't open here."
+msgstr "Kasus ini memerlukan DWSIM Patreon Edition ({0}) dan tidak dapat dibuka di sini."
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Institution"
+msgstr "Institusi"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Built with DWSIM"
+msgstr "Dibuat dengan DWSIM"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Reference"
+msgstr "Referensi"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "The file doesn't exist."
@@ -13857,6 +13891,120 @@ msgstr "Berkas tidak berisi simulasi."
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "The file is protected with a password."
 msgstr "Berkas dilindungi dengan kata sandi."
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Physical separation"
+msgstr "Pemisahan fisik"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Chemical separation"
+msgstr "Pemisahan kimia"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Transformation"
+msgstr "Transformasi"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Transportation"
+msgstr "Transportasi"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Refrigeration cycle"
+msgstr "Siklus refrigerasi"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "3D model"
+msgstr "Model 3D"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "saved {0}"
+msgstr "disimpan {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Classic UI"
+msgstr "Antarmuka Klasik"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Cross-Platform UI"
+msgstr "Antarmuka Lintas Platform"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "About"
+msgstr "Tentang"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Patreon Edition components"
+msgstr "Komponen Patreon Edition"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Process"
+msgstr "Proses"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Key compounds"
+msgstr "Senyawa utama"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Reactants"
+msgstr "Reaktan"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Products"
+msgstr "Produk"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "+{0} more"
+msgstr "+{0} lainnya"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "Compounds ({0})"
+msgstr "Senyawa ({0})"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Flowsheet"
+msgstr "Diagram Alir"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "modified {0}"
+msgstr "diubah {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "Saved with DWSIM {0}"
+msgstr "Disimpan dengan DWSIM {0}"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} item placed in the 3D window"
+msgid_plural "{0} items placed in the 3D window"
+msgstr[0] "{0} item ditempatkan di jendela 3D"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} site object"
+msgid_plural "{0} site objects"
+msgstr[0] "{0} objek lokasi"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
+msgid "Property package"
+msgid_plural "Property packages"
+msgstr[0] "Paket properti"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} material stream"
+msgid_plural "{0} material streams"
+msgstr[0] "{0} aliran material"
+
+#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+#, csharp-format
+msgid "{0} energy stream"
+msgid_plural "{0} energy streams"
+msgstr[0] "{0} aliran energi"
 
 #: engine/DWSIM.SharedClasses/Misc/LightEnds.vb
 msgid "There aren't any pseudocomponents to combine the light ends with."
@@ -21782,10 +21930,6 @@ msgstr "Kelarutan dari"
 #: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
 msgid "Correlation (A, B, C)"
 msgstr "Korelasi (A, B, C)"
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
-msgid "Property package"
-msgstr "Paket properti"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
 msgid "Solute Compound"

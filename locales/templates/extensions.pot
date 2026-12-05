@@ -1011,10 +1011,6 @@ msgid "Title block"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
-msgid "3D model"
-msgstr ""
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Photorealistic picture"
 msgstr ""
 
@@ -1710,10 +1706,6 @@ msgid "The lines between the items, with the stream table's values. Correct wher
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Process"
-msgstr ""
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "The kind of process, inferred from the drawing's text, and the compounds, property package and units of the flowsheet."
 msgstr ""
 
@@ -1974,11 +1966,6 @@ msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "a plant model is being imported already"
-msgstr ""
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-#, csharp-format
-msgid "Reading {0}..."
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs

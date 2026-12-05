@@ -851,7 +851,7 @@ public partial class FlowsheetView : UserControl
         // is invoked during LoadFromXML/LoadZippedXML on the background thread.
         WireSpreadsheet(fs);
 
-        var dlg = new LoadingDialog("Loading Simulation", $"Reading {Path.GetFileName(path)}...");
+        var dlg = new LoadingDialog(L10n.T("Loading Simulation"), L10n.T("Reading {0}...", Path.GetFileName(path)));
         dlg.Show(HostWindow);
 
         try
@@ -1008,7 +1008,7 @@ public partial class FlowsheetView : UserControl
         // the assistant asks what the user is working on, to fit its suggestions to it
         fs.OnGetUIContext = GetUIContext;
 
-        var dlg = new LoadingDialog("New Simulation", "Loading databases...");
+        var dlg = new LoadingDialog(L10n.T("New Simulation"), L10n.T("Loading databases..."));
         dlg.Show(HostWindow);
 
         try
@@ -1199,7 +1199,7 @@ public partial class FlowsheetView : UserControl
         AppendLog(customOrder ? L10n.T("Solve started (custom calculation order).") : L10n.T("Solve started."));
         DWSIM.GlobalSettings.Settings.CalculatorStopRequested = false;
 
-        var dlg = new LoadingDialog("Solving Flowsheet", "Running calculation order. This may take a while for large flowsheets.");
+        var dlg = new LoadingDialog(L10n.T("Solving Flowsheet"), L10n.T("Running calculation order. This may take a while for large flowsheets."));
         dlg.Show(HostWindow);
 
         try

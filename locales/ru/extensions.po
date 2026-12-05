@@ -1016,10 +1016,6 @@ msgid "Title block"
 msgstr "Основная надпись"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
-msgid "3D model"
-msgstr "3D-модель"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Photorealistic picture"
 msgstr "Фотореалистичное изображение"
 
@@ -1717,10 +1713,6 @@ msgid "The lines between the items, with the stream table's values. Correct wher
 msgstr "Линии между элементами со значениями из таблицы потоков. Исправьте, откуда и куда идет каждая линия; эскиз показывает соединения."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Process"
-msgstr "Процесс"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "The kind of process, inferred from the drawing's text, and the compounds, property package and units of the flowsheet."
 msgstr "Тип процесса, определенный по тексту чертежа, а также компоненты, пакет свойств и единицы схемы."
 
@@ -1982,11 +1974,6 @@ msgstr "файл модели '{0}' не найден"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "a plant model is being imported already"
 msgstr "модель установки уже импортируется"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-#, csharp-format
-msgid "Reading {0}..."
-msgstr "Чтение {0}..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
@@ -3499,6 +3486,16 @@ msgstr "Записать видео 3D-облета (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "The 3D view of this flowsheet is open already."
 msgstr "3D-вид этой схемы уже открыт."
+
+#~ msgid "3D model"
+#~ msgstr "3D-модель"
+
+#~ msgid "Process"
+#~ msgstr "Процесс"
+
+#, csharp-format
+#~ msgid "Reading {0}..."
+#~ msgstr "Чтение {0}..."
 
 #, csharp-format
 #~ msgid "{0} was not found on this computer: choose the folder that holds {1}."

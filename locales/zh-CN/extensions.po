@@ -1010,10 +1010,6 @@ msgid "Title block"
 msgstr "标题栏"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
-msgid "3D model"
-msgstr "3D 模型"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Photorealistic picture"
 msgstr "写实图片"
 
@@ -1711,10 +1707,6 @@ msgid "The lines between the items, with the stream table's values. Correct wher
 msgstr "项目之间的管线，附有物流表中的值。请更正每条管线的来源和去向；草图显示连接关系。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Process"
-msgstr "工艺"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "The kind of process, inferred from the drawing's text, and the compounds, property package and units of the flowsheet."
 msgstr "根据图纸文字推断出的工艺类型，以及流程图的组分、物性包和单位。"
 
@@ -1976,11 +1968,6 @@ msgstr "未找到模型文件“{0}”"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "a plant model is being imported already"
 msgstr "已有装置模型正在导入"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-#, csharp-format
-msgid "Reading {0}..."
-msgstr "正在读取 {0}..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
@@ -3447,6 +3434,16 @@ msgstr "录制 3D 飞越视频 (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "The 3D view of this flowsheet is open already."
 msgstr "此流程图的 3D 视图已经打开。"
+
+#~ msgid "3D model"
+#~ msgstr "3D 模型"
+
+#~ msgid "Process"
+#~ msgstr "工艺"
+
+#, csharp-format
+#~ msgid "Reading {0}..."
+#~ msgstr "正在读取 {0}..."
 
 #, csharp-format
 #~ msgid "{0} was not found on this computer: choose the folder that holds {1}."
