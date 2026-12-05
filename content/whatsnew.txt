@@ -83,6 +83,7 @@
 - [CHG] Update 3D Plant Model Data: a line whose size the current flow changes keeps its drawn size, with the new size in its data and a message
 - [CHG] 3D plant model: the pipe rack uses standard steel sections (SHS columns, PFC beams), listed with their mass in the material take-off
 - [CHG] Drawings: the title block logo can be a PNG, JPEG or BMP picture
+- [CHG] CAD Tools: when SolidCraft or CADCraft is not installed, the window shows a link to the download page (getartcraft.com/apps), and the DXF and DWG imports and the messages about the missing program name the page too
 - [CHG] Chlorine: critical pressure 79.914 bar (IUPAC) and acentric factor 0.090, so Peng-Robinson gives its vapour pressure within 0.9 % from 240 to 380 K
 - [CHG] Evaporator Train: a Boiling point option takes the bubble point of the property package instead of the black liquor boiling point rise
 - [CHG] Calcium Oxide, Silicon Dioxide (Quartz) and Iron(III) Oxide (Hematite): heat capacities fitted to the Robie and Hemingway tables up to 1800 K
