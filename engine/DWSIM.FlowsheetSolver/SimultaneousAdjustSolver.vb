@@ -17,6 +17,7 @@
 '    You should have received a copy of the GNU General Public License
 '    along with DWSIM.  If not, see <http://www.gnu.org/licenses/>.
 
+Imports System.Collections.Generic
 Imports DWSIM.Localization
 
 ''' <summary>
@@ -67,26 +68,33 @@ Public NotInheritable Class SimultaneousAdjustSolver
                 Continue For
             End If
 
+            ' The whole Newton step is tried first, uncapped: a variable that starts at zero or far from its answer gets
+            ' there in one step when the adjust is near linear (a pressure of 300 bar is 3e7 Pa). Only when that step
+            ' fails or does not lower the errors is it capped - no variable moves by more than its own size, 1 near
+            ' zero, which protects small and negative values - and then halved, four times at most.
             Dim worst As Double = 0.0
             For i = 0 To n - 1
                 worst = Math.Max(worst, Math.Abs(dx(i)) / Math.Max(Math.Abs(x(i)), 1.0))
             Next
-            If worst > 1.0 Then
-                For i = 0 To n - 1
-                    dx(i) /= worst
-                Next
-            End If
+            Dim trials As New List(Of Double())
+            trials.Add(dx)
+            Dim capped = If(worst > 1.0, dx.Select(Function(v) v / worst).ToArray(), dx)
+            Dim t As Double = If(worst > 1.0, 1.0, 0.5)
+            For k = 1 To 5
+                If worst <= 1.0 AndAlso k = 5 Then Exit For
+                trials.Add(capped.Select(Function(v) v * t).ToArray())
+                t *= 0.5
+            Next
 
-            Dim t As Double = 1.0
             Dim xt(n - 1) As Double
             Dim ft As Double() = Nothing
             Dim accepted As Boolean = False
-            For ls = 0 To 4
+            For Each st In trials
                 For i = 0 To n - 1
-                    xt(i) = x(i) + t * dx(i)
+                    xt(i) = x(i) + st(i)
                 Next
                 ' a trial point the flowsheet cannot be solved at (a split fraction above 1, a negative flow) is a step
-                ' that did not lower the errors: halved, like any other
+                ' that did not lower the errors: the next, shorter one is tried
                 Try
                     ft = F(xt)
                 Catch oex As OperationCanceledException
@@ -98,11 +106,19 @@ Public NotInheritable Class SimultaneousAdjustSolver
                     accepted = True
                     Exit For
                 End If
-                t *= 0.5
             Next
 
             If Not accepted Then
-                If fresh Then Throw New Exception(L10n.T("The simultaneous adjust solver stopped without meeting the targets of {0} (sum of squared errors {1:G4}): no step along the Newton direction lowers the errors. Check that each target can be reached within the range of its manipulated variable.", tags, err))
+                If fresh Then
+                    ' the flowsheet was last solved at the last rejected trial point: leave it at x, the best point found
+                    Try
+                        F(x)
+                    Catch oex As OperationCanceledException
+                        Throw
+                    Catch exf As Exception
+                    End Try
+                    Throw New Exception(L10n.T("The simultaneous adjust solver stopped without meeting the targets of {0} (sum of squared errors {1:G4}): no step along the Newton direction lowers the errors. Check that each target can be reached within the range of its manipulated variable.", tags, err))
+                End If
                 ' a Broyden Jacobian that no longer points downhill: the real one at x (the flowsheet is at the last
                 ' trial point, so F is evaluated at x again first)
                 fx = F(x)

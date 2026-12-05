@@ -81,6 +81,59 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(x[0], Is.EqualTo(Math.Pow(0.5, 1.0 / 3.0)).Within(1e-6));
         }
 
+        /// <summary>
+        /// A manipulated variable that starts at zero, far from its answer, gets there in one Newton step when the
+        /// adjust is linear - whatever the answer's size: 3e7 is a pressure of 300 bar in Pa. With the step capped at
+        /// the variable's own size first, it could only double per iteration, and 3e7 was not reached in 25.
+        /// </summary>
+        [TestCase(1e3)]
+        [TestCase(1e5)]
+        [TestCase(1e7)]
+        [TestCase(3e7)]
+        public void ALinearAdjustFromZeroTakesTheWholeStep(double target)
+        {
+            int iterations = 0;
+            Func<double[], double[]> f = x => new[] { x[0] - target };
+            var x = DWSIM.FlowsheetSolver.SimultaneousAdjustSolver.Solve(new[] { 0.0 }, new[] { 1e-6 * target }, f,
+                (i, e) => iterations = i, 25, "ADJ-1");
+            TestContext.WriteLine($"target {target:G3}: x = {x[0]:G6} after {iterations} iteration(s)");
+            Assert.That(x[0], Is.EqualTo(target).Within(1e-6 * target));
+            Assert.That(iterations, Is.LessThanOrEqualTo(2));
+        }
+
+        /// <summary>
+        /// A heater whose duty starts at zero and has to reach about 100 kW (2 kg/s of water from 25 C to 37 C): the
+        /// target is met, in a few flowsheet solves.
+        /// </summary>
+        [Test]
+        public void AHeaterDutyFromZeroMeetsItsTarget()
+        {
+            var fs = FluentFlowsheet.Create("SADJ0").WithCompound("Water")
+                .WithPropertyPackage(PropertyPackages.SteamTables);
+            var feed = fs.AddMaterialStream("Feed").At(25.0.Celsius(), 3.0.Bar()).WithMassFlow(2.0.KgPerSecond());
+            var warm = fs.AddMaterialStream("Warm");
+            var q1 = fs.AddEnergyStream("Q-1");
+            var h1 = fs.AddHeater("H-1").WithHeatAdded(0.0.Kilowatts()).ConnectFeed(feed).ConnectProduct(warm).ConnectEnergyFeed(q1, 1);
+            var adj = fs.AddAdjust("ADJ-1").Manipulates("H-1", "PROP_HT_3").Controls("Warm", "PROP_MS_0")
+                .WithTargetValue(37.0.Celsius()).WithTolerance(0.001);
+
+            int solves = 0;
+            DWSIM.FlowsheetSolver.CustomEvent count = (sender, e, extra) =>
+            {
+                if (extra is DWSIM.Interfaces.ICalculationArgs a && a.Tag == "H-1") solves++;
+            };
+            DWSIM.FlowsheetSolver.FlowsheetSolver.UnitOpCalculationStarted += count;
+            try { fs.Solve(); }
+            finally { DWSIM.FlowsheetSolver.FlowsheetSolver.UnitOpCalculationStarted -= count; }
+
+            double duty = h1.Object.DeltaQ.GetValueOrDefault();
+            TestContext.WriteLine($"Warm {warm.TemperatureK - 273.15:F4} C, duty {duty:F2} kW, H-1 solved {solves} times");
+            Assert.That(adj.Object.SimultaneousAdjust, Is.True);
+            Assert.That(warm.TemperatureK, Is.EqualTo(310.15).Within(0.01));
+            Assert.That(duty, Is.EqualTo(100.0).Within(5.0));
+            Assert.That(solves, Is.LessThanOrEqualTo(10));
+        }
+
         /// <summary>A target no manipulated value reaches stops the solve with a message that names the adjusts.</summary>
         [Test]
         public void TheFailureNamesTheAdjusts()
