@@ -9,6 +9,13 @@ signal finished
 
 const FOV := 40.0
 const ELEVATION := 24.0
+## The bubbles of the people (crew.gd, maintenance.gd) join this group and draw on BUBBLE_LAYER
+## alone. Their fixed size is set for the orthographic camera of the plant view, and the flyby
+## camera, in perspective with a narrow field of view, would draw them nearly three times as big,
+## so the flyby scales them back to the size of the plant view (_fit_bubbles). The flyby shows them
+## only while it is on a unit, and hides them while it looks at the whole plant from far away.
+const BUBBLES := "person_bubble"
+const BUBBLE_LAYER := 1 << 18
 
 var main: Node3D
 var active := false
@@ -170,6 +177,10 @@ func stop() -> void:
 	main.labels_root.visible = _labels_before
 	main.values_root.visible = _values_before
 	main.refresh_labels()
+	for b in get_tree().get_nodes_in_group("screen_label"):
+		if b.has_meta("plant_pixel_size"):
+			b.set("pixel_size", float(b.get_meta("plant_pixel_size")))
+			b.remove_meta("plant_pixel_size")
 	main.rig.camera.make_current()
 	finished.emit()
 
@@ -205,7 +216,24 @@ func _frame(t: float) -> void:
 		look = s["c"]
 		pos = look + toward(az, float(s["el"])) * float(s["d"])
 	_cam.look_at_from_position(pos, look, Vector3.UP)
+	_fit_bubbles(str(s.get("id", "")) != "")
 	_show_card(s, t, dur)
+
+
+## The labels of fixed size (the bubbles of the people, the values and badges of the twin) at the
+## size they have in the plant view: such a label is h/2 pixels of the view per unit with the
+## orthographic camera and h * P.y.y / 2 with this one, so their pixel size is divided by P.y.y.
+## While the camera is on a unit the bubbles of the people show, and while it looks at the whole
+## plant or flies from one unit to the next they hide (BUBBLE_LAYER).
+func _fit_bubbles(on_unit: bool) -> void:
+	var k := 1.0 / _cam.get_camera_projection().y.y
+	for b in get_tree().get_nodes_in_group("screen_label"):
+		if not ("fixed_size" in b and "pixel_size" in b) or not bool(b.get("fixed_size")):
+			continue
+		if not b.has_meta("plant_pixel_size"):
+			b.set_meta("plant_pixel_size", float(b.get("pixel_size")))
+		b.set("pixel_size", float(b.get_meta("plant_pixel_size")) * k)
+	_cam.cull_mask = 0xFFFFF if on_unit else 0xFFFFF & ~BUBBLE_LAYER
 
 
 func _show_card(s: Dictionary, t: float, dur: float) -> void:

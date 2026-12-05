@@ -287,8 +287,11 @@ func _ready() -> void:
 	get_window().title = "DWSIM 3D Designer/Viewer"
 	# the language of DWSIM (--lang=pt-BR), from the catalogs of DWSIM (--locales=<folder>; see locales.gd)
 	Locales.setup()
-	# the buttons of the panels show the icon of their text beside it (UiTheme.BUTTON_ICONS)
+	# the buttons of the panels show the icon of their text beside it (UiTheme.BUTTON_ICONS), and a
+	# long tooltip wraps (UiTheme.fit_tooltip)
 	get_tree().node_added.connect(_on_node_added)
+	# the tooltips of the controls outside the panels get the same light box as those of the panels
+	UiTheme.style_tooltips(ThemeDB.get_default_theme())
 	# closing the window asks first (_ask_close)
 	get_tree().auto_accept_quit = false
 	_build_world()
@@ -2383,6 +2386,8 @@ var _decorate_clock := 0.0
 func _on_node_added(n: Node) -> void:
 	if n.get_class() == "Button":
 		_plain_buttons.append(weakref(n))
+	elif n is Label and (n as Label).theme_type_variation == &"TooltipLabel":
+		UiTheme.fit_tooltip(n)
 
 
 func _decorate_buttons(delta: float) -> void:
