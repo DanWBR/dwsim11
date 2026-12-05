@@ -45,6 +45,11 @@ msgstr "Pengaturan Asisten DWSIM"
 msgid "The flowsheet bridge is listening at http://localhost:5002/."
 msgstr "Jembatan diagram alir mendengarkan di http://localhost:5002/."
 
+#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs
+#, csharp-format
+msgid "{0} was not found: download and install it from {1}, or choose its folder in a CAD Tools dialog."
+msgstr "{0} tidak ditemukan: unduh dan pasang dari {1}, atau pilih foldernya di dialog menu CAD."
+
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 msgid "... (the flowsheet messages have all of it)"
 msgstr "... (pesan diagram alir memuat teks lengkapnya)"
@@ -89,13 +94,18 @@ msgstr "Buka di {0} setelah selesai"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found on this computer: choose the folder that holds {1}."
-msgstr "{0} tidak ditemukan di komputer ini: pilih folder yang berisi {1}."
+msgid "CADCraft is not installed on this computer. DWSIM uses it to make the drawings of the plant (PFD, P&ID, equipment, isometrics, data sheets and plot plan). Download and install it, or choose the folder that holds {0}."
+msgstr "CADCraft tidak terpasang di komputer ini. DWSIM memakainya untuk membuat gambar pabrik (PFD, P&ID, peralatan, isometrik, lembar data, dan plot plan). Unduh dan pasang CADCraft, atau pilih folder yang berisi {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} is not in this folder."
-msgstr "{0} tidak ada di folder ini."
+msgid "SolidCraft is not installed on this computer. DWSIM uses it to build the 3D model of the plant. Download and install it, or choose the folder that holds {0}."
+msgstr "SolidCraft tidak terpasang di komputer ini. DWSIM memakainya untuk membangun model 3D pabrik. Unduh dan pasang SolidCraft, atau pilih folder yang berisi {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "{0} is not in this folder. If {1} is not installed, download and install it."
+msgstr "{0} tidak ada di folder ini. Jika {1} belum terpasang, unduh dan pasang terlebih dahulu."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
@@ -111,6 +121,11 @@ msgstr "{0} {1} ditemukan di folder ini."
 #, csharp-format
 msgid "{0} found in this folder."
 msgstr "{0} ditemukan di folder ini."
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "Download {0}..."
+msgstr "Unduh {0}..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
@@ -259,6 +274,15 @@ msgid "Plan, from above"
 msgstr "Denah, dari atas"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "{0} is not installed on this computer: download and install it from {1}."
+msgstr "{0} tidak terpasang di komputer ini: unduh dan pasang dari {1}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+msgid "DWSIM reads DXF and DWG drawings through CADCraft, which is not installed on this computer. Download and install CADCraft, or export the drawing as PDF or PNG."
+msgstr "DWSIM membaca gambar DXF dan DWG melalui CADCraft, yang tidak terpasang di komputer ini. Unduh dan pasang CADCraft, atau ekspor gambar sebagai PDF atau PNG."
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 msgid "Render Preview"
 msgstr "Pratinjau Render"
 
@@ -294,13 +318,13 @@ msgstr "{0} dan {1} lainnya"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found in the folder given: choose the folder that holds {1}."
-msgstr "{0} tidak ditemukan di folder yang diberikan: pilih folder yang berisi {1}."
+msgid "{0} is not installed on this computer: download and install it, or choose the folder that holds {1}."
+msgstr "{0} tidak terpasang di komputer ini: unduh dan pasang, atau pilih folder yang berisi {1}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found in {1}: choose the folder that holds {2}."
-msgstr "{0} tidak ditemukan di {1}: pilih folder yang berisi {2}."
+msgid "{0} was not found in {1}: choose the folder that holds {2}, or download and install {0}."
+msgstr "{0} tidak ditemukan di {1}: pilih folder yang berisi {2}, atau unduh dan pasang {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 msgid "Choose where to save the output."
@@ -337,6 +361,11 @@ msgstr[0] "{0} berkas dari ekspor sebelumnya akan diganti: {1}. Perubahan yang d
 #, csharp-format
 msgid "CADCraft: data sheet {0} of {1}, {2}"
 msgstr "CADCraft: lembar data {0} dari {1}, {2}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
+#, csharp-format
+msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
+msgstr "Untuk membaca gambar DXF atau DWG, DWSIM memerlukan CADCraft: unduh dan pasang dari {0}, atau ekspor gambar sebagai PDF atau PNG."
 
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingSheets.cs
 #, csharp-format
@@ -1068,6 +1097,11 @@ msgstr "Ganti"
 msgid "The equipment changes only when the changes are made on the last step."
 msgstr "Peralatan hanya berubah ketika perubahan diterapkan pada langkah terakhir."
 
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs
+#, csharp-format
+msgid "{0} The download page was opened in the browser."
+msgstr "{0} Halaman unduhan telah dibuka di peramban."
+
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 msgid "Checking the AI Assistant's model"
 msgstr "Memeriksa model Asisten AI"
@@ -1195,11 +1229,6 @@ msgstr "Diagram alir proses (PFD)"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs
 msgid "Piping and instrumentation diagram (P&ID)"
 msgstr "Diagram perpipaan dan instrumentasi (P&ID)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs
-#, csharp-format
-msgid "{0} The download page was opened in the browser."
-msgstr "{0} Halaman unduhan telah dibuka di peramban."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 msgid "Reading the DEXPI model"
@@ -1477,6 +1506,10 @@ msgid "Installed in"
 msgstr "Terpasang di"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
+msgid "Download..."
+msgstr "Unduh..."
+
+#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Open it when finished"
 msgstr "Buka setelah selesai"
 
@@ -1572,6 +1605,11 @@ msgstr "Berlalu: 0 s"
 msgid "All files"
 msgstr "Semua berkas"
 
+#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.cs
+#, csharp-format
+msgid "{0}Open the download page?"
+msgstr "{0}Buka halaman unduhan?"
+
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
 msgid "Data sheet"
 msgstr "Lembar data"
@@ -1655,11 +1693,6 @@ msgstr "Dari lembar"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.Designer.cs
 msgid "Where"
 msgstr "Lokasi"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-#, csharp-format
-msgid "{0}Open the download page?"
-msgstr "{0}Buka halaman unduhan?"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Choose the PFD or P&ID: an image, a PDF, a DXF/DWG drawing or one or more DEXPI models. The AI Assistant reads a drawing with the model set up in its settings, and dwsim-dexpi reads a DEXPI model."
@@ -2923,8 +2956,9 @@ msgid "The model file was not found."
 msgstr "File model tidak ditemukan."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelImporter.cs
-msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Install SolidCraft and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
-msgstr "DWSIM membaca file STEP, IGES, Rhino, dan FreeCAD melalui SolidCraft, dan SolidCraft tidak dapat mengonversi file ini (atau SolidCraft tidak terpasang). Pasang SolidCraft dan atur foldernya di opsi, atau ekspor model sebagai glTF (GLB), FBX, atau OBJ."
+#, csharp-format
+msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Download and install SolidCraft from {0} and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
+msgstr "DWSIM membaca file STEP, IGES, Rhino, dan FreeCAD melalui SolidCraft, dan SolidCraft tidak dapat mengonversi file ini (atau SolidCraft tidak terpasang). Unduh dan pasang SolidCraft dari {0} lalu atur foldernya di opsi, atau ekspor model sebagai glTF (GLB), FBX, atau OBJ."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelImporter.cs
 msgid "DWSIM could not convert the FBX file. Open it in the program it came from and export it as glTF (GLB) or OBJ."
@@ -3413,3 +3447,22 @@ msgstr "Rekam Video Terbang Lintas 3D (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "The 3D view of this flowsheet is open already."
 msgstr "Tampilan 3D diagram alir ini sudah terbuka."
+
+#, csharp-format
+#~ msgid "{0} was not found on this computer: choose the folder that holds {1}."
+#~ msgstr "{0} tidak ditemukan di komputer ini: pilih folder yang berisi {1}."
+
+#, csharp-format
+#~ msgid "{0} is not in this folder."
+#~ msgstr "{0} tidak ada di folder ini."
+
+#, csharp-format
+#~ msgid "{0} was not found in the folder given: choose the folder that holds {1}."
+#~ msgstr "{0} tidak ditemukan di folder yang diberikan: pilih folder yang berisi {1}."
+
+#, csharp-format
+#~ msgid "{0} was not found in {1}: choose the folder that holds {2}."
+#~ msgstr "{0} tidak ditemukan di {1}: pilih folder yang berisi {2}."
+
+#~ msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Install SolidCraft and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
+#~ msgstr "DWSIM membaca file STEP, IGES, Rhino, dan FreeCAD melalui SolidCraft, dan SolidCraft tidak dapat mengonversi file ini (atau SolidCraft tidak terpasang). Pasang SolidCraft dan atur foldernya di opsi, atau ekspor model sebagai glTF (GLB), FBX, atau OBJ."

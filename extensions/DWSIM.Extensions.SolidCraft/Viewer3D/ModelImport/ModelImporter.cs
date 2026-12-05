@@ -104,7 +104,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                         try
                         {
                             if (CadConverter == null || !CadConverter(path, glb) || !File.Exists(glb))
-                                throw new InvalidOperationException(L10n.T("DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Install SolidCraft and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."));
+                                throw new InvalidOperationException(L10n.T("DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Download and install SolidCraft from {0} and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ.", CadTools.DownloadPage));
                             var model = GltfReader.Read(glb);
                             model.SourcePath = path;
                             model.Format = ext.TrimStart('.');

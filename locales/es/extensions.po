@@ -45,6 +45,11 @@ msgstr "Configuración del asistente de DWSIM"
 msgid "The flowsheet bridge is listening at http://localhost:5002/."
 msgstr "El puente del diagrama de flujo está escuchando en http://localhost:5002/."
 
+#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs
+#, csharp-format
+msgid "{0} was not found: download and install it from {1}, or choose its folder in a CAD Tools dialog."
+msgstr "No se encontró {0}: descárguelo e instálelo desde {1}, o elija su carpeta en una ventana del menú CAD."
+
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 msgid "... (the flowsheet messages have all of it)"
 msgstr "... (los mensajes del diagrama de flujo tienen el texto completo)"
@@ -89,13 +94,18 @@ msgstr "Abrir en {0} al terminar"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found on this computer: choose the folder that holds {1}."
-msgstr "{0} no se encontró en este equipo: seleccione la carpeta que contiene {1}."
+msgid "CADCraft is not installed on this computer. DWSIM uses it to make the drawings of the plant (PFD, P&ID, equipment, isometrics, data sheets and plot plan). Download and install it, or choose the folder that holds {0}."
+msgstr "CADCraft no está instalado en este equipo. DWSIM lo usa para hacer los planos de la planta (PFD, P&ID, equipos, isométricos, hojas de datos y plano de implantación). Descárguelo e instálelo, o elija la carpeta que contiene {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} is not in this folder."
-msgstr "{0} no está en esta carpeta."
+msgid "SolidCraft is not installed on this computer. DWSIM uses it to build the 3D model of the plant. Download and install it, or choose the folder that holds {0}."
+msgstr "SolidCraft no está instalado en este equipo. DWSIM lo usa para construir el modelo 3D de la planta. Descárguelo e instálelo, o elija la carpeta que contiene {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "{0} is not in this folder. If {1} is not installed, download and install it."
+msgstr "{0} no está en esta carpeta. Si {1} no está instalado, descárguelo e instálelo."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
@@ -111,6 +121,11 @@ msgstr "Se encontró {0} {1} en esta carpeta."
 #, csharp-format
 msgid "{0} found in this folder."
 msgstr "Se encontró {0} en esta carpeta."
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "Download {0}..."
+msgstr "Descargar {0}..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
@@ -259,6 +274,15 @@ msgid "Plan, from above"
 msgstr "Planta, vista desde arriba"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "{0} is not installed on this computer: download and install it from {1}."
+msgstr "{0} no está instalado en este equipo: descárguelo e instálelo desde {1}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+msgid "DWSIM reads DXF and DWG drawings through CADCraft, which is not installed on this computer. Download and install CADCraft, or export the drawing as PDF or PNG."
+msgstr "DWSIM lee planos DXF y DWG a través de CADCraft, que no está instalado en este equipo. Descargue e instale CADCraft, o exporte el plano como PDF o PNG."
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 msgid "Render Preview"
 msgstr "Vista previa del renderizado"
 
@@ -294,13 +318,13 @@ msgstr "{0} y {1} más"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found in the folder given: choose the folder that holds {1}."
-msgstr "{0} no se encontró en la carpeta indicada: seleccione la carpeta que contiene {1}."
+msgid "{0} is not installed on this computer: download and install it, or choose the folder that holds {1}."
+msgstr "{0} no está instalado en este equipo: descárguelo e instálelo, o elija la carpeta que contiene {1}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found in {1}: choose the folder that holds {2}."
-msgstr "{0} no se encontró en {1}: seleccione la carpeta que contiene {2}."
+msgid "{0} was not found in {1}: choose the folder that holds {2}, or download and install {0}."
+msgstr "No se encontró {0} en {1}: elija la carpeta que contiene {2}, o descargue e instale {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 msgid "Choose where to save the output."
@@ -338,6 +362,11 @@ msgstr[1] "Se reemplazarán {0} archivos de una exportación anterior: {1}. Los 
 #, csharp-format
 msgid "CADCraft: data sheet {0} of {1}, {2}"
 msgstr "CADCraft: hoja de datos {0} de {1}, {2}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
+#, csharp-format
+msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
+msgstr "Para leer un plano DXF o DWG, DWSIM necesita CADCraft: descárguelo e instálelo desde {0}, o exporte el plano como PDF o PNG."
 
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingSheets.cs
 #, csharp-format
@@ -1071,6 +1100,11 @@ msgstr "Reemplazar"
 msgid "The equipment changes only when the changes are made on the last step."
 msgstr "El equipo solo cambia cuando los cambios se realizan en el último paso."
 
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs
+#, csharp-format
+msgid "{0} The download page was opened in the browser."
+msgstr "{0} La página de descarga se abrió en el navegador."
+
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 msgid "Checking the AI Assistant's model"
 msgstr "Verificando el modelo del asistente de IA"
@@ -1198,11 +1232,6 @@ msgstr "Diagrama de flujo de proceso (PFD)"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs
 msgid "Piping and instrumentation diagram (P&ID)"
 msgstr "Diagrama de tuberías e instrumentación (P&ID)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs
-#, csharp-format
-msgid "{0} The download page was opened in the browser."
-msgstr "{0} La página de descarga se abrió en el navegador."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 msgid "Reading the DEXPI model"
@@ -1480,6 +1509,10 @@ msgid "Installed in"
 msgstr "Instalado en"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
+msgid "Download..."
+msgstr "Descargar..."
+
+#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Open it when finished"
 msgstr "Abrir al terminar"
 
@@ -1575,6 +1608,11 @@ msgstr "Transcurrido: 0 s"
 msgid "All files"
 msgstr "Todos los archivos"
 
+#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.cs
+#, csharp-format
+msgid "{0}Open the download page?"
+msgstr "{0}¿Abrir la página de descarga?"
+
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
 msgid "Data sheet"
 msgstr "Hoja de datos"
@@ -1658,11 +1696,6 @@ msgstr "De la hoja"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.Designer.cs
 msgid "Where"
 msgstr "Dónde"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-#, csharp-format
-msgid "{0}Open the download page?"
-msgstr "{0}¿Abrir la página de descarga?"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Choose the PFD or P&ID: an image, a PDF, a DXF/DWG drawing or one or more DEXPI models. The AI Assistant reads a drawing with the model set up in its settings, and dwsim-dexpi reads a DEXPI model."
@@ -2938,8 +2971,9 @@ msgid "The model file was not found."
 msgstr "No se encontró el archivo de modelo."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelImporter.cs
-msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Install SolidCraft and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
-msgstr "DWSIM lee archivos STEP, IGES, Rhino y FreeCAD a través de SolidCraft, y SolidCraft no pudo convertir este archivo (o no está instalado). Instale SolidCraft y defina su carpeta en las opciones, o exporte el modelo como glTF (GLB), FBX u OBJ."
+#, csharp-format
+msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Download and install SolidCraft from {0} and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
+msgstr "DWSIM lee archivos STEP, IGES, Rhino y FreeCAD a través de SolidCraft, y SolidCraft no pudo convertir este archivo (o no está instalado). Descargue e instale SolidCraft desde {0} y defina su carpeta en las opciones, o exporte el modelo como glTF (GLB), FBX u OBJ."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelImporter.cs
 msgid "DWSIM could not convert the FBX file. Open it in the program it came from and export it as glTF (GLB) or OBJ."
@@ -3439,6 +3473,25 @@ msgstr "Grabar video de sobrevuelo 3D (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "The 3D view of this flowsheet is open already."
 msgstr "La vista 3D de este diagrama de flujo ya está abierta."
+
+#, csharp-format
+#~ msgid "{0} was not found on this computer: choose the folder that holds {1}."
+#~ msgstr "{0} no se encontró en este equipo: seleccione la carpeta que contiene {1}."
+
+#, csharp-format
+#~ msgid "{0} is not in this folder."
+#~ msgstr "{0} no está en esta carpeta."
+
+#, csharp-format
+#~ msgid "{0} was not found in the folder given: choose the folder that holds {1}."
+#~ msgstr "{0} no se encontró en la carpeta indicada: seleccione la carpeta que contiene {1}."
+
+#, csharp-format
+#~ msgid "{0} was not found in {1}: choose the folder that holds {2}."
+#~ msgstr "{0} no se encontró en {1}: seleccione la carpeta que contiene {2}."
+
+#~ msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Install SolidCraft and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
+#~ msgstr "DWSIM lee archivos STEP, IGES, Rhino y FreeCAD a través de SolidCraft, y SolidCraft no pudo convertir este archivo (o no está instalado). Instale SolidCraft y defina su carpeta en las opciones, o exporte el modelo como glTF (GLB), FBX u OBJ."
 
 #~ msgid "Line"
 #~ msgstr "Línea"

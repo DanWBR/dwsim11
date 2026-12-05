@@ -45,6 +45,11 @@ msgstr "DWSIM 助手設定"
 msgid "The flowsheet bridge is listening at http://localhost:5002/."
 msgstr "流程圖橋接正在監聽 http://localhost:5002/。"
 
+#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs
+#, csharp-format
+msgid "{0} was not found: download and install it from {1}, or choose its folder in a CAD Tools dialog."
+msgstr "找不到 {0}：請從 {1} 下載並安裝，或在 CAD 選單的對話方塊中選擇其資料夾。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 msgid "... (the flowsheet messages have all of it)"
 msgstr "...（完整內容見流程圖訊息）"
@@ -89,13 +94,18 @@ msgstr "完成後在 {0} 中開啟"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found on this computer: choose the folder that holds {1}."
-msgstr "在此計算機上未找到 {0}：請選擇包含 {1} 的資料夾。"
+msgid "CADCraft is not installed on this computer. DWSIM uses it to make the drawings of the plant (PFD, P&ID, equipment, isometrics, data sheets and plot plan). Download and install it, or choose the folder that holds {0}."
+msgstr "此電腦上未安裝 CADCraft。DWSIM 用它繪製工廠圖面（PFD、P&ID、設備、等角圖、資料表和配置圖）。請下載並安裝它，或選擇包含 {0} 的資料夾。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} is not in this folder."
-msgstr "{0} 不在此資料夾中。"
+msgid "SolidCraft is not installed on this computer. DWSIM uses it to build the 3D model of the plant. Download and install it, or choose the folder that holds {0}."
+msgstr "此電腦上未安裝 SolidCraft。DWSIM 用它建立工廠的 3D 模型。請下載並安裝它，或選擇包含 {0} 的資料夾。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "{0} is not in this folder. If {1} is not installed, download and install it."
+msgstr "{0} 不在此資料夾中。如果未安裝 {1}，請下載並安裝。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
@@ -111,6 +121,11 @@ msgstr "在此資料夾中找到 {0} {1}。"
 #, csharp-format
 msgid "{0} found in this folder."
 msgstr "在此資料夾中找到 {0}。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "Download {0}..."
+msgstr "下載 {0}..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
@@ -259,6 +274,15 @@ msgid "Plan, from above"
 msgstr "平面，俯視"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+#, csharp-format
+msgid "{0} is not installed on this computer: download and install it from {1}."
+msgstr "此電腦上未安裝 {0}：請從 {1} 下載並安裝。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
+msgid "DWSIM reads DXF and DWG drawings through CADCraft, which is not installed on this computer. Download and install CADCraft, or export the drawing as PDF or PNG."
+msgstr "DWSIM 透過 CADCraft 讀取 DXF 和 DWG 圖面，但此電腦上未安裝 CADCraft。請下載並安裝 CADCraft，或將圖面匯出為 PDF 或 PNG。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 msgid "Render Preview"
 msgstr "渲染預覽"
 
@@ -294,13 +318,13 @@ msgstr "{0} 和另外 {1} 項"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found in the folder given: choose the folder that holds {1}."
-msgstr "在指定的資料夾中未找到 {0}：請選擇包含 {1} 的資料夾。"
+msgid "{0} is not installed on this computer: download and install it, or choose the folder that holds {1}."
+msgstr "此電腦上未安裝 {0}：請下載並安裝，或選擇包含 {1} 的資料夾。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 #, csharp-format
-msgid "{0} was not found in {1}: choose the folder that holds {2}."
-msgstr "在 {1} 中未找到 {0}：請選擇包含 {2} 的資料夾。"
+msgid "{0} was not found in {1}: choose the folder that holds {2}, or download and install {0}."
+msgstr "在 {1} 中找不到 {0}：請選擇包含 {2} 的資料夾，或下載並安裝 {0}。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadTools.cs
 msgid "Choose where to save the output."
@@ -337,6 +361,11 @@ msgstr[0] "將替換上次匯出的 {0} 個檔案：{1}。除非保留舊檔案�
 #, csharp-format
 msgid "CADCraft: data sheet {0} of {1}, {2}"
 msgstr "CADCraft：資料表 {0}/{1}，{2}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
+#, csharp-format
+msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
+msgstr "讀取 DXF 或 DWG 圖面需要 CADCraft：請從 {0} 下載並安裝，或將圖面匯出為 PDF 或 PNG。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingSheets.cs
 #, csharp-format
@@ -1068,6 +1097,11 @@ msgstr "替換"
 msgid "The equipment changes only when the changes are made on the last step."
 msgstr "只有在最後一步進行更改時，裝置才會發生變化。"
 
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs
+#, csharp-format
+msgid "{0} The download page was opened in the browser."
+msgstr "{0} 下載頁面已在瀏覽器中開啟。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 msgid "Checking the AI Assistant's model"
 msgstr "正在檢查 AI 助手的模型"
@@ -1195,11 +1229,6 @@ msgstr "工藝流程圖 (PFD)"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs
 msgid "Piping and instrumentation diagram (P&ID)"
 msgstr "管道及儀表流程圖 (P&ID)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs
-#, csharp-format
-msgid "{0} The download page was opened in the browser."
-msgstr "{0} 下載頁面已在瀏覽器中開啟。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 msgid "Reading the DEXPI model"
@@ -1477,6 +1506,10 @@ msgid "Installed in"
 msgstr "安裝位置"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
+msgid "Download..."
+msgstr "下載..."
+
+#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Open it when finished"
 msgstr "完成後開啟"
 
@@ -1572,6 +1605,11 @@ msgstr "已用時間：0 s"
 msgid "All files"
 msgstr "所有檔案"
 
+#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.cs
+#, csharp-format
+msgid "{0}Open the download page?"
+msgstr "{0}是否開啟下載頁面？"
+
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
 msgid "Data sheet"
 msgstr "資料表"
@@ -1655,11 +1693,6 @@ msgstr "來自資料表"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.Designer.cs
 msgid "Where"
 msgstr "位置"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-#, csharp-format
-msgid "{0}Open the download page?"
-msgstr "{0}是否開啟下載頁面？"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Choose the PFD or P&ID: an image, a PDF, a DXF/DWG drawing or one or more DEXPI models. The AI Assistant reads a drawing with the model set up in its settings, and dwsim-dexpi reads a DEXPI model."
@@ -2923,8 +2956,9 @@ msgid "The model file was not found."
 msgstr "未找到模型檔案。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelImporter.cs
-msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Install SolidCraft and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
-msgstr "DWSIM 通過 SolidCraft 讀取 STEP、IGES、Rhino 和 FreeCAD 檔案，而 SolidCraft 無法轉換此檔案（或未安裝）。請安裝 SolidCraft 並在選項中設定其資料夾，或將模型匯出為 glTF (GLB)、FBX 或 OBJ。"
+#, csharp-format
+msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Download and install SolidCraft from {0} and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
+msgstr "DWSIM 透過 SolidCraft 讀取 STEP、IGES、Rhino 和 FreeCAD 檔案，而 SolidCraft 無法轉換此檔案（或未安裝）。請從 {0} 下載並安裝 SolidCraft，並在選項中設定其資料夾，或將模型匯出為 glTF (GLB)、FBX 或 OBJ。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelImporter.cs
 msgid "DWSIM could not convert the FBX file. Open it in the program it came from and export it as glTF (GLB) or OBJ."
@@ -3413,6 +3447,25 @@ msgstr "錄製 3D 飛越影片 (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "The 3D view of this flowsheet is open already."
 msgstr "此流程圖的 3D 檢視已經開啟。"
+
+#, csharp-format
+#~ msgid "{0} was not found on this computer: choose the folder that holds {1}."
+#~ msgstr "在此計算機上未找到 {0}：請選擇包含 {1} 的資料夾。"
+
+#, csharp-format
+#~ msgid "{0} is not in this folder."
+#~ msgstr "{0} 不在此資料夾中。"
+
+#, csharp-format
+#~ msgid "{0} was not found in the folder given: choose the folder that holds {1}."
+#~ msgstr "在指定的資料夾中未找到 {0}：請選擇包含 {1} 的資料夾。"
+
+#, csharp-format
+#~ msgid "{0} was not found in {1}: choose the folder that holds {2}."
+#~ msgstr "在 {1} 中未找到 {0}：請選擇包含 {2} 的資料夾。"
+
+#~ msgid "DWSIM reads STEP, IGES, Rhino and FreeCAD files through SolidCraft, and SolidCraft could not convert this one (or it is not installed). Install SolidCraft and set its folder in the options, or export the model as glTF (GLB), FBX or OBJ."
+#~ msgstr "DWSIM 通過 SolidCraft 讀取 STEP、IGES、Rhino 和 FreeCAD 檔案，而 SolidCraft 無法轉換此檔案（或未安裝）。請安裝 SolidCraft 並在選項中設定其資料夾，或將模型匯出為 glTF (GLB)、FBX 或 OBJ。"
 
 #~ msgid "Line"
 #~ msgstr "管线"
