@@ -5576,6 +5576,10 @@ msgid "Show _Sub-Toolbar"
 msgstr "Mostrar Barra de Ferramentas _Secundária"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
+msgid "Show the _3D View Button"
+msgstr "Mostrar o Botão da Visualização _3D"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Close All Opened _Editors"
 msgstr "Fechar Todos os _Editores Abertos"
 
@@ -6464,6 +6468,31 @@ msgstr ""
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Close Simulation"
 msgstr "Fechar Simulação"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "View in 3D"
+msgstr "Ver em 3D"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "Opens this flowsheet in the DWSIM 3D window, which follows the simulation."
+msgstr "Abre este fluxograma na janela do DWSIM 3D, que acompanha a simulação."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "Hide This Button"
+msgstr "Ocultar Este Botão"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "New in DWSIM 11: see this flowsheet as a 3D plant that follows the simulation."
+msgstr "Novidade do DWSIM 11: veja este fluxograma como uma planta 3D que acompanha a simulação."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "Show 3D Window"
+msgstr "Mostrar a Janela 3D"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+#, csharp-format
+msgid "The 3D window could not be opened: {0}"
+msgstr "Não foi possível abrir a janela 3D: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs
 msgid "Hydrates form at the stream conditions."

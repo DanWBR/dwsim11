@@ -5570,6 +5570,10 @@ msgid "Show _Sub-Toolbar"
 msgstr "显示子工具栏(_S)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
+msgid "Show the _3D View Button"
+msgstr "显示 3D 视图按钮(_3)"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Close All Opened _Editors"
 msgstr "关闭所有已打开的编辑器(_E)"
 
@@ -6458,6 +6462,31 @@ msgstr ""
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Close Simulation"
 msgstr "关闭模拟"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "View in 3D"
+msgstr "在 3D 中查看"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "Opens this flowsheet in the DWSIM 3D window, which follows the simulation."
+msgstr "在 DWSIM 3D 窗口中打开此流程图，该窗口会跟随模拟变化。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "Hide This Button"
+msgstr "隐藏此按钮"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "New in DWSIM 11: see this flowsheet as a 3D plant that follows the simulation."
+msgstr "DWSIM 11 新功能：将此流程图视为跟随模拟变化的 3D 工厂。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+msgid "Show 3D Window"
+msgstr "显示 3D 窗口"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.View3D.cs
+#, csharp-format
+msgid "The 3D window could not be opened: {0}"
+msgstr "无法打开 3D 窗口：{0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs
 msgid "Hydrates form at the stream conditions."
