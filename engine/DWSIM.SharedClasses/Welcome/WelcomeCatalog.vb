@@ -220,6 +220,14 @@ Namespace Welcome
         End Function
 
         ''' <summary>
+        ''' True when the running installation is the DWSIM Patreon Edition: a membership level is set, or the
+        ''' installation carries the Plus content. The welcome screen then shows the full name of the edition.
+        ''' </summary>
+        Public Shared Function IsPatreonEdition() As Boolean
+            Return Utility.UserAccessLevel IsNot Nothing OrElse UpdateCheck.IsPatreonEdition()
+        End Function
+
+        ''' <summary>
         ''' The folder of the card pictures: welcome next to the program, or PlatformFiles\Common\welcome in the
         ''' repository when DWSIM runs from a build. Nothing when none is found.
         ''' </summary>

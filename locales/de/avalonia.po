@@ -6994,6 +6994,10 @@ msgid "Open..."
 msgstr "Öffnen..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
+msgid "Welcome to DWSIM Patreon Edition"
+msgstr "Willkommen bei DWSIM Patreon Edition"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Welcome to DWSIM"
 msgstr "Willkommen bei DWSIM"
 
