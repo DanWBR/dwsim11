@@ -14082,6 +14082,134 @@ msgstr "Контрольная сумма {0} не совпадает с опу�
 msgid "Unable to get current weather conditions for the specified location."
 msgstr "Не удалось получить текущие погодные условия для указанного места."
 
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Simulate"
+msgstr "Моделирование"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Safety and Relief"
+msgstr "Безопасность и сброс давления"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Flow and Production"
+msgstr "Течение и добыча"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Plant Operation"
+msgstr "Эксплуатация установки"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Data"
+msgstr "Данные"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Simulation"
+msgstr "Новая модель"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
+msgstr "Выберите компоненты, термодинамический пакет и типовой процесс и начните с готовой схемы."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Dynamic Simulation"
+msgstr "Новая динамическая модель"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Turn a converged steady-state flowsheet into a dynamic model with controllers, events and an integrator."
+msgstr "Превратите сошедшуюся стационарную схему в динамическую модель с регуляторами, событиями и интегратором."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "From a Drawing or Another Simulator"
+msgstr "Из чертежа или другого симулятора"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Build the flowsheet from a PFD or a P&ID, or import a simulation made in another simulator."
+msgstr "Постройте схему по PFD или P&ID или импортируйте модель из другого симулятора."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Describe It to the AI Assistant"
+msgstr "Опишите задачу ИИ-ассистенту"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Describe the process in your own words, and the assistant builds the flowsheet."
+msgstr "Опишите процесс своими словами, и ассистент построит схему."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Depressurization Study"
+msgstr "Расчёт сброса давления"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Follow the pressure and the temperature of a vessel during blowdown, with or without a fire."
+msgstr "Проследите давление и температуру аппарата при аварийном сбросе, с пожаром или без него."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Flare Network"
+msgstr "Факельная сеть"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Rate an existing flare network or design a new one from the relief loads."
+msgstr "Проверьте существующую факельную сеть или спроектируйте новую по нагрузкам сброса."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Fire Water System"
+msgstr "Система пожаротушения"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Design or check a hydrant, sprinkler, deluge or foam system against the standard of the site."
+msgstr "Спроектируйте или проверьте систему гидрантов, спринклеров, дренчеров или пенного тушения по нормам площадки."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Process Safety Study"
+msgstr "Анализ безопасности процесса"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Run a HAZOP, a preliminary hazard analysis, a LOPA or a management of change on a flowsheet."
+msgstr "Проведите HAZOP, предварительный анализ опасностей, LOPA или управление изменениями по схеме."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Integrated Production"
+msgstr "Интегрированная модель добычи"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Couple the reservoir, the wells and the gathering network up to the inlet of the plant."
+msgstr "Свяжите пласт, скважины и сборную сеть до входа на установку."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Digital Twin"
+msgstr "Цифровой двойник"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Connect a flowsheet to the data of the plant and follow the process as it runs."
+msgstr "Подключите схему к данным установки и следите за процессом в ходе работы."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Operator Training"
+msgstr "Обучение операторов"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Build an operator training simulator from a dynamic flowsheet, with an HMI and guided exercises."
+msgstr "Создайте тренажёр для операторов на основе динамической схемы, с HMI и упражнениями с подсказками."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Compounds and Data"
+msgstr "Компоненты и данные"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+msgstr "Создавайте компоненты и твёрдые вещества, подбирайте параметры взаимодействия и управляйте базами компонентов."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Steady State"
+msgstr "Стационарный режим"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Dynamic"
+msgstr "Динамический"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Thermodynamics and Data"
+msgstr "Термодинамика и данные"
+
 #: engine/DWSIM.SharedClassesCSharp/ColumnInternals/ColumnInternalsData.cs
 msgid "The file is not a column internals case."
 msgstr "Файл не является кейсом внутренних устройств колонны."

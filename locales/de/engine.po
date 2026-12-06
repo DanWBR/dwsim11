@@ -14077,6 +14077,134 @@ msgstr "Die Prüfsumme von {0} stimmt nicht mit der auf GitHub veröffentlichten
 msgid "Unable to get current weather conditions for the specified location."
 msgstr "Die aktuellen Wetterbedingungen für den angegebenen Ort konnten nicht abgerufen werden."
 
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Simulate"
+msgstr "Simulieren"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Safety and Relief"
+msgstr "Sicherheit und Druckentlastung"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Flow and Production"
+msgstr "Strömung und Förderung"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Plant Operation"
+msgstr "Anlagenbetrieb"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Data"
+msgstr "Daten"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Simulation"
+msgstr "Neue Simulation"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
+msgstr "Wählen Sie die Komponenten, das Stoffdatenpaket und einen typischen Prozess, und beginnen Sie mit einem fertigen Fließbild."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Dynamic Simulation"
+msgstr "Neue dynamische Simulation"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Turn a converged steady-state flowsheet into a dynamic model with controllers, events and an integrator."
+msgstr "Machen Sie aus einem konvergierten stationären Fließbild ein dynamisches Modell mit Reglern, Ereignissen und einem Integrator."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "From a Drawing or Another Simulator"
+msgstr "Aus einer Zeichnung oder einem anderen Simulator"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Build the flowsheet from a PFD or a P&ID, or import a simulation made in another simulator."
+msgstr "Erstellen Sie das Fließbild aus einem PFD oder einem R&I, oder importieren Sie eine Simulation aus einem anderen Simulator."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Describe It to the AI Assistant"
+msgstr "Dem KI-Assistenten beschreiben"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Describe the process in your own words, and the assistant builds the flowsheet."
+msgstr "Beschreiben Sie den Prozess mit Ihren eigenen Worten, und der Assistent erstellt das Fließbild."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Depressurization Study"
+msgstr "Druckentlastungsstudie"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Follow the pressure and the temperature of a vessel during blowdown, with or without a fire."
+msgstr "Verfolgen Sie Druck und Temperatur eines Behälters beim Blowdown, mit oder ohne Brand."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Flare Network"
+msgstr "Fackelnetz"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Rate an existing flare network or design a new one from the relief loads."
+msgstr "Bewerten Sie ein bestehendes Fackelnetz oder legen Sie ein neues aus den Entlastungsmengen aus."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Fire Water System"
+msgstr "Löschwassersystem"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Design or check a hydrant, sprinkler, deluge or foam system against the standard of the site."
+msgstr "Legen Sie ein Hydranten-, Sprinkler-, Sprühflut- oder Schaumsystem nach der Norm des Standorts aus, oder prüfen Sie es."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Process Safety Study"
+msgstr "Prozesssicherheitsstudie"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Run a HAZOP, a preliminary hazard analysis, a LOPA or a management of change on a flowsheet."
+msgstr "Führen Sie an einem Fließbild ein HAZOP, eine vorläufige Gefährdungsanalyse, eine LOPA oder ein Änderungsmanagement durch."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Integrated Production"
+msgstr "Integrierte Förderung"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Couple the reservoir, the wells and the gathering network up to the inlet of the plant."
+msgstr "Koppeln Sie Lagerstätte, Bohrungen und Sammelnetz bis zum Eintritt der Anlage."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Digital Twin"
+msgstr "Digitaler Zwilling"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Connect a flowsheet to the data of the plant and follow the process as it runs."
+msgstr "Verbinden Sie ein Fließbild mit den Daten der Anlage und verfolgen Sie den Prozess im Betrieb."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Operator Training"
+msgstr "Bedienertraining"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Build an operator training simulator from a dynamic flowsheet, with an HMI and guided exercises."
+msgstr "Erstellen Sie aus einem dynamischen Fließbild einen Bedienertrainingssimulator mit einer HMI und geführten Übungen."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Compounds and Data"
+msgstr "Komponenten und Daten"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+msgstr "Legen Sie Komponenten und Feststoffe an, passen Sie Wechselwirkungsparameter an und verwalten Sie die Komponentendatenbanken."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Steady State"
+msgstr "Stationär"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Dynamic"
+msgstr "Dynamisch"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Thermodynamics and Data"
+msgstr "Thermodynamik und Daten"
+
 #: engine/DWSIM.SharedClassesCSharp/ColumnInternals/ColumnInternalsData.cs
 msgid "The file is not a column internals case."
 msgstr "Die Datei ist kein Fall für Kolonneneinbauten."

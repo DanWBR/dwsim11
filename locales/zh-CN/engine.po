@@ -14072,6 +14072,134 @@ msgstr "{0}的校验和与GitHub上发布的不一致。"
 msgid "Unable to get current weather conditions for the specified location."
 msgstr "无法获取指定地点的当前天气状况。"
 
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Simulate"
+msgstr "模拟"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Safety and Relief"
+msgstr "安全与泄放"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Flow and Production"
+msgstr "流动与生产"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Plant Operation"
+msgstr "装置运行"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Data"
+msgstr "数据"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Simulation"
+msgstr "新建模拟"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
+msgstr "选择组分、物性包和典型工艺，从现成的流程图开始。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Dynamic Simulation"
+msgstr "新建动态模拟"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Turn a converged steady-state flowsheet into a dynamic model with controllers, events and an integrator."
+msgstr "将已收敛的稳态流程图转换为带有控制器、事件和积分器的动态模型。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "From a Drawing or Another Simulator"
+msgstr "从图纸或其他模拟软件开始"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Build the flowsheet from a PFD or a P&ID, or import a simulation made in another simulator."
+msgstr "根据 PFD 或 P&ID 构建流程图，或导入在其他模拟软件中完成的模拟。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Describe It to the AI Assistant"
+msgstr "向 AI 助手描述"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Describe the process in your own words, and the assistant builds the flowsheet."
+msgstr "用您自己的话描述工艺，助手会构建流程图。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Depressurization Study"
+msgstr "泄压研究"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Follow the pressure and the temperature of a vessel during blowdown, with or without a fire."
+msgstr "跟踪容器在泄压过程中的压力和温度，可考虑或不考虑火灾。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Flare Network"
+msgstr "火炬管网"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Rate an existing flare network or design a new one from the relief loads."
+msgstr "评估现有火炬管网，或根据泄放负荷设计新的管网。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Fire Water System"
+msgstr "消防水系统"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Design or check a hydrant, sprinkler, deluge or foam system against the standard of the site."
+msgstr "按照现场标准设计或校核消火栓、喷淋、雨淋或泡沫系统。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Process Safety Study"
+msgstr "过程安全研究"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Run a HAZOP, a preliminary hazard analysis, a LOPA or a management of change on a flowsheet."
+msgstr "在流程图上进行 HAZOP、预先危险性分析、LOPA 或变更管理。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Integrated Production"
+msgstr "一体化生产"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Couple the reservoir, the wells and the gathering network up to the inlet of the plant."
+msgstr "将油藏、井和集输管网一直耦合到装置入口。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Digital Twin"
+msgstr "数字孪生"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Connect a flowsheet to the data of the plant and follow the process as it runs."
+msgstr "将流程图连接到装置数据，在运行中跟踪工艺过程。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Operator Training"
+msgstr "操作员培训"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Build an operator training simulator from a dynamic flowsheet, with an HMI and guided exercises."
+msgstr "根据动态流程图构建操作员培训仿真器，包含人机界面和引导练习。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Compounds and Data"
+msgstr "组分与数据"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+msgstr "创建组分和固体，回归交互参数，并管理组分数据库。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Steady State"
+msgstr "稳态"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Dynamic"
+msgstr "动态"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
+msgid "Thermodynamics and Data"
+msgstr "热力学与数据"
+
 #: engine/DWSIM.SharedClassesCSharp/ColumnInternals/ColumnInternalsData.cs
 msgid "The file is not a column internals case."
 msgstr "该文件不是塔内件案例。"
