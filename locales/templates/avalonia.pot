@@ -6923,7 +6923,7 @@ msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 #, csharp-format
-msgid "Level {0} membership"
+msgid "Level {0} Supporter"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs

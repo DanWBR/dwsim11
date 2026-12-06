@@ -240,7 +240,7 @@ public partial class MainWindow
             return;
         }
         var level = Utility.GetUserAccessLevel();
-        _membershipLine.Text = level > 0 ? L10n.T("Level {0} membership", level) : L10n.T("Free edition");
+        _membershipLine.Text = level > 0 ? L10n.T("Level {0} Supporter", level) : L10n.T("Free edition");
         _membershipLine.IsVisible = true;
     }
 

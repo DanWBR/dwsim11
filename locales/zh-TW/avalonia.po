@@ -7004,8 +7004,8 @@ msgstr "比較會員等級"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 #, csharp-format
-msgid "Level {0} membership"
-msgstr "{0} 級會員"
+msgid "Level {0} Supporter"
+msgstr "{0} 級支持者"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Free edition"
@@ -15614,6 +15614,10 @@ msgstr "從 [{0}] 轉換"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "複製為 [{0}]"
+
+#, csharp-format
+#~ msgid "Level {0} membership"
+#~ msgstr "{0} 級會員"
 
 #~ msgid "New Dynamic Simulation"
 #~ msgstr "新建動態模擬"

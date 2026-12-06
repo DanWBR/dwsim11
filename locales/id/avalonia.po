@@ -7004,8 +7004,8 @@ msgstr "Bandingkan tingkat keanggotaan"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 #, csharp-format
-msgid "Level {0} membership"
-msgstr "Keanggotaan tingkat {0}"
+msgid "Level {0} Supporter"
+msgstr "Pendukung tingkat {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Free edition"
@@ -15614,6 +15614,10 @@ msgstr "Konversi dari [{0}]"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "Salin sebagai [{0}]"
+
+#, csharp-format
+#~ msgid "Level {0} membership"
+#~ msgstr "Keanggotaan tingkat {0}"
 
 #~ msgid "New Dynamic Simulation"
 #~ msgstr "Simulasi Dinamis Baru"

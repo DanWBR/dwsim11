@@ -7010,7 +7010,7 @@ msgstr "Comparar os níveis de apoio"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 #, csharp-format
-msgid "Level {0} membership"
+msgid "Level {0} Supporter"
 msgstr "Apoiador nível {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
@@ -15620,6 +15620,10 @@ msgstr "Converter de [{0}]"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "Copiar como [{0}]"
+
+#, csharp-format
+#~ msgid "Level {0} membership"
+#~ msgstr "Apoiador nível {0}"
 
 #~ msgid "New Dynamic Simulation"
 #~ msgstr "Nova Simulação Dinâmica"

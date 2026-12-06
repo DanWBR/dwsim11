@@ -7018,8 +7018,8 @@ msgstr "Сравнить уровни подписки"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 #, csharp-format
-msgid "Level {0} membership"
-msgstr "Подписка уровня {0}"
+msgid "Level {0} Supporter"
+msgstr "Сторонник уровня {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Free edition"
@@ -15628,6 +15628,10 @@ msgstr "Преобразовать из [{0}]"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "Копировать как [{0}]"
+
+#, csharp-format
+#~ msgid "Level {0} membership"
+#~ msgstr "Подписка уровня {0}"
 
 #~ msgid "New Dynamic Simulation"
 #~ msgstr "Новая динамическая модель"

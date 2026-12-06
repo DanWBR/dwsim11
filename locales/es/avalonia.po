@@ -7011,8 +7011,8 @@ msgstr "Comparar los niveles de membresía"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 #, csharp-format
-msgid "Level {0} membership"
-msgstr "Membresía de nivel {0}"
+msgid "Level {0} Supporter"
+msgstr "Colaborador de nivel {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Free edition"
@@ -15621,6 +15621,10 @@ msgstr "Convertir desde [{0}]"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "Copiar como [{0}]"
+
+#, csharp-format
+#~ msgid "Level {0} membership"
+#~ msgstr "Membresía de nivel {0}"
 
 #~ msgid "New Dynamic Simulation"
 #~ msgstr "Nueva simulación dinámica"
