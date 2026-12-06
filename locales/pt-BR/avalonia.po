@@ -7011,7 +7011,7 @@ msgstr "Comparar os níveis de apoio"
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 #, csharp-format
 msgid "Level {0} membership"
-msgstr "Membro nível {0}"
+msgstr "Apoiador nível {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Free edition"
