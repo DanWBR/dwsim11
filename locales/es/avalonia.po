@@ -124,7 +124,7 @@ msgstr "Energía y servicios auxiliares"
 msgid "Warning"
 msgstr "Advertencia"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
 msgid "Error"
 msgstr "Error"
 
@@ -1742,7 +1742,7 @@ msgstr "Creador de compuestos de biomasa"
 msgid "Compute"
 msgstr "Calcular"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Browse..."
 msgstr "Examinar..."
 
@@ -2187,7 +2187,7 @@ msgstr "Versión de CAPE-OPEN: {0}"
 msgid "Vendor: {0}"
 msgstr "Proveedor: {0}"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -3762,7 +3762,7 @@ msgstr "Máx. de iteraciones:"
 msgid "Parameters"
 msgstr "Parámetros"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Add Row"
 msgstr "Agregar fila"
 
@@ -3873,6 +3873,10 @@ msgstr "Guardar caso de regresión"
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Export Interaction Parameters"
 msgstr "Exportar parámetros de interacción"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
+msgid "The study holds the values of the wizard. Click Run to start it."
+msgstr "El estudio contiene los valores del asistente. Haga clic en Ejecutar para iniciarlo."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 #, csharp-format
@@ -4660,7 +4664,7 @@ msgstr "< Atrás"
 msgid "Next >"
 msgstr "Siguiente >"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupWizard.axaml
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Finish"
 msgstr "Finalizar"
 
@@ -6882,7 +6886,13 @@ msgid ""
 "This case uses components of DWSIM Patreon Edition that this DWSIM doesn't have: {2}. It won't open here.\n"
 "\n"
 "Download it and try to open it anyway?"
-msgstr "Título: {0}\nCategoría: {1}\n\nEste caso usa componentes de DWSIM Patreon Edition que este DWSIM no tiene: {2}. No se abrirá aquí.\n\n¿Descargarlo e intentar abrirlo de todos modos?"
+msgstr ""
+"Título: {0}\n"
+"Categoría: {1}\n"
+"\n"
+"Este caso usa componentes de DWSIM Patreon Edition que este DWSIM no tiene: {2}. No se abrirá aquí.\n"
+"\n"
+"¿Descargarlo e intentar abrirlo de todos modos?"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 #, csharp-format
@@ -6891,7 +6901,11 @@ msgid ""
 "Category: {1}\n"
 "\n"
 "Download and open this case?"
-msgstr "Título: {0}\nCategoría: {1}\n\n¿Descargar y abrir este caso?"
+msgstr ""
+"Título: {0}\n"
+"Categoría: {1}\n"
+"\n"
+"¿Descargar y abrir este caso?"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 #, csharp-format
@@ -7062,7 +7076,7 @@ msgstr "Necesita DWSIM Patreon Edition"
 msgid "Download and Open"
 msgstr "Descargar y abrir"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Depressurization Study"
 msgstr "Estudio de despresurización"
 
@@ -10929,45 +10943,9 @@ msgstr "Unidad modificada; vuelva a abrir los editores para ver la unidad nueva.
 msgid "Add Watch"
 msgstr "Agregar monitoreo"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "New Dynamic Simulation"
-msgstr "Nueva simulación dinámica"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "The dynamic model starts from a converged steady-state flowsheet."
-msgstr "El modelo dinámico parte de un diagrama de flujo estacionario convergido."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Use one of my flowsheets"
-msgstr "Usar uno de mis diagramas de flujo"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a converged steady-state flowsheet, and the dynamics wizard sets it up."
-msgstr "Abra un diagrama de flujo estacionario convergido, y el asistente de dinámica lo configura."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Start from a dynamic example"
-msgstr "Empezar desde un ejemplo dinámico"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "See the dynamic samples and cases on the Examples and Cases page."
-msgstr "Vea los ejemplos y casos dinámicos en la página Ejemplos y casos."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "The study takes the fluid of the vessel from a stream of a flowsheet."
-msgstr "El estudio toma el fluido del recipiente de una corriente de un diagrama de flujo."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a flowsheet with the stream of the vessel, and then the depressurization tool."
-msgstr "Abra un diagrama de flujo con la corriente del recipiente, y luego la herramienta de despresurización."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Start from a depressurization example"
-msgstr "Empezar desde un ejemplo de despresurización"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "See the depressurization cases and the other safety examples on the Examples and Cases page."
-msgstr "Vea los casos de despresurización y los demás ejemplos de seguridad en la página Ejemplos y casos."
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Information"
+msgstr "Información"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "From a Drawing or Another Simulator"
@@ -11056,6 +11034,22 @@ msgstr "Administrar bases de datos de usuario..."
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Add, edit or remove the compounds of your own databases."
 msgstr "Agregue, edite o elimine los compuestos de sus propias bases de datos."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "Back"
+msgstr "Atrás"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "Next"
+msgstr "Siguiente"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "All Files"
+msgstr "Todos los archivos"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+msgid "Remove Row"
+msgstr "Quitar fila"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AppearanceEditorView.cs
 #, csharp-format
@@ -11396,10 +11390,6 @@ msgstr "Tablas flotantes"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Utilities"
 msgstr "Utilidades"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
-msgid "Information"
-msgstr "Información"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Connections"
@@ -14533,10 +14523,6 @@ msgstr "No hay secciones. Use Agregar sección para definir la tubería."
 msgid "Select..."
 msgstr "Seleccionar..."
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
-msgid "Remove Row"
-msgstr "Quitar fila"
-
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
 msgid "Pressure Profile"
 msgstr "Perfil de presión"
@@ -15602,6 +15588,36 @@ msgstr "Convertir desde [{0}]"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "Copiar como [{0}]"
+
+#~ msgid "New Dynamic Simulation"
+#~ msgstr "Nueva simulación dinámica"
+
+#~ msgid "The dynamic model starts from a converged steady-state flowsheet."
+#~ msgstr "El modelo dinámico parte de un diagrama de flujo estacionario convergido."
+
+#~ msgid "Use one of my flowsheets"
+#~ msgstr "Usar uno de mis diagramas de flujo"
+
+#~ msgid "Open a converged steady-state flowsheet, and the dynamics wizard sets it up."
+#~ msgstr "Abra un diagrama de flujo estacionario convergido, y el asistente de dinámica lo configura."
+
+#~ msgid "Start from a dynamic example"
+#~ msgstr "Empezar desde un ejemplo dinámico"
+
+#~ msgid "See the dynamic samples and cases on the Examples and Cases page."
+#~ msgstr "Vea los ejemplos y casos dinámicos en la página Ejemplos y casos."
+
+#~ msgid "The study takes the fluid of the vessel from a stream of a flowsheet."
+#~ msgstr "El estudio toma el fluido del recipiente de una corriente de un diagrama de flujo."
+
+#~ msgid "Open a flowsheet with the stream of the vessel, and then the depressurization tool."
+#~ msgstr "Abra un diagrama de flujo con la corriente del recipiente, y luego la herramienta de despresurización."
+
+#~ msgid "Start from a depressurization example"
+#~ msgstr "Empezar desde un ejemplo de despresurización"
+
+#~ msgid "See the depressurization cases and the other safety examples on the Examples and Cases page."
+#~ msgstr "Vea los casos de despresurización y los demás ejemplos de seguridad en la página Ejemplos y casos."
 
 #~ msgid "Welcome to DWSIM!"
 #~ msgstr "¡Bienvenido a DWSIM!"

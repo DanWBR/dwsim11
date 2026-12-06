@@ -108,11 +108,22 @@ public partial class FlowsheetView : UserControl
         wizard.Show(HostWindow);
     }
 
+    /// <summary>Opens the dynamics wizard over this simulation as a dialog, and completes when the user closes it.</summary>
+    public async System.Threading.Tasks.Task ShowDynamicsWizardDialogAsync()
+    {
+        if (_flowsheet == null || HostWindow == null) return;
+        var wizard = new DynamicsWizard(_flowsheet);
+        wizard.OnApplied = () => DynManagerPanel?.Populate();
+        await wizard.ShowDialog(HostWindow);
+    }
+
     /// <summary>Opens the vessel depressurization tool over this simulation. It loads the case file with the name of the flowsheet by itself.</summary>
-    public void ShowDepressurization()
+    public void ShowDepressurization(DWSIM.Automation.DynamicRunner.Depressurization.DepressurizationInput? input = null)
     {
         if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-        new DepressurizationWindow(_flowsheet).Show(HostWindow);
+        var window = new DepressurizationWindow(_flowsheet);
+        if (input != null) window.LoadCase(input);
+        window.Show(HostWindow);
     }
 
     /// <summary>Raised when the simulation name changes, so the host can retitle the tab.</summary>

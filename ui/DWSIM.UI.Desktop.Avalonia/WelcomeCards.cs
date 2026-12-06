@@ -26,6 +26,8 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using DWSIM.Automation.DynamicRunner;
+using DWSIM.Automation.DynamicRunner.Depressurization;
 using DWSIM.Interfaces;
 using DWSIM.Localization;
 using DWSIM.SharedClasses.Welcome;
@@ -62,6 +64,21 @@ internal sealed class AvaloniaWelcomeContext : IWelcomeContext
     }
 
     public Task<string?> PickSimulationFileAsync() => _window.PickSimulationFileAsync();
+
+    public IList<string> RecentFiles => RecentFilesManager.Load();
+
+    public Task<bool> RunWizardAsync(WelcomeWizard wizard) => WelcomeWizardWindow.RunAsync(_window, wizard);
+
+    public Task ShowMessageAsync(string text, bool isError) =>
+        _window.ConfirmAsync(isError ? L10n.T("Error") : L10n.T("Information"), text, okOnly: true);
+
+    public void ShowExamples(string study) => _window.ShowExamples(string.IsNullOrEmpty(study) ? null : study);
+
+    public Task ShowDynamicsWizardAsync(IFlowsheet flowsheet)
+    {
+        var view = _window.ActiveFlowsheet;
+        return view != null && ReferenceEquals(view.FlowsheetObject, flowsheet) ? view.ShowDynamicsWizardDialogAsync() : Task.CompletedTask;
+    }
 }
 
 /// <summary>
@@ -106,34 +123,38 @@ internal static class AvaloniaWelcomeHandlers
 
         WelcomeCatalog.Register(new AvaloniaCardHandler(WelcomeCatalog.DynamicSimulation, async c =>
         {
-            var choice = await WelcomeChooser.ShowAsync(w, L10n.T("New Dynamic Simulation"),
-                L10n.T("The dynamic model starts from a converged steady-state flowsheet."),
-                new WelcomeChooser.Option(Glyph.Open, L10n.T("Use one of my flowsheets"),
-                    L10n.T("Open a converged steady-state flowsheet, and the dynamics wizard sets it up.")),
-                new WelcomeChooser.Option(Glyph.Examples, L10n.T("Start from a dynamic example"),
-                    L10n.T("See the dynamic samples and cases on the Examples and Cases page.")));
-            if (choice == 0)
+            var wizard = DynamicSimulationWizard.Create(c);
+            if (!await c.RunWizardAsync(wizard)) return;
+            if (DynamicSimulationWizard.StartsFromExample(wizard))
             {
-                var view = await OpenUserFlowsheetAsync(w, c);
-                view?.ShowDynamicsWizard();
+                c.ShowExamples(StudyType.Dynamic);
+                return;
             }
-            else if (choice == 1) w.ShowExamples(StudyType.Dynamic);
+            var fs = await WelcomeFlowsheetSource.ResolveAsync(wizard, c);
+            ViewOf(w, fs)?.ShowDynamicsWizard();
         }));
 
         WelcomeCatalog.Register(new AvaloniaCardHandler(WelcomeCatalog.Depressurization, async c =>
         {
-            var choice = await WelcomeChooser.ShowAsync(w, L10n.T("Depressurization Study"),
-                L10n.T("The study takes the fluid of the vessel from a stream of a flowsheet."),
-                new WelcomeChooser.Option(Glyph.Open, L10n.T("Use one of my flowsheets"),
-                    L10n.T("Open a flowsheet with the stream of the vessel, and then the depressurization tool.")),
-                new WelcomeChooser.Option(Glyph.Examples, L10n.T("Start from a depressurization example"),
-                    L10n.T("See the depressurization cases and the other safety examples on the Examples and Cases page.")));
-            if (choice == 0)
+            var wizard = DepressurizationWizard.Create(c);
+            if (!await c.RunWizardAsync(wizard)) return;
+            var fs = DepressurizationWizard.UsesSimulation(wizard)
+                ? await WelcomeFlowsheetSource.ResolveAsync(wizard, c)
+                : await c.NewFlowsheetAsync();
+            var view = ViewOf(w, fs);
+            if (fs == null || view == null) return;
+            DepressurizationInput input;
+            try
             {
-                var view = await OpenUserFlowsheetAsync(w, c);
-                view?.ShowDepressurization();
+                input = DepressurizationWizard.Prepare(fs, wizard);
             }
-            else if (choice == 1) w.ShowExamples(StudyType.Safety);
+            catch (Exception ex)
+            {
+                await c.ShowMessageAsync(ex.Message, true);
+                return;
+            }
+            try { fs.UpdateInterface(); } catch { }
+            view.ShowDepressurization(input);
         }));
 
         WelcomeCatalog.Register(new AvaloniaCardHandler(WelcomeCatalog.DrawingImport, async _ =>
@@ -152,12 +173,15 @@ internal static class AvaloniaWelcomeHandlers
             else if (choice == 1) w.ImportFromOtherSimulators();
         }, () => w.FindExtender(DrawingImportId) != null || w.FindExtender(SimulationImportId) != null));
 
-        WelcomeCatalog.Register(new AvaloniaCardHandler(WelcomeCatalog.AIAssistant, async _ =>
+        WelcomeCatalog.Register(new AvaloniaCardHandler(WelcomeCatalog.AIAssistant, async c =>
         {
             var assistant = w.FindExtender(AssistantId);
             if (assistant == null) return;
+            var wizard = AssistantWizard.Create();
+            if (!await c.RunWizardAsync(wizard)) return;
             var view = await w.NewDocumentAsync();
             if (view?.FlowsheetObject == null) return;
+            (assistant as IExtender4)?.SetParameter(AssistantWizard.PromptParameter, AssistantWizard.Description(wizard));
             assistant.SetFlowsheet(view.FlowsheetObject);
             assistant.Run();
         }, () => w.FindExtender(AssistantId) != null));
@@ -190,13 +214,9 @@ internal static class AvaloniaWelcomeHandlers
         }));
     }
 
-    /// <summary>Asks the user for a simulation file and opens it. Returns null when the user cancels or the file doesn't open.</summary>
-    private static async Task<FlowsheetView?> OpenUserFlowsheetAsync(MainWindow w, IWelcomeContext c)
-    {
-        var path = await c.PickSimulationFileAsync();
-        if (string.IsNullOrEmpty(path)) return null;
-        return await w.OpenFlowsheetFileAsync(path);
-    }
+    /// <summary>The open document of a flowsheet that the context opened or created (it is the active one then).</summary>
+    private static FlowsheetView? ViewOf(MainWindow w, IFlowsheet? fs) =>
+        fs != null && w.ActiveFlowsheet != null && ReferenceEquals(w.ActiveFlowsheet.FlowsheetObject, fs) ? w.ActiveFlowsheet : null;
 
     /// <summary>The vector glyphs of the options of the choosers, on a 24 x 24 grid.</summary>
     internal static class Glyph

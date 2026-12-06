@@ -124,7 +124,7 @@ msgstr "Energi dan Utilitas"
 msgid "Warning"
 msgstr "Peringatan"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
 msgid "Error"
 msgstr "Kesalahan"
 
@@ -1742,7 +1742,7 @@ msgstr "Pembuat Senyawa Biomassa"
 msgid "Compute"
 msgstr "Hitung"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Browse..."
 msgstr "Telusuri..."
 
@@ -2187,7 +2187,7 @@ msgstr "Versi CAPE-OPEN: {0}"
 msgid "Vendor: {0}"
 msgstr "Vendor: {0}"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Cancel"
 msgstr "Batal"
 
@@ -3761,7 +3761,7 @@ msgstr "Iterasi Maks.:"
 msgid "Parameters"
 msgstr "Parameter"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Add Row"
 msgstr "Tambah Baris"
 
@@ -3872,6 +3872,10 @@ msgstr "Simpan Kasus Regresi"
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Export Interaction Parameters"
 msgstr "Ekspor Parameter Interaksi"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
+msgid "The study holds the values of the wizard. Click Run to start it."
+msgstr "Studi ini memuat nilai dari asisten. Klik Jalankan untuk memulainya."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 #, csharp-format
@@ -4659,7 +4663,7 @@ msgstr "< Kembali"
 msgid "Next >"
 msgstr "Berikutnya >"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupWizard.axaml
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Finish"
 msgstr "Selesai"
 
@@ -6875,7 +6879,13 @@ msgid ""
 "This case uses components of DWSIM Patreon Edition that this DWSIM doesn't have: {2}. It won't open here.\n"
 "\n"
 "Download it and try to open it anyway?"
-msgstr "Judul: {0}\nKategori: {1}\n\nKasus ini menggunakan komponen DWSIM Patreon Edition yang tidak dimiliki DWSIM ini: {2}. Kasus ini tidak akan terbuka di sini.\n\nUnduh dan tetap coba membukanya?"
+msgstr ""
+"Judul: {0}\n"
+"Kategori: {1}\n"
+"\n"
+"Kasus ini menggunakan komponen DWSIM Patreon Edition yang tidak dimiliki DWSIM ini: {2}. Kasus ini tidak akan terbuka di sini.\n"
+"\n"
+"Unduh dan tetap coba membukanya?"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 #, csharp-format
@@ -6884,7 +6894,11 @@ msgid ""
 "Category: {1}\n"
 "\n"
 "Download and open this case?"
-msgstr "Judul: {0}\nKategori: {1}\n\nUnduh dan buka kasus ini?"
+msgstr ""
+"Judul: {0}\n"
+"Kategori: {1}\n"
+"\n"
+"Unduh dan buka kasus ini?"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 #, csharp-format
@@ -7055,7 +7069,7 @@ msgstr "Memerlukan DWSIM Patreon Edition"
 msgid "Download and Open"
 msgstr "Unduh dan Buka"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Depressurization Study"
 msgstr "Studi Depresurisasi"
 
@@ -10922,45 +10936,9 @@ msgstr "Satuan diubah; buka kembali penyunting untuk melihat satuan yang baru."
 msgid "Add Watch"
 msgstr "Tambah Pantauan"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "New Dynamic Simulation"
-msgstr "Simulasi Dinamis Baru"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "The dynamic model starts from a converged steady-state flowsheet."
-msgstr "Model dinamis dimulai dari diagram alir tunak yang sudah konvergen."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Use one of my flowsheets"
-msgstr "Gunakan salah satu diagram alir saya"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a converged steady-state flowsheet, and the dynamics wizard sets it up."
-msgstr "Buka diagram alir tunak yang sudah konvergen, lalu wizard dinamika menyiapkannya."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Start from a dynamic example"
-msgstr "Mulai dari contoh dinamis"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "See the dynamic samples and cases on the Examples and Cases page."
-msgstr "Lihat contoh dan kasus dinamis di halaman Contoh dan Kasus."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "The study takes the fluid of the vessel from a stream of a flowsheet."
-msgstr "Studi ini mengambil fluida bejana dari sebuah aliran pada diagram alir."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a flowsheet with the stream of the vessel, and then the depressurization tool."
-msgstr "Buka diagram alir yang berisi aliran bejana, lalu alat depresurisasi."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Start from a depressurization example"
-msgstr "Mulai dari contoh depresurisasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "See the depressurization cases and the other safety examples on the Examples and Cases page."
-msgstr "Lihat kasus depresurisasi dan contoh keselamatan lainnya di halaman Contoh dan Kasus."
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Information"
+msgstr "Informasi"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "From a Drawing or Another Simulator"
@@ -11049,6 +11027,22 @@ msgstr "Kelola Basis Data Pengguna..."
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Add, edit or remove the compounds of your own databases."
 msgstr "Tambah, ubah, atau hapus senyawa di basis data Anda sendiri."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "Back"
+msgstr "Kembali"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "Next"
+msgstr "Berikutnya"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "All Files"
+msgstr "Semua Berkas"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+msgid "Remove Row"
+msgstr "Hapus Baris"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AppearanceEditorView.cs
 #, csharp-format
@@ -11389,10 +11383,6 @@ msgstr "Tabel Mengambang"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Utilities"
 msgstr "Utilitas"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
-msgid "Information"
-msgstr "Informasi"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Connections"
@@ -14526,10 +14516,6 @@ msgstr "Belum ada bagian. Gunakan Tambah Bagian untuk mendefinisikan pipa."
 msgid "Select..."
 msgstr "Pilih..."
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
-msgid "Remove Row"
-msgstr "Hapus Baris"
-
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
 msgid "Pressure Profile"
 msgstr "Profil Tekanan"
@@ -15595,6 +15581,36 @@ msgstr "Konversi dari [{0}]"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "Salin sebagai [{0}]"
+
+#~ msgid "New Dynamic Simulation"
+#~ msgstr "Simulasi Dinamis Baru"
+
+#~ msgid "The dynamic model starts from a converged steady-state flowsheet."
+#~ msgstr "Model dinamis dimulai dari diagram alir tunak yang sudah konvergen."
+
+#~ msgid "Use one of my flowsheets"
+#~ msgstr "Gunakan salah satu diagram alir saya"
+
+#~ msgid "Open a converged steady-state flowsheet, and the dynamics wizard sets it up."
+#~ msgstr "Buka diagram alir tunak yang sudah konvergen, lalu wizard dinamika menyiapkannya."
+
+#~ msgid "Start from a dynamic example"
+#~ msgstr "Mulai dari contoh dinamis"
+
+#~ msgid "See the dynamic samples and cases on the Examples and Cases page."
+#~ msgstr "Lihat contoh dan kasus dinamis di halaman Contoh dan Kasus."
+
+#~ msgid "The study takes the fluid of the vessel from a stream of a flowsheet."
+#~ msgstr "Studi ini mengambil fluida bejana dari sebuah aliran pada diagram alir."
+
+#~ msgid "Open a flowsheet with the stream of the vessel, and then the depressurization tool."
+#~ msgstr "Buka diagram alir yang berisi aliran bejana, lalu alat depresurisasi."
+
+#~ msgid "Start from a depressurization example"
+#~ msgstr "Mulai dari contoh depresurisasi"
+
+#~ msgid "See the depressurization cases and the other safety examples on the Examples and Cases page."
+#~ msgstr "Lihat kasus depresurisasi dan contoh keselamatan lainnya di halaman Contoh dan Kasus."
 
 #~ msgid "Welcome to DWSIM!"
 #~ msgstr "Selamat datang di DWSIM!"

@@ -124,7 +124,7 @@ msgstr "动力与公用工程"
 msgid "Warning"
 msgstr "警告"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
 msgid "Error"
 msgstr "错误"
 
@@ -1742,7 +1742,7 @@ msgstr "生物质组分创建器"
 msgid "Compute"
 msgstr "计算"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Browse..."
 msgstr "浏览..."
 
@@ -2187,7 +2187,7 @@ msgstr "CAPE-OPEN 版本：{0}"
 msgid "Vendor: {0}"
 msgstr "供应商：{0}"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Cancel"
 msgstr "取消"
 
@@ -3761,7 +3761,7 @@ msgstr "最大迭代次数："
 msgid "Parameters"
 msgstr "参数"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Add Row"
 msgstr "添加行"
 
@@ -3872,6 +3872,10 @@ msgstr "保存回归案例"
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Export Interaction Parameters"
 msgstr "导出交互参数"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
+msgid "The study holds the values of the wizard. Click Run to start it."
+msgstr "研究已包含向导中的值。单击“运行”开始研究。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 #, csharp-format
@@ -4659,7 +4663,7 @@ msgstr "< 上一步"
 msgid "Next >"
 msgstr "下一步 >"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupWizard.axaml
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupWizard.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Finish"
 msgstr "完成"
 
@@ -6875,7 +6879,13 @@ msgid ""
 "This case uses components of DWSIM Patreon Edition that this DWSIM doesn't have: {2}. It won't open here.\n"
 "\n"
 "Download it and try to open it anyway?"
-msgstr "标题：{0}\n类别：{1}\n\n此案例使用了此 DWSIM 没有的 DWSIM Patreon Edition 组件：{2}。它无法在这里打开。\n\n仍然下载并尝试打开吗？"
+msgstr ""
+"标题：{0}\n"
+"类别：{1}\n"
+"\n"
+"此案例使用了此 DWSIM 没有的 DWSIM Patreon Edition 组件：{2}。它无法在这里打开。\n"
+"\n"
+"仍然下载并尝试打开吗？"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 #, csharp-format
@@ -6884,7 +6894,11 @@ msgid ""
 "Category: {1}\n"
 "\n"
 "Download and open this case?"
-msgstr "标题：{0}\n类别：{1}\n\n下载并打开此案例吗？"
+msgstr ""
+"标题：{0}\n"
+"类别：{1}\n"
+"\n"
+"下载并打开此案例吗？"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 #, csharp-format
@@ -7055,7 +7069,7 @@ msgstr "需要 DWSIM Patreon Edition"
 msgid "Download and Open"
 msgstr "下载并打开"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Depressurization Study"
 msgstr "泄压研究"
 
@@ -10922,45 +10936,9 @@ msgstr "单位已更改；请重新打开编辑器以查看新单位。"
 msgid "Add Watch"
 msgstr "添加监视"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "New Dynamic Simulation"
-msgstr "新建动态模拟"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "The dynamic model starts from a converged steady-state flowsheet."
-msgstr "动态模型从已收敛的稳态流程图开始。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Use one of my flowsheets"
-msgstr "使用我自己的流程图"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a converged steady-state flowsheet, and the dynamics wizard sets it up."
-msgstr "打开一个已收敛的稳态流程图，动态向导会对其进行设置。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Start from a dynamic example"
-msgstr "从动态示例开始"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "See the dynamic samples and cases on the Examples and Cases page."
-msgstr "在“示例与案例”页面查看动态示例和案例。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "The study takes the fluid of the vessel from a stream of a flowsheet."
-msgstr "该研究从流程图的一股物流中获取容器内的流体。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a flowsheet with the stream of the vessel, and then the depressurization tool."
-msgstr "打开包含容器物流的流程图，然后打开泄压工具。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Start from a depressurization example"
-msgstr "从泄压示例开始"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "See the depressurization cases and the other safety examples on the Examples and Cases page."
-msgstr "在“示例与案例”页面查看泄压案例和其他安全示例。"
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Information"
+msgstr "信息"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "From a Drawing or Another Simulator"
@@ -11049,6 +11027,22 @@ msgstr "管理用户数据库..."
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Add, edit or remove the compounds of your own databases."
 msgstr "添加、编辑或删除您自己数据库中的组分。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "Back"
+msgstr "上一步"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "Next"
+msgstr "下一步"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+msgid "All Files"
+msgstr "所有文件"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+msgid "Remove Row"
+msgstr "删除行"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AppearanceEditorView.cs
 #, csharp-format
@@ -11389,10 +11383,6 @@ msgstr "浮动表格"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Utilities"
 msgstr "实用工具"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
-msgid "Information"
-msgstr "信息"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Connections"
@@ -14526,10 +14516,6 @@ msgstr "没有分段。请使用“添加分段”来定义管道。"
 msgid "Select..."
 msgstr "选择..."
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
-msgid "Remove Row"
-msgstr "删除行"
-
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
 msgid "Pressure Profile"
 msgstr "压力剖面"
@@ -15595,6 +15581,36 @@ msgstr "从 [{0}] 转换"
 #, csharp-format
 msgid "Copy as [{0}]"
 msgstr "复制为 [{0}]"
+
+#~ msgid "New Dynamic Simulation"
+#~ msgstr "新建动态模拟"
+
+#~ msgid "The dynamic model starts from a converged steady-state flowsheet."
+#~ msgstr "动态模型从已收敛的稳态流程图开始。"
+
+#~ msgid "Use one of my flowsheets"
+#~ msgstr "使用我自己的流程图"
+
+#~ msgid "Open a converged steady-state flowsheet, and the dynamics wizard sets it up."
+#~ msgstr "打开一个已收敛的稳态流程图，动态向导会对其进行设置。"
+
+#~ msgid "Start from a dynamic example"
+#~ msgstr "从动态示例开始"
+
+#~ msgid "See the dynamic samples and cases on the Examples and Cases page."
+#~ msgstr "在“示例与案例”页面查看动态示例和案例。"
+
+#~ msgid "The study takes the fluid of the vessel from a stream of a flowsheet."
+#~ msgstr "该研究从流程图的一股物流中获取容器内的流体。"
+
+#~ msgid "Open a flowsheet with the stream of the vessel, and then the depressurization tool."
+#~ msgstr "打开包含容器物流的流程图，然后打开泄压工具。"
+
+#~ msgid "Start from a depressurization example"
+#~ msgstr "从泄压示例开始"
+
+#~ msgid "See the depressurization cases and the other safety examples on the Examples and Cases page."
+#~ msgstr "在“示例与案例”页面查看泄压案例和其他安全示例。"
 
 #~ msgid "Welcome to DWSIM!"
 #~ msgstr "欢迎使用DWSIM！"

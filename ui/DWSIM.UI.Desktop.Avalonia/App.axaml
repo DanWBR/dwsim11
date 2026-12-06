@@ -60,6 +60,9 @@
           <SolidColorBrush x:Key="WelcomeAccent">#2563EB</SolidColorBrush>
           <SolidColorBrush x:Key="WelcomeWarningForeground">#B45309</SolidColorBrush>
           <SolidColorBrush x:Key="WelcomeLinkForeground">#2563EB</SolidColorBrush>
+          <!-- Welcome screen wizards: the chosen option and the message of a step that isn't complete. -->
+          <SolidColorBrush x:Key="WelcomeSelectedBackground">#EFF5FF</SolidColorBrush>
+          <SolidColorBrush x:Key="WelcomeErrorForeground">#B91C1C</SolidColorBrush>
           <!-- Gradient action buttons (carried over from the mobile theme). -->
           <LinearGradientBrush x:Key="AppButtonBackground" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0" Color="#FFFFFF" />
@@ -107,6 +110,9 @@
           <SolidColorBrush x:Key="WelcomeAccent">#3B82F6</SolidColorBrush>
           <SolidColorBrush x:Key="WelcomeWarningForeground">#F0B45A</SolidColorBrush>
           <SolidColorBrush x:Key="WelcomeLinkForeground">#5AA9E6</SolidColorBrush>
+          <!-- Welcome screen wizards: the chosen option and the message of a step that isn't complete. -->
+          <SolidColorBrush x:Key="WelcomeSelectedBackground">#1E2B40</SolidColorBrush>
+          <SolidColorBrush x:Key="WelcomeErrorForeground">#F87171</SolidColorBrush>
           <!-- Gradient action buttons (carried over from the mobile theme). -->
           <LinearGradientBrush x:Key="AppButtonBackground" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0" Color="#3A4150" />

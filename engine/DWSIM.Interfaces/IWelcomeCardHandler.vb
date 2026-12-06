@@ -63,4 +63,25 @@ Public Interface IWelcomeContext
     ''' <summary>Asks the user for a simulation file to open. Returns Nothing when the user cancels.</summary>
     Function PickSimulationFileAsync() As Task(Of String)
 
+    ''' <summary>The simulation files the user opened last, newest first, that still exist.</summary>
+    ReadOnly Property RecentFiles As IList(Of String)
+
+    ''' <summary>
+    ''' Shows a wizard over the main window, drawn with the controls of the interface. Returns True when the user
+    ''' clicked Finish, and False when the user cancelled. The values stay in the fields of the wizard.
+    ''' </summary>
+    Function RunWizardAsync(wizard As WelcomeWizard) As Task(Of Boolean)
+
+    ''' <summary>Shows a message over the main window and waits until the user closes it.</summary>
+    Function ShowMessageAsync(text As String, isError As Boolean) As Task
+
+    ''' <summary>Shows the Examples and Cases page of the welcome screen, filtered by a study type (see StudyType in DWSIM.SharedClasses), or by none when it is empty.</summary>
+    Sub ShowExamples(study As String)
+
+    ''' <summary>
+    ''' Opens the dynamics wizard of the interface on a flowsheet that the context opened, and waits until the user
+    ''' closes it, so that a card can prepare a steady-state simulation for dynamics before it goes on.
+    ''' </summary>
+    Function ShowDynamicsWizardAsync(flowsheet As IFlowsheet) As Task
+
 End Interface

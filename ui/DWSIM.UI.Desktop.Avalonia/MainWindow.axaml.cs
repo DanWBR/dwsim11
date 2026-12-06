@@ -490,7 +490,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private async System.Threading.Tasks.Task<bool> ConfirmAsync(string title, string message,
+    internal async System.Threading.Tasks.Task<bool> ConfirmAsync(string title, string message,
                                                                  bool okOnly = false)
     {
         var result = false;

@@ -69,6 +69,30 @@ public partial class MainWindow
     private static double Px(double points) => UiScale.Font(points * 4.0 / 3.0);
     private static double S(double size) => UiScale.Size(size);
 
+    /// <summary>
+    /// Loads the assemblies of the unit-operation folder, which a flowsheet otherwise loads only when it starts, so that
+    /// the welcome screen finds the card handlers inside them (the flare and the fire water cards of the Pipe Network).
+    /// </summary>
+    private static void PreloadUnitOperations()
+    {
+        try
+        {
+            var dir = Path.Combine(Path.GetDirectoryName(typeof(DWSIM.SharedClasses.Utility).Assembly.Location) ?? AppContext.BaseDirectory, "unitops");
+            if (!Directory.Exists(dir)) return;
+            var loaded = new HashSet<string>(AppDomain.CurrentDomain.GetAssemblies().Where(a => !a.IsDynamic).Select(a => a.GetName().Name ?? ""), StringComparer.OrdinalIgnoreCase);
+            foreach (var file in Directory.GetFiles(dir, "*.dll", SearchOption.TopDirectoryOnly))
+            {
+                if (loaded.Contains(Path.GetFileNameWithoutExtension(file))) continue;
+                try { System.Reflection.Assembly.LoadFrom(file); }
+                catch (Exception ex) { Console.WriteLine("Loading the unit operations for the welcome screen: " + ex.Message); }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Loading the unit operations for the welcome screen: " + ex.Message);
+        }
+    }
+
     private void InitializeWelcome()
     {
         // the sidebar and the details panel grow with the scaling of the interface, as their texts do
@@ -78,6 +102,7 @@ public partial class MainWindow
         DetailsComments.LineHeight = UiScale.Font(18);
         _welcomeContext = new AvaloniaWelcomeContext(this);
         AvaloniaWelcomeHandlers.Register(this);
+        PreloadUnitOperations();
 
         WelcomeSidebar.Child = BuildWelcomeSidebar();
         Utility.UserAccessLevelChanged += OnUserAccessLevelChanged;
