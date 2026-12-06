@@ -26,7 +26,7 @@ msgstr "高階版"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
 msgid "Pressure Changers"
-msgstr "壓力改變裝置"
+msgstr "壓力改變設備"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
 msgid "Separators"
@@ -942,7 +942,7 @@ msgstr "編輯物件"
 
 #: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs
 msgid "Long-touch on any flowsheet object to setup its connections, input properties and view results."
-msgstr "長按流程圖中的任意物件，可設定其連線和輸入屬性並檢視結果。"
+msgstr "長按流程圖中的任意物件，可設定其連接和輸入屬性並檢視結果。"
 
 #: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs
 msgid "Unlock Additional Features"
@@ -988,13 +988,13 @@ msgid ""
 "\n"
 "- Try a different Property Package"
 msgstr ""
-"此錯誤通常由無效的輸入引數或入口物流計算錯誤引起。再次求解流程圖之前，請嘗試以下做法：\n"
+"此錯誤通常由無效的輸入參數或入口物流計算錯誤引起。再次求解流程圖之前，請嘗試以下做法：\n"
 "\n"
-"- 檢查輸入引數\n"
+"- 檢查輸入參數\n"
 "\n"
 "- 檢查入口物流\n"
 "\n"
-"- 對一個或多個輸入引數進行微小擾動（稍微改變它們）\n"
+"- 對一個或多個輸入參數進行微小擾動（稍微改變它們）\n"
 "\n"
 "- 嘗試使用其他物性包"
 
@@ -1014,13 +1014,13 @@ msgid ""
 msgstr ""
 "閃蒸錯誤發生在相平衡計算過程中，表示在進行質量和/或能量衡算時出了問題。再次求解流程圖之前，請嘗試以下做法：\n"
 "\n"
-"- 檢查輸入引數\n"
+"- 檢查輸入參數\n"
 "\n"
 "- 檢查入口物流\n"
 "\n"
-"- 對一個或多個輸入引數進行微小擾動（稍微改變它們）\n"
+"- 對一個或多個輸入參數進行微小擾動（稍微改變它們）\n"
 "\n"
-"- 嘗試在物性包設定面板中放寬閃蒸收斂引數（基礎 -&gt; 配置物性包）\n"
+"- 嘗試在物性包設定面板中放寬閃蒸收斂參數（基礎 -&gt; 配置物性包）\n"
 "\n"
 "- 嘗試使用其他物性包"
 
@@ -1036,13 +1036,13 @@ msgid ""
 "\n"
 "- Try a different Property Package"
 msgstr ""
-"此錯誤通常由無效的輸入引數或入口物流計算錯誤引起。再次求解流程圖之前，請嘗試以下做法：\n"
+"此錯誤通常由無效的輸入參數或入口物流計算錯誤引起。再次求解流程圖之前，請嘗試以下做法：\n"
 "\n"
-"- 檢查輸入引數，看是否可能存在可行解\n"
+"- 檢查輸入參數，看是否可能存在可行解\n"
 "\n"
 "- 檢查入口物流\n"
 "\n"
-"- 對一個或多個輸入引數進行微小擾動（稍微改變它們）\n"
+"- 對一個或多個輸入參數進行微小擾動（稍微改變它們）\n"
 "\n"
 "- 嘗試使用其他物性包"
 
@@ -1056,7 +1056,7 @@ msgid ""
 msgstr ""
 "閃蒸錯誤發生在相平衡計算過程中。如果閃蒸計算沒有收斂，則當前物性包很可能不適合您的模擬。再次求解流程圖之前，請嘗試以下做法：\n"
 "\n"
-"- 嘗試在物性包設定面板中放寬閃蒸收斂引數（基礎 -&gt; 配置物性包）\n"
+"- 嘗試在物性包設定面板中放寬閃蒸收斂參數（基礎 -&gt; 配置物性包）\n"
 "\n"
 "- 嘗試使用其他物性包"
 
@@ -1068,9 +1068,9 @@ msgid ""
 "\n"
 "- Check inlet stream(s)"
 msgstr ""
-"此錯誤通常由無效的輸入引數引起。再次求解流程圖之前，請嘗試以下做法：\n"
+"此錯誤通常由無效的輸入參數引起。再次求解流程圖之前，請嘗試以下做法：\n"
 "\n"
-"- 檢查輸入引數，看是否可能存在可行解\n"
+"- 檢查輸入參數，看是否可能存在可行解\n"
 "\n"
 "- 檢查入口物流"
 
@@ -1303,7 +1303,7 @@ msgstr "有粘度曲線"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupWizard.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Type"
-msgstr "型別"
+msgstr "類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Basis"
@@ -1405,7 +1405,7 @@ msgstr "二元包絡線"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml
 msgid "Pick two compounds, a property package and an envelope type, then press Build Envelope."
-msgstr "選擇兩個組分、一個物性包和一種包絡線型別，然後點選「生成包絡線」。"
+msgstr "選擇兩個組分、一個物性包和一種包絡線類型，然後點選「生成包絡線」。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml
 msgid "Build Envelope"
@@ -1513,7 +1513,7 @@ msgstr "T-x/y 圖在上方給定的壓力下生成；P-x/y 圖在上方給定的
 
 #: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml.cs
 msgid "VLE calculation works on all diagram types."
-msgstr "VLE 計算適用於所有圖型別。"
+msgstr "VLE 計算適用於所有圖類型。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml.cs
 msgid "LLE calculation works on T-x/y and P-x/y diagrams if the selected Property Package is associated with a Flash Algorithm which supports liquid-liquid equilibria."
@@ -1541,7 +1541,7 @@ msgstr "組分 2"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml.cs
 msgid "Envelope Type"
-msgstr "包絡線型別"
+msgstr "包絡線類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Property Package"
@@ -1672,7 +1672,7 @@ msgstr "元素式（C,H,O,N,S）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
 msgid "Biomass Type"
-msgstr "生物質型別"
+msgstr "生物質類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
 msgid "C-mols per mol"
@@ -2241,7 +2241,7 @@ msgstr "使用的整體性質"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs
 msgid "Flash point, pour point, cloud point, freezing point, refraction index and cetane index from the API correlations (procedures 2B5.1, 2B7.1, 2B8.1, 2B11.1, 2B12.1 and 2B13.1). The calculation runs on a copy of the stream."
-msgstr "根據 API 關聯式（程式 2B5.1、2B7.1、2B8.1、2B11.1、2B12.1 和 2B13.1）計算閃點、傾點、濁點、凝固點、折射率和十六烷指數。計算在物流的副本上進行。"
+msgstr "根據 API 關聯式（程序 2B5.1、2B7.1、2B8.1、2B11.1、2B12.1 和 2B13.1）計算閃點、傾點、濁點、凝固點、折射率和十六烷指數。計算在物流的副本上進行。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml.cs
 msgid "Material Stream"
@@ -3507,7 +3507,7 @@ msgstr "已連結的 JSON 檔案："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs
 msgid "Each property below is a formula of temperature identified by an equation number, with up to five coefficients A to E. T is always in K. The unit the formula must return depends on the property and on the compound's source database; the explainer on the right spells it out for the selected property."
-msgstr "下面的每個性質都是溫度的函式，由方程編號標識，最多有 A 到 E 五個係數。T 始終以 K 為單位。公式必須返回的單位取決於性質和化合物的來源資料庫；右側的說明會針對所選性質給出具體說明。"
+msgstr "下面的每個性質都是溫度的函數，由方程編號標識，最多有 A 到 E 五個係數。T 始終以 K 為單位。公式必須返回的單位取決於性質和化合物的來源資料庫；右側的說明會針對所選性質給出具體說明。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs
 msgid "Advanced (electrolytes, black oil, petroleum fractions)"
@@ -3606,7 +3606,7 @@ msgstr "迭代 #{0}，異常：{1}\n"
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 #, csharp-format
 msgid "Iteration #{0}, Function Value = {1:E} {2}\n"
-msgstr "迭代 #{0}，函式值 = {1:E} {2}\n"
+msgstr "迭代 #{0}，函數值 = {1:E} {2}\n"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 #, csharp-format
@@ -3678,12 +3678,12 @@ msgstr "剪貼簿中沒有數值行。"
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 #, csharp-format
 msgid "Parameters exported to {0}."
-msgstr "引數已匯出到 {0}。"
+msgstr "參數已匯出到 {0}。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 #, csharp-format
 msgid "Could not export the parameters: {0}"
-msgstr "無法匯出引數：{0}"
+msgstr "無法匯出參數：{0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Download phase-equilibrium database"
@@ -3731,7 +3731,7 @@ msgstr "資料迴歸 - 傳遞到物性包"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Regress the parameters, then press Transfer to send them back to the property package."
-msgstr "先對引數進行迴歸，然後點選「傳遞」將它們送回物性包。"
+msgstr "先對參數進行迴歸，然後點選「傳遞」將它們送回物性包。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Case"
@@ -3759,7 +3759,7 @@ msgstr "最大迭代次數："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Parameters"
-msgstr "引數"
+msgstr "參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Add Row"
@@ -3787,7 +3787,7 @@ msgstr "統計"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Parameters (BIPs)"
-msgstr "引數 (BIP)"
+msgstr "參數 (BIP)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Load Case..."
@@ -3799,7 +3799,7 @@ msgstr "儲存案例..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Parameter"
-msgstr "引數"
+msgstr "參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Lower"
@@ -3835,7 +3835,7 @@ msgstr "資料庫尚未安裝。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Parameters transferred."
-msgstr "引數已傳輸。"
+msgstr "參數已傳輸。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "One of the compounds is not in the database."
@@ -3871,7 +3871,7 @@ msgstr "儲存迴歸案例"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
 msgid "Export Interaction Parameters"
-msgstr "匯出互動引數"
+msgstr "匯出交互參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 #, csharp-format
@@ -4091,7 +4091,7 @@ msgstr "臥式"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Head type"
-msgstr "封頭型別"
+msgstr "封頭類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Wall material"
@@ -4364,7 +4364,7 @@ msgstr "評價資料名稱"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
 msgid "Boiling Point Curve Type"
-msgstr "沸點曲線型別"
+msgstr "沸點曲線類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
 msgid "TBP, ASTM D2892"
@@ -4412,7 +4412,7 @@ msgstr "逗號 (,)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
 msgid "Pseudo Cut Type"
-msgstr "虛擬組分切割型別"
+msgstr "虛擬組分切割類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
 msgid "Defined Number"
@@ -4428,7 +4428,7 @@ msgstr "調整偏心因子以匹配正常沸點"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
 msgid "Adjust Rackett Parameters to match Specific Gravities"
-msgstr "調整 Rackett 引數以匹配相對密度"
+msgstr "調整 Rackett 參數以匹配相對密度"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
 msgid "Kinematic Viscosity @ 100 F"
@@ -4521,7 +4521,7 @@ msgstr "物件"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Transition Type"
-msgstr "轉換型別"
+msgstr "轉換類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Transition Reference"
@@ -4533,7 +4533,7 @@ msgstr "指示器"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Alarm Type"
-msgstr "報警型別"
+msgstr "報警類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs
 msgid "Method"
@@ -5088,7 +5088,7 @@ msgstr "{1} 個物件中共缺少 {0} 項規定。"
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
 #, csharp-format
 msgid "{0} object(s) of types not catalogued; check their editors."
-msgstr "{0} 個物件的型別未編目；請檢查它們的編輯器。"
+msgstr "{0} 個物件的類型未編目；請檢查它們的編輯器。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
 msgid "There isn't anything to report."
@@ -5106,7 +5106,7 @@ msgstr "已設定 {1} 項必需規定中的 {0} 項"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
 msgid "specifications not catalogued for this type"
-msgstr "此型別的規定未編目"
+msgstr "此類型的規定未編目"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
 #, csharp-format
@@ -5255,7 +5255,7 @@ msgstr "克隆所選物件(_O)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Disconnect All"
-msgstr "全部斷開連線"
+msgstr "全部斷開連接"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Simulation _Settings..."
@@ -5723,7 +5723,7 @@ msgstr "重置縮放(100%)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Connect Objects (click source, then target)"
-msgstr "連線物件(先單擊源，再單擊目標)"
+msgstr "連接物件(先單擊源，再單擊目標)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Delete Selected Object (Del)"
@@ -5814,7 +5814,7 @@ msgstr "重做出錯：{0}"
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
 msgid "Edit connections for '{0}'."
-msgstr "編輯'{0}'的連線。"
+msgstr "編輯'{0}'的連接。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -6065,7 +6065,7 @@ msgstr "克隆出錯：{0}"
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
 msgid "Disconnected all connections from '{0}'."
-msgstr "已斷開'{0}'的所有連線。"
+msgstr "已斷開'{0}'的所有連接。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -6075,12 +6075,12 @@ msgstr "已刪除'{0}'。"
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
 msgid "Connect: now click the target to connect '{0}' to"
-msgstr "連線：現在請單擊要與'{0}'連線的目標"
+msgstr "連接：現在請單擊要與'{0}'連接的目標"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
 msgid "Connected '{0}' to '{1}'."
-msgstr "已將'{0}'連線到'{1}'。"
+msgstr "已將'{0}'連接到'{1}'。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -6329,7 +6329,7 @@ msgstr "求解器錯誤。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Connect mode: click the source object"
-msgstr "連線模式：請單擊源物件"
+msgstr "連接模式：請單擊源物件"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Flowsheet exported."
@@ -6576,7 +6576,7 @@ msgstr "{0}項。"
 #: ui/DWSIM.UI.Desktop.Avalonia/InspectorReportsWindow.axaml.cs
 #, csharp-format
 msgid "Error reading item: {0}"
-msgstr "讀取專案出錯：{0}"
+msgstr "讀取項目出錯：{0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/InspectorReportsWindow.axaml.cs
 #, csharp-format
@@ -7372,11 +7372,11 @@ msgstr "目標"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
 msgid "Optimization Type:"
-msgstr "最佳化型別："
+msgstr "最佳化類型："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
 msgid "Objective Function:"
-msgstr "目標函式："
+msgstr "目標函數："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
 msgid "Expression (uses IND / AUX / DEP variable names):"
@@ -7436,7 +7436,7 @@ msgstr "所選變數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
 msgid "Type:"
-msgstr "型別："
+msgstr "類型："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml
 msgid "Object:"
@@ -7483,7 +7483,7 @@ msgstr "最佳化'{0}'：{1}，使用{2}"
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs
 #, csharp-format
 msgid "{0} IND variable(s), tolerance {1:G4}, max {2} function evaluations."
-msgstr "{0}個IND變數，容差{1:G4}，最多{2}次函式計算。"
+msgstr "{0}個IND變數，容差{1:G4}，最多{2}次函數計算。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs
 msgid "Final values:"
@@ -7532,11 +7532,11 @@ msgstr "請至少新增一個IND變數。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs
 msgid "A DEP variable is required when the objective function is a variable."
-msgstr "當目標函式為變數時，必須有一個DEP變數。"
+msgstr "當目標函數為變數時，必須有一個DEP變數。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs
 msgid "Enter an expression for the objective function."
-msgstr "請輸入目標函式的表示式。"
+msgstr "請輸入目標函數的表示式。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs
 msgid "One of the variables points at an object that isn't on the flowsheet anymore."
@@ -7623,7 +7623,7 @@ msgstr "模擬中沒有物性包；請新增物性包（Peng-Robinson、NRTL、U
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs
 msgid "Add packages to the simulation to widen the comparison: an equation of state, an activity coefficient model with fitted parameters, a group-contribution one, Raoult's law as the ideal reference."
-msgstr "向模擬中新增更多物性包以擴大比較範圍：狀態方程、帶擬合引數的活度係數模型、基團貢獻模型，以及作為理想參照的拉烏爾定律。"
+msgstr "向模擬中新增更多物性包以擴大比較範圍：狀態方程、帶擬合參數的活度係數模型、基團貢獻模型，以及作為理想參照的拉烏爾定律。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs
 msgid "Points per curve"
@@ -7784,7 +7784,7 @@ msgstr "相包絡線"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml
 msgid "Select a material stream and an envelope type, then press Build Envelope."
-msgstr "選擇一個物流和一種包絡線型別，然後點選「生成包絡線」。"
+msgstr "選擇一個物流和一種包絡線類型，然後點選「生成包絡線」。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml.cs
 #, csharp-format
@@ -7827,7 +7827,7 @@ msgstr "臨界點"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml.cs
 msgid "Phase Identification Parameter"
-msgstr "相識別引數"
+msgstr "相識別參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml.cs
 #, csharp-format
@@ -7941,7 +7941,7 @@ msgstr "自定義初始化"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml.cs
 msgid "Select a material stream and an envelope type first."
-msgstr "請先選擇物流和包絡線型別。"
+msgstr "請先選擇物流和包絡線類型。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs
 msgid "Begin Tuning"
@@ -8023,11 +8023,11 @@ msgstr "沿摩爾質量分佈（Schulz-Zimm或對數正態）將聚合物切分�
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
 msgid "Each cut shares the base polymer CAS, so the equation of state reuses its parameters and only the molar mass (segment number) differs. The cut mole fractions are the polymer's relative distribution; set the feed with them once the cuts are added."
-msgstr "每個切割段與基礎聚合物共用同一個CAS號，因此狀態方程會重用其引數，只有摩爾質量（鏈段數）不同。各切割段的摩爾分數就是聚合物的相對分佈；新增切割段後，請用它們來設定進料。"
+msgstr "每個切割段與基礎聚合物共用同一個CAS號，因此狀態方程會重用其參數，只有摩爾質量（鏈段數）不同。各切割段的摩爾分數就是聚合物的相對分佈；新增切割段後，請用它們來設定進料。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
 msgid "Define a random or alternating copolymer of two repeat units. PC-SAFT models it at the segment level, reusing the two homopolymers' parameters. Add a PC-SAFT property package to the flowsheet first."
-msgstr "定義由兩種重複單元組成的無規或交替共聚物。PC-SAFT在鏈段層面對其建模，並重用兩種均聚物的引數。請先向流程圖新增PC-SAFT物性包。"
+msgstr "定義由兩種重複單元組成的無規或交替共聚物。PC-SAFT在鏈段層面對其建模，並重用兩種均聚物的參數。請先向流程圖新增PC-SAFT物性包。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
 msgid "Number-average Mn (g/mol)"
@@ -8243,7 +8243,7 @@ msgstr "使用者組分資料集"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "User Interaction Parameter Datasets"
-msgstr "使用者互動引數資料集"
+msgstr "使用者交互參數資料集"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "Configuration Directory"
@@ -8571,7 +8571,7 @@ msgstr "性質圖表"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyChartWindow.axaml
 msgid "Object Type:"
-msgstr "物件型別："
+msgstr "物件類型："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyChartWindow.axaml
 msgid "Plot"
@@ -8583,7 +8583,7 @@ msgstr "複製為CSV"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyChartWindow.axaml
 msgid "Pick an object type and property, then click Plot."
-msgstr "選擇物件型別和屬性，然後點選「繪圖」。"
+msgstr "選擇物件類型和屬性，然後點選「繪圖」。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyChartWindow.axaml.cs
 #, csharp-format
@@ -8593,7 +8593,7 @@ msgstr "已將{0}行復制到剪貼簿。"
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyChartWindow.axaml.cs
 #, csharp-format
 msgid "{0} object(s) of type {1}. {2} property(ies) available."
-msgstr "{0}個{1}型別的物件。可用屬性{2}個。"
+msgstr "{0}個{1}類型的物件。可用屬性{2}個。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyChartWindow.axaml.cs
 #, csharp-format
@@ -8630,23 +8630,23 @@ msgstr ""
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 #, csharp-format
 msgid "Regress the {0} parameters for {1} + {2} from experimental data."
-msgstr "根據實驗資料迴歸{1} + {2}的{0}引數。"
+msgstr "根據實驗資料迴歸{1} + {2}的{0}參數。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Compound parameters"
-msgstr "組分引數"
+msgstr "組分參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Binary interaction parameters (kij(T) = kij + kij_T (T - 298.15 K))"
-msgstr "二元互動引數（kij(T) = kij + kij_T (T - 298.15 K)）"
+msgstr "二元交互參數（kij(T) = kij + kij_T (T - 298.15 K)）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Binary Interaction Parameters (kij / kji)"
-msgstr "二元互動引數（kij / kji）"
+msgstr "二元交互參數（kij / kji）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Pure-Compound PRSV2 Parameters (kappa1, kappa2, kappa3)"
-msgstr "純組分PRSV2引數（kappa1, kappa2, kappa3）"
+msgstr "純組分PRSV2參數（kappa1, kappa2, kappa3）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "General"
@@ -8658,7 +8658,7 @@ msgstr "Nested Loops選項"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Convergence Parameters"
-msgstr "收斂引數"
+msgstr "收斂參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Convergence Error Tolerances"
@@ -8698,11 +8698,11 @@ msgstr "覆蓋相性質"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Phase Equilibria Calculation Type"
-msgstr "相平衡計算型別"
+msgstr "相平衡計算類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Fail-Safe Procedure"
-msgstr "故障安全程式"
+msgstr "故障安全程序"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Numerical Method"
@@ -8746,7 +8746,7 @@ msgstr "驗證平衡計算結果"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Display Warning for Missing Compound Parameters"
-msgstr "對缺失的組分引數顯示警告"
+msgstr "對缺失的組分參數顯示警告"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Handle Solids"
@@ -8782,11 +8782,11 @@ msgstr "液相：使用Poynting校正因子"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Ignore Missing UNIQUAC/NRTL Interaction Parameters"
-msgstr "忽略缺失的UNIQUAC/NRTL互動引數"
+msgstr "忽略缺失的UNIQUAC/NRTL交互參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Auto Estimate Missing UNIQUAC/NRTL Interaction Parameters"
-msgstr "自動估算缺失的UNIQUAC/NRTL互動引數"
+msgstr "自動估算缺失的UNIQUAC/NRTL交互參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Ignore Maximum Salinity Limit (Seawater only)"
@@ -8798,7 +8798,7 @@ msgstr "忽略汽化分率限制（僅限Sour Water）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Interaction Parameters"
-msgstr "互動引數"
+msgstr "交互參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Equilibrium Calculations"
@@ -8818,7 +8818,7 @@ msgstr "進階設定"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Binary interaction parameters (kij), row i / column j:"
-msgstr "二元互動引數（kij），第i行/第j列："
+msgstr "二元交互參數（kij），第i行/第j列："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "For a polymer, set m/M (segments per gram) and leave Segments (m) at zero; the segment number becomes m/M x molar weight. κAB and εAB/k are the association volume and energy between a donor and an acceptor site; zero for a compound that does not associate. The association scheme selects 2B, 4C, or the PEG-type 4C/ETHER, whose ether sites grow with molar mass."
@@ -8830,7 +8830,7 @@ msgstr "尚未定義反應集。請先通過「模擬設定」新增反應。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "These parameters control the isothermal-flash solver used by the electrolyte property package."
-msgstr "這些引數控制電解質物性包所使用的等溫閃蒸求解器。"
+msgstr "這些參數控制電解質物性包所使用的等溫閃蒸求解器。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Phase / Property"
@@ -8964,7 +8964,7 @@ msgstr "未找到閥門。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs
 msgid "Connect the valve inlet and outlet before sizing it."
-msgstr "請先連線閥門的入口和出口，然後再選型。"
+msgstr "請先連接閥門的入口和出口，然後再選型。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml
 msgid "Reactions Manager"
@@ -9109,7 +9109,7 @@ msgstr "根據吉布斯自由能計算"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs
 msgid "Function of temperature: ln Keq = f(T)"
-msgstr "溫度的函式：ln Keq = f(T)"
+msgstr "溫度的函數：ln Keq = f(T)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs
 msgid "Constant"
@@ -9760,7 +9760,7 @@ msgstr "分離器"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
 msgid "Design Parameters"
-msgstr "設計引數"
+msgstr "設計參數"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
 msgid "Nozzles"
@@ -9768,7 +9768,7 @@ msgstr "接管"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
 msgid "The vessel must be connected and solved: the inlet and the two outlet streams supply the densities and flows."
-msgstr "容器必須已連線並已求解：入口物流和兩股出口物流提供密度和流量。"
+msgstr "容器必須已連接並已求解：入口物流和兩股出口物流提供密度和流量。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
 msgid "Vessel: the diameter is the larger of what the gas velocity needs (Souders-Brown) and what holds the liquid for the residence time at the aspect ratio below, with one diameter of vapour space above the liquid. Vertical: height = L/D x diameter. Horizontal: length = L/D x diameter, liquid level found where gas area and liquid holdup agree."
@@ -9852,7 +9852,7 @@ msgstr "未找到分離器。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
 msgid "Connect the separator inlet, the gas outlet and the liquid outlet before sizing it."
-msgstr "在計算尺寸之前，請先連線分離器的入口、氣體出口和液體出口。"
+msgstr "在計算尺寸之前，請先連接分離器的入口、氣體出口和液體出口。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
 msgid "Solve the flowsheet first: the outlet stream densities are zero."
@@ -10064,7 +10064,7 @@ msgstr "強制固相"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Force object calculation even when input parameters don't change"
-msgstr "即使輸入引數沒有變化，也強制計算物件"
+msgstr "即使輸入參數沒有變化，也強制計算物件"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Restore Unit Operation state after a failed calculation (beta)"
@@ -10232,11 +10232,11 @@ msgstr "行距"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Select the properties to show on Floating Property Tables according to object type."
-msgstr "根據物件型別，選擇要在浮動屬性表中顯示的屬性。"
+msgstr "根據物件類型，選擇要在浮動屬性表中顯示的屬性。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Object Type"
-msgstr "物件型別"
+msgstr "物件類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Select All"
@@ -10320,7 +10320,7 @@ msgstr "流程圖作者"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Process Type"
-msgstr "工藝型別"
+msgstr "工藝類型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Physical Separation"
@@ -10340,7 +10340,7 @@ msgstr "輸送（壓縮、管道等）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Refrigeration Cycle"
-msgstr "製冷迴圈"
+msgstr "製冷循環"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Unspecified"
@@ -10792,7 +10792,7 @@ msgstr "通過閃蒸計算，每個 EFV 點是蒸氣佔物流標準液體體積�
 
 #: ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs
 msgid "D86: API procedure 3A1.1. D2887: API procedure 3A3.1. D1160: API figure 3A2.1 and procedure 5A1.19. Flash point: API 2B7.1 from the D86 10 % point. Pour, cloud, freezing, aniline and smoke points, refraction and cetane index: API chapter 2. Calculated cetane index: ASTM D4737. Densities: the compounds' specific gravity, corrected for temperature by the stream's property package. Viscosities: the property package."
-msgstr "D86：API 程式 3A1.1。D2887：API 程式 3A3.1。D1160：API 圖 3A2.1 和程式 5A1.19。閃點：由 D86 10 % 點按 API 2B7.1 計算。傾點、濁點、凝固點、苯胺點和煙點、折射率及十六烷指數：API 第 2 章。計算十六烷指數：ASTM D4737。密度：各組分的相對密度，經物流的物性包進行溫度校正。粘度：由物性包給出。"
+msgstr "D86：API 程序 3A1.1。D2887：API 程序 3A3.1。D1160：API 圖 3A2.1 和程序 5A1.19。閃點：由 D86 10 % 點按 API 2B7.1 計算。傾點、濁點、凝固點、苯胺點和煙點、折射率及十六烷指數：API 第 2 章。計算十六烷指數：ASTM D4737。密度：各組分的相對密度，經物流的物性包進行溫度校正。粘度：由物性包給出。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs
 msgid "Attached to the stream, the curves follow the flowsheet and every point becomes a stream property (\"DistillationCurves1: D86 95%\") that an Adjust, a specification, the spreadsheet or a column secondary specification can read."
@@ -11032,7 +11032,7 @@ msgstr "新建資料迴歸研究"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Fit interaction parameters to experimental phase equilibrium data."
-msgstr "將相互作用引數擬合到相平衡實驗資料。"
+msgstr "將相互作用參數擬合到相平衡實驗資料。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Load Study from File"
@@ -11087,11 +11087,11 @@ msgstr "未找到物件"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AvaloniaTabBuilders.cs
 #, csharp-format
 msgid "{0}: could not connect '{1}': {2}"
-msgstr "{0}：無法連線「{1}」：{2}"
+msgstr "{0}：無法連接「{1}」：{2}"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AvaloniaTabBuilders.cs
 msgid "Parameters listed below drive the dynamic-mode integration (volumes, conductances, initial conditions). They are stored on the object and persisted with the simulation."
-msgstr "下列引數控制動態模式的積分（體積、電導、初始條件）。它們儲存在物件中，並隨模擬一起儲存。"
+msgstr "下列參數控制動態模式的積分（體積、電導、初始條件）。它們儲存在物件中，並隨模擬一起儲存。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AvaloniaTabBuilders.cs
 #, csharp-format
@@ -11108,7 +11108,7 @@ msgstr "換熱器溫度分佈"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AvaloniaTabBuilders.cs
 msgid "Pick a stream from each dropdown to (re)attach a connector. Selecting the blank entry disconnects."
-msgstr "從每個下拉式清單中選擇一個物流，以（重新）連線介面。選擇空白項將斷開連線。"
+msgstr "從每個下拉式清單中選擇一個物流，以（重新）連接介面。選擇空白項將斷開連接。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AvaloniaTabBuilders.cs
 msgid "User-defined properties stored on this object. Values commit on edit."
@@ -11258,7 +11258,7 @@ msgstr "相包絡線查詢會生成用於識別臨界點附近相態的表格；
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "This stream is calculated by the object connected upstream."
-msgstr "此物流由上游連線的物件計算。"
+msgstr "此物流由上游連接的物件計算。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "The pressure/flow specification only applies in dynamic mode."
@@ -11266,7 +11266,7 @@ msgstr "壓力/流量規定僅適用於動態模式。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "The composition is calculated by the object connected upstream."
-msgstr "組成由上游連線的物件計算。"
+msgstr "組成由上游連接的物件計算。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "Composition changes will only be committed after clicking on the 'Accept' button."
@@ -11294,7 +11294,7 @@ msgstr "全域性定義"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "Lookup Table Type"
-msgstr "查詢表型別"
+msgstr "查詢表類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "Critical Point + Widom Lines"
@@ -11396,7 +11396,7 @@ msgstr "資訊"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Connections"
-msgstr "連線"
+msgstr "連接"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Solvent"
@@ -11499,7 +11499,7 @@ msgstr "選擇一個物件，然後勾選它要顯示的性質。同一個表格
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "One table for every object of the same type: pick the type, then the objects and the properties to show."
-msgstr "為同一型別的所有物件生成一個表格：先選擇型別，再選擇要顯示的物件和性質。"
+msgstr "為同一類型的所有物件生成一個表格：先選擇類型，再選擇要顯示的物件和性質。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Shows a chart that belongs to an object, to the dynamics integrators, or to the flowsheet's own chart list."
@@ -11596,7 +11596,7 @@ msgstr "排序依據"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Object type"
-msgstr "物件型別"
+msgstr "物件類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "Script"
@@ -11718,7 +11718,7 @@ msgstr "僅在砂模式為 InternalCharCombustor 時使用。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Model parameters read by the OPEM library."
-msgstr "OPEM 庫讀取的模型引數。"
+msgstr "OPEM 庫讀取的模型參數。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "External Database File"
@@ -11990,7 +11990,7 @@ msgstr "乙酸"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Sand Circulation"
-msgstr "砂迴圈量"
+msgstr "砂循環量"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Sand Outlet Temperature"
@@ -12134,7 +12134,7 @@ msgstr "計算效率"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnConnectionsEditor.cs
 msgid "Selected object already connected to another object."
-msgstr "所選物件已連線到其他物件。"
+msgstr "所選物件已連接到其他物件。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnConnectionsEditor.cs
 msgid "Side Draws"
@@ -12244,7 +12244,7 @@ msgstr "穩態初值提供器"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShortcutColumnEditor.cs
 msgid "Condenser Type"
-msgstr "冷凝器型別"
+msgstr "冷凝器類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs
 msgid "Full Reflux"
@@ -12446,7 +12446,7 @@ msgstr "氣相組成"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs
 msgid "Each specification sets a property of a product (a distillation curve point, the flash point, a density, or any stream property) and moves one free variable of the column to reach it: the value of the condenser or reboiler specification, or a side draw rate. The column solves as usual inside an outer loop, so the specifications above keep their type and only their value moves. Each variable can serve one specification."
-msgstr "每項規定設定產品的一個性質（蒸餾曲線上的一個點、閃點、密度或任意物流性質），並通過調整塔的一個自由變數來達到該值：冷凝器或再沸器規定值，或側線採出量。塔在外層迴圈中按常規方式求解，因此上方的規定保持其型別，只有其數值會變化。每個變數只能用於一項規定。"
+msgstr "每項規定設定產品的一個性質（蒸餾曲線上的一個點、閃點、密度或任意物流性質），並通過調整塔的一個自由變數來達到該值：冷凝器或再沸器規定值，或側線採出量。塔在外層循環中按常規方式求解，因此上方的規定保持其類型，只有其數值會變化。每個變數只能用於一項規定。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs
 #, csharp-format
@@ -12577,7 +12577,7 @@ msgstr "多變效率 (0-100)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeatExchangerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SimpleUnitOpEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Calculation Type"
-msgstr "計算型別"
+msgstr "計算類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs
 msgid "Thermodynamic Process"
@@ -12613,7 +12613,7 @@ msgstr "多變係數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "Feedforward: the measured disturbance the feedforward gain acts on (Parameters tab). Leave it at (none) to run the controller without feedforward."
-msgstr "前饋：前饋增益所作用的被測擾動（「引數」選項卡）。保持為（無）則控制器不使用前饋。"
+msgstr "前饋：前饋增益所作用的被測擾動（「參數」選項卡）。保持為（無）則控制器不使用前饋。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "The feedforward gain doesn't act until a measured disturbance is chosen (Linked Objects, Disturbance Object and Property)."
@@ -12785,7 +12785,7 @@ msgstr "積分型（增益為每秒斜率）"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "Estimate Parameters"
-msgstr "估算引數"
+msgstr "估算參數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "Remove Selected Variable"
@@ -12829,7 +12829,7 @@ msgstr "高階"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
 msgid "The energy flow comes from the object connected upstream."
-msgstr "能量流來自上游連線的物件。"
+msgstr "能量流來自上游連接的物件。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
 msgid "Energy Flow / Power"
@@ -13310,7 +13310,7 @@ msgstr "開啟由供應商提供的該單元操作自帶的配置對話方塊。
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Parameter values are edited in the vendor's own dialog above."
-msgstr "引數值請在上方供應商自帶的對話方塊中編輯。"
+msgstr "參數值請在上方供應商自帶的對話方塊中編輯。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Outlet 3 ratio is normally 1 - r1 - r2. Edit the upper rows in Split Ratios mode; outlet 3 is recomputed on solve."
@@ -13366,7 +13366,7 @@ msgstr "塔板將在下次求解時建立。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Assigns each connected stream to a column stage."
-msgstr "將每個已連線的物流分配到塔的某一塔板。"
+msgstr "將每個已連接的物流分配到塔的某一塔板。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "An initial-estimates container isn't present. Solve once to populate."
@@ -13510,11 +13510,11 @@ msgstr "校正係數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Internal Loop Tolerance"
-msgstr "內迴圈容差"
+msgstr "內循環容差"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "External Loop Tolerance"
-msgstr "外迴圈容差"
+msgstr "外循環容差"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "  Murphree Efficiency"
@@ -13738,7 +13738,7 @@ msgstr "指定物流"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Spec Type"
-msgstr "規定型別"
+msgstr "規定類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Spec Units"
@@ -13950,7 +13950,7 @@ msgstr "CAPE-OPEN 版本"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Type Name"
-msgstr "型別名稱"
+msgstr "類型名稱"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Initial Gibbs Energy"
@@ -13990,7 +13990,7 @@ msgstr "當前輸出"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Column Type"
-msgstr "塔型別"
+msgstr "塔類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "custom per-stage profile"
@@ -14147,7 +14147,7 @@ msgstr "關閉時的值"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/IndicatorEditors.cs
 msgid "Property Type"
-msgstr "屬性型別"
+msgstr "屬性類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/IndicatorEditors.cs
 msgid "Property Units"
@@ -14416,7 +14416,7 @@ msgstr "預設直徑"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "Profile type"
-msgstr "剖面型別"
+msgstr "剖面類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "Insulation material"
@@ -14636,7 +14636,7 @@ msgstr "速率常數遵循 k = A*exp(-E/RT)。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Terminal model. These parameters are used only when a second monomer is set."
-msgstr "末端模型。僅當設定了第二單體時才使用這些引數。"
+msgstr "末端模型。僅當設定了第二單體時才使用這些參數。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "g = exp(-(c1*X + c2*X^2 + c3*X^3)), applied to termination and propagation."
@@ -14644,11 +14644,11 @@ msgstr "g = exp(-(c1*X + c2*X^2 + c3*X^3))，應用於終止和增長。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Maximum Internal Loop Iterations"
-msgstr "內迴圈最大迭代次數"
+msgstr "內循環最大迭代次數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Maximum External Loop iterations"
-msgstr "外迴圈最大迭代次數"
+msgstr "外循環最大迭代次數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Relative Convergence Tolerance"
@@ -14820,7 +14820,7 @@ msgstr "輸出分佈"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Distribution type"
-msgstr "分佈型別"
+msgstr "分佈類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Schulz-Zimm"
@@ -15024,7 +15024,7 @@ msgstr "壁材料"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs
 msgid "Impeller Type"
-msgstr "攪拌槳型別"
+msgstr "攪拌槳類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs
 msgid "Calculate U from Wall Properties"
@@ -15092,7 +15092,7 @@ msgstr "計算的外部傳熱係數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Automatic uses Excel when it is installed (Windows) and the internal engine otherwise. The internal engine reads .xlsx and .xlsm workbooks and implements the common worksheet functions; it does not run macros, add-ins or iterative calculation."
-msgstr "「自動」在已安裝 Excel 時使用 Excel（Windows），否則使用內部引擎。內部引擎可讀取 .xlsx 和 .xlsm 工作簿，並實現常用的工作表函式；它不執行宏和載入項，也不進行迭代計算。"
+msgstr "「自動」在已安裝 Excel 時使用 Excel（Windows），否則使用內部引擎。內部引擎可讀取 .xlsx 和 .xlsm 工作簿，並實現常用的工作表函數；它不執行宏和載入項，也不進行迭代計算。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "An embedded spreadsheet isn't selected."
@@ -15184,7 +15184,7 @@ msgstr "開啟 CAPE-OPEN 物件編輯器"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Restore Parameters"
-msgstr "恢復引數"
+msgstr "恢復參數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Column Profiles"
@@ -15256,7 +15256,7 @@ msgstr "液體背壓校正係數 (Kw)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Characteristic Parameter"
-msgstr "特徵引數"
+msgstr "特徵參數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Kv[Cv]/Kv[Cv]max (%) = f(OP(%)) expression"
@@ -15268,7 +15268,7 @@ msgstr "出口壓力計算"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Head Type"
-msgstr "封頭型別"
+msgstr "封頭類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Separation Factors specified for"
@@ -15292,7 +15292,7 @@ msgstr "標準尺寸"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Opening/Kv[Cv] rel. type"
-msgstr "開度/Kv[Cv] 關係型別"
+msgstr "開度/Kv[Cv] 關係類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Override Sep. Temperature"
@@ -15340,7 +15340,7 @@ msgstr "總過濾面積"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Cycle Time"
-msgstr "迴圈時間"
+msgstr "循環時間"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Cake Resistance"
@@ -15416,7 +15416,7 @@ msgstr "殼程流體"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShellAndTubeEditor.cs
 msgid "Baffle Type"
-msgstr "折流板型別"
+msgstr "折流板類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShellAndTubeEditor.cs
 msgid "Baffle Orientation"
@@ -15536,7 +15536,7 @@ msgstr "連結到"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Calculation Parameters"
-msgstr "計算引數"
+msgstr "計算參數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Dynamic Properties"
@@ -15560,7 +15560,7 @@ msgstr "Kv[Cv]/Kv[Cv]max (%) = f(OP(%))"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Flow Coefficient Type"
-msgstr "流量係數型別"
+msgstr "流量係數類型"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Kv"
