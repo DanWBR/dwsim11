@@ -220,7 +220,7 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(d.GasMassFlow + d.LiquidMassFlow, Is.EqualTo(feedFlow).Within(1e-4 * feedFlow), "the flash closes the balance to its tolerance");
             Assert.That(d.GasDensity, Is.GreaterThan(0.0));
             Assert.That(d.LiquidDensity, Is.GreaterThan(d.GasDensity));
-            Assert.That(d.TargetResidenceSeconds, Is.EqualTo(300.0), "the vessel's own residence time, 5 min by default");
+            Assert.That(d.TargetResidenceSeconds, Is.EqualTo(300.0), "the residence time of the options, 5 min by default");
             Assert.That(d.LiquidResidenceSeconds, Is.GreaterThanOrEqualTo(d.TargetResidenceSeconds * 0.999));
             Assert.That(d.GasLoadPct, Is.LessThanOrEqualTo(100.0 * SeparatorDesigner.GasDesignFraction / 1.2 + 1e-6));
             Assert.That(d.Length / d.Diameter, Is.InRange(SeparatorDesigner.MinimumSlenderness - 0.2, SeparatorDesigner.MaximumSlenderness + 0.2));

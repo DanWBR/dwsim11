@@ -34,6 +34,27 @@ namespace DWSIM.Automation.DynamicRunner.Setup
 
         internal static string Tag(ISimulationObject obj) => obj?.GraphicObject != null ? obj.GraphicObject.Tag : obj?.Name ?? "";
 
+        private static readonly WizardColumn FourDigits = new WizardColumn { Digits = 4 };
+
+        /// <summary>A number rounded to four significant digits, as the tables of the Dynamics wizard show it.</summary>
+        internal static string Round(double value) =>
+            double.IsNaN(value) || double.IsInfinity(value) ? value.ToString(CultureInfo.InvariantCulture) : FourDigits.FormatNumber(value);
+
+        /// <summary>A value with the unit that the flowsheet shows for its kind, such as "7.247 bar".</summary>
+        internal static string Show(IFlowsheet flowsheet, DWSIM.Interfaces.Enums.UnitOfMeasure kind, double si)
+        {
+            string unit = "";
+            var v = si;
+            try
+            {
+                unit = flowsheet?.FlowsheetOptions.SelectedUnitSystem.GetCurrentUnits(kind) ?? "";
+                if (unit != "") v = DWSIM.SharedClasses.SystemsOfUnits.Converter.ConvertFromSI(unit, si);
+            }
+            catch { unit = ""; v = si; }
+            // L10n: a value with its unit, such as "2.5 m".
+            return unit == "" ? Round(v) : DWSIM.Localization.L10n.T("{0} {1}", Round(v), unit);
+        }
+
         internal static ISimulationObject Get(IFlowsheet flowsheet, string name)
         {
             if (string.IsNullOrEmpty(name)) return null;

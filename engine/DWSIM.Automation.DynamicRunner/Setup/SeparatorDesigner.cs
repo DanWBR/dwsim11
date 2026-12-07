@@ -126,8 +126,7 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                 if (!(d.LevelFraction > 0.05 && d.LevelFraction < 0.95)) d.LevelFraction = 0.5;
                 ReadFlows(flowsheet, d);
                 ReadGeometry(d);
-                d.TargetResidenceSeconds = holdup is Vessel v && v.ResidenceTime > 0.0 ? 60.0 * v.ResidenceTime : options.TargetResidenceTimeSeconds;
-                if (!(d.TargetResidenceSeconds > 0.0)) d.TargetResidenceSeconds = 300.0;
+                d.TargetResidenceSeconds = options.TargetResidenceTimeSeconds > 0.0 ? options.TargetResidenceTimeSeconds : 300.0;
                 d.Orientation = ChooseOrientation(d);
                 Size(d);
                 Loops(flowsheet, d, valveList);
@@ -307,7 +306,7 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         private static void Judge(SeparatorDesign d)
         {
             var reasons = new List<string>();
-            var fmt = (Func<double, string>)DynamicsReadiness.Fmt;
+            var fmt = (Func<double, string>)FlowsheetTopology.Round;
             if (!(d.LiquidMassFlow > 0.0))
             {
                 d.ChangeGeometry = false;
@@ -348,21 +347,9 @@ namespace DWSIM.Automation.DynamicRunner.Setup
 
             d.ChangeGeometry = reasons.Count > 0;
             if (d.ChangeGeometry)
-            {
                 d.Severity = DynamicsIssueSeverity.Warning;
-                reasons.Add(d.IsTank
-                    ? L10n.T("A tank {0} m wide and {1} m high holds the liquid for {2} min at {3} % level.",
-                        fmt(d.Diameter), fmt(d.Length), fmt(d.LiquidResidenceSeconds / 60.0), fmt(100.0 * d.LevelFraction))
-                    : d.Orientation == VesselOrientation.Horizontal
-                        ? L10n.T("A horizontal vessel {0} m wide and {1} m long holds the liquid for {2} min at {3} % level.",
-                            fmt(d.Diameter), fmt(d.Length), fmt(d.LiquidResidenceSeconds / 60.0), fmt(100.0 * d.LevelFraction))
-                        : L10n.T("A vertical vessel {0} m wide and {1} m high holds the liquid for {2} min at {3} % level.",
-                            fmt(d.Diameter), fmt(d.Length), fmt(d.LiquidResidenceSeconds / 60.0), fmt(100.0 * d.LevelFraction)));
-            }
             else
-            {
                 reasons.Add(L10n.T("The liquid stays {0} min in the vessel at the normal level, so its size is fine for the dynamic run.", fmt(current / 60.0)));
-            }
             if (d.IsThreePhase)
                 reasons.Add(L10n.T("The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."));
             d.Reason = string.Join(" ", reasons);

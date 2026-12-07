@@ -19,6 +19,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DWSIM.Interfaces;
+using DWSIM.Interfaces.Enums;
 using DWSIM.Interfaces.Enums.GraphicObjects;
 using DWSIM.Localization;
 using DWSIM.Thermodynamics.Streams;
@@ -218,8 +219,8 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                     Size(d);
                     d.NeedsChange = true;
                     d.Severity = DynamicsIssueSeverity.Warning;
-                    d.Reason = L10n.T("{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve that drops {2} kPa, sized to pass the present flow at {3} % open.",
-                        FlowsheetTopology.Tag(stream), holdupTag, DynamicsReadiness.Fmt(d.DeltaP / 1000.0), DynamicsReadiness.Fmt(d.Opening));
+                    d.Reason = L10n.T("{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve on it.",
+                        FlowsheetTopology.Tag(stream), holdupTag);
                     designs.Add(d);
                 }
             }
@@ -450,15 +451,21 @@ namespace DWSIM.Automation.DynamicRunner.Setup
             }
 
             var converged = d.P1Converged - d.P2Converged;
+            var fs = (d.Inlet ?? d.Outlet)?.GetFlowsheet();
+            string drop(double pa) => FlowsheetTopology.Show(fs, UnitOfMeasure.deltaP, pa);
+            string pressure(double pa) => FlowsheetTopology.Show(fs, UnitOfMeasure.pressure, pa);
+            // L10n: {0}, {1} and {2} are values with their units, such as "0.5 bar".
             if (d.FreeSide == ValveFreeSide.Outlet && d.P2 < d.P2Converged - 1.0)
-                reasons.Add(L10n.T("The pressure drops by only {0} kPa across the valve, which gives it little authority over the flow. The design drop is {1} kPa, so the product leaves at {2} kPa.",
-                    DynamicsReadiness.Fmt(converged / 1000.0), DynamicsReadiness.Fmt(d.DeltaP / 1000.0), DynamicsReadiness.Fmt(d.P2 / 1000.0)));
+                reasons.Add(L10n.T("The pressure drops by only {0} across the valve, which gives it little authority over the flow. The design drop is {1}, so the product leaves at {2}.",
+                    drop(converged), drop(d.DeltaP), pressure(d.P2)));
+            // L10n: {0}, {1} and {2} are values with their units, such as "0.5 bar".
             else if (d.FreeSide == ValveFreeSide.Inlet && d.P1 > d.P1Converged + 1.0)
-                reasons.Add(L10n.T("The pressure drops by only {0} kPa across the valve, which gives it little authority over the flow. The design drop is {1} kPa, so the feed comes in at {2} kPa.",
-                    DynamicsReadiness.Fmt(converged / 1000.0), DynamicsReadiness.Fmt(d.DeltaP / 1000.0), DynamicsReadiness.Fmt(d.P1 / 1000.0)));
+                reasons.Add(L10n.T("The pressure drops by only {0} across the valve, which gives it little authority over the flow. The design drop is {1}, so the feed comes in at {2}.",
+                    drop(converged), drop(d.DeltaP), pressure(d.P1)));
+            // L10n: {0} is a value with its unit, such as "0.5 bar".
             else if (d.FreeSide == ValveFreeSide.None && converged < 0.5 * DesignPressureDrop(d.Fluid, d.VapourMassFraction, d.P1Converged))
-                reasons.Add(L10n.T("The pressure drops by only {0} kPa across the valve, and units sit on both sides, so the wizard can't change it. The valve will have little authority over the flow.",
-                    DynamicsReadiness.Fmt(converged / 1000.0)));
+                reasons.Add(L10n.T("The pressure drops by only {0} across the valve, and units sit on both sides, so the wizard can't change it. The valve will have little authority over the flow.",
+                    drop(converged)));
 
             if (v.CalcMode == Valve.CalculationMode.DeltaP || v.CalcMode == Valve.CalculationMode.OutletPressure)
             {
@@ -468,22 +475,22 @@ namespace DWSIM.Automation.DynamicRunner.Setup
             if (!v.EnableOpeningKvRelationship)
                 reasons.Add(L10n.T("The opening doesn't change the flow coefficient, so a controller can't move the flow. The wizard turns the characteristic on."));
             if (double.IsPositiveInfinity(d.OpeningNow))
-                reasons.Add(L10n.T("The flow coefficient of {0} can't pass the flow even with the valve wide open.", DynamicsReadiness.Fmt(d.KvNow)));
+                reasons.Add(L10n.T("The flow coefficient of {0} can't pass the flow even with the valve wide open.", FlowsheetTopology.Round(d.KvNow)));
             else if (d.OpeningNow < MinimumGoodOpening || d.OpeningNow > MaximumGoodOpening)
                 reasons.Add(L10n.T("The flow coefficient of {0} passes the flow at {1} % open, outside the band of {2} to {3} % where a valve controls well.",
-                    DynamicsReadiness.Fmt(d.KvNow), DynamicsReadiness.Fmt(d.OpeningNow), DynamicsReadiness.Fmt(MinimumGoodOpening), DynamicsReadiness.Fmt(MaximumGoodOpening)));
+                    FlowsheetTopology.Round(d.KvNow), FlowsheetTopology.Round(d.OpeningNow), FlowsheetTopology.Round(MinimumGoodOpening), FlowsheetTopology.Round(MaximumGoodOpening)));
 
             if (reasons.Count > 0)
             {
                 d.NeedsChange = true;
                 d.Severity = DynamicsIssueSeverity.Warning;
-                reasons.Add(L10n.T("A flow coefficient of {0} passes the flow at {1} % open.", DynamicsReadiness.Fmt(d.Kv), DynamicsReadiness.Fmt(d.Opening)));
                 d.Reason = string.Join(" ", reasons);
             }
             else
             {
-                d.Reason = L10n.T("The valve passes the flow at {0} % open with a drop of {1} kPa, so it is ready.",
-                    DynamicsReadiness.Fmt(d.OpeningNow), DynamicsReadiness.Fmt(converged / 1000.0));
+                // L10n: {1} is a value with its unit, such as "0.5 bar".
+                d.Reason = L10n.T("The valve passes the flow at {0} % open with a drop of {1}, so it is ready.",
+                    FlowsheetTopology.Round(d.OpeningNow), drop(converged));
             }
         }
 

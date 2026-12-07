@@ -30,12 +30,14 @@ using DWSIM.SharedClasses.SystemsOfUnits;
 namespace DWSIM.Automation.DynamicRunner.Wizards
 {
     /// <summary>
-    /// The Dynamics wizard: it scans a steady-state simulation, lists the changes that the dynamic model needs
-    /// (one step per category, each one a table of findings with the value that the wizard proposes), and applies
-    /// the ticked changes when the user clicks Finish. Then it can run a short test of the integration, and the
-    /// window shows the result before it closes. The wizard doesn't change the simulation before Finish.
+    /// The Dynamics wizard: it scans a steady-state simulation and lists the changes that the dynamic model needs.
+    /// The separators, the valves and the streams have engineering tables of their own, one row per object, that
+    /// calculate the design again when the user changes a value; the other findings come one step per category,
+    /// each one a table with the value that the wizard proposes. Finish applies the ticked changes, solves the
+    /// simulation again at steady state and can run a short test of the integration, and the window shows the
+    /// result before it closes. The wizard doesn't change the simulation before Finish.
     /// </summary>
-    public sealed class DynamicsSetupWizard
+    public sealed partial class DynamicsSetupWizard
     {
         public const string ScanSummaryId = "scan-summary";
         public const string OverviewId = "overview";
@@ -59,7 +61,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         /// <summary>The categories that have a step of their own, in the order the wizard applies them.</summary>
         public static readonly DynamicsIssueCategory[] Categories =
         {
-            DynamicsIssueCategory.Holdup, DynamicsIssueCategory.Hydraulics, DynamicsIssueCategory.BoundarySpecs,
+            DynamicsIssueCategory.Holdup, DynamicsIssueCategory.Hydraulics,
             DynamicsIssueCategory.Control, DynamicsIssueCategory.Integrator,
         };
 
@@ -126,7 +128,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
 
         private WelcomeWizard Build()
         {
-            var w = new WelcomeWizard { Title = L10n.T("Dynamics Wizard"), PreferredWidth = 1060, PreferredHeight = 720 };
+            var w = new WelcomeWizard { Title = L10n.T("Dynamics Wizard"), PreferredWidth = 1240, PreferredHeight = 720 };
 
             // 1. the check
             var s1 = w.AddStep(L10n.T("Check"), L10n.T("The wizard reads the simulation and lists the changes that the dynamic model needs. Solve the simulation at steady state first, because the suggested volumes and flow coefficients come from the converged operating point."));
@@ -177,20 +179,23 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 return null;
             };
 
-            // 2 to 6. one step per category
+            // 2 to 4. the engineering tables
+            AddSeparatorsStep(w);
+            AddValvesStep(w);
+            AddStreamsStep(w);
+
+            // 5 to 8. one step per category of the other findings
             AddCategoryStep(w, DynamicsIssueCategory.Holdup, L10n.T("Holdup"),
-                L10n.T("Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."));
+                L10n.T("Reactors, heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of this kind of equipment."));
             AddCategoryStep(w, DynamicsIssueCategory.Hydraulics, L10n.T("Hydraulics"),
-                L10n.T("In dynamic mode the pressures decide the flows. A valve needs a flow coefficient and an opening, a heater or an exchanger needs a flow conductance that gives its steady-state pressure drop, and a pump or a compressor needs one that gives it a small internal loss."));
-            AddCategoryStep(w, DynamicsIssueCategory.BoundarySpecs, L10n.T("Boundary Specifications"),
-                L10n.T("The feeds and the products are the edges of the pressure and flow network. A feed holds its flow, a product holds its pressure, and the network calculates the streams in between."));
+                L10n.T("In dynamic mode the pressures decide the flows. A heater or an exchanger needs a flow conductance that gives its steady-state pressure drop, and a pump or a compressor needs one that gives it a small internal loss."));
             AddCategoryStep(w, DynamicsIssueCategory.Control, L10n.T("Control"),
-                L10n.T("Control loops keep the process where you want it. If a vessel doesn't have a level controller, it fills or empties until the run fails. The table lists the loops that the wizard adds and the problems of the loops that the simulation already has."));
+                L10n.T("Control loops keep the process where you want it. The Separators step builds the loops of the vessels, and this table lists the problems of the loops that the simulation already has."));
             AddCategoryStep(w, DynamicsIssueCategory.Integrator, L10n.T("Integrator"),
                 L10n.T("The integrator sets the step, the duration and the variables that the run records. If a run doesn't record any variable, it finishes normally but it doesn't leave any results."));
 
-            // 7. the summary
-            var s7 = w.AddStep(L10n.T("Summary"), L10n.T("When you click Finish, the wizard applies the ticked changes in the order of the steps."));
+            // 9. the summary
+            var s7 = w.AddStep(L10n.T("Summary"), L10n.T("When you click Finish, the wizard applies the ticked changes in the order of the steps, solves the simulation again at steady state, and runs the test if you ask for it."));
             s7.Entering = SaveState;
             s7.Add(new WizardInfoField { Id = SummaryId, Content = Summary });
             s7.Add(new WizardCheckField { Id = RunTestId, Label = L10n.T("Run a short test after applying the changes ({0} steps at most)", TestSteps), Value = true });
@@ -207,6 +212,19 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 IsWarning = true,
                 IsVisible = () => _failures.Count > 0 || Blockers().Count > 0,
                 Content = ProblemsText,
+            });
+            result.Add(new WizardInfoField
+            {
+                Id = SolveResultId,
+                IsWarning = true,
+                IsVisible = () => Resolved && SolveError != null,
+                Content = SolveText,
+            });
+            result.Add(new WizardInfoField
+            {
+                Id = SolveResultId + "-ok",
+                IsVisible = () => Resolved && SolveError == null,
+                Content = SolveText,
             });
             result.Add(new WizardInfoField
             {
@@ -300,7 +318,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 var rows = _rowsOf[category];
                 rows.Clear();
                 t.Rows.Clear();
-                foreach (var issue in Issues.Where(i => i.Category == category))
+                foreach (var issue in Issues.Where(i => i.Category == category && !CoveredCodes.Contains(i.Code)))
                 {
                     var suggested = FormatValue(issue, issue.SuggestedValue);
                     var ticked = issue.CanAutoFix;
@@ -316,6 +334,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 }
                 t.RowsChanged();
             }
+            RescanDesigns();
         }
 
         /// <summary>Keeps the ticks and the values of the tables, so that a new scan or Finish can read them.</summary>
@@ -349,26 +368,33 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         private string ScanSummary()
         {
             if (ScanError != null) return ScanError;
-            if (Issues.Count == 0) return L10n.T("There isn't anything to change: this simulation is ready to run dynamically.");
-            int blockers = Issues.Count(i => i.Severity == DynamicsIssueSeverity.Blocker);
-            int warnings = Issues.Count(i => i.Severity == DynamicsIssueSeverity.Warning);
+            var designs = DesignChanges();
+            var findings = Issues.Where(i => !CoveredCodes.Contains(i.Code)).ToList();
+            if (findings.Count == 0 && designs == 0) return L10n.T("There isn't anything to change: this simulation is ready to run dynamically.");
+            int blockers = findings.Count(i => i.Severity == DynamicsIssueSeverity.Blocker);
+            int warnings = findings.Count(i => i.Severity == DynamicsIssueSeverity.Warning);
             var lines = new List<string>
             {
-                L10n.N("The scan found {0} blocker, and the run can't start until it is settled.", "The scan found {0} blockers, and the run can't start until they are settled.", blockers, blockers),
-                L10n.N("It found {0} warning: the run starts, but the result may mislead.", "It found {0} warnings: the run starts, but the result may mislead.", warnings, warnings),
+                L10n.N("The separators, valves and streams steps propose {0} change.", "The separators, valves and streams steps propose {0} changes.", designs, designs),
+                L10n.N("The other steps list {0} blocker, and the run can't start until it is settled.", "The other steps list {0} blockers, and the run can't start until they are settled.", blockers, blockers),
+                L10n.N("They list {0} warning: the run starts, but the result may mislead.", "They list {0} warnings: the run starts, but the result may mislead.", warnings, warnings),
             };
             var unsupported = Issues.Where(i => i.Code == "UNSUPPORTED_OBJECT").Select(i => i.ObjectTag).ToList();
             lines.Add(unsupported.Count == 0
                 ? L10n.T("Every object of the simulation has a dynamic model.")
                 : L10n.T("These objects don't have a dynamic model, so DWSIM solves them at steady state on every step: {0}.", string.Join(", ", unsupported)));
-            if (Categories.Any(c => _rowsOf[c].Count > 0)) lines.Add(L10n.T("The next steps list the findings in the order they matter."));
+            if (Categories.Any(c => _rowsOf[c].Count > 0) || designs > 0) lines.Add(L10n.T("The next steps list the findings in the order they matter."));
             return string.Join(Environment.NewLine, lines);
         }
+
+        /// <summary>The rows of the design tables that the wizard proposes to change.</summary>
+        private int DesignChanges() =>
+            _separators.Count(d => d.ChangeGeometry) + _valves.Count(d => d.NeedsChange) + _streams.Count(d => d.NeedsChange);
 
         private string Summary()
         {
             var lines = new List<string>();
-            var chosen = new List<string>();
+            var chosen = ChosenDesigns().Select(l => "\u2022 " + l).ToList();
             foreach (var category in Categories)
             {
                 var t = Wizard.Table(TableId(category));
@@ -389,7 +415,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 lines.AddRange(chosen.Take(40));
                 if (chosen.Count > 40) lines.Add(L10n.N("and {0} more.", "and {0} more.", chosen.Count - 40, chosen.Count - 40));
             }
-            int left = Issues.Count(i => i.Severity == DynamicsIssueSeverity.Blocker && !WillApply(i));
+            int left = Issues.Count(i => i.Severity == DynamicsIssueSeverity.Blocker && !CoveredCodes.Contains(i.Code) && !WillApply(i));
             if (left > 0)
             {
                 lines.Add("");
@@ -417,6 +443,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         private string ProblemsText()
         {
             var lines = new List<string>();
+            if (Resolved && SolveError != null) lines.Add(SolveText());
             if (_failures.Count > 0)
             {
                 lines.Add(L10n.N("The wizard couldn't apply {0} change:", "The wizard couldn't apply {0} changes:", _failures.Count, _failures.Count));
@@ -504,10 +531,11 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         // Finish
 
         /// <summary>
-        /// Applies the ticked changes, one category after the other. Before each category the wizard scans the
-        /// simulation again, so that a suggestion that depends on a change of an earlier category (a level loop on
-        /// a vessel that just got its volume) comes from the new state; a value that the user typed wins over it.
-        /// Then the wizard runs the test when the user asked for it.
+        /// Applies the ticked changes: the separators, the valves, the streams and the loops of the design tables
+        /// first, then the other findings one category after the other. Before each category the wizard scans the
+        /// simulation again, so that a suggestion that depends on an earlier change comes from the new state; a value
+        /// that the user typed wins over it. Then the wizard solves the simulation at steady state, so that the run
+        /// starts from the operating point of the new valves, and runs the test when the user asked for it.
         /// </summary>
         private async Task<string> FinishAsync(IProgress<WizardProgress> progress)
         {
@@ -516,8 +544,13 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             _failures.Clear();
             TestPassed = null;
             TestMessage = null;
+            SolveError = null;
+            Resolved = false;
             progress?.Report(new WizardProgress(double.NaN, L10n.T("Applying the changes...")));
             await Task.Yield();
+
+            KeepDesignStepsAtFinish();
+            ApplyDesigns();
 
             foreach (var category in Categories)
             {
@@ -528,7 +561,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                     _failures.Add(L10n.T("The wizard couldn't scan the simulation: {0}", ex.Message));
                     break;
                 }
-                foreach (var issue in fresh.Where(i => i.Category == category && i.CanAutoFix))
+                foreach (var issue in fresh.Where(i => i.Category == category && i.CanAutoFix && !CoveredCodes.Contains(i.Code)))
                 {
                     if (!_state.TryGetValue(Key(issue), out var st) || !st.Ticked) continue;
                     var typed = st.Text != st.SuggestedText ? ResolveValue(issue, st.Text) : null;
@@ -547,6 +580,8 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             // the step list of the result keeps the steps that the user went through, although the new scan empties some
             _shownAtFinish.Clear();
             foreach (var category in Categories) if (_rowsOf[category].Count > 0) _shownAtFinish.Add(category);
+            await ResolveAsync(progress);
+            ForgetDesigns();
             Rescan();
             _done = true;
             try { Flowsheet.UpdateInterface(); } catch { }
@@ -554,6 +589,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             foreach (var f in _failures.Take(5)) Flowsheet.ShowMessage(L10n.T("The Dynamics Wizard couldn't apply {0}", f), IFlowsheet.MessageType.GeneralError);
             if (_applied.Count > 0)
                 Flowsheet.ShowMessage(L10n.N("The Dynamics Wizard applied {0} change.", "The Dynamics Wizard applied {0} changes.", _applied.Count, _applied.Count), IFlowsheet.MessageType.Information);
+            if (SolveError != null) Flowsheet.ShowMessage(SolveText(), IFlowsheet.MessageType.GeneralError);
 
             if (Wizard.Checked(RunTestId)) await RunTestAsync(progress);
             return null;

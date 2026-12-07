@@ -126,16 +126,28 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         }
 
         /// <summary>
-        /// The pressure each product takes from the valve design: a product that leaves a valve gets the outlet pressure
-        /// of the valve's design.
+        /// The pressure each feed and each product takes from the valve design: a product that leaves a valve, or that
+        /// gets a new valve, takes the outlet pressure of the valve's design, and a feed that enters a valve takes its
+        /// inlet pressure. When <paramref name="applies"/> leaves a valve out, the stream keeps its present pressure.
         /// </summary>
-        public static void TakePressuresFromValves(IEnumerable<StreamSpecDesign> streams, IEnumerable<ValveDesign> valves)
+        public static void TakePressuresFromValves(IEnumerable<StreamSpecDesign> streams, IEnumerable<ValveDesign> valves, Func<ValveDesign, bool> applies = null)
         {
-            var byStream = valves.Where(v => v.Outlet != null).GroupBy(v => v.Outlet.Name).ToDictionary(g => g.Key, g => g.First());
+            // a valve that the wizard inserts goes on the product stream itself, and the product leaves it at its outlet pressure
+            var chosen = valves.Where(v => applies == null || applies(v)).ToList();
+            var byProduct = chosen
+                .Select(v => (Valve: v, Stream: v.IsNew ? v.Inlet : v.Outlet))
+                .Where(x => x.Stream != null)
+                .GroupBy(x => x.Stream.Name)
+                .ToDictionary(g => g.Key, g => g.First().Valve);
+            var byFeed = chosen
+                .Where(v => !v.IsNew && v.Inlet != null && v.FreeSide == ValveFreeSide.Inlet)
+                .GroupBy(v => v.Inlet.Name)
+                .ToDictionary(g => g.Key, g => g.First());
             foreach (var s in streams)
             {
-                if (s.Role != StreamRole.Product) continue;
-                if (byStream.TryGetValue(s.Stream.Name, out var v) && v.P2 > 0.0) s.Pressure = v.P2;
+                if (s.Role == StreamRole.Product && byProduct.TryGetValue(s.Stream.Name, out var p) && p.P2 > 0.0) s.Pressure = p.P2;
+                else if (s.Role == StreamRole.Feed && byFeed.TryGetValue(s.Stream.Name, out var f) && f.P1 > 0.0) s.Pressure = f.P1;
+                else if (s.Role != StreamRole.Interior) s.Pressure = FlowsheetTopology.Safe(s.Stream.GetPressure);
             }
         }
 

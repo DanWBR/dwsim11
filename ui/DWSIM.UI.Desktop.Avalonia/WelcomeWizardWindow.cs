@@ -1477,7 +1477,7 @@ internal sealed class WelcomeWizardWindow : Window
             {
                 var v = r != null && i < r.Length ? r[i] : null;
                 if (F.Columns[i].Kind == WizardColumnKind.Number)
-                    cells[i] = v is double d ? Format(FromSI(_units[i], d)) : "";
+                    cells[i] = v is double d ? F.Columns[i].FormatNumber(FromSI(_units[i], d)) : "";
                 else if (F.Columns[i].Kind == WizardColumnKind.Check)
                     cells[i] = v is bool b && b ? bool.TrueString : bool.FalseString;
                 else
@@ -1489,14 +1489,19 @@ internal sealed class WelcomeWizardWindow : Window
         /// <summary>Copies the rows of the grid into the field, in SI. After an edit of a cell, the field hears which one.</summary>
         private void Sync(TableRow? edited = null, int column = -1)
         {
+            // a number cell that still shows the text of the value it had keeps that value with all its digits
+            var before = F.Rows.ToList();
+            var same = before.Count == _rows.Count;
             F.Rows.Clear();
             foreach (var row in _rows)
             {
+                var old = same ? before[F.Rows.Count] : null;
                 var r = new object[F.Columns.Count];
                 for (int i = 0; i < F.Columns.Count; i++)
                 {
                     if (F.Columns[i].Kind == WizardColumnKind.Number)
-                        r[i] = ToSI(_units[i], Parse(row.Cells[i]));
+                        r[i] = old != null && i < old.Length && old[i] is double o && F.Columns[i].FormatNumber(FromSI(_units[i], o)) == row.Cells[i]
+                            ? o : ToSI(_units[i], Parse(row.Cells[i]));
                     else if (F.Columns[i].Kind == WizardColumnKind.Check)
                         r[i] = row.Cells[i] == bool.TrueString;
                     else

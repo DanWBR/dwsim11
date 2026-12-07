@@ -583,6 +583,23 @@ Public Class WizardColumn
     ''' <summary>For an action column: what the link does. The column shows only when the action can run.</summary>
     Public Property Action As WizardAction
 
+    ''' <summary>
+    ''' For a number column: the significant digits that the cells show, without an exponent below a million.
+    ''' 0 shows up to six. A cell that the user doesn't change keeps the value of the row with all its digits.
+    ''' </summary>
+    Public Property Digits As Integer
+
+    ''' <summary>The text of a number cell, from a value in the unit that the column shows.</summary>
+    Public Function FormatNumber(value As Double) As String
+        If Double.IsNaN(value) Then Return ""
+        Dim ci = Globalization.CultureInfo.CurrentCulture
+        If Digits <= 0 OrElse Double.IsInfinity(value) Then Return value.ToString("G6", ci)
+        Dim abs = Math.Abs(value)
+        If abs >= 1000000.0 Then Return value.ToString("G" & Digits, ci)
+        Dim decimals = If(abs = 0.0, 0, Math.Max(0, Digits - 1 - CInt(Math.Floor(Math.Log10(abs)))))
+        Return value.ToString(If(decimals = 0, "0", "0." & New String("#"c, Math.Min(decimals, 15))), ci)
+    End Function
+
 End Class
 
 ''' <summary>A table the user fills in, one row per item (for example one row per relief valve).</summary>

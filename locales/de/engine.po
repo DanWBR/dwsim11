@@ -13122,7 +13122,7 @@ msgstr "Geben Sie die Komponenten und ihre Molanteile ein."
 msgid "Simulation"
 msgstr "Simulation"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Stream"
 msgstr "Strom"
 
@@ -13154,7 +13154,7 @@ msgstr "Molanteil"
 msgid "Type the compounds and fractions that add up to more than zero."
 msgstr "Geben Sie Komponenten und Anteile ein, deren Summe größer als null ist."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Vessel"
 msgstr "Behälter"
 
@@ -13162,15 +13162,15 @@ msgstr "Behälter"
 msgid "The size of the vessel and the state of its content when the depressurization starts."
 msgstr "Die Größe des Behälters und der Zustand seines Inhalts, wenn die Druckentlastung beginnt."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Orientation"
 msgstr "Ausrichtung"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Vertical"
 msgstr "Vertikal"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Horizontal"
 msgstr "Horizontal"
 
@@ -13458,32 +13458,32 @@ msgstr "Ein Methanolsynthesekreislauf mit einer Rückführung und einem Purgestr
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
 msgid "This is a feed, so it holds its flow, and {0} calculates its pressure."
-msgstr ""
+msgstr "Dies ist ein Zulauf, daher gibt er seinen Durchfluss vor, und {0} berechnet seinen Druck."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
 msgid "This feed holds its flow, and {0} calculates its pressure."
-msgstr ""
+msgstr "Dieser Zulauf gibt seinen Durchfluss vor, und {0} berechnet seinen Druck."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
 msgid "This is a product, so it holds its pressure, and {0} calculates its flow."
-msgstr ""
+msgstr "Dies ist ein Produkt, daher gibt es seinen Druck vor, und {0} berechnet seinen Durchfluss."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
 msgid "This product holds its pressure, and {0} calculates its flow."
-msgstr ""
+msgstr "Dieses Produkt gibt seinen Druck vor, und {0} berechnet seinen Durchfluss."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
 msgid "This stream connects {0} and {1}. If it holds its flow, the two units can't both calculate the pressure from it, so it should hold its pressure."
-msgstr ""
+msgstr "Dieser Strom verbindet {0} und {1}. Wenn er seinen Durchfluss vorgibt, können nicht beide Einheiten den Druck daraus berechnen, daher sollte er seinen Druck vorgeben."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
 msgid "This stream connects {0} and {1}, and the network calculates its flow."
-msgstr ""
+msgstr "Dieser Strom verbindet {0} und {1}, und das Netzwerk berechnet seinen Durchfluss."
 
 #. the tag of the level controller that the wizard creates; LIC is the ISA code of a level controller and {0} is the vessel's tag.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
@@ -13495,7 +13495,7 @@ msgstr "LIC-{0}"
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
 #, csharp-format
 msgid "PIC-{0}"
-msgstr ""
+msgstr "PIC-{0}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
 msgid "This flowsheet doesn't have a dynamics schedule."
@@ -13943,140 +13943,121 @@ msgstr[1] "Zeichnen Sie die {0} Variablen auf, die das Verhalten des Laufs zeige
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 #, csharp-format
 msgid "Liquid doesn't leave {0} at steady state, so the wizard can't size it."
-msgstr ""
+msgstr "Im stationären Zustand verlässt keine Flüssigkeit {0}, daher kann der Assistent den Behälter nicht dimensionieren."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The wizard can't tell how long the liquid stays in the vessel now."
-msgstr ""
+msgstr "Der Assistent kann nicht ermitteln, wie lange die Flüssigkeit derzeit im Behälter verweilt."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 #, csharp-format
 msgid "The liquid stays only {0} min in the vessel at the normal level, while the design aims at {1} min, so the level would swing hard with every change in the flows."
-msgstr ""
+msgstr "Die Flüssigkeit verweilt beim normalen Füllstand nur {0} min im Behälter, während die Auslegung {1} min anstrebt, daher würde der Füllstand bei jeder Änderung der Ströme stark schwanken."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 #, csharp-format
 msgid "The liquid stays {0} min in the vessel at the normal level, while the design aims at {1} min, so the level would take a long time to settle."
-msgstr ""
+msgstr "Die Flüssigkeit verweilt beim normalen Füllstand {0} min im Behälter, während die Auslegung {1} min anstrebt, daher würde es lange dauern, bis sich der Füllstand einpendelt."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The liquid level is zero, so the run would start with an empty vessel."
-msgstr ""
+msgstr "Der Flüssigkeitsstand ist null, daher würde der Lauf mit einem leeren Behälter beginnen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 #, csharp-format
 msgid "The gas runs at {0} % of the Souders-Brown limit at the present diameter, so it would carry liquid over."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
-#, csharp-format
-msgid "A tank {0} m wide and {1} m high holds the liquid for {2} min at {3} % level."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
-#, csharp-format
-msgid "A horizontal vessel {0} m wide and {1} m long holds the liquid for {2} min at {3} % level."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
-#, csharp-format
-msgid "A vertical vessel {0} m wide and {1} m high holds the liquid for {2} min at {3} % level."
-msgstr ""
+msgstr "Das Gas erreicht beim jetzigen Durchmesser {0} % der Souders-Brown-Grenze, daher würde es Flüssigkeit mitreißen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 #, csharp-format
 msgid "The liquid stays {0} min in the vessel at the normal level, so its size is fine for the dynamic run."
-msgstr ""
+msgstr "Die Flüssigkeit verweilt beim normalen Füllstand {0} min im Behälter, daher ist seine Größe für den dynamischen Lauf geeignet."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
-msgstr ""
+msgstr "Der Assistent erstellt keinen Regelkreis für die Trennschicht zwischen den beiden Flüssigkeiten. Fügen Sie von Hand einen hinzu, wenn die schwere Flüssigkeit über ein Ventil abläuft."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The vessel doesn't have dimensions to apply."
-msgstr ""
+msgstr "Der Behälter hat keine Abmessungen, die angewendet werden können."
 
 #. the tag of a pressure valve that the wizard inserts; PV is the ISA code of a pressure valve and {0} is the vessel's tag.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
 msgid "PV-{0}"
-msgstr ""
+msgstr "PV-{0}"
 
 #. the tag of a level valve that the wizard inserts; LV is the ISA code of a level valve and {0} is the vessel's tag.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
 msgid "LV-{0}"
-msgstr ""
+msgstr "LV-{0}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
-msgid "{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve that drops {2} kPa, sized to pass the present flow at {3} % open."
-msgstr ""
+msgid "{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve on it."
+msgstr "{0} führt direkt zu einem Produkt, daher reagiert sein Durchfluss nicht auf den Füllstand oder den Druck von {1}. Der Assistent setzt ein Ventil darin ein."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it."
-msgstr ""
+msgstr "Das Ventil führt im stationären Zustand keinen Durchfluss, daher kann der Assistent es nicht dimensionieren."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The wizard couldn't calculate the flow coefficient from the inlet stream."
-msgstr ""
+msgstr "Der Assistent konnte den Durchflusskoeffizienten nicht aus dem Eintrittsstrom berechnen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The pressure doesn't drop across the valve, so it can't pass any flow in dynamic mode. Raise the pressure upstream or lower the one downstream."
-msgstr ""
+msgstr "Über dem Ventil fällt kein Druck ab, daher kann es im dynamischen Modus keinen Durchfluss durchlassen. Erhöhen Sie den Druck stromaufwärts, oder senken Sie den Druck stromabwärts."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
-msgid "The pressure drops by only {0} kPa across the valve, which gives it little authority over the flow. The design drop is {1} kPa, so the product leaves at {2} kPa."
-msgstr ""
+msgid "The pressure drops by only {0} across the valve, which gives it little authority over the flow. The design drop is {1}, so the product leaves at {2}."
+msgstr "Über dem Ventil fällt der Druck nur um {0} ab, wodurch das Ventil wenig Stellautorität über den Durchfluss hat. Der Auslegungsdruckverlust beträgt {1}, daher tritt das Produkt mit {2} aus."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
-msgid "The pressure drops by only {0} kPa across the valve, which gives it little authority over the flow. The design drop is {1} kPa, so the feed comes in at {2} kPa."
-msgstr ""
+msgid "The pressure drops by only {0} across the valve, which gives it little authority over the flow. The design drop is {1}, so the feed comes in at {2}."
+msgstr "Über dem Ventil fällt der Druck nur um {0} ab, wodurch das Ventil wenig Stellautorität über den Durchfluss hat. Der Auslegungsdruckverlust beträgt {1}, daher tritt der Zulauf mit {2} ein."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
-msgid "The pressure drops by only {0} kPa across the valve, and units sit on both sides, so the wizard can't change it. The valve will have little authority over the flow."
-msgstr ""
+msgid "The pressure drops by only {0} across the valve, and units sit on both sides, so the wizard can't change it. The valve will have little authority over the flow."
+msgstr "Über dem Ventil fällt der Druck nur um {0} ab, und auf beiden Seiten liegen Einheiten, daher kann der Assistent den Druckverlust nicht ändern. Das Ventil wird wenig Stellautorität über den Durchfluss haben."
 
 #. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
 msgid "The valve is in {0} mode, so it can't calculate its own flow. The wizard switches it to a Kv mode."
-msgstr ""
+msgstr "Das Ventil ist im Modus {0}, daher kann es seinen eigenen Durchfluss nicht berechnen. Der Assistent stellt es auf einen Kv-Modus um."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The opening doesn't change the flow coefficient, so a controller can't move the flow. The wizard turns the characteristic on."
-msgstr ""
+msgstr "Die Öffnung ändert den Durchflusskoeffizienten nicht, daher kann ein Regler den Durchfluss nicht verstellen. Der Assistent schaltet die Kennlinie ein."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
 msgid "The flow coefficient of {0} can't pass the flow even with the valve wide open."
-msgstr ""
+msgstr "Der Durchflusskoeffizient von {0} kann den Durchfluss selbst bei voll geöffnetem Ventil nicht durchlassen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
 msgid "The flow coefficient of {0} passes the flow at {1} % open, outside the band of {2} to {3} % where a valve controls well."
-msgstr ""
+msgstr "Der Durchflusskoeffizient von {0} lässt den Durchfluss bei {1} % Öffnung durch, außerhalb des Bereichs von {2} bis {3} %, in dem ein Ventil gut regelt."
 
+#. {1} is a value with its unit, such as "0.5 bar".
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
-msgid "A flow coefficient of {0} passes the flow at {1} % open."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
-#, csharp-format
-msgid "The valve passes the flow at {0} % open with a drop of {1} kPa, so it is ready."
-msgstr ""
+msgid "The valve passes the flow at {0} % open with a drop of {1}, so it is ready."
+msgstr "Das Ventil lässt den Durchfluss bei {0} % Öffnung mit einem Druckverlust von {1} durch, daher ist es bereit."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The valve doesn't have a flow coefficient to apply."
-msgstr ""
+msgstr "Das Ventil hat keinen Durchflusskoeffizienten, der angewendet werden kann."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The wizard couldn't add the valve."
-msgstr ""
+msgstr "Der Assistent konnte das Ventil nicht hinzufügen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Check"
@@ -14147,32 +14128,24 @@ msgid "Holdup"
 msgstr "Holdup"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
-msgstr "Behälter, Tanks und Reaktoren brauchen ein Volumen, bevor sie etwas aufnehmen können. Erhitzer, Kühler, Wärmeübertrager, Maschinen und Kolonnenbehälter halten ebenfalls Material zurück, und der Assistent prüft jedes Volumen gegen den Durchfluss, den die Einheit führt. Das vorgeschlagene Volumen fasst den aktuellen Durchfluss für die Verweilzeit aus dem ersten Schritt."
+msgid "Reactors, heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of this kind of equipment."
+msgstr "Auch Reaktoren, Erhitzer, Kühler, Wärmeübertrager, Maschinen und Kolonnenbehälter enthalten Material, und der Assistent prüft jedes Volumen anhand des Durchflusses, den die Einheit führt. Das vorgeschlagene Volumen fasst den aktuellen Durchfluss für die Verweilzeit, die für diese Art von Ausrüstung üblich ist."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Hydraulics"
 msgstr "Hydraulik"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "In dynamic mode the pressures decide the flows. A valve needs a flow coefficient and an opening, a heater or an exchanger needs a flow conductance that gives its steady-state pressure drop, and a pump or a compressor needs one that gives it a small internal loss."
-msgstr "Im dynamischen Modus bestimmen die Drücke die Durchflüsse. Ein Ventil braucht einen Durchflusskoeffizienten und eine Öffnung, ein Erhitzer oder ein Wärmeübertrager braucht einen Strömungsleitwert, der seinen stationären Druckverlust ergibt, und eine Pumpe oder ein Verdichter braucht einen, der ihr einen kleinen inneren Verlust gibt."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Boundary Specifications"
-msgstr "Randspezifikationen"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "The feeds and the products are the edges of the pressure and flow network. A feed holds its flow, a product holds its pressure, and the network calculates the streams in between."
-msgstr "Die Zuläufe und die Produkte sind die Ränder des Druck-Durchfluss-Netzwerks. Ein Zulauf hält seinen Durchfluss, ein Produkt hält seinen Druck, und das Netzwerk berechnet die Ströme dazwischen."
+msgid "In dynamic mode the pressures decide the flows. A heater or an exchanger needs a flow conductance that gives its steady-state pressure drop, and a pump or a compressor needs one that gives it a small internal loss."
+msgstr "Im dynamischen Modus bestimmen die Drücke die Durchflüsse. Ein Erhitzer oder ein Wärmeübertrager braucht einen Strömungsleitwert, der seinen stationären Druckverlust ergibt, und eine Pumpe oder ein Verdichter braucht einen, der einen kleinen inneren Verlust ergibt."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Control"
 msgstr "Regelung"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Control loops keep the process where you want it. If a vessel doesn't have a level controller, it fills or empties until the run fails. The table lists the loops that the wizard adds and the problems of the loops that the simulation already has."
-msgstr "Regelkreise halten den Prozess dort, wo Sie ihn haben wollen. Wenn ein Behälter keinen Standregler hat, füllt oder leert er sich, bis der Lauf fehlschlägt. Die Tabelle listet die Regelkreise auf, die der Assistent hinzufügt, und die Probleme der Regelkreise, die die Simulation bereits hat."
+msgid "Control loops keep the process where you want it. The Separators step builds the loops of the vessels, and this table lists the problems of the loops that the simulation already has."
+msgstr "Regelkreise halten den Prozess dort, wo Sie ihn haben wollen. Der Schritt Abscheider erstellt die Regelkreise der Behälter, und diese Tabelle listet die Probleme der Regelkreise auf, die die Simulation bereits hat."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Integrator"
@@ -14183,8 +14156,8 @@ msgid "The integrator sets the step, the duration and the variables that the run
 msgstr "Der Integrator legt die Schrittweite, die Dauer und die Variablen fest, die der Lauf aufzeichnet. Wenn ein Lauf keine Variable aufzeichnet, endet er normal, hinterlässt aber keine Ergebnisse."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "When you click Finish, the wizard applies the ticked changes in the order of the steps."
-msgstr "Wenn Sie auf „Fertig stellen“ klicken, wendet der Assistent die ausgewählten Änderungen in der Reihenfolge der Schritte an."
+msgid "When you click Finish, the wizard applies the ticked changes in the order of the steps, solves the simulation again at steady state, and runs the test if you ask for it."
+msgstr "Wenn Sie auf „Fertig stellen“ klicken, wendet der Assistent die markierten Änderungen in der Reihenfolge der Schritte an, löst die Simulation erneut stationär und führt den Test aus, wenn Sie ihn angefordert haben."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 #, csharp-format
@@ -14199,7 +14172,7 @@ msgstr "Ergebnis"
 msgid "The wizard applied the changes to the simulation."
 msgstr "Der Assistent hat die Änderungen auf die Simulation angewendet."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -14231,7 +14204,7 @@ msgstr "Alle markieren"
 msgid "Untick All"
 msgstr "Alle abwählen"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 #, csharp-format
 msgid "The wizard couldn't scan the simulation: {0}"
 msgstr "Der Assistent konnte die Simulation nicht analysieren: {0}"
@@ -14302,17 +14275,24 @@ msgstr "Der Test konnte nicht gestartet werden: {0}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 #, csharp-format
-msgid "The scan found {0} blocker, and the run can't start until it is settled."
-msgid_plural "The scan found {0} blockers, and the run can't start until they are settled."
-msgstr[0] "Die Analyse hat {0} blockierendes Problem gefunden, und der Lauf kann erst starten, wenn es behoben ist."
-msgstr[1] "Die Analyse hat {0} blockierende Probleme gefunden, und der Lauf kann erst starten, wenn sie behoben sind."
+msgid "The separators, valves and streams steps propose {0} change."
+msgid_plural "The separators, valves and streams steps propose {0} changes."
+msgstr[0] "Die Schritte Abscheider, Ventile und Ströme schlagen {0} Änderung vor."
+msgstr[1] "Die Schritte Abscheider, Ventile und Ströme schlagen {0} Änderungen vor."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 #, csharp-format
-msgid "It found {0} warning: the run starts, but the result may mislead."
-msgid_plural "It found {0} warnings: the run starts, but the result may mislead."
-msgstr[0] "Außerdem wurde {0} Warnung gefunden: Der Lauf startet, aber das Ergebnis kann irreführend sein."
-msgstr[1] "Außerdem wurden {0} Warnungen gefunden: Der Lauf startet, aber das Ergebnis kann irreführend sein."
+msgid "The other steps list {0} blocker, and the run can't start until it is settled."
+msgid_plural "The other steps list {0} blockers, and the run can't start until they are settled."
+msgstr[0] "Die anderen Schritte listen {0} blockierendes Problem auf, und der Lauf kann erst starten, wenn es behoben ist."
+msgstr[1] "Die anderen Schritte listen {0} blockierende Probleme auf, und der Lauf kann erst starten, wenn sie behoben sind."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "They list {0} warning: the run starts, but the result may mislead."
+msgid_plural "They list {0} warnings: the run starts, but the result may mislead."
+msgstr[0] "Sie listen {0} Warnung auf: Der Lauf startet, aber das Ergebnis kann irreführend sein."
+msgstr[1] "Sie listen {0} Warnungen auf: Der Lauf startet, aber das Ergebnis kann irreführend sein."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 #, csharp-format
@@ -14383,6 +14363,291 @@ msgid "The test ran {0} step to t = {1} s without an error, so the simulation in
 msgid_plural "The test ran {0} steps to t = {1} s without an error, so the simulation integrates."
 msgstr[0] "Der Test lief {0} Schritt bis t = {1} s ohne Fehler, die Simulation lässt sich also integrieren."
 msgstr[1] "Der Test lief {0} Schritte bis t = {1} s ohne Fehler, die Simulation lässt sich also integrieren."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/UnitOperations/ReliefValve.vb
+msgid "Linear"
+msgstr "Linear"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Equal percentage"
+msgstr "Gleichprozentig"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Quick opening"
+msgstr "Schnell öffnend"
+
+#. a valve characteristic that the user wrote as an expression of the opening.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
+msgid "Expression"
+msgstr "Ausdruck"
+
+#. a valve characteristic that the user entered as a table of opening and flow coefficient.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Table"
+msgstr "Tabelle"
+
+#. the dynamic specification of a stream that holds its pressure.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Pressure"
+msgstr "Druck"
+
+#. the dynamic specification of a stream that holds its flow.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Flow"
+msgstr "Durchfluss"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Separators"
+msgstr "Abscheider"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The level of a vessel moves with the difference between what comes in and what leaves, so the vessel needs a real size. The wizard sizes the gas space for the Souders-Brown limit and the liquid space for the residence time of the first step at the normal level, and adds the loops that hold the pressure and the level. Change a size or the level, and the table calculates the rest again."
+msgstr "Der Füllstand eines Behälters ändert sich mit der Differenz zwischen dem, was zufließt, und dem, was abfließt, daher braucht der Behälter eine reale Größe. Der Assistent dimensioniert den Gasraum nach der Souders-Brown-Grenze und den Flüssigkeitsraum nach der Verweilzeit aus dem ersten Schritt beim normalen Füllstand, und er fügt die Regelkreise hinzu, die den Druck und den Füllstand halten. Wenn Sie eine Größe oder den Füllstand ändern, berechnet die Tabelle den Rest neu."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Resize"
+msgstr "Neu dimensionieren"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Diameter"
+msgstr "Durchmesser"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Length or height"
+msgstr "Länge oder Höhe"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Normal level (%)"
+msgstr "Normaler Füllstand (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Liquid residence time"
+msgstr "Flüssigkeitsverweilzeit"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Gas load (%)"
+msgstr "Gasbelastung (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Pressure loop"
+msgstr "Druckregelkreis"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Level loop"
+msgstr "Füllstandsregelkreis"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Valves"
+msgstr "Ventile"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "In dynamic mode a valve calculates its flow from the pressures on its two sides, so it needs a pressure drop that gives it authority, a flow coefficient that passes the flow at an opening with room both ways, and a characteristic. When an outlet of a separator or a tank goes straight to a product, the wizard inserts a valve on it. Change a pressure, the opening or the flow coefficient, and the table calculates the rest again."
+msgstr "Im dynamischen Modus berechnet ein Ventil seinen Durchfluss aus den Drücken auf seinen beiden Seiten, daher braucht es einen Druckverlust, der ihm Stellautorität gibt, einen Durchflusskoeffizienten, der den Durchfluss bei einer Öffnung mit Spielraum in beide Richtungen durchlässt, und eine Kennlinie. Wenn ein Austritt eines Abscheiders oder eines Tanks direkt zu einem Produkt führt, setzt der Assistent ein Ventil darin ein. Wenn Sie einen Druck, die Öffnung oder den Durchflusskoeffizienten ändern, berechnet die Tabelle den Rest neu."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Valve"
+msgstr "Ventil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Mass flow"
+msgstr "Massenstrom"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Inlet pressure"
+msgstr "Eintrittsdruck"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Outlet pressure"
+msgstr "Austrittsdruck"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Pressure drop"
+msgstr "Druckverlust"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Design opening (%)"
+msgstr "Auslegungsöffnung (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Kv"
+msgstr "Kv"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Characteristic"
+msgstr "Kennlinie"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Streams"
+msgstr "Ströme"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Each stream holds either its pressure or its flow, and the network calculates the other. A feed holds its flow, and the unit it enters calculates its pressure. A product holds its pressure, and the unit it leaves calculates its flow. The table lists the feeds, the products, and the streams in between that hold their flow."
+msgstr "Jeder Strom gibt entweder seinen Druck oder seinen Durchfluss vor, und das Netzwerk berechnet die andere Größe. Ein Zulauf gibt seinen Durchfluss vor, und die Einheit, in die er eintritt, berechnet seinen Druck. Ein Produkt gibt seinen Druck vor, und die Einheit, aus der es austritt, berechnet seinen Durchfluss. Die Tabelle listet die Zuläufe, die Produkte und die Ströme dazwischen auf, die ihren Durchfluss vorgeben."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Role"
+msgstr "Rolle"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Holds now"
+msgstr "Gibt jetzt vor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Should hold"
+msgstr "Sollte vorgeben"
+
+#. {0} is a volume with its unit, such as "3.6 m3".
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "At the size in the table, the vessel holds {0}."
+msgstr "Mit der Größe aus der Tabelle fasst der Behälter {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "Without the new size, the vessel keeps its present volume of {0}."
+msgstr "Ohne die neue Größe behält der Behälter sein jetziges Volumen von {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "A controller already holds the pressure."
+msgstr "Ein Regler hält den Druck bereits."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "A controller already holds the level."
+msgstr "Ein Regler hält den Füllstand bereits."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The pressure loop needs the valve on the gas outlet, so tick it in the Valves step."
+msgstr "Der Druckregelkreis braucht das Ventil am Gasaustritt, markieren Sie es daher im Schritt Ventile."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The level loop needs the valve on the liquid outlet, so tick it in the Valves step."
+msgstr "Der Füllstandsregelkreis braucht das Ventil am Flüssigkeitsaustritt, markieren Sie es daher im Schritt Ventile."
+
+#. a valve that the wizard inserts; {0} is its tag.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0} (new)"
+msgstr "{0} (neu)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "This flow coefficient can't pass the flow even with the valve wide open."
+msgstr "Dieser Durchflusskoeffizient kann den Durchfluss selbst bei voll geöffnetem Ventil nicht durchlassen."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "At {0} % open the valve has little room to move one way. Aim between {1} and {2} %."
+msgstr "Bei {0} % Öffnung hat das Ventil in eine Richtung wenig Spielraum. Zielen Sie auf {1} bis {2} %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Each stream in the table already holds what it should."
+msgstr "Jeder Strom in der Tabelle gibt bereits vor, was er vorgeben sollte."
+
+#. what a valve does, after its tag in the notes of the Valves step; {0} is the tag of the separator or tank.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "liquid outlet of {0}"
+msgstr "Flüssigkeitsaustritt von {0}"
+
+#. what a valve does, after its tag in the notes of the Valves step; {0} is the tag of the separator.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "gas outlet of {0}"
+msgstr "Gasaustritt von {0}"
+
+#. what a valve does, after its tag in the notes of the Valves step.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "on a feed"
+msgstr "an einem Zulauf"
+
+#. what a valve does, after its tag in the notes of the Valves step.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "on a product"
+msgstr "an einem Produkt"
+
+#. what a valve does, after its tag in the notes of the Valves step.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "between two units"
+msgstr "zwischen zwei Einheiten"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Feed"
+msgstr "Zulauf"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Product"
+msgstr "Produkt"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Between two units"
+msgstr "Zwischen zwei Einheiten"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: {1} wide and {2} high, normal level {3}"
+msgstr "{0}: {1} breit und {2} hoch, normaler Füllstand {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: horizontal, {1} wide and {2} long, normal level {3}"
+msgstr "{0}: horizontal, {1} breit und {2} lang, normaler Füllstand {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: vertical, {1} wide and {2} high, normal level {3}"
+msgstr "{0}: vertikal, {1} breit und {2} hoch, normaler Füllstand {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: Kv = {1} at {2} % open, {3}, drop of {4}"
+msgstr "{0}: Kv = {1} bei {2} % Öffnung, {3}, Druckverlust {4}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0} (new, on {1})"
+msgstr "{0} (neu, in {1})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: holds its flow"
+msgstr "{0}: gibt seinen Durchfluss vor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: holds its pressure"
+msgstr "{0}: gibt seinen Druck vor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: a pressure loop holds {1}"
+msgstr "{0}: ein Druckregelkreis hält {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: a level loop holds {1}"
+msgstr "{0}: ein Füllstandsregelkreis hält {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The wizard solved the simulation again at steady state, so the dynamic run starts from the new operating point."
+msgstr "Der Assistent hat die Simulation erneut stationär gelöst, daher startet der dynamische Lauf vom neuen Betriebspunkt."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "The steady state didn't converge after the changes: {0}"
+msgstr "Der stationäre Zustand ist nach den Änderungen nicht konvergiert: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: holds the pressure of {1} by moving {2}"
+msgstr "{0}: hält den Druck von {1}, indem er {2} verstellt"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: holds the level of {1} by moving {2}"
+msgstr "{0}: hält den Füllstand von {1}, indem er {2} verstellt"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Solving the simulation at steady state..."
+msgstr "Simulation wird stationär gelöst..."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
@@ -15531,14 +15796,6 @@ msgstr "Fehler beim Wiederherstellen des an {0} angehängten Hilfsprogramms: {1}
 msgid "Area"
 msgstr "Bereich"
 
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Diameter"
-msgstr "Durchmesser"
-
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Flow"
-msgstr "Durchfluss"
-
 #: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.UnitOperations/UnitOperations/CleanEnergies/WaterElectrolyzer.vb
 msgid "Efficiency"
 msgstr "Wirkungsgrad"
@@ -15582,10 +15839,6 @@ msgstr "Anzahl der Rohre"
 #: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
 msgid "Power"
 msgstr "Leistung"
-
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Pressure"
-msgstr "Druck"
 
 #: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
 msgid "Pressure Difference"
@@ -16077,10 +16330,6 @@ msgid "Volumetric flow"
 msgstr "Volumenstrom"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Mass flow"
-msgstr "Massenstrom"
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 #, csharp-format
 msgid "One basis is enough; the others follow from it. Mass {0} kg/s, molar {1} mol/s, volumetric {2} m3/s."
 msgstr "Eine Basis genügt; die anderen ergeben sich daraus. Masse {0} kg/s, molar {1} mol/s, Volumen {2} m3/s."
@@ -16188,10 +16437,6 @@ msgid "Connect an energy stream to the unit and set its energy flow."
 msgstr "Verbinden Sie einen Energiestrom mit der Einheit und legen Sie seinen Energiefluss fest."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Pressure drop"
-msgstr "Druckverlust"
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "0 by default."
 msgstr "Standardmäßig 0."
 
@@ -16206,10 +16451,6 @@ msgstr "Eine thermische Spezifikation und eine Druckspezifikation legen den Aust
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Pressure increase"
 msgstr "Druckerhöhung"
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet pressure"
-msgstr "Austrittsdruck"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Power from the energy stream"
@@ -20516,10 +20757,6 @@ msgstr "Minimum der Zielvariable"
 #: engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
 msgid "Target Variable Maximum"
 msgstr "Maximum der Zielvariable"
-
-#: engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
-msgid "Expression"
-msgstr "Ausdruck"
 
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "AnaerobicDigester: Organic Substrate compound not selected."
@@ -24920,10 +25157,6 @@ msgid "Relationship Type"
 msgstr "Beziehungstyp"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/ReliefValve.vb
-msgid "Linear"
-msgstr "Linear"
-
-#: engine/DWSIM.UnitOperations/UnitOperations/ReliefValve.vb
 msgid "Equal Percentage"
 msgstr "Gleichprozentig"
 
@@ -25932,3 +26165,33 @@ msgstr "[Nur Legacy-Modus] Überschreibt die Trenntemperatur. Für diese Einstel
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Nur Legacy-Modus] Wenn die Trenntemperatur überschrieben wird, geben Sie den gewünschten Wert ein."
+
+#~ msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
+#~ msgstr "Behälter, Tanks und Reaktoren brauchen ein Volumen, bevor sie etwas aufnehmen können. Erhitzer, Kühler, Wärmeübertrager, Maschinen und Kolonnenbehälter halten ebenfalls Material zurück, und der Assistent prüft jedes Volumen gegen den Durchfluss, den die Einheit führt. Das vorgeschlagene Volumen fasst den aktuellen Durchfluss für die Verweilzeit aus dem ersten Schritt."
+
+#~ msgid "In dynamic mode the pressures decide the flows. A valve needs a flow coefficient and an opening, a heater or an exchanger needs a flow conductance that gives its steady-state pressure drop, and a pump or a compressor needs one that gives it a small internal loss."
+#~ msgstr "Im dynamischen Modus bestimmen die Drücke die Durchflüsse. Ein Ventil braucht einen Durchflusskoeffizienten und eine Öffnung, ein Erhitzer oder ein Wärmeübertrager braucht einen Strömungsleitwert, der seinen stationären Druckverlust ergibt, und eine Pumpe oder ein Verdichter braucht einen, der ihr einen kleinen inneren Verlust gibt."
+
+#~ msgid "Boundary Specifications"
+#~ msgstr "Randspezifikationen"
+
+#~ msgid "The feeds and the products are the edges of the pressure and flow network. A feed holds its flow, a product holds its pressure, and the network calculates the streams in between."
+#~ msgstr "Die Zuläufe und die Produkte sind die Ränder des Druck-Durchfluss-Netzwerks. Ein Zulauf hält seinen Durchfluss, ein Produkt hält seinen Druck, und das Netzwerk berechnet die Ströme dazwischen."
+
+#~ msgid "Control loops keep the process where you want it. If a vessel doesn't have a level controller, it fills or empties until the run fails. The table lists the loops that the wizard adds and the problems of the loops that the simulation already has."
+#~ msgstr "Regelkreise halten den Prozess dort, wo Sie ihn haben wollen. Wenn ein Behälter keinen Standregler hat, füllt oder leert er sich, bis der Lauf fehlschlägt. Die Tabelle listet die Regelkreise auf, die der Assistent hinzufügt, und die Probleme der Regelkreise, die die Simulation bereits hat."
+
+#~ msgid "When you click Finish, the wizard applies the ticked changes in the order of the steps."
+#~ msgstr "Wenn Sie auf „Fertig stellen“ klicken, wendet der Assistent die ausgewählten Änderungen in der Reihenfolge der Schritte an."
+
+#, csharp-format
+#~ msgid "The scan found {0} blocker, and the run can't start until it is settled."
+#~ msgid_plural "The scan found {0} blockers, and the run can't start until they are settled."
+#~ msgstr[0] "Die Analyse hat {0} blockierendes Problem gefunden, und der Lauf kann erst starten, wenn es behoben ist."
+#~ msgstr[1] "Die Analyse hat {0} blockierende Probleme gefunden, und der Lauf kann erst starten, wenn sie behoben sind."
+
+#, csharp-format
+#~ msgid "It found {0} warning: the run starts, but the result may mislead."
+#~ msgid_plural "It found {0} warnings: the run starts, but the result may mislead."
+#~ msgstr[0] "Außerdem wurde {0} Warnung gefunden: Der Lauf startet, aber das Ergebnis kann irreführend sein."
+#~ msgstr[1] "Außerdem wurden {0} Warnungen gefunden: Der Lauf startet, aber das Ergebnis kann irreführend sein."
