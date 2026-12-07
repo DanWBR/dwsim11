@@ -1281,6 +1281,10 @@ msgid "Confidence: {0}"
 msgstr "Konfidenz: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
+msgid "The Simulation Wizard is not available here."
+msgstr "Der Simulationsassistent ist hier nicht verfügbar."
+
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 #, csharp-format
 msgid "The Simulation Wizard could not be opened: {0}"
 msgstr "Der Simulationsassistent konnte nicht geöffnet werden: {0}"
@@ -1360,10 +1364,6 @@ msgstr "Simulationsassistent..."
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Units of the drawing's values"
 msgstr "Einheiten der Werte der Zeichnung"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-msgid "The Simulation Wizard is not available here."
-msgstr "Der Simulationsassistent ist hier nicht verfügbar."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Set the items up from the stream table"

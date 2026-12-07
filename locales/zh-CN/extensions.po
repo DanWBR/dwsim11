@@ -1278,6 +1278,10 @@ msgid "Confidence: {0}"
 msgstr "置信度：{0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
+msgid "The Simulation Wizard is not available here."
+msgstr "模拟向导在此处不可用。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 #, csharp-format
 msgid "The Simulation Wizard could not be opened: {0}"
 msgstr "无法打开模拟向导：{0}"
@@ -1357,10 +1361,6 @@ msgstr "模拟向导..."
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Units of the drawing's values"
 msgstr "图纸中数值的单位"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-msgid "The Simulation Wizard is not available here."
-msgstr "模拟向导在此处不可用。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Set the items up from the stream table"

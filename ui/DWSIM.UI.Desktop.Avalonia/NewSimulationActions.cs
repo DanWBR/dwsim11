@@ -47,9 +47,9 @@ internal sealed class NewSimulationActions : IWizardActionHost
     public NewSimulationActions(IFlowsheet flowsheet) => _flowsheet = flowsheet;
 
     /// <summary>Shows the New Simulation wizard over a flowsheet and returns the session, with the choice of the user.</summary>
-    public static async Task<NewSimulationWizard> RunAsync(Window owner, IFlowsheet flowsheet)
+    public static async Task<NewSimulationWizard> RunAsync(Window owner, IFlowsheet flowsheet, bool canShowExamples = true)
     {
-        var s = NewSimulationWizard.Create(flowsheet, new NewSimulationActions(flowsheet));
+        var s = NewSimulationWizard.Create(flowsheet, new NewSimulationActions(flowsheet), canShowExamples);
         if (flowsheet is DWSIM.FlowsheetBase.FlowsheetBase fb)
         {
             s.AddExternal = (template, x, y, tag) =>
