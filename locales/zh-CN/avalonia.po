@@ -120,11 +120,11 @@ msgstr "生物过程"
 msgid "Power and Utilities"
 msgstr "动力与公用工程"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Warning"
 msgstr "警告"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
 msgid "Error"
 msgstr "错误"
 
@@ -10969,7 +10969,7 @@ msgstr "单位已更改；请重新打开编辑器以查看新单位。"
 msgid "Add Watch"
 msgstr "添加监视"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Information"
 msgstr "信息"
 
@@ -11076,6 +11076,18 @@ msgstr "所有文件"
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Remove Row"
 msgstr "删除行"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+#, csharp-format
+msgid "{0} selected"
+msgid_plural "{0} selected"
+msgstr[0] "已选择 {0} 项"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+#, csharp-format
+msgid "{0} item"
+msgid_plural "{0} items"
+msgstr[0] "{0} 项"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/AppearanceEditorView.cs
 #, csharp-format

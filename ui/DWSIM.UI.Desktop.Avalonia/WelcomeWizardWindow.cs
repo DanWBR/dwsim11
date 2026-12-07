@@ -24,11 +24,13 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using DWSIM.Interfaces;
 using DWSIM.Interfaces.Enums;
 using DWSIM.Localization;
@@ -54,8 +56,11 @@ internal sealed class WelcomeWizardWindow : Window
     private readonly Button _back;
     private readonly Button _next;
     private readonly List<FieldView> _views = new();
+    private readonly WizardNavigation _nav;
+    private readonly ProgressBar _progress;
     private WizardStep? _current;
     private bool _finished;
+    private bool _busy;
 
     /// <summary>Shows the wizard over the owner. Returns True when the user clicked Finish.</summary>
     public static async Task<bool> RunAsync(Window owner, WelcomeWizard wizard)
@@ -69,9 +74,10 @@ internal sealed class WelcomeWizardWindow : Window
     internal WelcomeWizardWindow(WelcomeWizard wizard)
     {
         _wizard = wizard;
+        _nav = new WizardNavigation(wizard);
         Title = wizard.Title;
-        Width = S(900);
-        Height = S(620);
+        Width = S(Math.Max(720, wizard.PreferredWidth));
+        Height = S(Math.Max(480, wizard.PreferredHeight));
         MinWidth = S(720);
         MinHeight = S(480);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -113,13 +119,24 @@ internal sealed class WelcomeWizardWindow : Window
         };
         Dyn(_error, TextBlock.ForegroundProperty, "WelcomeErrorForeground");
         _cancel = BarButton("WizardCancel", L10n.T("Cancel"), false, 96);
-        _cancel.Click += (_, _) => Close();
+        _cancel.Click += (_, _) => { if (!_busy) Close(); };
         _back = BarButton("WizardBack", L10n.T("Back"), false, 96);
         _back.Click += (_, _) => GoBack();
         _next = BarButton("WizardNext", L10n.T("Next"), true, 110);
-        _next.Click += (_, _) => GoNext();
+        _next.Click += async (_, _) => await GoNextAsync();
+        // while a long action or Finish runs, a bar under the message shows its progress
+        _progress = new ProgressBar
+        {
+            Name = "WizardProgress",
+            IsVisible = false,
+            Height = S(4),
+            MinHeight = 0,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = new Thickness(0, 0, S(12), S(14))
+        };
         var barGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto,Auto"), Margin = new Thickness(S(28), 0) };
         barGrid.Children.Add(_error);
+        barGrid.Children.Add(_progress);
         AddToColumn(barGrid, _cancel, 1);
         AddToColumn(barGrid, _back, 2);
         AddToColumn(barGrid, _next, 3);
@@ -175,15 +192,32 @@ internal sealed class WelcomeWizardWindow : Window
     // Steps
     // -------------------------------------------------------------------------
 
-    private List<WizardStep> VisibleSteps() => _wizard.Steps.Where(st => st.Visible()).ToList();
+    private List<WizardStep> VisibleSteps() => _nav.VisibleSteps();
 
     /// <summary>Shows the first visible step. Returns false when the wizard doesn't have any visible step.</summary>
     internal bool ShowFirstStep()
     {
-        var first = VisibleSteps().FirstOrDefault();
+        var first = _nav.First();
         if (first == null) return false;
         ShowStep(first);
         return true;
+    }
+
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        // an action or Finish is still working with the flowsheet
+        if (_busy) e.Cancel = true;
+        base.OnClosing(e);
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        base.OnClosed(e);
+        if (!_finished)
+        {
+            try { _wizard.Cancelled?.Invoke(); }
+            catch (Exception) { }
+        }
     }
 
     protected override void OnOpened(EventArgs e)
@@ -196,7 +230,7 @@ internal sealed class WelcomeWizardWindow : Window
     {
         base.OnKeyDown(e);
         // an open drop-down handles Esc first, and then it only closes the list
-        if (!e.Handled && e.Key == Key.Escape)
+        if (!e.Handled && e.Key == Key.Escape && !_busy)
         {
             e.Handled = true;
             Close();
@@ -206,6 +240,7 @@ internal sealed class WelcomeWizardWindow : Window
     private void ShowStep(WizardStep st)
     {
         _current = st;
+        _nav.Enter(st);
         st.Entering?.Invoke();
         _views.Clear();
         _fieldsHost.Children.Clear();
@@ -229,53 +264,69 @@ internal sealed class WelcomeWizardWindow : Window
 
     private void UpdateVisibility()
     {
-        foreach (var v in _views) v.Root.IsVisible = v.Field.Visible();
+        foreach (var v in _views) v.Root.IsVisible = v.Field.Visible() && v.Shows;
     }
 
     private void UpdateButtons()
     {
-        var steps = VisibleSteps();
-        var i = steps.IndexOf(_current!);
-        _back.IsEnabled = i > 0;
-        _next.Content = i == steps.Count - 1 ? L10n.T("Finish") : L10n.T("Next");
+        _back.IsEnabled = !_busy && _nav.CanGoBack();
+        _next.IsEnabled = !_busy;
+        _cancel.IsEnabled = !_busy;
+        _next.Content = _nav.IsLast() ? L10n.T("Finish") : L10n.T("Next");
     }
 
     private void GoBack()
     {
-        var steps = VisibleSteps();
-        var i = steps.IndexOf(_current!);
-        if (i > 0) ShowStep(steps[i - 1]);
+        if (_busy) return;
+        var st = _nav.Previous();
+        if (st != null) ShowStep(st);
     }
 
-    private void GoNext()
+    /// <summary>A click on a step of the list on the left, which the user saw before.</summary>
+    private void JumpTo(WizardStep st)
     {
-        if (_current == null) return;
+        if (_busy || _current == null) return;
+        string? msg = null;
+        var target = _nav.JumpTarget(st, ref msg);
+        if (target != null && target != _current) ShowStep(target);
+        if (msg != null) _error.Text = msg;
+    }
+
+    private async Task GoNextAsync()
+    {
+        if (_current == null || _busy) return;
         var msg = _current.Check();
         if (msg != null)
         {
             _error.Text = msg;
             return;
         }
-        var steps = VisibleSteps();
-        var i = steps.IndexOf(_current);
-        if (i < steps.Count - 1)
+        if (!_nav.IsLast())
         {
-            ShowStep(steps[i + 1]);
+            var steps = VisibleSteps();
+            ShowStep(steps[steps.IndexOf(_current) + 1]);
             return;
         }
-        var cursor = Cursor;
-        try
+        if (_wizard.FinishingAsync != null)
         {
-            Cursor = new Cursor(StandardCursorType.Wait);
-            msg = _wizard.Finishing?.Invoke();
+            msg = await RunBusyAsync(p => _wizard.FinishingAsync(p), true);
         }
-        catch (Exception ex)
+        else
         {
-            msg = ex.Message;
-        }
-        finally
-        {
-            Cursor = cursor;
+            var cursor = Cursor;
+            try
+            {
+                Cursor = new Cursor(StandardCursorType.Wait);
+                msg = _wizard.Finishing?.Invoke();
+            }
+            catch (Exception ex)
+            {
+                msg = ex.Message;
+            }
+            finally
+            {
+                Cursor = cursor;
+            }
         }
         if (msg != null)
         {
@@ -284,6 +335,60 @@ internal sealed class WelcomeWizardWindow : Window
         }
         _finished = true;
         Close();
+    }
+
+    /// <summary>
+    /// Runs a task with the buttons disabled. When <paramref name="showProgress"/> is true, the bar at the bottom
+    /// shows the progress the task reports. Returns the message of the task, or of the exception it threw.
+    /// </summary>
+    private async Task<string?> RunBusyAsync(Func<IProgress<WizardProgress>, Task<string?>> work, bool showProgress)
+    {
+        _busy = true;
+        _error.Text = "";
+        _progress.IsIndeterminate = true;
+        _progress.IsVisible = showProgress;
+        UpdateButtons();
+        var cursor = Cursor;
+        Cursor = new Cursor(StandardCursorType.Wait);
+        var progress = new Progress<WizardProgress>(p =>
+        {
+            if (p == null) return;
+            _progress.IsIndeterminate = double.IsNaN(p.Fraction);
+            if (!double.IsNaN(p.Fraction)) _progress.Value = 100 * Math.Clamp(p.Fraction, 0, 1);
+            if (!string.IsNullOrEmpty(p.Text)) _error.Text = p.Text;
+            Dyn(_error, TextBlock.ForegroundProperty, "WelcomeMutedForeground");
+        });
+        try
+        {
+            return await work(progress);
+        }
+        catch (Exception ex)
+        {
+            return ex.Message;
+        }
+        finally
+        {
+            Cursor = cursor;
+            _busy = false;
+            _progress.IsVisible = false;
+            _error.Text = "";
+            Dyn(_error, TextBlock.ForegroundProperty, "WelcomeErrorForeground");
+            UpdateButtons();
+            BuildStepList();
+        }
+    }
+
+    /// <summary>Runs an action of a field, and then updates the step, since the action may have changed any field.</summary>
+    private async Task RunActionAsync(WizardField field, WizardAction action, object? argument)
+    {
+        if (_busy || !action.Enabled()) return;
+        var msg = await RunBusyAsync(async p =>
+        {
+            await _wizard.RunActionAsync(action, new WizardActionContext { Owner = this, Argument = argument, Progress = p });
+            return null;
+        }, action.IsLong);
+        FieldChanged(field);
+        if (msg != null) _error.Text = msg;
     }
 
     /// <summary>A field changed: the visibility of the fields and of the steps may change with it.</summary>
@@ -306,6 +411,8 @@ internal sealed class WelcomeWizardWindow : Window
         for (int i = 0; i < steps.Count; i++)
         {
             var done = i < ci;
+            // a step after the current one that the user saw before shows in white, as the ones before it
+            var seen = i <= ci || _nav.IsVisited(steps[i]);
             var current = i == ci;
             Control mark;
             if (done)
@@ -330,7 +437,7 @@ internal sealed class WelcomeWizardWindow : Window
                     Text = (i + 1).ToString(CultureInfo.CurrentCulture),
                     FontSize = Px(8.5),
                     FontWeight = FontWeight.SemiBold,
-                    Foreground = current ? Brushes.White : Brush("#9AA5B4"),
+                    Foreground = seen ? Brushes.White : Brush("#9AA5B4"),
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center
                 };
@@ -351,7 +458,7 @@ internal sealed class WelcomeWizardWindow : Window
                 Text = steps[i].Title,
                 FontSize = Px(9.5),
                 FontWeight = current ? FontWeight.SemiBold : FontWeight.Normal,
-                Foreground = i <= ci ? Brushes.White : Brush("#D6DCE4"),
+                Foreground = seen ? Brushes.White : Brush("#D6DCE4"),
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(S(12), 0, 0, 0)
@@ -359,7 +466,7 @@ internal sealed class WelcomeWizardWindow : Window
             var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*") };
             grid.Children.Add(circle);
             AddToColumn(grid, title, 1);
-            _stepRows.Children.Add(new Border
+            var row = new Border
             {
                 Height = S(40),
                 Padding = new Thickness(S(17), 0, S(8), 0),
@@ -367,7 +474,20 @@ internal sealed class WelcomeWizardWindow : Window
                 BorderBrush = current ? Brush("#3B82F6") : Brushes.Transparent,
                 Background = current ? Brush("#2B3746") : Brushes.Transparent,
                 Child = grid
-            });
+            };
+            // a step the user saw before takes a click, and the row lights up under the pointer
+            var st = steps[i];
+            if (!_busy && _nav.CanJumpTo(st))
+            {
+                row.Cursor = new Cursor(StandardCursorType.Hand);
+                row.PointerEntered += (_, _) => row.Background = Brush("#253140");
+                row.PointerExited += (_, _) => row.Background = Brushes.Transparent;
+                row.PointerReleased += (_, e) =>
+                {
+                    if (e.InitialPressMouseButton == MouseButton.Left) Dispatcher.UIThread.Post(() => JumpTo(st));
+                };
+            }
+            _stepRows.Children.Add(row);
         }
     }
 
@@ -556,8 +676,13 @@ internal sealed class WelcomeWizardWindow : Window
             WizardCheckField ch => new CheckView(ch, owner),
             WizardInfoField i => new InfoView(i, owner),
             WizardTableField tb => new TableView(tb, owner),
+            WizardPickField p => new PickView(p, owner),
+            WizardActionField a => new ActionView(a, owner),
             _ => null
         };
+
+        /// <summary>False hides the field although it is visible, for example buttons whose actions can't run here.</summary>
+        public virtual bool Shows => true;
 
         /// <summary>Updates the controls after a field of the step changed.</summary>
         public virtual void Refresh() { }
@@ -969,6 +1094,7 @@ internal sealed class WelcomeWizardWindow : Window
         private readonly List<double> _weights = new();
         private readonly List<TextBlock> _headers = new();
         private double _fittedWidth = -1, _headerHeight;
+        private int _version;
 
         public TableView(WizardTableField f, WelcomeWizardWindow owner) : base(f, owner)
         {
@@ -998,12 +1124,14 @@ internal sealed class WelcomeWizardWindow : Window
                 var header = string.IsNullOrEmpty(unit) ? c.Title : L10n.T("{0} ({1})", c.Title, unit);
                 // a column is never narrower than the longest word of its title, its longest choice or its longest
                 // text, so the title wraps between words, and the grid scrolls sideways when the columns don't fit
-                double widest = S(72);
+                double widest = c.Kind is WizardColumnKind.Check or WizardColumnKind.Severity ? S(40) : S(72);
                 foreach (var word in header.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
                     widest = Math.Max(widest, TextWidth(word) + S(44));
                 if (c.Kind == WizardColumnKind.Choice)
                     foreach (var choice in c.Choices) widest = Math.Max(widest, TextWidth(choice) + S(64));
-                else if (c.Kind == WizardColumnKind.Text)
+                else if (c.Kind == WizardColumnKind.Action && c.Action != null)
+                    widest = Math.Max(widest, TextWidth(c.Action.Title) + S(32));
+                else if (c.Kind == WizardColumnKind.Text && !c.Wrap)
                     foreach (var r in f.Rows)
                         if (r != null && i < r.Length && r[i] != null) widest = Math.Max(widest, TextWidth(r[i].ToString() ?? "") + S(40));
                 // a word joiner after each slash keeps a unit such as kg/h on one line
@@ -1015,9 +1143,12 @@ internal sealed class WelcomeWizardWindow : Window
                 {
                     Header = title,
                     Width = new DataGridLength(c.Weight > 0 ? c.Weight : 1, DataGridLengthUnitType.Star),
+                    // an action column shows only when the action can run in this interface
+                    IsVisible = c.Kind != WizardColumnKind.Action || owner._wizard.CanRun(c.Action),
                     // an editor in the cell itself takes the first click, where an edit template takes two
                     CellTemplate = new FuncDataTemplate<TableRow>((row, _) => row == null ? new TextBlock() : Cell(row, index), supportsRecycling: false)
                 });
+                if (c.Wrap) _grid.RowHeight = double.NaN;
             }
             if (f.CanAddRows)
             {
@@ -1029,6 +1160,7 @@ internal sealed class WelcomeWizardWindow : Window
                 });
             }
             foreach (var r in f.Rows) _rows.Add(new TableRow(ToCells(r)));
+            _version = f.RowsVersion;
 
             var body = new StackPanel();
             body.Children.Add(_grid);
@@ -1058,12 +1190,33 @@ internal sealed class WelcomeWizardWindow : Window
             if (width <= 0 || Math.Abs(width - _fittedWidth) < 1) return;
             _fittedWidth = width;
             var available = width - 2 - (F.CanAddRows ? S(40) : 0);
-            var total = _weights.Sum();
-            var fits = _minWidths.Sum() <= available;
-            double tallest = 0;
-            for (int i = 0; i < _headers.Count; i++)
+            var shown = Enumerable.Range(0, _headers.Count).Where(i => _grid.Columns[i].IsVisible).ToList();
+            var fits = shown.Sum(i => _minWidths[i]) <= available;
+            // a column whose share is narrower than its longest word takes that width, and the other columns share
+            // what is left by their weights, until every share is wide enough
+            var atMinimum = new HashSet<int>();
+            if (fits)
             {
-                var w = fits ? Math.Max(_minWidths[i], available * _weights[i] / total) : _minWidths[i];
+                bool changed;
+                do
+                {
+                    changed = false;
+                    var left = available - atMinimum.Sum(i => _minWidths[i]);
+                    var weights = shown.Where(i => !atMinimum.Contains(i)).Sum(i => _weights[i]);
+                    foreach (var i in shown.Where(i => !atMinimum.Contains(i)).ToList())
+                        if (weights <= 0 || left * _weights[i] / weights < _minWidths[i])
+                        {
+                            atMinimum.Add(i);
+                            changed = true;
+                        }
+                } while (changed);
+            }
+            var rest = available - atMinimum.Sum(i => _minWidths[i]);
+            var restWeights = shown.Where(i => !atMinimum.Contains(i)).Sum(i => _weights[i]);
+            double tallest = 0;
+            foreach (var i in shown)
+            {
+                var w = !fits || atMinimum.Contains(i) ? _minWidths[i] : rest * _weights[i] / restWeights;
                 // star widths would ignore the minimum width, so each column gets its share in pixels
                 _grid.Columns[i].Width = new DataGridLength(Math.Floor(w));
                 tallest = Math.Max(tallest, CellText(_headers[i].Text, Math.Max(1, w - S(40))).Height);
@@ -1077,12 +1230,72 @@ internal sealed class WelcomeWizardWindow : Window
         {
             // room for six rows at least and ten at most, as the classic interface gives it; the grid scrolls beyond
             var n = Math.Max(6, Math.Min(10, _rows.Count + 1));
-            _grid.Height = Math.Max(S(34), _headerHeight) + _grid.RowHeight * n + 2 + S(14);
+            var rowHeight = double.IsNaN(_grid.RowHeight) ? S(52) : _grid.RowHeight;
+            _grid.Height = Math.Max(S(34), _headerHeight) + rowHeight * n + 2 + S(14);
+        }
+
+        public override void Refresh()
+        {
+            // the handler changed the rows, for example with Select All
+            if (F.RowsVersion == _version) return;
+            _version = F.RowsVersion;
+            _rows.Clear();
+            foreach (var r in F.Rows) _rows.Add(new TableRow(ToCells(r)));
+            UpdateHeight();
         }
 
         private Control Cell(TableRow row, int i)
         {
             var c = F.Columns[i];
+            var readOnly = F.IsReadOnly(_rows.IndexOf(row), i);
+            switch (c.Kind)
+            {
+                case WizardColumnKind.Check:
+                    var check = new CheckBox
+                    {
+                        IsChecked = row.Cells[i] == bool.TrueString,
+                        IsEnabled = !readOnly,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        MinWidth = 0,
+                        Padding = new Thickness(0)
+                    };
+                    check.IsCheckedChanged += (_, _) =>
+                    {
+                        row.Cells[i] = check.IsChecked == true ? bool.TrueString : bool.FalseString;
+                        Sync();
+                    };
+                    return check;
+                case WizardColumnKind.Severity:
+                    return SeverityIcon(row.Cells[i]);
+                case WizardColumnKind.Action:
+                    var link = LinkButton(c.Action?.Title ?? "", Px(9.5));
+                    link.VerticalAlignment = VerticalAlignment.Center;
+                    link.Margin = new Thickness(S(8), 0);
+                    link.IsEnabled = c.Action != null && c.Action.Enabled();
+                    link.Click += async (_, _) =>
+                    {
+                        var index = _rows.IndexOf(row);
+                        if (index >= 0 && c.Action != null) await Owner.RunActionAsync(F, c.Action, index);
+                    };
+                    return link;
+            }
+            if (readOnly)
+            {
+                var text = new TextBlock
+                {
+                    Text = row.Cells[i],
+                    FontSize = Px(9.5),
+                    TextWrapping = c.Wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
+                    TextTrimming = c.Wrap ? TextTrimming.None : TextTrimming.CharacterEllipsis,
+                    TextAlignment = c.Kind == WizardColumnKind.Number ? TextAlignment.Right : TextAlignment.Left,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    // the text starts where the title of the column starts
+                    Margin = new Thickness(0, S(6), S(8), S(6))
+                };
+                Dyn(text, TextBlock.ForegroundProperty, "WelcomeTextForeground");
+                return text;
+            }
             if (c.Kind == WizardColumnKind.Choice)
             {
                 var combo = new ComboBox
@@ -1110,6 +1323,7 @@ internal sealed class WelcomeWizardWindow : Window
                 VerticalContentAlignment = VerticalAlignment.Center,
                 BorderThickness = new Thickness(0),
                 Background = Brushes.Transparent,
+                Padding = new Thickness(0, S(4), S(8), S(4)),
                 MinHeight = 0
             };
             box.TextChanged += (_, _) =>
@@ -1118,6 +1332,39 @@ internal sealed class WelcomeWizardWindow : Window
                 Sync();
             };
             return box;
+        }
+
+        /// <summary>A small circle with a mark, red for an error, amber for a warning and blue for a note.</summary>
+        private static Control SeverityIcon(string severity)
+        {
+            var (color, mark, tip) = (severity ?? "").ToLowerInvariant() switch
+            {
+                "error" => ("#DC2626", "!", L10n.T("Error")),
+                "warning" => ("#D97706", "!", L10n.T("Warning")),
+                "info" => ("#2563EB", "i", L10n.T("Information")),
+                _ => ("", "", "")
+            };
+            if (color.Length == 0) return new TextBlock();
+            var circle = new Border
+            {
+                Width = S(18),
+                Height = S(18),
+                CornerRadius = new CornerRadius(S(9)),
+                Background = Brush(color),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new TextBlock
+                {
+                    Text = mark,
+                    FontSize = Px(8.5),
+                    FontWeight = FontWeight.Bold,
+                    Foreground = Brushes.White,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center
+                }
+            };
+            ToolTip.SetTip(circle, tip);
+            return circle;
         }
 
         private Control RemoveButton(TableRow row)
@@ -1158,6 +1405,8 @@ internal sealed class WelcomeWizardWindow : Window
                 var v = r != null && i < r.Length ? r[i] : null;
                 if (F.Columns[i].Kind == WizardColumnKind.Number)
                     cells[i] = v is double d ? Format(FromSI(_units[i], d)) : "";
+                else if (F.Columns[i].Kind == WizardColumnKind.Check)
+                    cells[i] = v is bool b && b ? bool.TrueString : bool.FalseString;
                 else
                     cells[i] = v?.ToString() ?? "";
             }
@@ -1175,6 +1424,8 @@ internal sealed class WelcomeWizardWindow : Window
                 {
                     if (F.Columns[i].Kind == WizardColumnKind.Number)
                         r[i] = ToSI(_units[i], Parse(row.Cells[i]));
+                    else if (F.Columns[i].Kind == WizardColumnKind.Check)
+                        r[i] = row.Cells[i] == bool.TrueString;
                     else
                         r[i] = row.Cells[i];
                 }
@@ -1182,6 +1433,423 @@ internal sealed class WelcomeWizardWindow : Window
             }
             UpdateHeight();
             Changed();
+        }
+    }
+
+    /// <summary>Buttons on one line, or one button with a menu.</summary>
+    private sealed class ActionView : FieldView
+    {
+        private readonly WizardActionField F;
+        private readonly List<(WizardAction Action, Control Control)> _controls = new();
+
+        public ActionView(WizardActionField f, WelcomeWizardWindow owner) : base(f, owner)
+        {
+            F = f;
+            var available = f.Available();
+            if (f.AsMenu)
+            {
+                var menu = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedLeft };
+                foreach (var a in available)
+                {
+                    var action = a;
+                    var item = new MenuItem { Header = a.Title };
+                    item.Click += async (_, _) => await Owner.RunActionAsync(F, action, null);
+                    menu.Items.Add(item);
+                    _controls.Add((a, item));
+                }
+                var text = new StackPanel { Orientation = Orientation.Horizontal, Spacing = S(8) };
+                text.Children.Add(new TextBlock { Text = f.Label, VerticalAlignment = VerticalAlignment.Center });
+                var chevron = new global::Avalonia.Controls.Shapes.Path
+                {
+                    Data = Geometry.Parse("M0,0 L4,4 L8,0"),
+                    StrokeThickness = S(1.4),
+                    Width = S(8),
+                    Height = S(5),
+                    Stretch = Stretch.Uniform,
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+                Dyn(chevron, global::Avalonia.Controls.Shapes.Shape.StrokeProperty, "WelcomeTextForeground");
+                text.Children.Add(chevron);
+                var button = new Button { Name = "WizardMenu", Content = text, Flyout = menu, MinWidth = S(96), Height = S(32), HorizontalAlignment = HorizontalAlignment.Left, VerticalContentAlignment = VerticalAlignment.Center };
+                button.Classes.Add("dialog");
+                Build(button, showLabel: false);
+            }
+            else
+            {
+                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = S(8) };
+                foreach (var a in available)
+                {
+                    var action = a;
+                    var button = new Button
+                    {
+                        Name = "WizardAction",
+                        Content = a.Title,
+                        MinWidth = S(96),
+                        Height = S(32),
+                        HorizontalContentAlignment = HorizontalAlignment.Center,
+                        VerticalContentAlignment = VerticalAlignment.Center
+                    };
+                    button.Classes.Add("dialog");
+                    button.Click += async (_, _) => await Owner.RunActionAsync(F, action, null);
+                    row.Children.Add(button);
+                    _controls.Add((a, button));
+                }
+                Build(row);
+            }
+            Refresh();
+        }
+
+        public override bool Shows => _controls.Count > 0;
+
+        public override void Refresh()
+        {
+            foreach (var (action, control) in _controls) control.IsEnabled = action.Enabled();
+        }
+    }
+
+    /// <summary>One row of a pick list: an item, or the title of a group.</summary>
+    private sealed class PickRow : System.ComponentModel.INotifyPropertyChanged
+    {
+        private bool _checked;
+
+        public PickRow(WizardPickItem? item, string group)
+        {
+            Item = item;
+            Group = group;
+        }
+
+        public WizardPickItem? Item { get; }
+        public string Group { get; }
+        public Action<PickRow, bool>? Toggled;
+
+        /// <summary>The check box of the row; the user sets it through the binding.</summary>
+        public bool IsChecked
+        {
+            get => _checked;
+            set
+            {
+                if (_checked == value) return;
+                _checked = value;
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(IsChecked)));
+                Toggled?.Invoke(this, value);
+            }
+        }
+
+        /// <summary>Sets the check box from the field, without telling the field.</summary>
+        public void Show(bool value)
+        {
+            if (_checked == value) return;
+            _checked = value;
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(IsChecked)));
+        }
+
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+    }
+
+    /// <summary>
+    /// A long list with a search box, an optional filter, a check box in each row when the user picks many items,
+    /// and an optional panel that describes the focused item.
+    /// </summary>
+    private sealed class PickView : FieldView
+    {
+        private readonly WizardPickField F;
+        private readonly TextBox _search;
+        private readonly ComboBox? _filter;
+        private readonly TextBlock _count;
+        private readonly DataGrid _grid;
+        private readonly TextBlock? _description;
+        private readonly bool _hasBadges;
+        private List<PickRow> _rows = new();
+        private int _version;
+        private bool _updating;
+
+        public PickView(WizardPickField f, WelcomeWizardWindow owner) : base(f, owner)
+        {
+            F = f;
+            _version = f.ItemsVersion;
+            _hasBadges = f.Items.Any(i => !string.IsNullOrEmpty(i.Badge));
+
+            _search = new TextBox { Name = "WizardSearch", Watermark = f.SearchPlaceholder, VerticalAlignment = VerticalAlignment.Center };
+            _search.TextChanged += (_, _) => Fill();
+            _search.KeyDown += (_, e) =>
+            {
+                if (e.Key == Key.Enter)
+                {
+                    e.Handled = true;
+                    PickBest();
+                }
+                else if (e.Key == Key.Down && _rows.Count > 0)
+                {
+                    e.Handled = true;
+                    _grid.SelectedIndex = Math.Max(0, _rows.FindIndex(r => r.Item != null));
+                    _grid.Focus();
+                }
+            };
+            _count = new TextBlock { FontSize = Px(9), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(S(12), 0, 0, 0) };
+            Dyn(_count, TextBlock.ForegroundProperty, "WelcomeMutedForeground");
+            var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), Margin = new Thickness(0, 0, 0, S(8)) };
+            top.Children.Add(new CappedWidth { Cap = S(420), Child = _search });
+            if (!string.IsNullOrEmpty(f.FilterTitle))
+            {
+                var values = new List<string> { f.FilterTitle };
+                values.AddRange(f.FilterValues());
+                _filter = new ComboBox { Name = "WizardFilter", ItemsSource = values, SelectedIndex = Math.Max(0, values.IndexOf(f.Filter)), Width = S(220), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(S(8), 0, 0, 0) };
+                _filter.SelectionChanged += (_, _) =>
+                {
+                    F.Filter = _filter.SelectedIndex <= 0 ? "" : _filter.SelectedItem as string ?? "";
+                    Fill();
+                };
+                AddToColumn(top, _filter, 1);
+            }
+            AddToColumn(top, _count, 2);
+
+            _grid = new DataGrid
+            {
+                Name = "WizardPick",
+                AutoGenerateColumns = false,
+                HeadersVisibility = DataGridHeadersVisibility.Column,
+                GridLinesVisibility = DataGridGridLinesVisibility.Horizontal,
+                CanUserSortColumns = false,
+                CanUserReorderColumns = false,
+                CanUserResizeColumns = true,
+                IsReadOnly = true,
+                SelectionMode = DataGridSelectionMode.Single,
+                RowHeight = S(30),
+                ColumnHeaderHeight = S(32),
+                BorderThickness = new Thickness(1),
+                Height = S(32) + S(30) * Math.Max(4, f.VisibleRows) + 2
+            };
+            Dyn(_grid, DataGrid.BorderBrushProperty, "WelcomeCardBorder");
+            Dyn(_grid, DataGrid.BackgroundProperty, "WelcomeCardBackground");
+            double Weight(int i) => i < f.Weights.Count && f.Weights[i] > 0 ? f.Weights[i] : 1;
+            if (f.MultiSelect)
+            {
+                _grid.Columns.Add(new DataGridTemplateColumn
+                {
+                    Width = new DataGridLength(S(40)),
+                    CanUserResize = false,
+                    CellTemplate = new FuncDataTemplate<PickRow>((row, _) => row?.Item == null ? new TextBlock() : CheckCell(row), supportsRecycling: false)
+                });
+            }
+            _grid.Columns.Add(new DataGridTemplateColumn
+            {
+                Header = f.TitleHeader,
+                Width = new DataGridLength(Weight(0), DataGridLengthUnitType.Star),
+                CellTemplate = new FuncDataTemplate<PickRow>((row, _) => row == null ? new TextBlock() : TextCell(row, -1), supportsRecycling: false)
+            });
+            for (int c = 0; c < f.Columns.Count; c++)
+            {
+                var index = c;
+                _grid.Columns.Add(new DataGridTemplateColumn
+                {
+                    Header = f.Columns[c],
+                    Width = new DataGridLength(Weight(c + 1), DataGridLengthUnitType.Star),
+                    CellTemplate = new FuncDataTemplate<PickRow>((row, _) => row == null ? new TextBlock() : TextCell(row, index), supportsRecycling: false)
+                });
+            }
+            if (_hasBadges)
+            {
+                _grid.Columns.Add(new DataGridTemplateColumn
+                {
+                    Width = new DataGridLength(S(56)),
+                    CanUserResize = false,
+                    CellTemplate = new FuncDataTemplate<PickRow>((row, _) => row?.Item == null ? new TextBlock() : BadgeCell(row.Item), supportsRecycling: false)
+                });
+            }
+            _grid.SelectionChanged += (_, _) =>
+            {
+                if (_updating) return;
+                if (_grid.SelectedItem is PickRow header && header.Item == null)
+                {
+                    _updating = true;
+                    _grid.SelectedIndex = _rows.FindIndex(r => r.Item != null && string.Equals(r.Item.Id, F.Focused ?? F.Value, StringComparison.OrdinalIgnoreCase));
+                    _updating = false;
+                    return;
+                }
+                if (_grid.SelectedItem is not PickRow row || row.Item == null) return;
+                F.Focused = row.Item.Id;
+                if (!F.MultiSelect && row.Item.Enabled) F.Value = row.Item.Id;
+                Changed();
+            };
+            _grid.DoubleTapped += (_, _) =>
+            {
+                if (F.MultiSelect && _grid.SelectedItem is PickRow row && row.Item != null && row.Item.Enabled) row.IsChecked = !row.IsChecked;
+            };
+            _grid.KeyDown += (_, e) =>
+            {
+                if (e.Key == Key.Space && F.MultiSelect && _grid.SelectedItem is PickRow row && row.Item != null && row.Item.Enabled)
+                {
+                    e.Handled = true;
+                    row.IsChecked = !row.IsChecked;
+                }
+            };
+
+            Control list = _grid;
+            if (f.ShowDescription)
+            {
+                _description = new TextBlock { FontSize = Px(9.5), TextWrapping = TextWrapping.Wrap, LineHeight = Px(9.5) * 1.4 };
+                Dyn(_description, TextBlock.ForegroundProperty, "WelcomeTextForeground");
+                var panel = new Border
+                {
+                    BorderThickness = new Thickness(1),
+                    CornerRadius = new CornerRadius(S(6)),
+                    Padding = new Thickness(S(14), S(12)),
+                    Margin = new Thickness(S(12), 0, 0, 0),
+                    Height = _grid.Height,
+                    Child = new ScrollViewer { Content = _description }
+                };
+                Dyn(panel, Border.BorderBrushProperty, "WelcomeCardBorder");
+                Dyn(panel, Border.BackgroundProperty, "WelcomeCardBackground");
+                var split = new Grid { ColumnDefinitions = new ColumnDefinitions("3*,2*") };
+                split.Children.Add(_grid);
+                AddToColumn(split, panel, 1);
+                list = split;
+            }
+
+            var body = new StackPanel();
+            body.Children.Add(top);
+            body.Children.Add(list);
+            Build(body);
+            Fill();
+        }
+
+        /// <summary>Fills the list with the items that match the search text and the filter.</summary>
+        private void Fill()
+        {
+            _updating = true;
+            var rows = new List<PickRow>();
+            string? group = null;
+            foreach (var item in F.Visible(_search.Text))
+            {
+                if (!string.IsNullOrEmpty(item.Group) && item.Group != group)
+                {
+                    group = item.Group;
+                    rows.Add(new PickRow(null, group));
+                }
+                var row = new PickRow(item, item.Group);
+                row.Show(F.Selected.Contains(item.Id));
+                row.Toggled = OnToggled;
+                rows.Add(row);
+            }
+            _rows = rows;
+            _grid.ItemsSource = rows;
+            var focused = rows.FindIndex(r => r.Item != null && string.Equals(r.Item.Id, F.Focused ?? F.Value, StringComparison.OrdinalIgnoreCase));
+            _grid.SelectedIndex = focused;
+            if (focused >= 0) _grid.ScrollIntoView(rows[focused], null);
+            _updating = false;
+            UpdateTexts();
+        }
+
+        private void OnToggled(PickRow row, bool value)
+        {
+            if (row.Item == null) return;
+            if (value) F.Selected.Add(row.Item.Id);
+            else F.Selected.Remove(row.Item.Id);
+            F.Focused = row.Item.Id;
+            Changed();
+        }
+
+        /// <summary>Enter in the search box picks the first item of the list that the user can pick.</summary>
+        private void PickBest()
+        {
+            var row = _rows.FirstOrDefault(r => r.Item != null && r.Item.Enabled);
+            if (row?.Item == null) return;
+            if (F.MultiSelect)
+            {
+                if (!row.IsChecked) row.IsChecked = true;
+                _search.Text = "";
+                _search.Focus();
+            }
+            else
+            {
+                F.Value = row.Item.Id;
+                F.Focused = row.Item.Id;
+                Changed();
+                _updating = true;
+                _grid.SelectedItem = row;
+                _updating = false;
+            }
+        }
+
+        private void UpdateTexts()
+        {
+            _count.Text = F.MultiSelect
+                ? L10n.N("{0} selected", "{0} selected", F.Selected.Count, F.Selected.Count)
+                : L10n.N("{0} item", "{0} items", _rows.Count(r => r.Item != null), _rows.Count(r => r.Item != null));
+            if (_description != null) _description.Text = F.Item(F.Focused ?? F.Value)?.Description ?? "";
+        }
+
+        public override void Refresh()
+        {
+            // the handler may change the items or pick items from another field
+            if (F.ItemsVersion != _version)
+            {
+                _version = F.ItemsVersion;
+                Fill();
+                return;
+            }
+            foreach (var r in _rows)
+                if (r.Item != null) r.Show(F.Selected.Contains(r.Item.Id));
+            UpdateTexts();
+        }
+
+        public override void FocusFirst() => _search.Focus();
+
+        private Control CheckCell(PickRow row)
+        {
+            var check = new CheckBox
+            {
+                IsEnabled = row.Item!.Enabled,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                MinWidth = 0,
+                Padding = new Thickness(0)
+            };
+            check[!ToggleButton.IsCheckedProperty] = new global::Avalonia.Data.Binding(nameof(PickRow.IsChecked)) { Source = row, Mode = global::Avalonia.Data.BindingMode.TwoWay };
+            return check;
+        }
+
+        private Control TextCell(PickRow row, int column)
+        {
+            if (row.Item == null)
+            {
+                // the title of a group, in the first column only
+                var title = new TextBlock
+                {
+                    Text = column < 0 ? row.Group : "",
+                    FontSize = Px(9),
+                    FontWeight = FontWeight.SemiBold,
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+                Dyn(title, TextBlock.ForegroundProperty, "WelcomeMutedForeground");
+                return title;
+            }
+            var text = new TextBlock
+            {
+                Text = column < 0 ? row.Item.Title : column < row.Item.Details.Length ? row.Item.Details[column] : "",
+                FontSize = Px(9.5),
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, S(8), 0)
+            };
+            Dyn(text, TextBlock.ForegroundProperty, row.Item.Enabled ? "WelcomeTextForeground" : "WelcomeMutedForeground");
+            return text;
+        }
+
+        private static Control BadgeCell(WizardPickItem item)
+        {
+            if (string.IsNullOrEmpty(item.Badge)) return new TextBlock();
+            var badge = new Border
+            {
+                CornerRadius = new CornerRadius(S(4)),
+                Padding = new Thickness(S(6), S(1)),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new TextBlock { Text = item.Badge, FontSize = Px(8), FontWeight = FontWeight.SemiBold }
+            };
+            Dyn(badge, Border.BackgroundProperty, "WelcomeIconCircle");
+            Dyn((TextBlock)badge.Child, TextBlock.ForegroundProperty, "WelcomeAccent");
+            return badge;
         }
     }
 }
