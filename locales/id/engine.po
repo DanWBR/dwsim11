@@ -13138,11 +13138,11 @@ msgstr "Komposisi"
 msgid "Use the names of the compound database, for example Methane or Carbon dioxide. The wizard normalizes the fractions."
 msgstr "Gunakan nama dari basis data senyawa, misalnya Methane atau Carbon dioxide. Wisaya menormalkan fraksinya."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Add at least one compound."
 msgstr "Tambahkan minimal satu senyawa."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "Senyawa"
 
@@ -13382,7 +13382,7 @@ msgstr "Basis data senyawa tidak memiliki senyawa berikut: {0}."
 msgid "New Dynamic Simulation"
 msgstr "Simulasi Dinamis Baru"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "Titik Awal"
 
@@ -13454,6 +13454,450 @@ msgstr "Unit dehidrasi gas alam dengan trietilen glikol"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "Loop sintesis metanol dengan recycle dan purge"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Simulation"
+msgstr "Simulasi Baru"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Start from a blank simulation or from a process of the catalog. You can change everything on the next steps."
+msgstr "Mulai dari simulasi kosong atau dari proses dalam katalog. Anda dapat mengubah semuanya pada langkah berikutnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Blank Simulation"
+msgstr "Simulasi Kosong"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Choose the compounds, the property package, the reactions and the units yourself."
+msgstr "Pilih sendiri senyawa, paket properti, reaksi, dan satuan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "A Process of the Catalog"
+msgstr "Proses dari katalog"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick an industrial process, and DWSIM fills in its compounds, property package, reactions and units."
+msgstr "Pilih proses industri, dan DWSIM akan mengisi senyawa, paket properti, reaksi, dan satuannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Open a Ready-Made Example"
+msgstr "Buka contoh siap pakai"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The Examples and Cases page of the welcome screen lists the samples and the cases of the Case Library."
+msgstr "Halaman Contoh dan Kasus di layar sambutan mencantumkan contoh dan kasus dari Pustaka Kasus."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the Process to the AI Assistant"
+msgstr "Jelaskan proses kepada Asisten AI"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The assistant builds the simulation from your description."
+msgstr "Asisten membangun simulasi dari deskripsi Anda."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Process"
+msgstr "Proses"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the process: the feed, the equipment and the products."
+msgstr "Jelaskan prosesnya: umpan, peralatan, dan produk."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the process for the assistant."
+msgstr "Jelaskan proses untuk asisten."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick the industry and the process. On the next steps you can change the compounds, the package and the units that it brings."
+msgstr "Pilih industri dan prosesnya. Pada langkah berikutnya, Anda dapat mengubah senyawa, paket, dan satuan yang dibawanya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "All industries"
+msgstr "Semua industri"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the processes"
+msgstr "Cari proses"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick a process of the catalog, or go back and start from a blank simulation."
+msgstr "Pilih proses dari katalog, atau kembali dan mulai dari simulasi kosong."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "L{0}"
+msgstr "L{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "When you click Finish"
+msgstr "Saat Anda mengklik Selesai"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Leave the flowsheet empty"
+msgstr "Biarkan diagram alir kosong"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Build the starting flowsheet"
+msgstr "Bangun diagram alir awal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Ask the AI Assistant for it"
+msgstr "Minta kepada Asisten AI"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "This process doesn't have a starting flowsheet."
+msgstr "Proses ini tidak memiliki diagram alir awal."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Compounds"
+msgstr "Komponen"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Tick the compounds of the simulation. Search by name, formula or CAS number, and press Enter to tick the first result."
+msgstr "Centang senyawa untuk simulasi. Cari berdasarkan nama, rumus, atau nomor CAS, lalu tekan Enter untuk mencentang hasil pertama."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "Nama"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "Cari senyawa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "Nomor CAS"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "Rumus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Type"
+msgstr "Tipe"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "Basis Data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Show the Properties"
+msgstr "Tampilkan properti"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add From Other Sources"
+msgstr "Tambah dari sumber lain"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Thermo and Chemicals Libraries..."
+msgstr "Pustaka Thermo dan Chemicals..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Online Sources..."
+msgstr "Sumber daring..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "JSON File..."
+msgstr "Berkas JSON..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Local ThermoData Index..."
+msgstr "Indeks ThermoData lokal..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Petroleum Fractions (C7+)..."
+msgstr "Fraksi minyak bumi (C7+)..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Petroleum Fractions From Distillation Curves..."
+msgstr "Fraksi minyak bumi dari kurva distilasi..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "New Compound From UNIFAC Groups..."
+msgstr "Senyawa baru dari gugus UNIFAC..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Reactions"
+msgstr "Reaksi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "DWSIM found reactions between the compounds of the simulation. Tick the ones that the simulation needs, and Finish adds them to the default reaction set."
+msgstr "DWSIM menemukan reaksi antara senyawa dalam simulasi. Centang reaksi yang diperlukan simulasi, dan saat Anda mengeklik Selesai, reaksi tersebut ditambahkan ke set reaksi default."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add"
+msgstr "Tambah"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Reaction"
+msgstr "Reaksi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Kind"
+msgstr "Jenis"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Equation"
+msgstr "Persamaan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Property Package"
+msgstr "Paket Properti"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The property package calculates the phase equilibrium and the properties of the compounds. Pick a recommended one or any other from the list."
+msgstr "Paket properti menghitung kesetimbangan fasa dan properti senyawa. Pilih paket yang direkomendasikan atau paket lain dari daftar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Recommended for these compounds"
+msgstr "Direkomendasikan untuk senyawa ini"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add another property package"
+msgstr "Tambah paket properti lain"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Property packages of the simulation"
+msgstr "Paket properti simulasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add at least one property package."
+msgstr "Tambahkan setidaknya satu paket properti."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Model"
+msgstr "Model"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Configure"
+msgstr "Konfigurasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Details"
+msgstr "Detail"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Remove"
+msgstr "Hapus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Phases in the flash"
+msgstr "Fasa dalam flash"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor, liquids and solid"
+msgstr "Uap, cairan, dan padatan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor and liquid"
+msgstr "Uap dan cairan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor and two liquids"
+msgstr "Uap dan dua cairan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Don't calculate"
+msgstr "Jangan hitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Units and Options"
+msgstr "Satuan dan opsi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick the system of units of the simulation and how DWSIM behaves while you build it."
+msgstr "Pilih sistem satuan simulasi dan perilaku DWSIM saat Anda membangunnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "System of units"
+msgstr "Sistem satuan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the systems of units"
+msgstr "Cari sistem satuan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick a system of units."
+msgstr "Pilih sistem satuan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Edit..."
+msgstr "Edit..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "New System of Units..."
+msgstr "Sistem satuan baru..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Edit an object with a double click"
+msgstr "Edit objek dengan klik ganda"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Smart solving: calculate only the objects that changed"
+msgstr "Penyelesaian cerdas: hanya hitung objek yang berubah"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Fail-safe flash: try other methods when a flash doesn't converge"
+msgstr "Flash anti-gagal: coba metode lain jika flash tidak konvergen"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Undo and redo"
+msgstr "Urungkan dan ulangi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Simulation name"
+msgstr "Nama simulasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Number format"
+msgstr "Format angka"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Fraction format"
+msgstr "Format fraksi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The wizard doesn't set this process up. Open one of its ready-made simulations on the Examples and Cases page, or go on and choose everything yourself."
+msgstr "Panduan tidak menyiapkan proses ini. Buka salah satu simulasi siap pakainya di halaman Contoh dan Kasus, atau lanjutkan dan pilih semuanya sendiri."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Starting flowsheet"
+msgstr "Diagram alir awal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "This installation can't apply all of it:"
+msgstr "Instalasi ini tidak dapat menerapkan semuanya:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Hypothetical"
+msgstr "Hipotetis"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pseudocompound"
+msgstr "Pseudokomponen"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Black oil"
+msgstr "Black oil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Ion"
+msgstr "Ion"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Salt"
+msgstr "Garam"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The simulation doesn't have any compound yet."
+msgstr "Simulasi belum memiliki senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Combustion"
+msgstr "Pembakaran"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Kinetic"
+msgstr "Kinetik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Catalytic"
+msgstr "Katalitik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Acid and base"
+msgstr "Asam dan basa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Precipitation"
+msgstr "Pengendapan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Library"
+msgstr "Pustaka"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "A good general choice."
+msgstr "Pilihan umum yang baik."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Process: {0}"
+msgstr "Proses: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Compounds: {0}"
+msgstr "Senyawa: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Property packages: {0}"
+msgstr "Paket properti: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Reactions: {0}"
+msgstr "Reaksi: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "These parts of the process couldn't be applied:"
+msgstr "Bagian proses berikut tidak dapat diterapkan:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Build a basic starting flowsheet for this process: {0}. {1} The compounds, the property package and the reactions are already in the simulation."
+msgstr "Bangun diagram alir awal dasar untuk proses ini: {0}. {1} Senyawa, paket properti, dan reaksi sudah ada dalam simulasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "{0} compound in the simulation: {1}"
+msgid_plural "{0} compounds in the simulation: {1}"
+msgstr[0] "{0} senyawa dalam simulasi: {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Water and steam alone are best described by the IAPWS tables."
+msgstr "Air dan uap air murni paling baik dijelaskan dengan tabel IAPWS."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Seawater needs the IAPWS-08 model for its salinity."
+msgstr "Air laut memerlukan model IAPWS-08 untuk salinitasnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "The mixture has dissolved salts or ions in water."
+msgstr "Campuran mengandung garam atau ion yang terlarut dalam air."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Water with ammonia, hydrogen sulfide or carbon dioxide behaves like sour water."
+msgstr "Air dengan amonia, hidrogen sulfida, atau karbon dioksida berperilaku seperti sour water."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polymers need an equation of state built for chain molecules."
+msgstr "Polimer memerlukan persamaan keadaan yang dibuat untuk molekul rantai."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrogen-rich mixtures of heavy hydrocarbons suit the Grayson-Streed correlation."
+msgstr "Campuran hidrokarbon berat yang kaya hidrogen cocok dengan korelasi Grayson-Streed."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Petroleum fractions are well described by a cubic equation of state."
+msgstr "Fraksi minyak bumi dijelaskan dengan baik oleh persamaan keadaan kubik."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrocarbons and light gases are well described by a cubic equation of state."
+msgstr "Hidrokarbon dan gas ringan dijelaskan dengan baik oleh persamaan keadaan kubik."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrocarbons with water need a model that predicts two liquid phases."
+msgstr "Hidrokarbon dengan air memerlukan model yang memprediksi dua fasa cair."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polar compounds need an activity coefficient model, and most pairs of these compounds don't have binary parameters, so UNIFAC predicts them."
+msgstr "Senyawa polar memerlukan model koefisien aktivitas, dan sebagian besar pasangan senyawa ini tidak memiliki parameter biner, sehingga UNIFAC memprediksinya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polar compounds need an activity coefficient model."
+msgstr "Senyawa polar memerlukan model koefisien aktivitas."
 
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Line"
@@ -14106,22 +14550,22 @@ msgstr "bukan metode tingkat diagram alir: {0}"
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver got an error that is not a number for {0}."
-msgstr ""
+msgstr "Solver adjust simultan mendapatkan galat yang bukan angka untuk {0}."
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver found a singular Jacobian for {0}: the manipulated variables don't change the controlled ones. Check that each target can be reached within the range of its manipulated variable."
-msgstr ""
+msgstr "Solver adjust simultan menemukan Jacobian singular untuk {0}: variabel yang dimanipulasi tidak mengubah variabel yang dikendalikan. Periksa apakah setiap target dapat dicapai dalam rentang variabel yang dimanipulasinya."
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver stopped without meeting the targets of {0} (sum of squared errors {1:G4}): no step along the Newton direction lowers the errors. Check that each target can be reached within the range of its manipulated variable."
-msgstr ""
+msgstr "Solver adjust simultan berhenti tanpa memenuhi target dari {0} (jumlah kuadrat galat {1:G4}): tidak ada langkah sepanjang arah Newton yang menurunkan galat. Periksa apakah setiap target dapat dicapai dalam rentang variabel yang dimanipulasinya."
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver used its {0} iterations without meeting the targets of {1} (sum of squared errors {2:G4})."
-msgstr ""
+msgstr "Solver adjust simultan menghabiskan {0} iterasinya tanpa memenuhi target dari {1} (jumlah kuadrat galat {2:G4})."
 
 #: engine/DWSIM.SharedClasses/BaseClass/SimulationObjectBaseClasses.vb
 msgid "Property already exists."
@@ -14351,10 +14795,6 @@ msgid "Patreon Edition components"
 msgstr "Komponen Patreon Edition"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
-msgid "Process"
-msgstr "Proses"
-
-#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Key compounds"
 msgstr "Senyawa utama"
 
@@ -14504,10 +14944,6 @@ msgstr "Operasi Pabrik"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Data"
 msgstr "Data"
-
-#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "New Simulation"
-msgstr "Simulasi Baru"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
@@ -16669,10 +17105,6 @@ msgid "Only for ions and salts in electrolyte packages. Charge, dissociation sto
 msgstr "Hanya untuk ion dan garam dalam paket elektrolit. Muatan, stoikiometri disosiasi, dan properti keadaan acuan berair."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Black oil"
-msgstr "Black oil"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Only for black-oil pseudo-compounds: the field data (gravities, GOR, water cut, viscosity points) that the black-oil correlations use instead of a molecular description."
 msgstr "Hanya untuk pseudokomponen black oil: data lapangan (specific gravity, GOR, water cut, titik viskositas) yang digunakan korelasi black oil sebagai pengganti deskripsi molekuler."
 
@@ -16691,10 +17123,6 @@ msgstr "Lainnya"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Flags that tell DWSIM which external property engines know this compound."
 msgstr "Penanda yang memberi tahu DWSIM mesin properti eksternal mana yang mengenal senyawa ini."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "Nama"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The name DWSIM uses as the key for this compound in every stream, reaction and property package of the simulation. It cannot be changed here: to rename a compound, create a copy with the new name and replace it."
@@ -16731,10 +17159,6 @@ msgstr "Nomor CAS"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Chemical Abstracts registry number, the unambiguous identifier of a substance. Used for searching and for matching the compound in external databases. Pseudo-compounds can leave it blank or use a made-up value."
 msgstr "Nomor registrasi Chemical Abstracts, pengenal yang tidak ambigu untuk suatu zat. Digunakan untuk pencarian dan pencocokan senyawa di basis data eksternal. Pseudokomponen dapat mengosongkannya atau menggunakan nilai buatan."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "Rumus"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The molecular formula, for example C2H6O. Fractional subscripts are allowed for lumped pseudo-compounds (C14.08H27.75O11.67N1S0.33). Changing the formula rebuilds the element list, which is what elemental balances, Gibbs reactors and the formula check use. Keep it consistent with the molecular weight."
@@ -17892,11 +18316,6 @@ msgstr "Suhu dan/atau Tekanan belum diatur."
 #, csharp-format
 msgid "Calculation results for Material Stream {0}"
 msgstr "Hasil perhitungan untuk Aliran Material {0}"
-
-#: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Compounds: {0}"
-msgstr "Senyawa: {0}"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 msgid "Specification: Temperature and Pressure"
@@ -19535,10 +19954,6 @@ msgstr "Fraksi Metana Tetapan (0 = otomatis)"
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Heat per g COD removed (J/g)"
 msgstr "Panas per g COD tersisihkan (J/g)"
-
-#: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Model"
-msgstr "Model"
 
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb
 msgid "Thermal Mode"

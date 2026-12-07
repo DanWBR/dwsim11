@@ -13138,11 +13138,11 @@ msgstr "组成"
 msgid "Use the names of the compound database, for example Methane or Carbon dioxide. The wizard normalizes the fractions."
 msgstr "请使用组分数据库中的名称，例如 Methane 或 Carbon dioxide。向导会对分数进行归一化。"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Add at least one compound."
 msgstr "请至少添加一个组分。"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "组分"
 
@@ -13382,7 +13382,7 @@ msgstr "组分数据库中没有以下组分：{0}。"
 msgid "New Dynamic Simulation"
 msgstr "新建动态模拟"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "起点"
 
@@ -13454,6 +13454,450 @@ msgstr "一个使用三甘醇的天然气脱水装置"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "一个带循环和弛放气的甲醇合成回路"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Simulation"
+msgstr "新建模拟"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Start from a blank simulation or from a process of the catalog. You can change everything on the next steps."
+msgstr "从空白模拟或目录中的工艺开始。您可以在后续步骤中更改所有设置。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Blank Simulation"
+msgstr "空白模拟"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Choose the compounds, the property package, the reactions and the units yourself."
+msgstr "自行选择组分、物性包、反应和单位。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "A Process of the Catalog"
+msgstr "目录中的工艺"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick an industrial process, and DWSIM fills in its compounds, property package, reactions and units."
+msgstr "选择一个工业工艺，DWSIM 会填入其组分、物性包、反应和单位。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Open a Ready-Made Example"
+msgstr "打开现成的示例"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The Examples and Cases page of the welcome screen lists the samples and the cases of the Case Library."
+msgstr "欢迎屏幕的“示例与案例”页面列出了示例和案例库中的案例。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the Process to the AI Assistant"
+msgstr "向 AI 助手描述工艺"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The assistant builds the simulation from your description."
+msgstr "助手会根据您的描述构建模拟。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Process"
+msgstr "工艺"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the process: the feed, the equipment and the products."
+msgstr "描述工艺：进料、设备和产品。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the process for the assistant."
+msgstr "请为助手描述工艺。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick the industry and the process. On the next steps you can change the compounds, the package and the units that it brings."
+msgstr "选择行业和工艺。在后续步骤中，您可以更改它带来的组分、物性包和单位。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "All industries"
+msgstr "所有行业"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the processes"
+msgstr "搜索工艺"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick a process of the catalog, or go back and start from a blank simulation."
+msgstr "请从目录中选择一个工艺，或返回并从空白模拟开始。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "L{0}"
+msgstr "L{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "When you click Finish"
+msgstr "点击“完成”时"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Leave the flowsheet empty"
+msgstr "保持流程图为空"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Build the starting flowsheet"
+msgstr "构建初始流程图"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Ask the AI Assistant for it"
+msgstr "请 AI 助手生成"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "This process doesn't have a starting flowsheet."
+msgstr "此工艺没有初始流程图。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Compounds"
+msgstr "组分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Tick the compounds of the simulation. Search by name, formula or CAS number, and press Enter to tick the first result."
+msgstr "勾选模拟中的组分。可按名称、分子式或 CAS 号搜索，按 Enter 勾选第一个结果。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "名称"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "搜索组分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "CAS 号"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "分子式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Type"
+msgstr "类型"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "数据库"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Show the Properties"
+msgstr "显示性质"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add From Other Sources"
+msgstr "从其他来源添加"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Thermo and Chemicals Libraries..."
+msgstr "Thermo 和 Chemicals 库..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Online Sources..."
+msgstr "在线数据源..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "JSON File..."
+msgstr "JSON 文件..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Local ThermoData Index..."
+msgstr "本地 ThermoData 索引..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Petroleum Fractions (C7+)..."
+msgstr "石油馏分（C7+）..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Petroleum Fractions From Distillation Curves..."
+msgstr "由蒸馏曲线生成石油馏分..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "New Compound From UNIFAC Groups..."
+msgstr "由 UNIFAC 基团创建新组分..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Reactions"
+msgstr "反应"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "DWSIM found reactions between the compounds of the simulation. Tick the ones that the simulation needs, and Finish adds them to the default reaction set."
+msgstr "DWSIM 在模拟的组分之间找到了反应。请勾选模拟需要的反应，单击“完成”后会将它们添加到默认反应集。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add"
+msgstr "添加"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Reaction"
+msgstr "反应"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Kind"
+msgstr "类型"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Equation"
+msgstr "方程"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Property Package"
+msgstr "物性包"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The property package calculates the phase equilibrium and the properties of the compounds. Pick a recommended one or any other from the list."
+msgstr "物性包用于计算相平衡和组分的性质。请选择推荐的物性包，或从列表中选择其他物性包。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Recommended for these compounds"
+msgstr "针对这些组分推荐"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add another property package"
+msgstr "添加其他物性包"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Property packages of the simulation"
+msgstr "模拟中的物性包"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add at least one property package."
+msgstr "请至少添加一个物性包。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Model"
+msgstr "模型"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Configure"
+msgstr "配置"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Details"
+msgstr "详细信息"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Remove"
+msgstr "删除"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Phases in the flash"
+msgstr "闪蒸中的相"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor, liquids and solid"
+msgstr "气相、液相和固相"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor and liquid"
+msgstr "气相和液相"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor and two liquids"
+msgstr "气相和两个液相"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Don't calculate"
+msgstr "不计算"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Units and Options"
+msgstr "单位与选项"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick the system of units of the simulation and how DWSIM behaves while you build it."
+msgstr "选择模拟的单位制，以及构建模拟时 DWSIM 的行为方式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "System of units"
+msgstr "单位制"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the systems of units"
+msgstr "搜索单位制"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick a system of units."
+msgstr "请选择一个单位制。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Edit..."
+msgstr "编辑..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "New System of Units..."
+msgstr "新建单位制..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Edit an object with a double click"
+msgstr "双击编辑对象"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Smart solving: calculate only the objects that changed"
+msgstr "智能求解：仅计算已更改的对象"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Fail-safe flash: try other methods when a flash doesn't converge"
+msgstr "容错闪蒸：闪蒸不收敛时尝试其他方法"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Undo and redo"
+msgstr "撤销和重做"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Simulation name"
+msgstr "模拟名称"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Number format"
+msgstr "数字格式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Fraction format"
+msgstr "分数格式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The wizard doesn't set this process up. Open one of its ready-made simulations on the Examples and Cases page, or go on and choose everything yourself."
+msgstr "向导不会设置此工艺。请在“示例与案例”页面打开它的某个现成模拟，或继续并自行选择所有设置。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Starting flowsheet"
+msgstr "初始流程图"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "This installation can't apply all of it:"
+msgstr "此安装无法应用全部内容："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Hypothetical"
+msgstr "假想组分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pseudocompound"
+msgstr "虚拟组分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Black oil"
+msgstr "黑油"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Ion"
+msgstr "离子"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Salt"
+msgstr "盐"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The simulation doesn't have any compound yet."
+msgstr "模拟中还没有任何组分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Combustion"
+msgstr "燃烧"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Kinetic"
+msgstr "动力学"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Catalytic"
+msgstr "催化"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Acid and base"
+msgstr "酸碱"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Precipitation"
+msgstr "沉淀"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Library"
+msgstr "反应库"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "A good general choice."
+msgstr "通用的良好选择。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Process: {0}"
+msgstr "工艺：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Compounds: {0}"
+msgstr "组分：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Property packages: {0}"
+msgstr "物性包：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Reactions: {0}"
+msgstr "反应：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "These parts of the process couldn't be applied:"
+msgstr "工艺的以下部分无法应用："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Build a basic starting flowsheet for this process: {0}. {1} The compounds, the property package and the reactions are already in the simulation."
+msgstr "为此工艺构建一个基本的初始流程图：{0}。{1}组分、物性包和反应已在模拟中。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "{0} compound in the simulation: {1}"
+msgid_plural "{0} compounds in the simulation: {1}"
+msgstr[0] "模拟中有 {0} 个组分：{1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Water and steam alone are best described by the IAPWS tables."
+msgstr "纯水和水蒸气最适合用 IAPWS 表描述。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Seawater needs the IAPWS-08 model for its salinity."
+msgstr "海水因含盐度需要使用 IAPWS-08 模型。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "The mixture has dissolved salts or ions in water."
+msgstr "混合物中含有溶于水的盐或离子。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Water with ammonia, hydrogen sulfide or carbon dioxide behaves like sour water."
+msgstr "含氨、硫化氢或二氧化碳的水表现为酸性水。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polymers need an equation of state built for chain molecules."
+msgstr "聚合物需要专为链状分子建立的状态方程。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrogen-rich mixtures of heavy hydrocarbons suit the Grayson-Streed correlation."
+msgstr "富氢的重烃混合物适合使用 Grayson-Streed 关联式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Petroleum fractions are well described by a cubic equation of state."
+msgstr "立方型状态方程可以很好地描述石油馏分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrocarbons and light gases are well described by a cubic equation of state."
+msgstr "立方型状态方程可以很好地描述烃类和轻质气体。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrocarbons with water need a model that predicts two liquid phases."
+msgstr "烃类与水的体系需要能预测两个液相的模型。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polar compounds need an activity coefficient model, and most pairs of these compounds don't have binary parameters, so UNIFAC predicts them."
+msgstr "极性组分需要活度系数模型；这些组分的大多数组分对没有二元参数，因此由 UNIFAC 预测这些参数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polar compounds need an activity coefficient model."
+msgstr "极性组分需要活度系数模型。"
 
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Line"
@@ -14106,22 +14550,22 @@ msgstr "不是流程图级别的方法：{0}"
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver got an error that is not a number for {0}."
-msgstr ""
+msgstr "联立调节求解器计算 {0} 的误差时得到了非数值（NaN）。"
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver found a singular Jacobian for {0}: the manipulated variables don't change the controlled ones. Check that each target can be reached within the range of its manipulated variable."
-msgstr ""
+msgstr "联立调节求解器发现 {0} 的雅可比矩阵奇异：操纵变量不会改变被控变量。请检查每个目标是否能在其操纵变量的范围内达到。"
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver stopped without meeting the targets of {0} (sum of squared errors {1:G4}): no step along the Newton direction lowers the errors. Check that each target can be reached within the range of its manipulated variable."
-msgstr ""
+msgstr "联立调节求解器在未达到 {0} 的目标时停止（误差平方和 {1:G4}）：沿 Newton 方向的任何步长都无法降低误差。请检查每个目标是否能在其操纵变量的范围内达到。"
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver used its {0} iterations without meeting the targets of {1} (sum of squared errors {2:G4})."
-msgstr ""
+msgstr "联立调节求解器已用完 {0} 次迭代，仍未达到 {1} 的目标（误差平方和 {2:G4}）。"
 
 #: engine/DWSIM.SharedClasses/BaseClass/SimulationObjectBaseClasses.vb
 msgid "Property already exists."
@@ -14351,10 +14795,6 @@ msgid "Patreon Edition components"
 msgstr "Patreon Edition 组件"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
-msgid "Process"
-msgstr "工艺"
-
-#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Key compounds"
 msgstr "关键组分"
 
@@ -14504,10 +14944,6 @@ msgstr "装置运行"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Data"
 msgstr "数据"
-
-#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "New Simulation"
-msgstr "新建模拟"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
@@ -16669,10 +17105,6 @@ msgid "Only for ions and salts in electrolyte packages. Charge, dissociation sto
 msgstr "仅适用于电解质物性包中的离子和盐。包括电荷、解离化学计量关系以及水溶液参考态性质。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Black oil"
-msgstr "黑油"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Only for black-oil pseudo-compounds: the field data (gravities, GOR, water cut, viscosity points) that the black-oil correlations use instead of a molecular description."
 msgstr "仅适用于黑油虚拟组分：黑油关联式使用这些现场数据（密度、气油比、含水率、黏度点）来代替分子描述。"
 
@@ -16691,10 +17123,6 @@ msgstr "其他"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Flags that tell DWSIM which external property engines know this compound."
 msgstr "用于告诉 DWSIM 哪些外部物性引擎包含此化合物的标志。"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "名称"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The name DWSIM uses as the key for this compound in every stream, reaction and property package of the simulation. It cannot be changed here: to rename a compound, create a copy with the new name and replace it."
@@ -16731,10 +17159,6 @@ msgstr "CAS 号"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Chemical Abstracts registry number, the unambiguous identifier of a substance. Used for searching and for matching the compound in external databases. Pseudo-compounds can leave it blank or use a made-up value."
 msgstr "化学文摘社（Chemical Abstracts）登记号，是物质的唯一标识符。用于搜索以及在外部数据库中匹配该化合物。虚拟组分可以留空或使用自编的值。"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "分子式"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The molecular formula, for example C2H6O. Fractional subscripts are allowed for lumped pseudo-compounds (C14.08H27.75O11.67N1S0.33). Changing the formula rebuilds the element list, which is what elemental balances, Gibbs reactors and the formula check use. Keep it consistent with the molecular weight."
@@ -17892,11 +18316,6 @@ msgstr "未设置温度和/或压力。"
 #, csharp-format
 msgid "Calculation results for Material Stream {0}"
 msgstr "物流{0}的计算结果"
-
-#: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Compounds: {0}"
-msgstr "组分：{0}"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 msgid "Specification: Temperature and Pressure"
@@ -19535,10 +19954,6 @@ msgstr "甲烷分数指定值（0 = 自动）"
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Heat per g COD removed (J/g)"
 msgstr "每去除1 g COD的放热（J/g）"
-
-#: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Model"
-msgstr "模型"
 
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb
 msgid "Thermal Mode"

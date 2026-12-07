@@ -13137,11 +13137,11 @@ msgstr "Composição"
 msgid "Use the names of the compound database, for example Methane or Carbon dioxide. The wizard normalizes the fractions."
 msgstr "Use os nomes do banco de dados de componentes, por exemplo Methane ou Carbon dioxide. O assistente normaliza as frações."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Add at least one compound."
 msgstr "Adicione pelo menos um componente."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "Componente"
 
@@ -13381,7 +13381,7 @@ msgstr "O banco de dados de componentes não tem estes componentes: {0}."
 msgid "New Dynamic Simulation"
 msgstr "Nova Simulação Dinâmica"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "Ponto de Partida"
 
@@ -13453,6 +13453,451 @@ msgstr "Uma unidade de desidratação de gás natural com trietilenoglicol"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "Um circuito de síntese de metanol com reciclo e purga"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "New Simulation"
+msgstr "Nova Simulação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Start from a blank simulation or from a process of the catalog. You can change everything on the next steps."
+msgstr "Comece com uma simulação em branco ou com um processo do catálogo. Tudo pode ser alterado nas próximas etapas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Blank Simulation"
+msgstr "Simulação em Branco"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Choose the compounds, the property package, the reactions and the units yourself."
+msgstr "Escolha você mesmo os componentes, o pacote de propriedades, as reações e as unidades."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "A Process of the Catalog"
+msgstr "Um processo do catálogo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick an industrial process, and DWSIM fills in its compounds, property package, reactions and units."
+msgstr "Escolha um processo industrial, e o DWSIM preenche os componentes, o pacote de propriedades, as reações e as unidades dele."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Open a Ready-Made Example"
+msgstr "Abrir um exemplo pronto"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The Examples and Cases page of the welcome screen lists the samples and the cases of the Case Library."
+msgstr "A página Exemplos e Casos da tela de boas-vindas lista os exemplos e os casos da Biblioteca de Casos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the Process to the AI Assistant"
+msgstr "Descrever o processo para o Assistente de IA"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The assistant builds the simulation from your description."
+msgstr "O assistente monta a simulação a partir da sua descrição."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
+msgid "Process"
+msgstr "Processo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the process: the feed, the equipment and the products."
+msgstr "Descreva o processo: a alimentação, os equipamentos e os produtos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Describe the process for the assistant."
+msgstr "Descreva o processo para o assistente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick the industry and the process. On the next steps you can change the compounds, the package and the units that it brings."
+msgstr "Escolha a indústria e o processo. Nas próximas etapas, é possível alterar os componentes, o pacote e as unidades que ele traz."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "All industries"
+msgstr "Todas as indústrias"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the processes"
+msgstr "Buscar processos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick a process of the catalog, or go back and start from a blank simulation."
+msgstr "Escolha um processo do catálogo, ou volte e comece com uma simulação em branco."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "L{0}"
+msgstr "L{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "When you click Finish"
+msgstr "Quando você clicar em Concluir"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Leave the flowsheet empty"
+msgstr "Deixar o fluxograma vazio"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Build the starting flowsheet"
+msgstr "Montar o fluxograma inicial"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Ask the AI Assistant for it"
+msgstr "Pedir ao Assistente de IA"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "This process doesn't have a starting flowsheet."
+msgstr "Este processo não tem um fluxograma inicial."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Compounds"
+msgstr "Componentes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Tick the compounds of the simulation. Search by name, formula or CAS number, and press Enter to tick the first result."
+msgstr "Marque os componentes da simulação. Busque por nome, fórmula ou número CAS e pressione Enter para marcar o primeiro resultado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "Nome"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "Buscar componentes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "Número CAS"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "Fórmula"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Type"
+msgstr "Tipo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "Banco de Dados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Show the Properties"
+msgstr "Mostrar as propriedades"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add From Other Sources"
+msgstr "Adicionar de outras fontes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Thermo and Chemicals Libraries..."
+msgstr "Bibliotecas Thermo e Chemicals..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Online Sources..."
+msgstr "Fontes online..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "JSON File..."
+msgstr "Arquivo JSON..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Local ThermoData Index..."
+msgstr "Índice local do ThermoData..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Petroleum Fractions (C7+)..."
+msgstr "Frações de petróleo (C7+)..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Petroleum Fractions From Distillation Curves..."
+msgstr "Frações de petróleo a partir de curvas de destilação..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "New Compound From UNIFAC Groups..."
+msgstr "Novo composto a partir de grupos UNIFAC..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Reactions"
+msgstr "Reações"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "DWSIM found reactions between the compounds of the simulation. Tick the ones that the simulation needs, and Finish adds them to the default reaction set."
+msgstr "O DWSIM encontrou reações entre os componentes da simulação. Marque aquelas de que a simulação precisa: ao clicar em Concluir, elas são adicionadas ao conjunto de reações padrão."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add"
+msgstr "Adicionar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Reaction"
+msgstr "Reação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Kind"
+msgstr "Tipo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Equation"
+msgstr "Equação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Property Package"
+msgstr "Pacote de Propriedades"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The property package calculates the phase equilibrium and the properties of the compounds. Pick a recommended one or any other from the list."
+msgstr "O pacote de propriedades calcula o equilíbrio de fases e as propriedades dos componentes. Escolha um dos recomendados ou qualquer outro da lista."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Recommended for these compounds"
+msgstr "Recomendados para estes componentes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add another property package"
+msgstr "Adicionar outro pacote de propriedades"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Property packages of the simulation"
+msgstr "Pacotes de propriedades da simulação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Add at least one property package."
+msgstr "Adicione pelo menos um pacote de propriedades."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Model"
+msgstr "Modelo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Configure"
+msgstr "Configurar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Details"
+msgstr "Detalhes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Remove"
+msgstr "Remover"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Phases in the flash"
+msgstr "Fases no flash"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor, liquids and solid"
+msgstr "Vapor, líquidos e sólido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor and liquid"
+msgstr "Vapor e líquido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Vapor and two liquids"
+msgstr "Vapor e dois líquidos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Don't calculate"
+msgstr "Não calcular"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Units and Options"
+msgstr "Unidades e opções"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick the system of units of the simulation and how DWSIM behaves while you build it."
+msgstr "Escolha o sistema de unidades da simulação e como o DWSIM se comporta enquanto ela é montada."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "System of units"
+msgstr "Sistema de unidades"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the systems of units"
+msgstr "Buscar sistemas de unidades"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pick a system of units."
+msgstr "Escolha um sistema de unidades."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Edit..."
+msgstr "Editar..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "New System of Units..."
+msgstr "Novo sistema de unidades..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Edit an object with a double click"
+msgstr "Editar um objeto com um clique duplo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Smart solving: calculate only the objects that changed"
+msgstr "Resolução inteligente: calcular apenas os objetos que mudaram"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Fail-safe flash: try other methods when a flash doesn't converge"
+msgstr "Flash à prova de falhas: tentar outros métodos quando um flash não converge"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Undo and redo"
+msgstr "Desfazer e refazer"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Simulation name"
+msgstr "Nome da simulação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Number format"
+msgstr "Formato numérico"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Fraction format"
+msgstr "Formato das frações"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The wizard doesn't set this process up. Open one of its ready-made simulations on the Examples and Cases page, or go on and choose everything yourself."
+msgstr "O assistente não configura este processo. Abra uma das simulações prontas dele na página Exemplos e Casos, ou continue e escolha tudo você mesmo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Starting flowsheet"
+msgstr "Fluxograma inicial"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "This installation can't apply all of it:"
+msgstr "Esta instalação não consegue aplicar tudo:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Hypothetical"
+msgstr "Hipotético"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Pseudocompound"
+msgstr "Pseudocomponente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Black oil"
+msgstr "Black oil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Ion"
+msgstr "Íon"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Salt"
+msgstr "Sal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "The simulation doesn't have any compound yet."
+msgstr "A simulação ainda não tem nenhum componente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Combustion"
+msgstr "Combustão"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Kinetic"
+msgstr "Cinética"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Catalytic"
+msgstr "Catalítica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Acid and base"
+msgstr "Ácido-base"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Precipitation"
+msgstr "Precipitação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Library"
+msgstr "Biblioteca"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "A good general choice."
+msgstr "Uma boa escolha geral."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Process: {0}"
+msgstr "Processo: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Compounds: {0}"
+msgstr "Componentes: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Property packages: {0}"
+msgstr "Pacotes de propriedades: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Reactions: {0}"
+msgstr "Reações: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "These parts of the process couldn't be applied:"
+msgstr "Estas partes do processo não puderam ser aplicadas:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "Build a basic starting flowsheet for this process: {0}. {1} The compounds, the property package and the reactions are already in the simulation."
+msgstr "Monte um fluxograma inicial básico para este processo: {0}. {1} Os componentes, o pacote de propriedades e as reações já estão na simulação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#, csharp-format
+msgid "{0} compound in the simulation: {1}"
+msgid_plural "{0} compounds in the simulation: {1}"
+msgstr[0] "{0} componente na simulação: {1}"
+msgstr[1] "{0} componentes na simulação: {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Water and steam alone are best described by the IAPWS tables."
+msgstr "A água e o vapor sozinhos são mais bem descritos pelas tabelas IAPWS."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Seawater needs the IAPWS-08 model for its salinity."
+msgstr "A água do mar precisa do modelo IAPWS-08 por causa da salinidade."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "The mixture has dissolved salts or ions in water."
+msgstr "A mistura tem sais ou íons dissolvidos em água."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Water with ammonia, hydrogen sulfide or carbon dioxide behaves like sour water."
+msgstr "Água com amônia, sulfeto de hidrogênio ou dióxido de carbono se comporta como água ácida."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polymers need an equation of state built for chain molecules."
+msgstr "Polímeros precisam de uma equação de estado feita para moléculas em cadeia."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrogen-rich mixtures of heavy hydrocarbons suit the Grayson-Streed correlation."
+msgstr "Misturas de hidrocarbonetos pesados ricas em hidrogênio são adequadas à correlação de Grayson-Streed."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Petroleum fractions are well described by a cubic equation of state."
+msgstr "Frações de petróleo são bem descritas por uma equação de estado cúbica."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrocarbons and light gases are well described by a cubic equation of state."
+msgstr "Hidrocarbonetos e gases leves são bem descritos por uma equação de estado cúbica."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Hydrocarbons with water need a model that predicts two liquid phases."
+msgstr "Hidrocarbonetos com água precisam de um modelo que preveja duas fases líquidas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polar compounds need an activity coefficient model, and most pairs of these compounds don't have binary parameters, so UNIFAC predicts them."
+msgstr "Componentes polares precisam de um modelo de coeficiente de atividade e, como a maioria dos pares desses componentes não tem parâmetros binários, o UNIFAC os prevê."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/PackageRecommender.cs
+msgid "Polar compounds need an activity coefficient model."
+msgstr "Componentes polares precisam de um modelo de coeficiente de atividade."
 
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Line"
@@ -14105,22 +14550,22 @@ msgstr "não é um método no nível do fluxograma: {0}"
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver got an error that is not a number for {0}."
-msgstr ""
+msgstr "O solver simultâneo de ajustes obteve para {0} um erro que não é um número."
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver found a singular Jacobian for {0}: the manipulated variables don't change the controlled ones. Check that each target can be reached within the range of its manipulated variable."
-msgstr ""
+msgstr "O solver simultâneo de ajustes encontrou um Jacobiano singular para {0}: as variáveis manipuladas não alteram as controladas. Verifique se cada alvo pode ser atingido dentro da faixa da sua variável manipulada."
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver stopped without meeting the targets of {0} (sum of squared errors {1:G4}): no step along the Newton direction lowers the errors. Check that each target can be reached within the range of its manipulated variable."
-msgstr ""
+msgstr "O solver simultâneo de ajustes parou sem atingir os alvos de {0} (soma dos erros quadráticos {1:G4}): nenhum passo na direção de Newton reduz os erros. Verifique se cada alvo pode ser atingido dentro da faixa da sua variável manipulada."
 
 #: engine/DWSIM.FlowsheetSolver/SimultaneousAdjustSolver.vb
 #, csharp-format
 msgid "The simultaneous adjust solver used its {0} iterations without meeting the targets of {1} (sum of squared errors {2:G4})."
-msgstr ""
+msgstr "O solver simultâneo de ajustes usou as suas {0} iterações sem atingir os alvos de {1} (soma dos erros quadráticos {2:G4})."
 
 #: engine/DWSIM.SharedClasses/BaseClass/SimulationObjectBaseClasses.vb
 msgid "Property already exists."
@@ -14350,10 +14795,6 @@ msgid "Patreon Edition components"
 msgstr "Componentes do Patreon Edition"
 
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
-msgid "Process"
-msgstr "Processo"
-
-#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 msgid "Key compounds"
 msgstr "Componentes principais"
 
@@ -14508,10 +14949,6 @@ msgstr "Operação da Planta"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Data"
 msgstr "Dados"
-
-#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "New Simulation"
-msgstr "Nova Simulação"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
@@ -16673,10 +17110,6 @@ msgid "Only for ions and salts in electrolyte packages. Charge, dissociation sto
 msgstr "Apenas para íons e sais em pacotes de eletrólitos. Carga, estequiometria de dissociação e propriedades no estado de referência aquoso."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Black oil"
-msgstr "Black oil"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Only for black-oil pseudo-compounds: the field data (gravities, GOR, water cut, viscosity points) that the black-oil correlations use instead of a molecular description."
 msgstr "Apenas para pseudocompostos black oil: os dados de campo (densidades, RGO, corte de água, pontos de viscosidade) que as correlações black oil usam em vez de uma descrição molecular."
 
@@ -16695,10 +17128,6 @@ msgstr "Outros"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Flags that tell DWSIM which external property engines know this compound."
 msgstr "Indicadores que informam ao DWSIM quais mecanismos externos de propriedades conhecem este composto."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "Nome"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The name DWSIM uses as the key for this compound in every stream, reaction and property package of the simulation. It cannot be changed here: to rename a compound, create a copy with the new name and replace it."
@@ -16735,10 +17164,6 @@ msgstr "Número CAS"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Chemical Abstracts registry number, the unambiguous identifier of a substance. Used for searching and for matching the compound in external databases. Pseudo-compounds can leave it blank or use a made-up value."
 msgstr "O número de registro do Chemical Abstracts, o identificador inequívoco de uma substância. É usado para pesquisa e para encontrar o composto em bancos de dados externos. Pseudocompostos podem deixá-lo em branco ou usar um valor inventado."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "Fórmula"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The molecular formula, for example C2H6O. Fractional subscripts are allowed for lumped pseudo-compounds (C14.08H27.75O11.67N1S0.33). Changing the formula rebuilds the element list, which is what elemental balances, Gibbs reactors and the formula check use. Keep it consistent with the molecular weight."
@@ -17896,11 +18321,6 @@ msgstr "Temperatura e/ou pressão não definidas."
 #, csharp-format
 msgid "Calculation results for Material Stream {0}"
 msgstr "Resultados do cálculo da corrente de matéria {0}"
-
-#: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Compounds: {0}"
-msgstr "Componentes: {0}"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 msgid "Specification: Temperature and Pressure"
@@ -19539,10 +19959,6 @@ msgstr "Fração de Metano Imposta (0 = auto)"
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Heat per g COD removed (J/g)"
 msgstr "Calor por g de COD removida (J/g)"
-
-#: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Model"
-msgstr "Modelo"
 
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb
 msgid "Thermal Mode"

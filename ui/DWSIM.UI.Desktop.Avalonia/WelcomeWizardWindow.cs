@@ -1557,7 +1557,7 @@ internal sealed class WelcomeWizardWindow : Window
         private readonly ComboBox? _filter;
         private readonly TextBlock _count;
         private readonly DataGrid _grid;
-        private readonly TextBlock? _description;
+        private readonly StackPanel? _details;
         private readonly bool _hasBadges;
         private List<PickRow> _rows = new();
         private int _version;
@@ -1687,8 +1687,7 @@ internal sealed class WelcomeWizardWindow : Window
             Control list = _grid;
             if (f.ShowDescription)
             {
-                _description = new TextBlock { FontSize = Px(9.5), TextWrapping = TextWrapping.Wrap, LineHeight = Px(9.5) * 1.4 };
-                Dyn(_description, TextBlock.ForegroundProperty, "WelcomeTextForeground");
+                _details = new StackPanel();
                 var panel = new Border
                 {
                     BorderThickness = new Thickness(1),
@@ -1696,7 +1695,7 @@ internal sealed class WelcomeWizardWindow : Window
                     Padding = new Thickness(S(14), S(12)),
                     Margin = new Thickness(S(12), 0, 0, 0),
                     Height = _grid.Height,
-                    Child = new ScrollViewer { Content = _description }
+                    Child = new ScrollViewer { Content = _details }
                 };
                 Dyn(panel, Border.BorderBrushProperty, "WelcomeCardBorder");
                 Dyn(panel, Border.BackgroundProperty, "WelcomeCardBackground");
@@ -1776,7 +1775,7 @@ internal sealed class WelcomeWizardWindow : Window
             _count.Text = F.MultiSelect
                 ? L10n.N("{0} selected", "{0} selected", F.Selected.Count, F.Selected.Count)
                 : L10n.N("{0} item", "{0} items", _rows.Count(r => r.Item != null), _rows.Count(r => r.Item != null));
-            if (_description != null) _description.Text = F.Item(F.Focused ?? F.Value)?.Description ?? "";
+            if (_details != null) ShowDetails(F.Item(F.Focused ?? F.Value));
         }
 
         public override void Refresh()
@@ -1834,6 +1833,92 @@ internal sealed class WelcomeWizardWindow : Window
             };
             Dyn(text, TextBlock.ForegroundProperty, row.Item.Enabled ? "WelcomeTextForeground" : "WelcomeMutedForeground");
             return text;
+        }
+
+        /// <summary>
+        /// Fills the panel beside the list with the focused item. An item with facts or a note shows its title, its
+        /// badge and its group, then the description, a line, the facts (a small label above each value) and the
+        /// note on a tinted background. An item without them shows only its description.
+        /// </summary>
+        private void ShowDetails(WizardPickItem? item)
+        {
+            var panel = _details!;
+            panel.Children.Clear();
+            if (item == null) return;
+            TextBlock Text(string value, double size, string brush, bool semibold = false)
+            {
+                var t = new TextBlock { Text = value, FontSize = Px(size), TextWrapping = TextWrapping.Wrap, FontWeight = semibold ? FontWeight.SemiBold : FontWeight.Normal };
+                Dyn(t, TextBlock.ForegroundProperty, brush);
+                return t;
+            }
+            if (!item.HasDetails)
+            {
+                var d = Text(item.Description, 9.5, "WelcomeTextForeground");
+                d.LineHeight = Px(9.5) * 1.4;
+                panel.Children.Add(d);
+                return;
+            }
+
+            panel.Children.Add(Text(item.Title, 11.5, "WelcomeTitleForeground", true));
+            if (!string.IsNullOrEmpty(item.Badge) || !string.IsNullOrEmpty(item.Group))
+            {
+                // the badge and the group on one line, with their centres aligned
+                var line = new StackPanel { Orientation = Orientation.Horizontal, Spacing = S(8), Margin = new Thickness(0, S(6), 0, 0) };
+                if (!string.IsNullOrEmpty(item.Badge)) line.Children.Add(BadgeCell(item));
+                if (!string.IsNullOrEmpty(item.Group))
+                {
+                    var g = Text(item.Group, 9, "WelcomeMutedForeground");
+                    g.TextWrapping = TextWrapping.NoWrap;
+                    g.TextTrimming = TextTrimming.CharacterEllipsis;
+                    g.VerticalAlignment = VerticalAlignment.Center;
+                    line.Children.Add(g);
+                }
+                panel.Children.Add(line);
+            }
+            if (!string.IsNullOrEmpty(item.Description))
+            {
+                var d = Text(item.Description, 9.5, "WelcomeTextForeground");
+                d.LineHeight = Px(9.5) * 1.4;
+                d.Margin = new Thickness(0, S(12), 0, 0);
+                panel.Children.Add(d);
+            }
+            if (item.Facts.Count > 0)
+            {
+                var rule = new Border { Height = 1, Margin = new Thickness(0, S(14), 0, S(12)) };
+                Dyn(rule, Border.BackgroundProperty, "WelcomeCardBorder");
+                panel.Children.Add(rule);
+                // the labels in a column on the left, each one centred on the first line of its value
+                var facts = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*") };
+                double shift = (Px(9.5) - Px(8.5)) * 1.33 / 2;
+                for (int i = 0; i < item.Facts.Count; i++)
+                {
+                    facts.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                    double top = i > 0 ? S(8) : 0;
+                    var label = Text(item.Facts[i].Label, 8.5, "WelcomeMutedForeground", true);
+                    label.MaxWidth = S(130);
+                    label.Margin = new Thickness(0, top + shift, S(12), 0);
+                    Grid.SetRow(label, i);
+                    facts.Children.Add(label);
+                    var value = Text(item.Facts[i].Value, 9.5, "WelcomeTitleForeground");
+                    value.Margin = new Thickness(0, top, 0, 0);
+                    Grid.SetRow(value, i);
+                    Grid.SetColumn(value, 1);
+                    facts.Children.Add(value);
+                }
+                panel.Children.Add(facts);
+            }
+            if (!string.IsNullOrEmpty(item.Note))
+            {
+                var note = new Border
+                {
+                    CornerRadius = new CornerRadius(S(6)),
+                    Padding = new Thickness(S(10), S(8)),
+                    Margin = new Thickness(0, S(14), 0, 0),
+                    Child = Text(item.Note, 9, "WelcomeTextForeground"),
+                };
+                Dyn(note, Border.BackgroundProperty, "WelcomeSelectedBackground");
+                panel.Children.Add(note);
+            }
         }
 
         private static Control BadgeCell(WizardPickItem item)

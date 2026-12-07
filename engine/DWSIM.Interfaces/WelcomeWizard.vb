@@ -674,8 +674,39 @@ Public Class WizardPickItem
     ''' <summary>The text of the panel beside the list when the item is the focused one.</summary>
     Public Property Description As String = ""
 
+    ''' <summary>
+    ''' The facts that the panel lists after the description, each one a short label above its value (the compounds
+    ''' of a process, its property package). If the item has facts or a note, the panel also shows the title, the
+    ''' group and the badge of the item above the description.
+    ''' </summary>
+    Public ReadOnly Property Facts As New List(Of WizardPickFact)
+
+    ''' <summary>A remark that the panel shows apart, after the facts, for example what the wizard can't do with the item.</summary>
+    Public Property Note As String = ""
+
+    ''' <summary>Adds a fact when its value isn't empty, and returns the item.</summary>
+    Public Function AddFact(label As String, value As String) As WizardPickItem
+        If Not String.IsNullOrWhiteSpace(value) Then Facts.Add(New WizardPickFact With {.Label = label, .Value = value})
+        Return Me
+    End Function
+
+    ''' <summary>True when the panel shows the item with its title, its facts and its note.</summary>
+    Public ReadOnly Property HasDetails As Boolean
+        Get
+            Return Facts.Count > 0 OrElse Not String.IsNullOrEmpty(Note)
+        End Get
+    End Property
+
     ''' <summary>The object the handler keeps with the item.</summary>
     Public Property Tag As Object
+
+End Class
+
+''' <summary>A fact of a <see cref="WizardPickItem"/>: a short label and its value.</summary>
+Public Class WizardPickFact
+
+    Public Property Label As String = ""
+    Public Property Value As String = ""
 
 End Class
 
