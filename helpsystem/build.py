@@ -89,6 +89,13 @@ LABELS = {
         "dark": "Cambiar al modo oscuro", "light": "Cambiar al modo claro",
         "FIG": "Figura", "TAB": "Tabla", "EQ": "Ecuación",
     },
+    "de": {
+        "site_name": "DWSIM Benutzerhandbuch",
+        "site_description": "Benutzerhandbuch von DWSIM, dem Open-Source-Prozesssimulator für die Chemie",
+        "home": "Startseite", "overview": "Übersicht",
+        "dark": "Zum dunklen Modus wechseln", "light": "Zum hellen Modus wechseln",
+        "FIG": "Abbildung", "TAB": "Tabelle", "EQ": "Gleichung",
+    },
     "zh-CN": {
         "site_name": "DWSIM 用户指南",
         "site_description": "DWSIM 用户指南，开源化工过程模拟器",
