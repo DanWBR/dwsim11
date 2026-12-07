@@ -614,6 +614,19 @@ Public Class WizardTableField
         _RowsVersion += 1
     End Sub
 
+    ''' <summary>
+    ''' Called after the user changed a cell, with the index of the row and of the column, once <see cref="Rows"/>
+    ''' holds the new value. The handler may change other cells (a value calculated from the one the user typed) and
+    ''' then call <see cref="RowsChanged"/>. When the number of rows stays the same, the window updates the cells in
+    ''' place, so the cell the user is typing in keeps the focus.
+    ''' </summary>
+    Public Property CellChanged As Action(Of Integer, Integer)
+
+    ''' <summary>The renderers call it after the user changed a cell.</summary>
+    Public Sub RaiseCellChanged(row As Integer, column As Integer)
+        If row >= 0 AndAlso row < Rows.Count AndAlso column >= 0 AndAlso column < Columns.Count Then CellChanged?.Invoke(row, column)
+    End Sub
+
     Public Function IsReadOnly(row As Integer, column As Integer) As Boolean
         Dim c = Columns(column)
         If c.ReadOnly OrElse c.Kind = WizardColumnKind.Severity OrElse c.Kind = WizardColumnKind.Action Then Return True

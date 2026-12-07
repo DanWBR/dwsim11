@@ -154,6 +154,32 @@ namespace DWSIM.Engine.SmokeTests
         }
 
         [Test]
+        public void TableTellsTheHandlerWhichCellChanged()
+        {
+            var t = new WizardTableField { CanAddRows = false };
+            t.AddColumn("flow", "Flow", WizardColumnKind.Number);
+            t.AddColumn("double", "Twice the flow", WizardColumnKind.Number).ReadOnly = true;
+            t.Rows.Add(new object[] { 2.0, 4.0 });
+            t.Rows.Add(new object[] { 3.0, 6.0 });
+            var calls = new List<(int, int)>();
+            t.CellChanged = (row, column) =>
+            {
+                calls.Add((row, column));
+                t.Rows[row][1] = (double)t.Rows[row][0] * 2.0;
+                t.RowsChanged();
+            };
+            var version = t.RowsVersion;
+            t.Rows[1][0] = 5.0;
+            t.RaiseCellChanged(1, 0);
+            Assert.That(calls, Is.EqualTo(new[] { (1, 0) }));
+            Assert.That(t.Rows[1][1], Is.EqualTo(10.0));
+            Assert.That(t.RowsVersion, Is.GreaterThan(version), "the window reloads the calculated cell");
+            t.RaiseCellChanged(2, 0);
+            t.RaiseCellChanged(0, 5);
+            Assert.That(calls.Count, Is.EqualTo(1), "a cell outside the table doesn't reach the handler");
+        }
+
+        [Test]
         public void TableKnowsItsReadOnlyCellsAndCheckColumns()
         {
             var t = new WizardTableField { CanAddRows = false };

@@ -1097,8 +1097,12 @@ internal sealed class WelcomeWizardWindow : Window
     /// <summary>The cells of one row of a table, as the user sees them (numbers in the unit of their column).</summary>
     private sealed class TableRow
     {
-        public TableRow(string[] cells) { Cells = cells; }
+        public TableRow(string[] cells) { Cells = cells; Views = new Control?[cells.Length]; ReadOnly = new bool[cells.Length]; }
         public string[] Cells { get; }
+        /// <summary>The control that shows each cell, so that a new value can reach it without building the row again.</summary>
+        public Control?[] Views { get; }
+        /// <summary>Whether each cell was read-only when its control was built.</summary>
+        public bool[] ReadOnly { get; }
     }
 
     private sealed class TableView : FieldView
@@ -1112,6 +1116,7 @@ internal sealed class WelcomeWizardWindow : Window
         private readonly List<TextBlock> _headers = new();
         private double _fittedWidth = -1, _headerHeight;
         private int _version;
+        private bool _refreshing;
 
         public TableView(WizardTableField f, WelcomeWizardWindow owner) : base(f, owner)
         {
@@ -1256,12 +1261,60 @@ internal sealed class WelcomeWizardWindow : Window
             // the handler changed the rows, for example with Select All
             if (F.RowsVersion == _version) return;
             _version = F.RowsVersion;
+            if (_rows.Count == F.Rows.Count)
+            {
+                // the same rows with new values (a value calculated from the cell the user changed): the cells change
+                // in place, so the cell the user is typing in keeps the focus
+                UpdateCells();
+                return;
+            }
             _rows.Clear();
             foreach (var r in F.Rows) _rows.Add(new TableRow(ToCells(r)));
             UpdateHeight();
         }
 
+        /// <summary>Writes the values of the field into the cells that show other values. A row whose cells became read-only or editable is built again.</summary>
+        private void UpdateCells()
+        {
+            _refreshing = true;
+            try
+            {
+                for (int k = 0; k < _rows.Count; k++)
+                {
+                    var row = _rows[k];
+                    var cells = ToCells(F.Rows[k]);
+                    var rebuild = false;
+                    for (int i = 0; i < cells.Length; i++)
+                    {
+                        if (row.Views[i] != null && row.ReadOnly[i] != F.IsReadOnly(k, i)) rebuild = true;
+                        if (cells[i] == row.Cells[i]) continue;
+                        row.Cells[i] = cells[i];
+                        switch (row.Views[i])
+                        {
+                            case TextBox box when !box.IsFocused: box.Text = cells[i]; break;
+                            case TextBlock text: text.Text = cells[i]; break;
+                            case ComboBox combo: combo.SelectedItem = F.Columns[i].Choices.Contains(cells[i]) ? cells[i] : null; break;
+                            case CheckBox check: check.IsChecked = cells[i] == bool.TrueString; break;
+                            case null: break;
+                            default: rebuild = true; break;
+                        }
+                    }
+                    // a focused editor stays, so the user doesn't lose what they are typing
+                    if (rebuild && !row.Views.Any(v => v != null && v.IsKeyboardFocusWithin)) _rows[k] = new TableRow(cells);
+                }
+            }
+            finally { _refreshing = false; }
+        }
+
         private Control Cell(TableRow row, int i)
+        {
+            var control = BuildCell(row, i);
+            row.Views[i] = control;
+            row.ReadOnly[i] = F.IsReadOnly(_rows.IndexOf(row), i);
+            return control;
+        }
+
+        private Control BuildCell(TableRow row, int i)
         {
             var c = F.Columns[i];
             var readOnly = F.IsReadOnly(_rows.IndexOf(row), i);
@@ -1279,8 +1332,9 @@ internal sealed class WelcomeWizardWindow : Window
                     };
                     check.IsCheckedChanged += (_, _) =>
                     {
+                        if (_refreshing) return;
                         row.Cells[i] = check.IsChecked == true ? bool.TrueString : bool.FalseString;
-                        Sync();
+                        Sync(row, i);
                     };
                     return check;
                 case WizardColumnKind.Severity:
@@ -1327,8 +1381,9 @@ internal sealed class WelcomeWizardWindow : Window
                 };
                 combo.SelectionChanged += (_, _) =>
                 {
+                    if (_refreshing) return;
                     row.Cells[i] = combo.SelectedItem as string ?? "";
-                    Sync();
+                    Sync(row, i);
                 };
                 return combo;
             }
@@ -1345,8 +1400,9 @@ internal sealed class WelcomeWizardWindow : Window
             };
             box.TextChanged += (_, _) =>
             {
+                if (_refreshing) return;
                 row.Cells[i] = box.Text ?? "";
-                Sync();
+                Sync(row, i);
             };
             return box;
         }
@@ -1430,8 +1486,8 @@ internal sealed class WelcomeWizardWindow : Window
             return cells;
         }
 
-        /// <summary>Copies the rows of the grid into the field, in SI.</summary>
-        private void Sync()
+        /// <summary>Copies the rows of the grid into the field, in SI. After an edit of a cell, the field hears which one.</summary>
+        private void Sync(TableRow? edited = null, int column = -1)
         {
             F.Rows.Clear();
             foreach (var row in _rows)
@@ -1449,6 +1505,7 @@ internal sealed class WelcomeWizardWindow : Window
                 F.Rows.Add(r);
             }
             UpdateHeight();
+            if (edited != null && column >= 0) F.RaiseCellChanged(_rows.IndexOf(edited), column);
             Changed();
         }
     }
