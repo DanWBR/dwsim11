@@ -15259,6 +15259,10 @@ msgid "Notes"
 msgstr "備註"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+msgid "When the inlet or the outlet stream holds its flow in dynamic mode, the valve finds the other pressure with the same equation that it uses between two pressures, including the choked-flow limits. Turn it off to keep the simplified forms of earlier versions."
+msgstr "在動態模式下，當入口或出口物流保持其流量時，閥門用它在兩個壓力之間使用的同一方程式求另一個壓力，包括臨界流限制。關閉此選項可保留早期版本的簡化形式。"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Kv[Cv](max) (IEC 60534)"
 msgstr "Kv[Cv](max) (IEC 60534)"
 
@@ -15281,6 +15285,10 @@ msgstr "Kv"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Cv"
 msgstr "Cv"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+msgid "Dynamic mode: solve flow specs with the full valve equation"
+msgstr "動態模式：用完整的閥門方程式求解指定流量"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Use Opening (%) versus Kv[Cv]/Kv[Cv]max (%) relationship"

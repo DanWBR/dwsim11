@@ -25895,6 +25895,16 @@ msgid "P2 did not converge in 10000 iterations."
 msgstr "P2 не сошлось за 10000 итераций."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#, csharp-format
+msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
+msgstr "Клапан {0} не может пропустить расход, заданный его входным потоком {1} ({2:G4} kg/s), ни при каком давлении на входе."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#, csharp-format
+msgid "The valve {0} can't pass the flow that its outlet stream {1} specifies ({2:G4} kg/s): at this opening and inlet pressure, it passes at most {3:G4} kg/s."
+msgstr "Клапан {0} не может пропустить расход, заданный его выходным потоком {1} ({2:G4} kg/s): при этом открытии и этом давлении на входе он пропускает не более {3:G4} kg/s."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "P1 did not converge in 1000 iterations."
 msgstr "P1 не сошлось за 1000 итераций."
 
@@ -25909,6 +25919,11 @@ msgstr "P2 не сошлось за 1000 итераций."
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "Invalid expression for Kv/Opening relationship."
 msgstr "Недопустимое выражение для зависимости Kv/открытие."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#, csharp-format
+msgid "{0}: the flow is choked, so the outlet pressure is the pressure at which the flow chokes; a lower pressure downstream passes the same flow."
+msgstr "{0}: течение критическое, поэтому давление на выходе равно давлению, при котором течение становится критическим; более низкое давление после клапана даёт тот же расход."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 #, csharp-format

@@ -343,10 +343,11 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         }
 
         /// <summary>
-        /// The flow coefficient that passes the converged flow at the design pressures, through the same equations the
+        /// The flow coefficient that passes the converged flow at the design pressures, through the same equation the
         /// dynamic model integrates. The flow is proportional to the flow coefficient, so it is the flow over the flow
-        /// at a coefficient of 1. When the inlet is a feed, the feed holds its flow in the run and the dynamic model
-        /// finds the inlet pressure with its plain liquid, gas and two-phase forms, so the design uses those forms too.
+        /// at a coefficient of 1. The valves that the wizard designs solve a stream that holds its flow with that same
+        /// equation, so the design holds whichever side is free. The gas densities of the inlet are scaled from its
+        /// pressure now to the design inlet pressure.
         /// </summary>
         private static double RequiredKv(ValveDesign d)
         {
@@ -360,58 +361,11 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                 if (mode != Valve.CalculationMode.Kv_General && mode != Valve.CalculationMode.Kv_Gas &&
                     mode != Valve.CalculationMode.Kv_Liquid && mode != Valve.CalculationMode.Kv_Steam)
                     valve.CalcMode = Valve.CalculationMode.Kv_General;
-                var unit = d.FreeSide == ValveFreeSide.Inlet
-                    ? FlowSpecUnitMassFlow(valve, ms, d.P1, d.P2)
-                    : valve.DynamicMassFlow(ms, 1.0, d.P1, d.P2);
+                var unit = valve.DynamicMassFlow(ms, 1.0, d.P1, d.P2, ms.GetPressure());
                 return unit > 0.0 && !double.IsNaN(unit) && !double.IsInfinity(unit) ? d.MassFlow / unit : double.NaN;
             }
             catch { return double.NaN; }
             finally { valve.CalcMode = mode; }
-        }
-
-        /// <summary>
-        /// The mass flow, in kg/s, at a flow coefficient of 1 through the forms the dynamic model uses to find the inlet
-        /// pressure of a valve whose inlet holds its flow: Kv sqrt(1000 rho dP) for a liquid, 519 Kv sqrt(rho0 P2 dP / T)
-        /// for a gas (rho0 at 0 °C and 1 atm), their blend for two phases and the specific volume form for steam, with the
-        /// pressures in bar and the flows in kg/h.
-        /// </summary>
-        private static double FlowSpecUnitMassFlow(Valve valve, MaterialStream ms, double p1, double p2)
-        {
-            var b1 = p1 / 1e5;
-            var b2 = p2 / 1e5;
-            var dp = b1 - b2;
-            if (!(dp > 0.0)) return double.NaN;
-            var ti = ms.Phases[0].Properties.temperature.GetValueOrDefault();
-            var pp = ms.PropertyPackage;
-            pp.CurrentMaterialStream = ms;
-            double w;
-            if (valve.CalcMode == Valve.CalculationMode.Kv_Steam)
-            {
-                var v2 = 1.0 / pp.AUX_VAPDENS(ti, p2);
-                w = 31.62 * Math.Sqrt(dp / v2);
-            }
-            else if (ms.Phases[1].Properties.molarfraction.GetValueOrDefault() == 1.0 || valve.CalcMode == Valve.CalculationMode.Kv_Liquid)
-            {
-                var rho = ms.Phases[0].Properties.density.GetValueOrDefault();
-                w = Math.Sqrt(1000.0 * rho * dp);
-            }
-            else
-            {
-                var rhog20 = pp.AUX_VAPDENS(273.15, 101325.0);
-                if (ms.Phases[2].Properties.molarfraction.GetValueOrDefault() == 1.0 || valve.CalcMode == Valve.CalculationMode.Kv_Gas)
-                {
-                    w = 519.0 * Math.Sqrt(rhog20 * b2 * dp / ti);
-                }
-                else
-                {
-                    var total = ms.Phases[0].Properties.massflow.GetValueOrDefault();
-                    var rhol = ms.Phases[1].Properties.density.GetValueOrDefault();
-                    var gas = ms.Phases[2].Properties.massflow.GetValueOrDefault() / total;
-                    var liquid = ms.Phases[1].Properties.massflow.GetValueOrDefault() / total;
-                    w = valve.SimpleWTwoPhase(1.0, b1, b2, ti, rhog20, rhol, gas, liquid);
-                }
-            }
-            return w / 3600.0;
         }
 
         /// <summary>The fraction of the rated flow coefficient that the characteristic of the design gives at an opening.</summary>
@@ -568,6 +522,7 @@ namespace DWSIM.Automation.DynamicRunner.Setup
             var valve = d.Valve ?? Insert(flowsheet, d);
             valve.CalcMode = Valve.CalculationMode.Kv_General;
             valve.EnableOpeningKvRelationship = true;
+            valve.SolveFlowSpecWithValveEquation = true;
             if (!d.KeepsCharacteristic) valve.DefinedOpeningKvRelationShipType = d.Characteristic;
             if (d.Characteristic == Valve.OpeningKvRelationshipType.EqualPercentage) valve.CharacteristicParameter = d.Rangeability;
             valve.OpeningPct = Math.Max(0.0, Math.Min(100.0, d.Opening));

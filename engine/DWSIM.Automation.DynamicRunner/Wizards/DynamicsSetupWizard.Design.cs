@@ -734,8 +734,9 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             progress?.Report(new WizardProgress(double.NaN, L10n.T("Solving the simulation at steady state...")));
             await Task.Yield();
             // the valves of the design solve at their design drops, so that the feeds, the vessels and the products
-            // keep the pressures of the design: the steady-state equations of a valve in a Kv mode don't always agree
-            // with the dynamic ones that sized it (a liquid at its bubble point chokes only in the dynamic ones)
+            // keep the pressures of the design: when the flow through a valve is choked (a liquid at its bubble point
+            // chokes after a small drop), a Kv mode at steady state stops at the pressure where the flow chokes, and
+            // that pressure isn't the pressure of the product
             var modes = new List<(DWSIM.UnitOperations.UnitOperations.Valve Valve, DWSIM.UnitOperations.UnitOperations.Valve.CalculationMode Mode)>();
             foreach (var d in _appliedValves)
             {
