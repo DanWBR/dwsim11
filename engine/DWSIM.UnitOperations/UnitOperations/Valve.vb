@@ -969,10 +969,18 @@ Namespace UnitOperations
         ''' streams changes, so a pressure-flow network solver can call it repeatedly.
         ''' </summary>
         Public Function CalculateDynamicMassFlow(P1 As Double, P2 As Double) As Double
-            Dim ims As MaterialStream = Me.GetInletMaterialStream(0)
+            Return DynamicMassFlow(Me.GetInletMaterialStream(0), GetEffectiveKv(), P1, P2)
+        End Function
+
+        ''' <summary>
+        ''' Mass flow (kg/s) that the dynamic model passes through an effective flow coefficient Kvc (Kv basis, after
+        ''' the opening characteristic) for the given inlet stream and pressures (Pa), with this valve's calculation
+        ''' mode. The flow is proportional to Kvc, so the Kv that passes a given flow is that flow divided by the flow
+        ''' at Kvc = 1. Nothing on the stream changes.
+        ''' </summary>
+        Public Function DynamicMassFlow(ims As MaterialStream, Kvc As Double, P1 As Double, P2 As Double) As Double
             Dim Ti As Double = ims.Phases(0).Properties.temperature.GetValueOrDefault
             Dim FC As Double = GetBaseKv()
-            Dim Kvc As Double = GetEffectiveKv()
             Dim Wi, v2, Pv, Pc, rhol, rhog, k, Cp_ig, massfrac_gas, massfrac_liq As Double
 
             If UseOrificeFlow AndAlso (CalcMode = CalculationMode.Kv_General Or CalcMode = CalculationMode.Kv_Gas Or CalcMode = CalculationMode.Kv_Liquid) Then

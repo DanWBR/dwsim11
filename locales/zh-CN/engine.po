@@ -13455,6 +13455,48 @@ msgstr "一个使用三甘醇的天然气脱水装置"
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "一个带循环和弛放气的甲醇合成回路"
 
+#: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
+#, csharp-format
+msgid "This is a feed, so it holds its flow, and {0} calculates its pressure."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
+#, csharp-format
+msgid "This feed holds its flow, and {0} calculates its pressure."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
+#, csharp-format
+msgid "This is a product, so it holds its pressure, and {0} calculates its flow."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
+#, csharp-format
+msgid "This product holds its pressure, and {0} calculates its flow."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
+#, csharp-format
+msgid "This stream connects {0} and {1}. If it holds its flow, the two units can't both calculate the pressure from it, so it should hold its pressure."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
+#, csharp-format
+msgid "This stream connects {0} and {1}, and the network calculates its flow."
+msgstr ""
+
+#. the tag of the level controller that the wizard creates; LIC is the ISA code of a level controller and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
+#, csharp-format
+msgid "LIC-{0}"
+msgstr "LIC-{0}"
+
+#. the tag of the pressure controller that the wizard creates; PIC is the ISA code of a pressure controller and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
+#, csharp-format
+msgid "PIC-{0}"
+msgstr ""
+
 #: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
 msgid "This flowsheet doesn't have a dynamics schedule."
 msgstr "此流程图没有动态计划表。"
@@ -13876,12 +13918,6 @@ msgstr "添加一个液位控制器，通过调节 {1} 的开度将液位保持�
 msgid "Level setpoint"
 msgstr "液位设定值"
 
-#. the tag of the level controller that the wizard creates; LIC is the ISA code of a level controller and {0} is the vessel's tag.
-#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
-#, csharp-format
-msgid "LIC-{0}"
-msgstr "LIC-{0}"
-
 #: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
 msgid "Integration step (s)"
 msgstr "积分步长（s）"
@@ -13901,6 +13937,144 @@ msgstr "记录"
 msgid "Record the {0} variable that shows how the run behaved: vessel levels, valve openings and controller outputs."
 msgid_plural "Record the {0} variables that show how the run behaved: vessel levels, valve openings and controller outputs."
 msgstr[0] "记录能反映运行情况的 {0} 个变量：容器液位、阀门开度和控制器输出。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+#, csharp-format
+msgid "Liquid doesn't leave {0} at steady state, so the wizard can't size it."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+msgid "The wizard can't tell how long the liquid stays in the vessel now."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+#, csharp-format
+msgid "The liquid stays only {0} min in the vessel at the normal level, while the design aims at {1} min, so the level would swing hard with every change in the flows."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+#, csharp-format
+msgid "The liquid stays {0} min in the vessel at the normal level, while the design aims at {1} min, so the level would take a long time to settle."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+msgid "The liquid level is zero, so the run would start with an empty vessel."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+#, csharp-format
+msgid "The gas runs at {0} % of the Souders-Brown limit at the present diameter, so it would carry liquid over."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+#, csharp-format
+msgid "A tank {0} m wide and {1} m high holds the liquid for {2} min at {3} % level."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+#, csharp-format
+msgid "A horizontal vessel {0} m wide and {1} m long holds the liquid for {2} min at {3} % level."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+#, csharp-format
+msgid "A vertical vessel {0} m wide and {1} m high holds the liquid for {2} min at {3} % level."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+#, csharp-format
+msgid "The liquid stays {0} min in the vessel at the normal level, so its size is fine for the dynamic run."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
+msgid "The vessel doesn't have dimensions to apply."
+msgstr ""
+
+#. the tag of a pressure valve that the wizard inserts; PV is the ISA code of a pressure valve and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "PV-{0}"
+msgstr ""
+
+#. the tag of a level valve that the wizard inserts; LV is the ISA code of a level valve and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "LV-{0}"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve that drops {2} kPa, sized to pass the present flow at {3} % open."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+msgid "The wizard couldn't calculate the flow coefficient from the inlet stream."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+msgid "The pressure doesn't drop across the valve, so it can't pass any flow in dynamic mode. Raise the pressure upstream or lower the one downstream."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The pressure drops by only {0} kPa across the valve, which gives it little authority over the flow. The design drop is {1} kPa, so the product leaves at {2} kPa."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The pressure drops by only {0} kPa across the valve, which gives it little authority over the flow. The design drop is {1} kPa, so the feed comes in at {2} kPa."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The pressure drops by only {0} kPa across the valve, and units sit on both sides, so the wizard can't change it. The valve will have little authority over the flow."
+msgstr ""
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The valve is in {0} mode, so it can't calculate its own flow. The wizard switches it to a Kv mode."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+msgid "The opening doesn't change the flow coefficient, so a controller can't move the flow. The wizard turns the characteristic on."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The flow coefficient of {0} can't pass the flow even with the valve wide open."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The flow coefficient of {0} passes the flow at {1} % open, outside the band of {2} to {3} % where a valve controls well."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "A flow coefficient of {0} passes the flow at {1} % open."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The valve passes the flow at {0} % open with a drop of {1} kPa, so it is ready."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+msgid "The valve doesn't have a flow coefficient to apply."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+msgid "The wizard couldn't add the valve."
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Check"
