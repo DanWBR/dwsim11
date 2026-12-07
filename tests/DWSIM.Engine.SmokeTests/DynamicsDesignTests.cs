@@ -284,6 +284,46 @@ namespace DWSIM.Engine.SmokeTests
         }
 
         [Test]
+        public void AValveWithoutFlowGoesToAKvMode()
+        {
+            var fs = Flowsheet.Create("DynamicsDesignNoFlow")
+                .WithCompound("Water")
+                .WithPropertyPackage(PropertyPackages.SteamTables);
+            var feed = fs.AddMaterialStream("feed").At(25.Celsius(), 3.Atm()).WithMassFlow(0.0.KgPerSecond());
+            var product = fs.AddMaterialStream("product");
+            var lv = fs.AddValve("V-01").WithCalcMode(Valve.CalculationMode.DeltaP).ConnectFeed(feed, 0).ConnectProduct(product, 0);
+            lv.Object.DeltaP = 0.5e5;
+            fs.AutoLayout();
+            fs.Solve();
+
+            var d = ValveDesigner.Propose(fs.Inner).Single();
+            Assert.That(d.NeedsChange, Is.True, d.Reason);
+            Assert.That(d.Kv, Is.EqualTo(d.KvNow > 0.0 ? d.KvNow : 100.0));
+            ValveDesigner.Apply(fs.Inner, d);
+            Assert.That(Object<Valve>(fs.Inner, "V-01").CalcMode, Is.Not.EqualTo(Valve.CalculationMode.DeltaP));
+        }
+
+        [Test]
+        public void TheSeparatorPressureComesFromItsOutlets()
+        {
+            var fs = TwoPhaseSeparator();
+            var vessel = Object<Vessel>(fs, "V-01");
+            // a state left by an earlier dynamic run
+            vessel.SetDynamicProperty("Operating Pressure", 1.0e5);
+            var d = SeparatorDesigner.Propose(fs, ValveDesigner.Propose(fs)).Single();
+            Assert.That(d.Pressure, Is.EqualTo(30.0e5).Within(1.0));
+        }
+
+        [Test]
+        public void AResizedVesselBuildsItsContentAgain()
+        {
+            var fs = TwoPhaseSeparator();
+            var d = SeparatorDesigner.Propose(fs, ValveDesigner.Propose(fs)).Single();
+            SeparatorDesigner.ApplyGeometry(d);
+            Assert.That(Convert.ToBoolean(((Vessel)d.Holdup).GetDynamicProperty("Reset Content")), Is.True);
+        }
+
+        [Test]
         public void WaterTankIsSizedAndItsDrainValveResized()
         {
             var fs = WaterTank();

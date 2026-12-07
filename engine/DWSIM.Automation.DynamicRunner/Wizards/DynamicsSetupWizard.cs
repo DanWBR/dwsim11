@@ -551,6 +551,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
 
             KeepDesignStepsAtFinish();
             ApplyDesigns();
+            if (_applied.Count > 0) StartFromCurrentState();
 
             foreach (var category in Categories)
             {
@@ -597,7 +598,8 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
 
         /// <summary>
         /// Integrates a few steps, bounded in steps and in time, so that a simulation that can't move says so in
-        /// seconds. Dynamic mode goes back to what it was afterwards.
+        /// seconds. Afterwards the simulation goes back to the state it had before the test, and dynamic mode goes back
+        /// to what it was.
         /// </summary>
         public async Task RunTestAsync(IProgress<WizardProgress> progress)
         {
@@ -610,6 +612,9 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             }
             progress?.Report(new WizardProgress(0, L10n.T("Running the test...")));
             var wasDynamic = Flowsheet.DynamicMode;
+            // the run that the user starts afterwards begins at the steady state, not where the test stopped
+            List<System.Xml.Linq.XElement> before = null;
+            try { before = Flowsheet.GetProcessData(); } catch { }
             Flowsheet.DynamicMode = true;
             var options = new IntegratorRunOptions
             {
@@ -650,6 +655,10 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             finally
             {
                 Flowsheet.DynamicMode = wasDynamic;
+                if (before != null)
+                {
+                    try { Flowsheet.LoadProcessData(before); } catch { }
+                }
                 try { Flowsheet.UpdateInterface(); } catch { }
             }
         }

@@ -13433,6 +13433,12 @@ msgstr ""
 msgid "LIC-{0}"
 msgstr ""
 
+#. the tag of the interface level controller that the wizard creates; LIC is the ISA code of a level controller, IF stands for interface and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
+#, csharp-format
+msgid "LIC-{0}-IF"
+msgstr ""
+
 #. the tag of the pressure controller that the wizard creates; PIC is the ISA code of a pressure controller and {0} is the vessel's tag.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
 #, csharp-format
@@ -13916,10 +13922,6 @@ msgid "The liquid stays {0} min in the vessel at the normal level, so its size i
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
-msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The vessel doesn't have dimensions to apply."
 msgstr ""
 
@@ -13938,6 +13940,12 @@ msgstr ""
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 #, csharp-format
 msgid "{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve on it."
+msgstr ""
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure, and {1} is its flow coefficient.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it. It is in {0} mode, so the wizard switches it to a Kv mode and keeps its flow coefficient of {1}."
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
@@ -14458,6 +14466,20 @@ msgid "A controller already holds the level."
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "A controller already holds the interface."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The heavy liquid doesn't leave through a valve, so the wizard can't build a loop for the interface between the two liquids."
+msgstr ""
+
+#. {0} is a height with its unit, such as "0.35 m".
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "The vessel has a third outlet for the heavy liquid, so the level loop comes with an interface loop that holds the interface at {0} by moving the valve on that outlet."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The pressure loop needs the valve on the gas outlet, so tick it in the Valves step."
 msgstr ""
 
@@ -14569,6 +14591,11 @@ msgid "{0}: a level loop holds {1}"
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: an interface loop holds {1}"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The wizard solved the simulation again at steady state, so the dynamic run starts from the new operating point."
 msgstr ""
 
@@ -14584,11 +14611,22 @@ msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 #, csharp-format
+msgid "{0}: holds the interface of {1} by moving {2}"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
 msgid "{0}: holds the level of {1} by moving {2}"
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Solving the simulation at steady state..."
+msgstr ""
+
+#. a line of the list of changes; {0} is the name of a dynamics schedule and {1} the name of the flowsheet state that it loaded at the start of a run.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: starts from the current state, because the stored state {1} comes from before the changes"
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb

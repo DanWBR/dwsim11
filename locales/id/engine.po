@@ -13491,6 +13491,12 @@ msgstr "Aliran ini menghubungkan {0} dan {1}, dan jaringan menghitung laju alirn
 msgid "LIC-{0}"
 msgstr "LIC-{0}"
 
+#. the tag of the interface level controller that the wizard creates; LIC is the ISA code of a level controller, IF stands for interface and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
+#, csharp-format
+msgid "LIC-{0}-IF"
+msgstr "LIC-{0}-IF"
+
 #. the tag of the pressure controller that the wizard creates; PIC is the ISA code of a pressure controller and {0} is the vessel's tag.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
 #, csharp-format
@@ -13972,10 +13978,6 @@ msgid "The liquid stays {0} min in the vessel at the normal level, so its size i
 msgstr "Cairan tinggal {0} min di dalam bejana pada level normal, sehingga ukurannya sudah sesuai untuk simulasi dinamis."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
-msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
-msgstr "Asisten tidak membuat loop untuk antarmuka di antara kedua cairan. Tambahkan loop secara manual jika cairan berat dikeluarkan melalui katup."
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The vessel doesn't have dimensions to apply."
 msgstr "Bejana tidak memiliki dimensi yang dapat diterapkan."
 
@@ -13995,6 +13997,12 @@ msgstr "LV-{0}"
 #, csharp-format
 msgid "{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve on it."
 msgstr "{0} langsung menuju produk, sehingga laju alirnya tidak merespons level atau tekanan {1}. Asisten menyisipkan katup pada aliran tersebut."
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure, and {1} is its flow coefficient.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it. It is in {0} mode, so the wizard switches it to a Kv mode and keeps its flow coefficient of {1}."
+msgstr "Katup tidak mengalirkan aliran pada keadaan tunak, sehingga asisten tidak dapat menentukan ukurannya. Katup berada dalam mode {0}, sehingga asisten mengubahnya ke mode Kv dan mempertahankan koefisien alirannya sebesar {1}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it."
@@ -14501,6 +14509,20 @@ msgid "A controller already holds the level."
 msgstr "Sebuah pengendali sudah menjaga level."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "A controller already holds the interface."
+msgstr "Sebuah pengendali sudah menjaga antarmuka."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The heavy liquid doesn't leave through a valve, so the wizard can't build a loop for the interface between the two liquids."
+msgstr "Cairan berat tidak keluar melalui katup, sehingga asisten tidak dapat membuat loop untuk antarmuka antara kedua cairan."
+
+#. {0} is a height with its unit, such as "0.35 m".
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "The vessel has a third outlet for the heavy liquid, so the level loop comes with an interface loop that holds the interface at {0} by moving the valve on that outlet."
+msgstr "Bejana memiliki keluaran ketiga untuk cairan berat, sehingga loop level disertai loop antarmuka yang menjaga antarmuka pada {0} dengan menggerakkan katup pada keluaran tersebut."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The pressure loop needs the valve on the gas outlet, so tick it in the Valves step."
 msgstr "Loop tekanan memerlukan katup pada keluaran gas, jadi centang katup tersebut di langkah Katup."
 
@@ -14612,6 +14634,11 @@ msgid "{0}: a level loop holds {1}"
 msgstr "{0}: loop level menjaga {1}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: an interface loop holds {1}"
+msgstr "{0}: loop antarmuka menjaga {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The wizard solved the simulation again at steady state, so the dynamic run starts from the new operating point."
 msgstr "Asisten telah menyelesaikan simulasi lagi pada keadaan tunak, sehingga simulasi dinamis dimulai dari titik operasi yang baru."
 
@@ -14627,12 +14654,23 @@ msgstr "{0}: menjaga tekanan {1} dengan menggerakkan {2}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 #, csharp-format
+msgid "{0}: holds the interface of {1} by moving {2}"
+msgstr "{0}: menjaga antarmuka {1} dengan menggerakkan {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
 msgid "{0}: holds the level of {1} by moving {2}"
 msgstr "{0}: menjaga level {1} dengan menggerakkan {2}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Solving the simulation at steady state..."
 msgstr "Menyelesaikan simulasi pada keadaan tunak..."
+
+#. a line of the list of changes; {0} is the name of a dynamics schedule and {1} the name of the flowsheet state that it loaded at the start of a run.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: starts from the current state, because the stored state {1} comes from before the changes"
+msgstr "{0}: dimulai dari keadaan saat ini, karena keadaan tersimpan {1} berasal dari sebelum perubahan"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
@@ -26144,6 +26182,9 @@ msgstr "[Hanya mode lama] Menimpa suhu pemisahan. Untuk mengaktifkan pengaturan 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Hanya mode lama] Jika suhu pemisahan ditimpa, masukkan nilai yang diinginkan."
+
+#~ msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
+#~ msgstr "Asisten tidak membuat loop untuk antarmuka di antara kedua cairan. Tambahkan loop secara manual jika cairan berat dikeluarkan melalui katup."
 
 #~ msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
 #~ msgstr "Bejana, tangki, dan reaktor memerlukan volume agar dapat menampung sesuatu. Pemanas, pendingin, penukar panas, mesin, dan drum kolom juga menampung material, dan asisten memeriksa setiap volume terhadap laju alir yang melewati unit. Volume yang disarankan menampung laju alir saat ini selama waktu tinggal dari langkah pertama."

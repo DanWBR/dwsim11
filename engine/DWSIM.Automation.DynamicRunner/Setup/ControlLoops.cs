@@ -65,6 +65,23 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         }
 
         /// <summary>
+        /// Builds the interface loop of a vessel with a third outlet: the controller reads the height of the heavy liquid
+        /// and moves the opening of the valve on that outlet, reverse acting (an interface above the setpoint opens the
+        /// drain), with the same tuning as a level loop on the heavy liquid. The setpoint is in metres.
+        /// </summary>
+        public static PIDController CreateInterfaceController(IFlowsheet flowsheet, ISimulationObject vessel, ISimulationObject valve,
+                                                              double setpoint, double stepSeconds)
+        {
+            // L10n: the tag of the interface level controller that the wizard creates; LIC is the ISA code of a level controller, IF stands for interface and {0} is the vessel's tag.
+            var pid = CreateController(flowsheet, vessel, valve, "Interface Level", L10n.T("LIC-{0}-IF", FlowsheetTopology.Tag(vessel)), setpoint, 40, 60);
+            if (pid == null) return null;
+            double kp, ki;
+            if (LevelLoopTuning(flowsheet, vessel, valve, setpoint, pid.Offset, stepSeconds, out kp, out ki)) Tune(pid, kp, ki);
+            flowsheet.UpdateInterface();
+            return pid;
+        }
+
+        /// <summary>
         /// Builds the pressure loop: the controller reads the operating pressure of the vessel and moves the opening of
         /// the valve on its gas outlet, reverse acting (a pressure above the setpoint opens the valve). The setpoint is
         /// in pascal.
@@ -188,12 +205,16 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         }
 
         /// <summary>
-        /// Lambda tuning of a PI pressure loop. The gas space integrates the imbalance between the gas that comes in and
-        /// the gas the valve lets out, and at a fixed temperature its pressure is proportional to the gas mass it holds,
-        /// so the process gain is kProc = (W0 / op0) P / m, in Pa/s per %, with m the gas mass in the space above the
-        /// liquid. The closed-loop time constant lambda is twice the time the gas space takes to turn over (at least ten
-        /// integration steps); Kc, Ti, Kp and Ki follow as for the level loop. Returns false when the flow, the density
-        /// or the geometry is missing.
+        /// Lambda tuning of a PI pressure loop. At a fixed temperature the pressure of the gas space is proportional to
+        /// the gas mass m it holds, so m dP/dt = P (Win - Wout). The gas valve lets out more gas when the pressure rises,
+        /// so the gas space settles by itself: with a = dWout/dP and b = dWout/dop, both taken from the valve's dynamic
+        /// flow equation, the process is first order with gain K = b / a (Pa per %) and time constant tau = m / (P a).
+        /// The closed-loop time constant lambda is twice the time the gas space takes to turn over (at least ten
+        /// integration steps), and the SIMC rules give Kc = tau / (K lambda) and Ti = min(tau, 4 lambda), with tau taken
+        /// as at least one integration step. When the valve can't give the two slopes, the gas space is taken as a pure
+        /// integrator with kProc = (W0 / op0) P / m, Kc = 2 / (kProc lambda) and Ti = 2 lambda. The controller works on
+        /// the error divided by the setpoint and on a 0-100 % span, so Kp = Kc SP / 100 and Ki = Kp / Ti. Returns false
+        /// when the flow, the density or the geometry is missing.
         /// </summary>
         internal static bool PressureLoopTuning(IFlowsheet flowsheet, ISimulationObject vessel, ISimulationObject valve,
                                                 double setpoint, double opening, double stepSeconds,
@@ -214,18 +235,67 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                 var mass = rho * volume * gasFraction;
                 if (!(w0 > 0.0) || !(rho > 0.0) || !(mass > 0.0)) return false;
 
-                var kProc = (w0 / opening) * setpoint / mass;
                 var turnover = mass / w0;
-                var lambda = Math.Max(2.0 * turnover, 10.0 * Math.Max(stepSeconds, 0.1));
+                var step = Math.Max(stepSeconds, 0.1);
+                var lambda = Math.Max(2.0 * turnover, 10.0 * step);
 
-                var kc = 2.0 / (kProc * lambda);
-                var ti = 2.0 * lambda;
+                double kc, ti;
+                if (ValveSlopes(flowsheet, valve, inlet, setpoint, opening, out var a, out var b))
+                {
+                    var gain = b / a;
+                    var tau = Math.Max(mass / (setpoint * a), step);
+                    kc = tau / (gain * lambda);
+                    ti = Math.Min(tau, 4.0 * lambda);
+                }
+                else
+                {
+                    var kProc = (w0 / opening) * setpoint / mass;
+                    kc = 2.0 / (kProc * lambda);
+                    ti = 2.0 * lambda;
+                }
 
                 kp = kc * setpoint / 100.0;
                 ki = kp / ti;
                 return !double.IsNaN(kp) && !double.IsInfinity(kp) && kp > 0.0 && ki > 0.0;
             }
             catch { return false; }
+        }
+
+        /// <summary>
+        /// The slopes of the gas flow through a valve at the given inlet pressure (Pa) and opening (%), from the valve's
+        /// dynamic flow equation: a = dW/dP1 in kg/s per Pa and b = dW/dop in kg/s per %. The equation takes the gas
+        /// density of the inlet stream as it is, so a also gets the term W / (2 P1) for a density that follows the
+        /// pressure. Returns false when the valve isn't a valve in a Kv mode, or when a slope isn't positive.
+        /// </summary>
+        private static bool ValveSlopes(IFlowsheet flowsheet, ISimulationObject unit, DWSIM.Thermodynamics.Streams.MaterialStream inlet, double p1,
+                                        double opening, out double a, out double b)
+        {
+            a = 0.0; b = 0.0;
+            if (!(unit is Valve valve)) return false;
+            if (valve.CalcMode != Valve.CalculationMode.Kv_General && valve.CalcMode != Valve.CalculationMode.Kv_Gas)
+                return false;
+            var outlet = FlowsheetTopology.OutletStream(flowsheet, valve, 0);
+            if (outlet == null) return false;
+            var p2 = outlet.GetPressure();
+            if (!(p1 > p2) || !(p2 > 0.0)) return false;
+
+            var present = valve.OpeningPct;
+            try
+            {
+                valve.OpeningPct = opening;
+                var kv0 = valve.GetEffectiveKv();
+                var w0 = valve.DynamicMassFlow(inlet, kv0, p1, p2);
+                var dp = 0.001 * p1;
+                var w1 = valve.DynamicMassFlow(inlet, kv0, p1 + dp, p2);
+                var dop = opening < 99.0 ? 1.0 : -1.0;
+                valve.OpeningPct = opening + dop;
+                var w2 = valve.DynamicMassFlow(inlet, valve.GetEffectiveKv(), p1, p2);
+                a = (w1 - w0) / dp + 0.5 * w0 / p1;
+                b = (w2 - w0) / dop;
+                return w0 > 0.0 && a > 0.0 && b > 0.0 && !double.IsNaN(a) && !double.IsNaN(b);
+            }
+            catch { return false; }
+            finally { valve.OpeningPct = present; }
         }
 
         /// <summary>The volume of a separator or a tank, in m3, as the dynamic model takes it.</summary>

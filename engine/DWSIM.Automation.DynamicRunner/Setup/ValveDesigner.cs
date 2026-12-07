@@ -207,7 +207,8 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                     if (!(d.MassFlow > 0.0)) continue;
                     d.Role = holdup is Vessel && port == 0 ? ValveRole.GasOutlet : ValveRole.LiquidDrain;
                     var holdupTag = FlowsheetTopology.Tag(holdup);
-                    d.Tag = FlowsheetTopology.UniqueTag(flowsheet, d.Role == ValveRole.GasOutlet
+                    // two inserted valves on one vessel need two tags before either of them exists
+                    d.Tag = FlowsheetTopology.UniqueTag(flowsheet, designs.Select(x => x.Tag), d.Role == ValveRole.GasOutlet
                         // L10n: the tag of a pressure valve that the wizard inserts; PV is the ISA code of a pressure valve and {0} is the vessel's tag.
                         ? L10n.T("PV-{0}", holdupTag)
                         // L10n: the tag of a level valve that the wizard inserts; LV is the ISA code of a level valve and {0} is the vessel's tag.
@@ -344,7 +345,8 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         /// <summary>
         /// The flow coefficient that passes the converged flow at the design pressures, through the same equations the
         /// dynamic model integrates. The flow is proportional to the flow coefficient, so it is the flow over the flow
-        /// at a coefficient of 1.
+        /// at a coefficient of 1. When the inlet is a feed, the feed holds its flow in the run and the dynamic model
+        /// finds the inlet pressure with its plain liquid, gas and two-phase forms, so the design uses those forms too.
         /// </summary>
         private static double RequiredKv(ValveDesign d)
         {
@@ -358,11 +360,58 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                 if (mode != Valve.CalculationMode.Kv_General && mode != Valve.CalculationMode.Kv_Gas &&
                     mode != Valve.CalculationMode.Kv_Liquid && mode != Valve.CalculationMode.Kv_Steam)
                     valve.CalcMode = Valve.CalculationMode.Kv_General;
-                var unit = valve.DynamicMassFlow(ms, 1.0, d.P1, d.P2);
+                var unit = d.FreeSide == ValveFreeSide.Inlet
+                    ? FlowSpecUnitMassFlow(valve, ms, d.P1, d.P2)
+                    : valve.DynamicMassFlow(ms, 1.0, d.P1, d.P2);
                 return unit > 0.0 && !double.IsNaN(unit) && !double.IsInfinity(unit) ? d.MassFlow / unit : double.NaN;
             }
             catch { return double.NaN; }
             finally { valve.CalcMode = mode; }
+        }
+
+        /// <summary>
+        /// The mass flow, in kg/s, at a flow coefficient of 1 through the forms the dynamic model uses to find the inlet
+        /// pressure of a valve whose inlet holds its flow: Kv sqrt(1000 rho dP) for a liquid, 519 Kv sqrt(rho0 P2 dP / T)
+        /// for a gas (rho0 at 0 °C and 1 atm), their blend for two phases and the specific volume form for steam, with the
+        /// pressures in bar and the flows in kg/h.
+        /// </summary>
+        private static double FlowSpecUnitMassFlow(Valve valve, MaterialStream ms, double p1, double p2)
+        {
+            var b1 = p1 / 1e5;
+            var b2 = p2 / 1e5;
+            var dp = b1 - b2;
+            if (!(dp > 0.0)) return double.NaN;
+            var ti = ms.Phases[0].Properties.temperature.GetValueOrDefault();
+            var pp = ms.PropertyPackage;
+            pp.CurrentMaterialStream = ms;
+            double w;
+            if (valve.CalcMode == Valve.CalculationMode.Kv_Steam)
+            {
+                var v2 = 1.0 / pp.AUX_VAPDENS(ti, p2);
+                w = 31.62 * Math.Sqrt(dp / v2);
+            }
+            else if (ms.Phases[1].Properties.molarfraction.GetValueOrDefault() == 1.0 || valve.CalcMode == Valve.CalculationMode.Kv_Liquid)
+            {
+                var rho = ms.Phases[0].Properties.density.GetValueOrDefault();
+                w = Math.Sqrt(1000.0 * rho * dp);
+            }
+            else
+            {
+                var rhog20 = pp.AUX_VAPDENS(273.15, 101325.0);
+                if (ms.Phases[2].Properties.molarfraction.GetValueOrDefault() == 1.0 || valve.CalcMode == Valve.CalculationMode.Kv_Gas)
+                {
+                    w = 519.0 * Math.Sqrt(rhog20 * b2 * dp / ti);
+                }
+                else
+                {
+                    var total = ms.Phases[0].Properties.massflow.GetValueOrDefault();
+                    var rhol = ms.Phases[1].Properties.density.GetValueOrDefault();
+                    var gas = ms.Phases[2].Properties.massflow.GetValueOrDefault() / total;
+                    var liquid = ms.Phases[1].Properties.massflow.GetValueOrDefault() / total;
+                    w = valve.SimpleWTwoPhase(1.0, b1, b2, ti, rhog20, rhol, gas, liquid);
+                }
+            }
+            return w / 3600.0;
         }
 
         /// <summary>The fraction of the rated flow coefficient that the characteristic of the design gives at an opening.</summary>
@@ -438,6 +487,20 @@ namespace DWSIM.Automation.DynamicRunner.Setup
 
             if (!(d.MassFlow > 0.0))
             {
+                if (v != null && (v.CalcMode == Valve.CalculationMode.DeltaP || v.CalcMode == Valve.CalculationMode.OutletPressure))
+                {
+                    // a valve in a pressure mode can't run between two streams that hold their pressures, so it
+                    // goes to a Kv mode with the flow coefficient and the opening it has
+                    d.Kv = d.KvNow > 0.0 ? d.KvNow : 100.0;
+                    d.Opening = v.OpeningPct > 0.0 ? v.OpeningPct : 50.0;
+                    d.KeepsCharacteristic = true;
+                    d.NeedsChange = true;
+                    d.Severity = DynamicsIssueSeverity.Warning;
+                    // L10n: {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure, and {1} is its flow coefficient.
+                    d.Reason = L10n.T("The valve doesn't carry any flow at steady state, so the wizard can't size it. It is in {0} mode, so the wizard switches it to a Kv mode and keeps its flow coefficient of {1}.",
+                        v.CalcMode, FlowsheetTopology.Round(d.Kv));
+                    return;
+                }
                 d.Reason = L10n.T("The valve doesn't carry any flow at steady state, so the wizard can't size it.");
                 return;
             }
@@ -536,6 +599,8 @@ namespace DWSIM.Automation.DynamicRunner.Setup
             {
                 copy.Assign(stream);
                 copy.AssignProps(stream);
+                // the product leaves the new valve at the outlet pressure of the design
+                if (d.P2 > 0.0) copy.SetPressure(d.P2);
             }
             if (d.Holdup != null && d.Holdup.PropertyPackage != null) valve.PropertyPackage = d.Holdup.PropertyPackage;
             valve.ConnectFeedMaterialStream(stream, 0);

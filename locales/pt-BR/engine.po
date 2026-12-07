@@ -13490,6 +13490,12 @@ msgstr "Esta corrente liga {0} e {1}, e a rede calcula a sua vazão."
 msgid "LIC-{0}"
 msgstr "LIC-{0}"
 
+#. the tag of the interface level controller that the wizard creates; LIC is the ISA code of a level controller, IF stands for interface and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
+#, csharp-format
+msgid "LIC-{0}-IF"
+msgstr "LIC-{0}-IF"
+
 #. the tag of the pressure controller that the wizard creates; PIC is the ISA code of a pressure controller and {0} is the vessel's tag.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
 #, csharp-format
@@ -13973,10 +13979,6 @@ msgid "The liquid stays {0} min in the vessel at the normal level, so its size i
 msgstr "O líquido fica {0} min no vaso no nível normal, então o seu tamanho é adequado para a execução dinâmica."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
-msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
-msgstr "O assistente não cria uma malha para a interface entre os dois líquidos. Adicione uma manualmente se o líquido pesado for drenado por uma válvula."
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The vessel doesn't have dimensions to apply."
 msgstr "O vaso não tem dimensões para aplicar."
 
@@ -13996,6 +13998,12 @@ msgstr "LV-{0}"
 #, csharp-format
 msgid "{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve on it."
 msgstr "{0} vai direto para um produto, então a sua vazão não responde ao nível nem à pressão de {1}. O assistente insere uma válvula nela."
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure, and {1} is its flow coefficient.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it. It is in {0} mode, so the wizard switches it to a Kv mode and keeps its flow coefficient of {1}."
+msgstr "A válvula não tem vazão no estado estacionário, por isso o assistente não consegue dimensioná-la. Ela está no modo {0}, então o assistente a passa para um modo Kv e mantém seu coeficiente de vazão de {1}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it."
@@ -14515,6 +14523,20 @@ msgid "A controller already holds the level."
 msgstr "Um controlador já mantém o nível."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "A controller already holds the interface."
+msgstr "Um controlador já mantém a interface."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The heavy liquid doesn't leave through a valve, so the wizard can't build a loop for the interface between the two liquids."
+msgstr "O líquido pesado não sai por uma válvula, por isso o assistente não consegue criar uma malha para a interface entre os dois líquidos."
+
+#. {0} is a height with its unit, such as "0.35 m".
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "The vessel has a third outlet for the heavy liquid, so the level loop comes with an interface loop that holds the interface at {0} by moving the valve on that outlet."
+msgstr "O vaso tem uma terceira saída para o líquido pesado, então a malha de nível vem com uma malha de interface que mantém a interface em {0} movendo a válvula dessa saída."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The pressure loop needs the valve on the gas outlet, so tick it in the Valves step."
 msgstr "A malha de pressão precisa da válvula na saída de gás, então marque-a na etapa Válvulas."
 
@@ -14626,6 +14648,11 @@ msgid "{0}: a level loop holds {1}"
 msgstr "{0}: uma malha de nível mantém {1}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: an interface loop holds {1}"
+msgstr "{0}: uma malha de interface mantém {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The wizard solved the simulation again at steady state, so the dynamic run starts from the new operating point."
 msgstr "O assistente resolveu a simulação de novo em estado estacionário, então a execução dinâmica começa do novo ponto de operação."
 
@@ -14641,12 +14668,23 @@ msgstr "{0}: mantém a pressão de {1} atuando em {2}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 #, csharp-format
+msgid "{0}: holds the interface of {1} by moving {2}"
+msgstr "{0}: mantém a interface de {1} movendo {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
 msgid "{0}: holds the level of {1} by moving {2}"
 msgstr "{0}: mantém o nível de {1} atuando em {2}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Solving the simulation at steady state..."
 msgstr "Resolvendo a simulação em estado estacionário..."
+
+#. a line of the list of changes; {0} is the name of a dynamics schedule and {1} the name of the flowsheet state that it loaded at the start of a run.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: starts from the current state, because the stored state {1} comes from before the changes"
+msgstr "{0}: parte do estado atual, porque o estado armazenado {1} é de antes das alterações"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
@@ -26164,6 +26202,9 @@ msgstr "[Somente modo legado] Sobrescreve a temperatura de separação. Para hab
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Somente modo legado] Se a temperatura de separação for sobrescrita, informe o valor desejado."
+
+#~ msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
+#~ msgstr "O assistente não cria uma malha para a interface entre os dois líquidos. Adicione uma manualmente se o líquido pesado for drenado por uma válvula."
 
 #~ msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
 #~ msgstr "Vasos, tanques e reatores precisam de um volume antes de poderem reter qualquer coisa. Aquecedores, resfriadores, trocadores, máquinas e tambores de coluna também retêm material, e o assistente compara cada volume com a vazão que a unidade conduz. O volume sugerido retém a vazão atual durante o tempo de residência da primeira etapa."

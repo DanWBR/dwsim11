@@ -66,6 +66,9 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         private List<SeparatorDesign> _separators = new List<SeparatorDesign>();
         private List<ValveDesign> _valves = new List<ValveDesign>();
         private List<StreamSpecDesign> _streams = new List<StreamSpecDesign>();
+        /// <summary>The valve designs that Finish applied, which the steady-state solve after them reads.</summary>
+        private readonly List<ValveDesign> _appliedValves = new List<ValveDesign>();
+
         private readonly Dictionary<string, bool> _designTicks = new Dictionary<string, bool>(StringComparer.Ordinal);
         private bool _refreshing;
         private bool _separatorsShownAtFinish, _valvesShownAtFinish, _streamsShownAtFinish;
@@ -359,6 +362,13 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 notes.Add(L10n.T("Without the new size, the vessel keeps its present volume of {0}.", Show(UnitOfMeasure.volume, d.CurrentVolume)));
             if (d.PressureControl == LoopChoice.Exists) notes.Add(L10n.T("A controller already holds the pressure."));
             if (d.LevelControl == LoopChoice.Exists) notes.Add(L10n.T("A controller already holds the level."));
+            if (d.InterfaceControl == LoopChoice.Exists) notes.Add(L10n.T("A controller already holds the interface."));
+            if (d.IsThreePhase && d.InterfaceControl == LoopChoice.NotPossible)
+                notes.Add(L10n.T("The heavy liquid doesn't leave through a valve, so the wizard can't build a loop for the interface between the two liquids."));
+            if (d.InterfaceControl == LoopChoice.Create)
+                // L10n: {0} is a height with its unit, such as "0.35 m".
+                notes.Add(L10n.T("The vessel has a third outlet for the heavy liquid, so the level loop comes with an interface loop that holds the interface at {0} by moving the valve on that outlet.",
+                    Show(UnitOfMeasure.distance, d.InterfaceFor(resize ? d.LevelSetpoint : LevelNow(d)))));
             if (d.PressureControl == LoopChoice.Create && !LoopPossible(d, 0))
                 notes.Add(L10n.T("The pressure loop needs the valve on the gas outlet, so tick it in the Valves step."));
             if (d.LevelControl == LoopChoice.Create && !LoopPossible(d, d.IsTank ? 0 : 1))
@@ -369,7 +379,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         /// <summary>True when a loop on this outlet can be built: a valve sits on it, or the valves step inserts one and it is ticked.</summary>
         private bool LoopPossible(SeparatorDesign d, int port)
         {
-            var choice = port == 0 && !d.IsTank ? d.PressureControl : d.LevelControl;
+            var choice = port == 0 && !d.IsTank ? d.PressureControl : port == 2 ? d.InterfaceControl : d.LevelControl;
             if (choice != LoopChoice.Create) return false;
             var tv = Wizard.Table(ValvesTableId);
             for (int r = 0; r < _valves.Count && r < tv.Rows.Count; r++)
@@ -617,7 +627,12 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 if (ts.IsChecked(r, SeparatorColumns.PressureLoop))
                     lines.Add(L10n.T("{0}: a pressure loop holds {1}", d.Tag, Show(UnitOfMeasure.pressure, d.Pressure)));
                 if (ts.IsChecked(r, SeparatorColumns.LevelLoop))
-                    lines.Add(L10n.T("{0}: a level loop holds {1}", d.Tag, Show(UnitOfMeasure.distance, ts.IsChecked(r, SeparatorColumns.Apply) ? d.LevelSetpoint : LevelNow(d))));
+                {
+                    var level = ts.IsChecked(r, SeparatorColumns.Apply) ? d.LevelSetpoint : LevelNow(d);
+                    lines.Add(L10n.T("{0}: a level loop holds {1}", d.Tag, Show(UnitOfMeasure.distance, level)));
+                    if (d.InterfaceControl == LoopChoice.Create && LoopPossible(d, 2))
+                        lines.Add(L10n.T("{0}: an interface loop holds {1}", d.Tag, Show(UnitOfMeasure.distance, d.InterfaceFor(level))));
+                }
             }
             var tv = Wizard.Table(ValvesTableId);
             for (int r = 0; r < _valves.Count && r < tv.Rows.Count; r++)
@@ -670,6 +685,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 try
                 {
                     ValveDesigner.Apply(Flowsheet, d);
+                    _appliedValves.Add(d);
                     _applied.Add(Describe(d));
                 }
                 catch (Exception ex) { _failures.Add(L10n.T("{0}: {1}", d.Tag, ex.Message)); }
@@ -698,9 +714,12 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                     {
                         var tag = pid.GraphicObject?.Tag ?? pid.Name;
                         var valve = pid.ManipulatedObjectData?.Name ?? "";
-                        _applied.Add(pid.ControlledObjectData.PropertyName == "Operating Pressure"
+                        var property = pid.ControlledObjectData.PropertyName;
+                        _applied.Add(property == "Operating Pressure"
                             ? L10n.T("{0}: holds the pressure of {1} by moving {2}", tag, d.Tag, valve)
-                            : L10n.T("{0}: holds the level of {1} by moving {2}", tag, d.Tag, valve));
+                            : property == "Interface Level"
+                                ? L10n.T("{0}: holds the interface of {1} by moving {2}", tag, d.Tag, valve)
+                                : L10n.T("{0}: holds the level of {1} by moving {2}", tag, d.Tag, valve));
                     }
                 }
                 catch (Exception ex) { _failures.Add(L10n.T("{0}: {1}", d.Tag, ex.Message)); }
@@ -714,8 +733,20 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             SolveError = null;
             progress?.Report(new WizardProgress(double.NaN, L10n.T("Solving the simulation at steady state...")));
             await Task.Yield();
+            // the valves of the design solve at their design drops, so that the feeds, the vessels and the products
+            // keep the pressures of the design: the steady-state equations of a valve in a Kv mode don't always agree
+            // with the dynamic ones that sized it (a liquid at its bubble point chokes only in the dynamic ones)
+            var modes = new List<(DWSIM.UnitOperations.UnitOperations.Valve Valve, DWSIM.UnitOperations.UnitOperations.Valve.CalculationMode Mode)>();
+            foreach (var d in _appliedValves)
+            {
+                if (d.Valve == null || !(d.DeltaP > 0.0)) continue;
+                modes.Add((d.Valve, d.Valve.CalcMode));
+                d.Valve.CalcMode = DWSIM.UnitOperations.UnitOperations.Valve.CalculationMode.DeltaP;
+                d.Valve.DeltaP = d.DeltaP;
+            }
             try
             {
+                Flowsheet.ResetCalculationStatus();
                 var errors = Flowsheet.RequestCalculationAndWait();
                 if (errors != null && errors.Count > 0)
                 {
@@ -728,9 +759,34 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             {
                 SolveError = ex.Message;
             }
+            finally
+            {
+                foreach (var (valve, mode) in modes) valve.CalcMode = mode;
+                _appliedValves.Clear();
+            }
         }
 
         /// <summary>Drops the designs and their ticks, so that the scan after Finish shows the new state as it is.</summary>
+        /// <summary>
+        /// If the schedule starts from a stored state, that state comes from before the design changed the simulation,
+        /// so the run would load it and undo the changes. The schedule starts from the current state instead, and the
+        /// stored state stays in the simulation.
+        /// </summary>
+        private void StartFromCurrentState()
+        {
+            try
+            {
+                var schedule = IntegratorRunner.ResolveSchedule(Flowsheet, null);
+                if (schedule == null || schedule.UseCurrentStateAsInitial) return;
+                var id = schedule.InitialFlowsheetStateID;
+                if (string.IsNullOrEmpty(id) || !Flowsheet.StoredSolutions.ContainsKey(id)) return;
+                schedule.UseCurrentStateAsInitial = true;
+                // L10n: a line of the list of changes; {0} is the name of a dynamics schedule and {1} the name of the flowsheet state that it loaded at the start of a run.
+                _applied.Add(L10n.T("{0}: starts from the current state, because the stored state {1} comes from before the changes", schedule.Description, id));
+            }
+            catch { }
+        }
+
         private void ForgetDesigns()
         {
             _designTicks.Clear();

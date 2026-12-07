@@ -13491,6 +13491,12 @@ msgstr "該物流連接 {0} 和 {1}，由網路計算其流量。"
 msgid "LIC-{0}"
 msgstr "LIC-{0}"
 
+#. the tag of the interface level controller that the wizard creates; LIC is the ISA code of a level controller, IF stands for interface and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
+#, csharp-format
+msgid "LIC-{0}-IF"
+msgstr "LIC-{0}-IF"
+
 #. the tag of the pressure controller that the wizard creates; PIC is the ISA code of a pressure controller and {0} is the vessel's tag.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
 #, csharp-format
@@ -13972,10 +13978,6 @@ msgid "The liquid stays {0} min in the vessel at the normal level, so its size i
 msgstr "在正常液位下，液體在容器中停留 {0} min，因此其尺寸適合動態執行。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
-msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
-msgstr "嚮導不會為兩種液體之間的界面建立迴路。如果重液透過閥門排出，請手動新增一個迴路。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The vessel doesn't have dimensions to apply."
 msgstr "該容器沒有可套用的尺寸。"
 
@@ -13995,6 +13997,12 @@ msgstr "LV-{0}"
 #, csharp-format
 msgid "{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve on it."
 msgstr "{0} 直接通往產品，因此其流量不回應 {1} 的液位或壓力。嚮導會在其上插入一個閥門。"
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure, and {1} is its flow coefficient.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it. It is in {0} mode, so the wizard switches it to a Kv mode and keeps its flow coefficient of {1}."
+msgstr "該閥門在穩態下沒有流量，因此嚮導無法決定其尺寸。它處於 {0} 模式，因此嚮導將其切換到 Kv 模式，並保留其流量係數 {1}。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it."
@@ -14501,6 +14509,20 @@ msgid "A controller already holds the level."
 msgstr "已有控制器保持液位。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "A controller already holds the interface."
+msgstr "已有控制器保持界面。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The heavy liquid doesn't leave through a valve, so the wizard can't build a loop for the interface between the two liquids."
+msgstr "重液不經過閥門流出，因此嚮導無法為兩種液體之間的界面建立迴路。"
+
+#. {0} is a height with its unit, such as "0.35 m".
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "The vessel has a third outlet for the heavy liquid, so the level loop comes with an interface loop that holds the interface at {0} by moving the valve on that outlet."
+msgstr "該容器有第三個出口用於重液，因此液位迴路附帶一個界面迴路，透過調節該出口上的閥門將界面保持在 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The pressure loop needs the valve on the gas outlet, so tick it in the Valves step."
 msgstr "壓力迴路需要氣體出口上的閥門，因此請在「閥門」步驟中勾選它。"
 
@@ -14612,6 +14634,11 @@ msgid "{0}: a level loop holds {1}"
 msgstr "{0}：液位迴路保持 {1}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: an interface loop holds {1}"
+msgstr "{0}：界面迴路保持 {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The wizard solved the simulation again at steady state, so the dynamic run starts from the new operating point."
 msgstr "嚮導已再次按穩態求解模擬，因此動態執行將從新的操作點開始。"
 
@@ -14627,12 +14654,23 @@ msgstr "{0}：透過調節 {2} 保持 {1} 的壓力"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 #, csharp-format
+msgid "{0}: holds the interface of {1} by moving {2}"
+msgstr "{0}：透過調節 {2} 保持 {1} 的界面"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
 msgid "{0}: holds the level of {1} by moving {2}"
 msgstr "{0}：透過調節 {2} 保持 {1} 的液位"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Solving the simulation at steady state..."
 msgstr "正在按穩態求解模擬..."
+
+#. a line of the list of changes; {0} is the name of a dynamics schedule and {1} the name of the flowsheet state that it loaded at the start of a run.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: starts from the current state, because the stored state {1} comes from before the changes"
+msgstr "{0}：從目前狀態開始，因為儲存的狀態 {1} 來自變更之前"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
@@ -26144,6 +26182,9 @@ msgstr "[僅限舊版模式] 覆蓋分離溫度。啟用此設定需要將一個
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[僅限舊版模式] 如果覆蓋了分離溫度，請輸入所需的值。"
+
+#~ msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
+#~ msgstr "嚮導不會為兩種液體之間的界面建立迴路。如果重液透過閥門排出，請手動新增一個迴路。"
 
 #~ msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
 #~ msgstr "容器、儲罐和反應器必須先設定體積，才能存留物料。加熱器、冷卻器、換熱器、機器和塔的罐體也會存留物料，嚮導會依據各單元輸送的流量檢查每個體積。建議的體積可使目前流量停留第一步中設定的停留時間。"

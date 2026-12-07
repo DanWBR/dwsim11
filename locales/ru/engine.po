@@ -13491,6 +13491,12 @@ msgstr "Этот поток соединяет {0} и {1}, а сеть расс�
 msgid "LIC-{0}"
 msgstr "LIC-{0}"
 
+#. the tag of the interface level controller that the wizard creates; LIC is the ISA code of a level controller, IF stands for interface and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
+#, csharp-format
+msgid "LIC-{0}-IF"
+msgstr "LIC-{0}-IF"
+
 #. the tag of the pressure controller that the wizard creates; PIC is the ISA code of a pressure controller and {0} is the vessel's tag.
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ControlLoops.cs
 #, csharp-format
@@ -13976,10 +13982,6 @@ msgid "The liquid stays {0} min in the vessel at the normal level, so its size i
 msgstr "При нормальном уровне жидкость находится в емкости {0} min, поэтому ее размер подходит для динамического расчета."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
-msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
-msgstr "Мастер не создает контур для границы раздела двух жидкостей. Добавьте его вручную, если тяжелая жидкость отводится через клапан."
-
-#: engine/DWSIM.Automation.DynamicRunner/Setup/SeparatorDesigner.cs
 msgid "The vessel doesn't have dimensions to apply."
 msgstr "У емкости нет размеров, которые можно применить."
 
@@ -13999,6 +14001,12 @@ msgstr "LV-{0}"
 #, csharp-format
 msgid "{0} goes straight to a product, so its flow doesn't answer the level or the pressure of {1}. The wizard inserts a valve on it."
 msgstr "{0} идет прямо в продукт, поэтому его расход не реагирует на уровень или давление в {1}. Мастер вставляет на него клапан."
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure, and {1} is its flow coefficient.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
+#, csharp-format
+msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it. It is in {0} mode, so the wizard switches it to a Kv mode and keeps its flow coefficient of {1}."
+msgstr "Клапан не пропускает поток в стационарном режиме, поэтому мастер не может его подобрать. Клапан находится в режиме {0}, поэтому мастер переводит его в режим Kv и сохраняет его коэффициент расхода {1}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/ValveDesigner.cs
 msgid "The valve doesn't carry any flow at steady state, so the wizard can't size it."
@@ -14531,6 +14539,20 @@ msgid "A controller already holds the level."
 msgstr "Регулятор уже поддерживает уровень."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "A controller already holds the interface."
+msgstr "Регулятор уже поддерживает уровень раздела фаз."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "The heavy liquid doesn't leave through a valve, so the wizard can't build a loop for the interface between the two liquids."
+msgstr "Тяжёлая жидкость выходит не через клапан, поэтому мастер не может создать контур для уровня раздела двух жидкостей."
+
+#. {0} is a height with its unit, such as "0.35 m".
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "The vessel has a third outlet for the heavy liquid, so the level loop comes with an interface loop that holds the interface at {0} by moving the valve on that outlet."
+msgstr "У аппарата есть третий выход для тяжёлой жидкости, поэтому вместе с контуром уровня создаётся контур уровня раздела фаз, который поддерживает его на {0}, перемещая клапан на этом выходе."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The pressure loop needs the valve on the gas outlet, so tick it in the Valves step."
 msgstr "Контуру давления нужен клапан на выходе газа, поэтому отметьте его на шаге «Клапаны»."
 
@@ -14642,6 +14664,11 @@ msgid "{0}: a level loop holds {1}"
 msgstr "{0}: контур уровня поддерживает {1}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: an interface loop holds {1}"
+msgstr "{0}: контур уровня раздела фаз поддерживает {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "The wizard solved the simulation again at steady state, so the dynamic run starts from the new operating point."
 msgstr "Мастер снова рассчитал моделирование в стационарном режиме, поэтому динамический расчет начинается с новой рабочей точки."
 
@@ -14657,12 +14684,23 @@ msgstr "{0}: поддерживает давление в {1}, управляя 
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 #, csharp-format
+msgid "{0}: holds the interface of {1} by moving {2}"
+msgstr "{0}: поддерживает уровень раздела фаз в {1}, перемещая {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
 msgid "{0}: holds the level of {1} by moving {2}"
 msgstr "{0}: поддерживает уровень в {1}, управляя {2}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Solving the simulation at steady state..."
 msgstr "Расчет моделирования в стационарном режиме..."
+
+#. a line of the list of changes; {0} is the name of a dynamics schedule and {1} the name of the flowsheet state that it loaded at the start of a run.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#, csharp-format
+msgid "{0}: starts from the current state, because the stored state {1} comes from before the changes"
+msgstr "{0}: начинается с текущего состояния, потому что сохранённое состояние {1} относится ко времени до изменений"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
@@ -26186,6 +26224,9 @@ msgstr "[Только устаревший режим] Переопределя�
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Только устаревший режим] Если температура сепарации переопределена, введите нужное значение."
+
+#~ msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
+#~ msgstr "Мастер не создает контур для границы раздела двух жидкостей. Добавьте его вручную, если тяжелая жидкость отводится через клапан."
 
 #~ msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
 #~ msgstr "Емкостям, резервуарам и реакторам нужен объем, чтобы в них могло что-то накапливаться. Нагреватели, охладители, теплообменники, машины и емкости колонн тоже удерживают вещество, и мастер сравнивает каждый объем с расходом через аппарат. Предлагаемый объем вмещает текущий расход за время пребывания, заданное на первом шаге."

@@ -56,6 +56,8 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         public double LiquidMassFlow { get; internal set; }
         public double GasVolumeFlow { get; internal set; }
         public double LiquidVolumeFlow { get; internal set; }
+        /// <summary>The volume flow of the heavy liquid, on the third outlet.</summary>
+        public double HeavyVolumeFlow { get; internal set; }
         public double GasDensity { get; internal set; }
         public double LiquidDensity { get; internal set; }
         public double Pressure { get; internal set; }
@@ -89,6 +91,16 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         /// <summary>True when a valve on the gas outlet can hold the pressure, and whether the loop is there.</summary>
         public LoopChoice PressureControl { get; internal set; } = LoopChoice.NotPossible;
         public LoopChoice LevelControl { get; internal set; } = LoopChoice.NotPossible;
+        /// <summary>
+        /// True when a valve on the third outlet can hold the interface between the two liquids, and whether the loop
+        /// is there. The wizard builds it together with the level loop.
+        /// </summary>
+        public LoopChoice InterfaceControl { get; internal set; } = LoopChoice.NotPossible;
+        /// <summary>
+        /// The interface level that goes with a liquid level, in m: the dynamic model maps the liquid volumes to heights
+        /// in proportion, and the heavy liquid takes its share of the liquid that comes in.
+        /// </summary>
+        public double InterfaceFor(double level) => LiquidVolumeFlow > 0.0 ? level * HeavyVolumeFlow / LiquidVolumeFlow : double.NaN;
         public bool AddPressureControl { get; set; }
         public bool AddLevelControl { get; set; }
 
@@ -149,8 +161,15 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                 AddPhase(gas, true, d);
                 AddPhase(light, false, d);
                 AddPhase(heavy, false, d);
-                d.Pressure = FlowsheetTopology.Safe(() => DynamicsReadiness.DynamicValue(holdup, "Operating Pressure"));
-                if (!(d.Pressure > 0.0)) d.Pressure = FlowsheetTopology.Safe(() => (gas ?? light ?? heavy)?.GetPressure() ?? 0.0);
+                if (heavy != null)
+                {
+                    var w = FlowsheetTopology.Safe(heavy.GetMassFlow);
+                    var rho = FlowsheetTopology.Safe(() => heavy.Phases[0].Properties.density.GetValueOrDefault());
+                    if (w > 0.0 && rho > 0.0) d.HeavyVolumeFlow = w / rho;
+                }
+                // the outlets carry the steady-state pressure; the vessel's own value is the state of the last dynamic run
+                d.Pressure = FlowsheetTopology.Safe(() => (gas ?? light ?? heavy)?.GetPressure() ?? 0.0);
+                if (!(d.Pressure > 0.0)) d.Pressure = FlowsheetTopology.Safe(() => DynamicsReadiness.DynamicValue(holdup, "Operating Pressure"));
             }
             else
             {
@@ -298,6 +317,11 @@ namespace DWSIM.Automation.DynamicRunner.Setup
             var liquidPort = holdup is Vessel ? 1 : 0;
             if (ControlLoops.AlreadyControlled(flowsheet, holdup.Name, "Liquid Level")) d.LevelControl = LoopChoice.Exists;
             else if (d.LiquidMassFlow > 0.0 && HasValve(liquidPort)) d.LevelControl = LoopChoice.Create;
+            if (d.IsThreePhase)
+            {
+                if (ControlLoops.AlreadyControlled(flowsheet, holdup.Name, "Interface Level")) d.InterfaceControl = LoopChoice.Exists;
+                else if (d.HeavyVolumeFlow > 0.0 && HasValve(2)) d.InterfaceControl = LoopChoice.Create;
+            }
             d.AddPressureControl = d.PressureControl == LoopChoice.Create;
             d.AddLevelControl = d.LevelControl == LoopChoice.Create;
         }
@@ -350,8 +374,6 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                 d.Severity = DynamicsIssueSeverity.Warning;
             else
                 reasons.Add(L10n.T("The liquid stays {0} min in the vessel at the normal level, so its size is fine for the dynamic run.", fmt(current / 60.0)));
-            if (d.IsThreePhase)
-                reasons.Add(L10n.T("The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."));
             d.Reason = string.Join(" ", reasons);
         }
 
@@ -370,6 +392,8 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                 tank.SetDynamicProperty("Liquid Level", d.LevelSetpoint);
                 tank.SetDynamicProperty("Initialize using Inlet Stream", true);
                 tank.SetDynamicProperty("Initialize at Liquid Level", true);
+                // the content of an earlier run doesn't fit the new size, so the first step builds it again
+                tank.SetDynamicProperty("Reset Content", true);
                 return;
             }
             var vessel = (Vessel)d.Holdup;
@@ -389,12 +413,15 @@ namespace DWSIM.Automation.DynamicRunner.Setup
             vessel.SetDynamicProperty("Liquid Level", d.LevelSetpoint);
             vessel.SetDynamicProperty("Initialize using Inlet Stream", true);
             vessel.SetDynamicProperty("Initialize at Liquid Level", true);
+            // the content of an earlier run doesn't fit the new size, so the first step builds it again
+            vessel.SetDynamicProperty("Reset Content", true);
         }
 
         /// <summary>
         /// Builds the loops of the design, after the valve design has inserted its valves: the pressure loop on the valve
         /// of the gas outlet, with the setpoint at the converged pressure, and the level loop on the valve of the liquid
-        /// outlet, with the setpoint at the normal level. Returns the controllers it built.
+        /// outlet, with the setpoint at the normal level. On a vessel with a third outlet, the level loop comes with an
+        /// interface loop on the valve of that outlet. Returns the controllers it built.
         /// </summary>
         public static List<PIDController> ApplyLoops(IFlowsheet flowsheet, SeparatorDesign d, double stepSeconds)
         {
@@ -409,18 +436,61 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                     if (pid != null) built.Add(pid);
                 }
             }
+            var level = d.ChangeGeometry ? d.LevelSetpoint : (d.CurrentLevel > 0.0 ? d.CurrentLevel : d.LevelFraction * d.CurrentHeight);
             if (d.AddLevelControl && !ControlLoops.AlreadyControlled(flowsheet, holdup.Name, "Liquid Level"))
             {
                 var port = holdup is Vessel ? 1 : 0;
                 var valve = FlowsheetTopology.FirstValveDownstream(flowsheet, FlowsheetTopology.OutletStream(flowsheet, holdup, port));
-                var setpoint = d.ChangeGeometry ? d.LevelSetpoint : (d.CurrentLevel > 0.0 ? d.CurrentLevel : d.LevelFraction * d.CurrentHeight);
+                var setpoint = level;
                 if (valve != null && setpoint > 0.0)
                 {
                     var pid = ControlLoops.CreateLevelController(flowsheet, holdup, valve, setpoint, stepSeconds);
+                    if (pid != null)
+                    {
+                        built.Add(pid);
+                        // if the vessel keeps its size but doesn't have a level, it starts at the level the loop holds
+                        if (!d.ChangeGeometry && !(d.CurrentLevel > 0.0)) StartAtLevel(holdup, setpoint);
+                    }
+                }
+            }
+            if (d.AddLevelControl && d.InterfaceControl == LoopChoice.Create && holdup is Vessel &&
+                !ControlLoops.AlreadyControlled(flowsheet, holdup.Name, "Interface Level"))
+            {
+                var valve = FlowsheetTopology.FirstValveDownstream(flowsheet, FlowsheetTopology.OutletStream(flowsheet, holdup, 2));
+                var setpoint = d.InterfaceFor(level);
+                if (valve != null && setpoint > 0.0)
+                {
+                    var pid = ControlLoops.CreateInterfaceController(flowsheet, holdup, valve, setpoint, stepSeconds);
                     if (pid != null) built.Add(pid);
                 }
             }
             return built;
+        }
+
+        /// <summary>
+        /// Makes a separator or a tank start the next run with its content built again from the inlet stream, at the
+        /// given level in m.
+        /// </summary>
+        private static void StartAtLevel(ISimulationObject holdup, double level)
+        {
+            try
+            {
+                if (holdup is Tank tank)
+                {
+                    tank.SetDynamicProperty("Liquid Level", level);
+                    tank.SetDynamicProperty("Initialize using Inlet Stream", true);
+                    tank.SetDynamicProperty("Initialize at Liquid Level", true);
+                    tank.SetDynamicProperty("Reset Content", true);
+                }
+                else if (holdup is Vessel vessel)
+                {
+                    vessel.SetDynamicProperty("Liquid Level", level);
+                    vessel.SetDynamicProperty("Initialize using Inlet Stream", true);
+                    vessel.SetDynamicProperty("Initialize at Liquid Level", true);
+                    vessel.SetDynamicProperty("Reset Content", true);
+                }
+            }
+            catch { }
         }
     }
 }

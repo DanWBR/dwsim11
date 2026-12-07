@@ -17,13 +17,17 @@
 
 using System;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Xml.Linq;
+using DWSIM.Automation.DynamicRunner;
 using DWSIM.Automation.DynamicRunner.Setup;
 using DWSIM.Automation.DynamicRunner.Wizards;
 using DWSIM.Automation.FluentAPI;
 using DWSIM.GlobalSettings;
 using DWSIM.Interfaces;
 using DWSIM.UnitOperations.SpecialOps;
+using MaterialStream = DWSIM.Thermodynamics.Streams.MaterialStream;
 using Tank = DWSIM.UnitOperations.UnitOperations.Tank;
 using Valve = DWSIM.UnitOperations.UnitOperations.Valve;
 using NUnit.Framework;
@@ -40,6 +44,20 @@ namespace DWSIM.Engine.SmokeTests
             Settings.AutomationMode = true;
             Settings.InspectorEnabled = false;
             Settings.CultureInfo = "en";
+            FlowsheetBase.FlowsheetBase.AddPropPacks();
+        }
+
+        /// <summary>The three-phase separator of the tests: gas, oil and water go straight to products.</summary>
+        private static IFlowsheet ThreePhase()
+        {
+            var folder = TestContext.CurrentContext.TestDirectory;
+            while (folder != null && !Directory.Exists(Path.Combine(folder, "tests", "flowsheets"))) folder = Path.GetDirectoryName(folder);
+            Assert.That(folder, Is.Not.Null, "could not find tests/flowsheets above the test directory");
+            var fs = new DWSIM.DynamicRunner.Flowsheet(null, null);
+            fs.Init();
+            fs.LoadFromXML(XDocument.Load(Path.Combine(folder, "tests", "flowsheets", "ThreePhaseSeparator.dwxml")));
+            Assert.That(fs.SolveFlowsheet2(), Is.Empty, "the sample did not solve");
+            return fs;
         }
 
         /// <summary>A tank that drains through a valve, solved at steady state, without anything that dynamics needs.</summary>
@@ -263,6 +281,102 @@ namespace DWSIM.Engine.SmokeTests
             {
                 System.Globalization.CultureInfo.CurrentCulture = culture;
             }
+        }
+
+        [Test]
+        public void AThreePhaseSeparatorGetsAnInterfaceLoopAndHoldsAFeedStep()
+        {
+            var fs = ThreePhase();
+            var s = DynamicsSetupWizard.Create(fs);
+            var tags = s.Valves.Where(v => v.IsNew).Select(v => v.Tag).ToList();
+            Assert.That(tags.Count, Is.EqualTo(3));
+            Assert.That(tags.Distinct().Count(), Is.EqualTo(3), string.Join(", ", tags));
+            var sep = s.Separators.Single();
+            Assert.That(sep.InterfaceControl, Is.EqualTo(LoopChoice.Create));
+
+            Finish(s, test: true);
+            Assert.That(s.Failures, Is.Empty, string.Join(" | ", s.Failures));
+            Assert.That(s.SolveError, Is.Null);
+            Assert.That(s.TestPassed, Is.True, s.TestMessage);
+
+            var pids = fs.SimulationObjects.Values.OfType<PIDController>().ToList();
+            Assert.That(pids.Count, Is.EqualTo(3));
+            var lif = pids.Single(p => p.ControlledObjectData.PropertyName == "Interface Level");
+            var boot = fs.SimulationObjects[lif.ManipulatedObjectData.ID];
+            var water = fs.SimulationObjects[boot.GraphicObject.InputConnectors[0].AttachedConnector.AttachedFrom.Name];
+            Assert.That(water.GraphicObject.Tag, Is.EqualTo("water"));
+            var units = fs.FlowsheetOptions.SelectedUnitSystem;
+            Assert.That(lif.SetPoint, Is.EqualTo(DWSIM.SharedClasses.SystemsOfUnits.Converter.ConvertFromSI(units.distance, sep.InterfaceFor(sep.LevelSetpoint))).Within(1e-9));
+
+            // the product of the new gas valve sits at the design outlet pressure, so the pressure loop takes its
+            // tuning from the valve: the reset time is a few seconds, not twice the closed-loop time
+            var pic = pids.Single(p => p.ControlledObjectData.PropertyName == "Operating Pressure");
+            Assert.That(pic.Kp / pic.Ki, Is.LessThan(20.0));
+
+            // a 20 % step in the feed: the three loops bring the pressure, the level and the interface back
+            var feed = fs.SimulationObjects.Values.OfType<MaterialStream>().Single(m => m.GraphicObject.Tag == "feed");
+            feed.SetMassFlow(1.2 * feed.GetMassFlow());
+            var schedule = IntegratorRunner.ResolveSchedule(fs, null);
+            fs.DynamicsManager.IntegratorList[schedule.CurrentIntegrator].Duration = TimeSpan.FromSeconds(300);
+            fs.DynamicMode = true;
+            try
+            {
+                var run = new IntegratorRunner(fs).Run(new IntegratorRunOptions { EnableHistorian = false });
+                Assert.That(run.Exceptions, Is.Empty, string.Join(" | ", run.Exceptions.Select(e => e.Message)));
+            }
+            finally { fs.DynamicMode = false; }
+            foreach (var p in pids)
+                Assert.That(p.PVValue, Is.EqualTo(p.SetPoint).Within(0.03 * p.SetPoint), p.GraphicObject.Tag);
+        }
+
+        [Test]
+        public void TheDesignSurvivesAScheduleThatStartsFromAStoredState()
+        {
+            var fs = SteadyState();
+            fs.DynamicsManager.IntegratorList["int"] = new DWSIM.DynamicsManager.Integrator
+            {
+                ID = "int", Description = "Int1", IntegrationStep = TimeSpan.FromSeconds(5), Duration = TimeSpan.FromSeconds(60),
+                ShouldCalculateEquilibrium = true, ShouldCalculatePressureFlow = true, ShouldCalculateControl = true
+            };
+            fs.DynamicsManager.ScheduleList["sch"] = new DWSIM.DynamicsManager.Schedule
+            {
+                ID = "sch", Description = "Sch1", CurrentIntegrator = "int", InitialFlowsheetStateID = "before", UseCurrentStateAsInitial = false
+            };
+            fs.DynamicsManager.CurrentSchedule = "sch";
+            fs.StoredSolutions["before"] = fs.GetProcessData();
+
+            var s = DynamicsSetupWizard.Create(fs);
+            var kv = s.Valves.Single(v => v.Tag == "V-01").Kv;
+            var level = s.Separators.Single().LevelSetpoint;
+            Finish(s, test: true);
+            Assert.That(s.TestPassed, Is.True, s.TestMessage);
+
+            // the stored state comes from before the changes, so the schedule starts from the current state
+            Assert.That(fs.DynamicsManager.ScheduleList["sch"].UseCurrentStateAsInitial, Is.True);
+            Assert.That(s.AppliedChanges.Any(a => a.StartsWith("Sch1:")), Is.True, string.Join(" | ", s.AppliedChanges));
+            Assert.That(fs.StoredSolutions.ContainsKey("before"), Is.True, "the stored state stays");
+            // the test didn't load the old state, and it left the state it found
+            var valve = Object<Valve>(fs, "V-01");
+            Assert.That(valve.Kv, Is.EqualTo(kv).Within(1e-6 * kv));
+            Assert.That(valve.CalcMode, Is.Not.EqualTo(Valve.CalculationMode.OutletPressure));
+            Assert.That(Convert.ToDouble(Object<Tank>(fs, "TK-01").GetDynamicProperty("Liquid Level")), Is.EqualTo(level).Within(1e-6));
+        }
+
+        [Test]
+        public void ATankThatKeepsItsSizeStartsAtTheLevelOfItsLoop()
+        {
+            var fs = SteadyState();
+            var s = DynamicsSetupWizard.Create(fs);
+            var separators = s.Wizard.Table(DynamicsSetupWizard.SeparatorsTableId);
+            separators.Rows[0][DynamicsSetupWizard.SeparatorColumns.Apply] = false;
+            separators.RaiseCellChanged(0, DynamicsSetupWizard.SeparatorColumns.Apply);
+            Finish(s);
+
+            var tank = Object<Tank>(fs, "TK-01");
+            var lic = fs.SimulationObjects.Values.OfType<PIDController>().Single();
+            Assert.That(Convert.ToDouble(tank.GetDynamicProperty("Liquid Level")), Is.EqualTo(lic.SetPoint).Within(1e-9));
+            Assert.That(Convert.ToBoolean(tank.GetDynamicProperty("Initialize at Liquid Level")), Is.True);
+            Assert.That(Convert.ToBoolean(tank.GetDynamicProperty("Reset Content")), Is.True);
         }
 
         [Test]

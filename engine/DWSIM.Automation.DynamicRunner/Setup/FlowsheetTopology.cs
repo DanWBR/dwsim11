@@ -174,11 +174,15 @@ namespace DWSIM.Automation.DynamicRunner.Setup
         }
 
         /// <summary>A tag that no other object of the flowsheet has: the wanted one, or the wanted one with -2, -3...</summary>
-        internal static string UniqueTag(IFlowsheet flowsheet, string wanted)
+        internal static string UniqueTag(IFlowsheet flowsheet, string wanted) => UniqueTag(flowsheet, null, wanted);
+
+        /// <summary>A tag that neither the flowsheet nor the given list uses yet: the wanted one, or the wanted one with a number.</summary>
+        internal static string UniqueTag(IFlowsheet flowsheet, IEnumerable<string> alsoTaken, string wanted)
         {
             var taken = new HashSet<string>(flowsheet.SimulationObjects.Values
                 .Where(o => o.GraphicObject != null)
                 .Select(o => o.GraphicObject.Tag));
+            if (alsoTaken != null) taken.UnionWith(alsoTaken.Where(t => t != null));
             if (!taken.Contains(wanted)) return wanted;
             for (var i = 2; i < 1000; i++)
             {
