@@ -13298,7 +13298,7 @@ msgstr "Tekanan balik harus di bawah tekanan awal."
 msgid "The target pressure must be below the initial pressure."
 msgstr "Tekanan target harus di bawah tekanan awal."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Summary"
 msgstr "Ringkasan"
 
@@ -13454,6 +13454,747 @@ msgstr "Unit dehidrasi gas alam dengan trietilen glikol"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "Loop sintesis metanol dengan recycle dan purge"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "This flowsheet doesn't have a dynamics schedule."
+msgstr "Diagram alir ini tidak memiliki jadwal dinamika."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Create one, together with an integrator, on the integrator step."
+msgstr "Buat jadwal tersebut, bersama dengan integrator, pada langkah integrator."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Pass one of the schedule names the message lists."
+msgstr "Berikan salah satu nama jadwal yang tercantum dalam pesan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Schedule '{0}' doesn't have an integrator assigned."
+msgstr "Jadwal '{0}' tidak memiliki integrator yang ditetapkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Assign one on the integrator step."
+msgstr "Tetapkan integrator pada langkah integrator."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Dynamic mode is off."
+msgstr "Mode dinamis nonaktif."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The run turns it on for its duration; you don't need to do anything unless you are solving by hand."
+msgstr "Simulasi dinamis akan mengaktifkannya selama berjalan; Anda tidak perlu melakukan apa pun kecuali jika Anda menyelesaikannya secara manual."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
+msgid "The flowsheet doesn't have a property package, so streams can't be flashed."
+msgstr "Diagram alir tidak memiliki paket properti, sehingga flash pada aliran tidak dapat dilakukan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add one before anything else."
+msgstr "Tambahkan terlebih dahulu sebelum hal lainnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
+msgid "The flowsheet doesn't have any compounds."
+msgstr "Diagram alir tidak memiliki senyawa apa pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add them before anything else."
+msgstr "Tambahkan semuanya terlebih dahulu sebelum hal lainnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Solve the flowsheet at steady state first; dynamics integrates forward from that state."
+msgstr "Selesaikan diagram alir pada keadaan tunak terlebih dahulu; perhitungan dinamis berintegrasi maju dari keadaan tersebut."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Integrator '{0}' doesn't record any variables, so the run won't produce any series."
+msgstr "Integrator '{0}' tidak merekam variabel apa pun, sehingga simulasi dinamis tidak akan menghasilkan deret apa pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add some on the integrator step."
+msgstr "Tambahkan variabel pada langkah integrator."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The duration and step give {0} integration steps."
+msgstr "Durasi dan langkah yang ditetapkan menghasilkan {0} langkah integrasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Raise the integration step, or shorten the duration."
+msgstr "Perbesar langkah integrasi, atau perpendek durasinya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Schedule '{0}' starts from stored state '{1}', which does not exist."
+msgstr "Jadwal '{0}' dimulai dari keadaan tersimpan '{1}', yang tidak ada."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Start from the current state instead, or store the state it names."
+msgstr "Mulailah dari keadaan saat ini, atau simpan keadaan yang dirujuknya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Use current state"
+msgstr "Gunakan keadaan saat ini"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The material streams aren't specified by pressure, so the pressure-flow network doesn't have anything to resolve against."
+msgstr "Aliran material tidak dispesifikasikan berdasarkan tekanan, sehingga jaringan tekanan-laju alir tidak memiliki acuan untuk diselesaikan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Mark the boundary streams: pressure on the product side, flow on the feed."
+msgstr "Tandai aliran batas: tekanan di sisi produk, laju alir di sisi umpan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Every material stream is specified by pressure; the flow isn't held anywhere."
+msgstr "Setiap aliran material dispesifikasikan berdasarkan tekanan; laju alir tidak ditetapkan di mana pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Mark the feed by flow if you meant to fix its flow rate."
+msgstr "Tandai umpan berdasarkan laju alir jika Anda bermaksud menetapkan laju alirnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "{0} doesn't have a dynamic model; it is solved at steady state on every step."
+msgstr "{0} tidak memiliki model dinamis; objek ini diselesaikan pada keadaan tunak di setiap langkah."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "You don't need to do anything, unless you expected it to hold up material."
+msgstr "Anda tidak perlu melakukan apa pun, kecuali jika Anda mengharapkan objek ini menampung material."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The valve doesn't have a flow coefficient (Kv = {0})."
+msgstr "Katup tidak memiliki koefisien aliran (Kv = {0})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Size it from the converged operating point. Without a Kv the valve cannot pass a computed flow."
+msgstr "Tentukan ukurannya dari titik operasi yang telah konvergen. Tanpa Kv, katup tidak dapat melewatkan laju alir yang dihitung."
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The valve is in {0} mode, so it cannot compute its own flow and demands a flow specification on one side."
+msgstr "Katup berada dalam mode {0}, sehingga tidak dapat menghitung laju alirnya sendiri dan memerlukan spesifikasi laju alir di salah satu sisi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch to a Kv mode so the valve resolves flow from the pressures on either side."
+msgstr "Ubah ke mode Kv agar katup menghitung laju alir dari tekanan di kedua sisinya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Calculation mode"
+msgstr "Mode perhitungan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The valve passes its full Kv at any opening, so closing it does not stop the flow."
+msgstr "Katup melewatkan Kv penuhnya pada bukaan berapa pun, sehingga menutupnya tidak menghentikan aliran."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Enable the opening-Kv characteristic. A controller manipulating the opening doesn't have any effect without it."
+msgstr "Aktifkan karakteristik bukaan-Kv. Tanpa karakteristik ini, pengendali yang memanipulasi bukaan tidak berpengaruh apa pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Opening affects Kv"
+msgstr "Bukaan memengaruhi Kv"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The vessel doesn't have a volume, so material doesn't accumulate in it."
+msgstr "Bejana tidak memiliki volume, sehingga material tidak terakumulasi di dalamnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a volume, or take it from the vessel dimensions."
+msgstr "Tetapkan volume, atau ambil dari dimensi bejana."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The tank doesn't have a volume, so material doesn't accumulate in it."
+msgstr "Tangki tidak memiliki volume, sehingga material tidak terakumulasi di dalamnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a volume and a height."
+msgstr "Tetapkan volume dan tinggi."
+
+#. {0} is the name of the separator's calculation mode. Adiabatic and Legacy are names of modes too.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The separator is in {0} mode; only Adiabatic and Legacy run in dynamic mode."
+msgstr "Separator berada dalam mode {0}; hanya Adiabatic dan Legacy yang berjalan dalam mode dinamis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch it to Adiabatic."
+msgstr "Ubah ke Adiabatic."
+
+#. {0} is the name of the heater's calculation mode, such as OutletTemperature.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The heater is in {0} mode, which the dynamic model refuses."
+msgstr "Pemanas berada dalam mode {0}, yang tidak diterima oleh model dinamis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch to a duty-based mode, which the dynamic model integrates."
+msgstr "Ubah ke mode berbasis beban panas, yang dapat diintegrasikan oleh model dinamis."
+
+#. {0} is the name of the cooler's calculation mode, such as OutletTemperature.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The cooler is in {0} mode, which the dynamic model refuses."
+msgstr "Pendingin berada dalam mode {0}, yang tidak diterima oleh model dinamis."
+
+#. {0} is the name of the pipe's specification mode, such as OutletPressure. Length is a mode too.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The pipe is in {0} mode, which the dynamic model refuses."
+msgstr "Segmen pipa berada dalam mode {0}, yang tidak diterima oleh model dinamis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch it to Length, so the hydraulic profile sets the pressure drop."
+msgstr "Ubah ke Length, agar profil hidraulik menentukan penurunan tekanan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specification"
+msgstr "Spesifikasi"
+
+#. {0} is the name of the reactor's operation mode, such as Isothermic.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The reactor is in {0} mode, which the dynamic model refuses."
+msgstr "Reaktor berada dalam mode {0}, yang tidak diterima oleh model dinamis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Operation mode"
+msgstr "Mode operasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is missing its process or manipulated variable."
+msgstr "Pengendali tidak memiliki variabel proses atau variabel manipulasinya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Wire both on the control step."
+msgstr "Hubungkan keduanya pada langkah kendali."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The output minimum ({0}) is not below the maximum ({1})."
+msgstr "Nilai minimum keluaran ({0}) tidak lebih kecil dari nilai maksimum ({1})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set them to the manipulated variable's physical range, e.g. 0 to 100 for a valve opening."
+msgstr "Tetapkan sesuai rentang fisik variabel manipulasi, misalnya 0 sampai 100 untuk bukaan katup."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Output maximum"
+msgstr "Keluaran maksimum"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The setpoint is zero. The controller scales its output by the magnitude of the setpoint, so the output cannot move."
+msgstr "Set point bernilai nol. Pengendali menskalakan keluarannya dengan besaran set point, sehingga keluaran tidak dapat berubah."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a non-zero setpoint, in the controlled variable's units."
+msgstr "Tetapkan set point yang tidak nol, dalam satuan variabel yang dikendalikan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is in manual."
+msgstr "Pengendali berada dalam mode manual."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is switched off."
+msgstr "Pengendali dimatikan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Put it in automatic."
+msgstr "Ubah ke mode otomatis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Automatic"
+msgstr "Otomatis"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "This object has not been solved: {0}."
+msgid_plural "These objects have not been solved: {0}."
+msgstr[0] "Objek-objek ini belum diselesaikan: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Dynamics Wizard"
+msgstr "Asisten Dinamika"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Size it at {0}, which passes the current flow with the valve {1} % open, leaving room to open further or close down."
+msgstr "Tetapkan ukurannya {0}, yang melewatkan laju alir saat ini dengan bukaan katup {1} %, sehingga masih ada ruang untuk membuka lebih lebar atau menutup."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Volume"
+msgstr "Volume"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Give it {0} m³, which is {1} minutes of the flow it carries now."
+msgstr "Tetapkan {0} m³, setara dengan {1} menit laju alir saat ini."
+
+#. {0} is the name of a holdup volume, such as "holdup volume" or "casing volume".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} is zero, so material doesn't accumulate and the unit doesn't show any lag."
+msgstr "Nilai {0} adalah nol, sehingga material tidak terakumulasi dan unit tidak menunjukkan kelambatan apa pun."
+
+#. {0} is the name of a holdup volume, such as "holdup volume"; {2} and {3} are times with their units.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} of {1} m³ holds the flow for {2}, which is much shorter than the {3} this kind of equipment usually has."
+msgstr "Nilai {0} sebesar {1} m³ menampung laju alir selama {2}, jauh lebih singkat daripada {3} yang biasanya dimiliki peralatan jenis ini."
+
+#. {0} is the name of a holdup volume, such as "holdup volume"; {2} and {3} are times with their units.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} of {1} m³ holds the flow for {2}, which is much longer than the {3} this kind of equipment usually has."
+msgstr "Nilai {0} sebesar {1} m³ menampung laju alir selama {2}, jauh lebih lama daripada {3} yang biasanya dimiliki peralatan jenis ini."
+
+#. {1} is a time with its unit, such as "30 s" or "5 min".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Give it {0} m³, which is {1} of the flow it carries now. Keep your own value if the real volume is known."
+msgstr "Tetapkan {0} m³, setara dengan {1} laju alir saat ini. Pertahankan nilai Anda sendiri jika volume sebenarnya diketahui."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "The wall doesn't have thermal mass, so the outlet temperature answers a change in duty or flow without any lag from the metal."
+msgstr "Dinding tidak memiliki massa termal, sehingga suhu keluaran merespons perubahan beban atau laju alir tanpa kelambatan dari logam."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Enter the metal's mass times its specific heat (Wall Thermal Mass, kJ/K) if that lag matters to the study."
+msgstr "Masukkan massa logam dikalikan kalor jenisnya (Massa Termal Dinding, kJ/K) jika kelambatan tersebut penting bagi studi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "holdup volume"
+msgstr "volume holdup"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "casing volume"
+msgstr "volume casing"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "reactor volume"
+msgstr "volume reaktor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "condenser drum volume"
+msgstr "volume drum kondensor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "reboiler volume"
+msgstr "volume reboiler"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "hot-side volume"
+msgstr "volume sisi panas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "cold-side volume"
+msgstr "volume sisi dingin"
+
+#. {1} is the name of a flow conductance, such as "flow conductance" or "hot fluid flow conductance".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "At its converged flow of {0} kg/s the {1} of {2} gives an internal pressure drop of {3} kPa in dynamic mode; a machine's suction and volute losses run to {4} % of its differential, {5} kPa here."
+msgstr "Pada laju alir konvergen {0} kg/s, {1} sebesar {2} menghasilkan penurunan tekanan internal {3} kPa dalam mode dinamis; kerugian di sisi isap dan volute sebuah mesin mencapai {4} % dari beda tekanannya, di sini {5} kPa."
+
+#. {1} is the name of a flow conductance, such as "flow conductance" or "hot fluid flow conductance".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "At its converged flow of {0} kg/s the {1} of {2} gives an internal pressure drop of {3} kPa in dynamic mode; the steady state has {4} kPa."
+msgstr "Pada laju alir konvergen {0} kg/s, {1} sebesar {2} menghasilkan penurunan tekanan internal {3} kPa dalam mode dinamis; pada keadaan tunak nilainya {4} kPa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop, with a token 1 kPa drop since the steady state doesn't have one), so the machine carries a realistic internal loss."
+msgstr "Tetapkan ke {0} (laju alir dibagi akar kuadrat penurunan tekanan, dengan penurunan simbolis 1 kPa karena keadaan tunak tidak memilikinya), agar mesin memiliki kerugian internal yang realistis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop), so the machine carries a realistic internal loss."
+msgstr "Tetapkan ke {0} (laju alir dibagi akar kuadrat penurunan tekanan), agar mesin memiliki kerugian internal yang realistis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop, with a token 1 kPa drop since the steady state doesn't have one), so the unit reproduces its steady-state pressure drop."
+msgstr "Tetapkan ke {0} (laju alir dibagi akar kuadrat penurunan tekanan, dengan penurunan simbolis 1 kPa karena keadaan tunak tidak memilikinya), agar unit mereproduksi penurunan tekanan keadaan tunaknya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop), so the unit reproduces its steady-state pressure drop."
+msgstr "Tetapkan ke {0} (laju alir dibagi akar kuadrat penurunan tekanan), agar unit mereproduksi penurunan tekanan keadaan tunaknya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Hot Fluid Flow Conductance"
+msgstr "Konduktansi Aliran Fluida Panas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Cold Fluid Flow Conductance"
+msgstr "Konduktansi Aliran Fluida Dingin"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Flow Conductance"
+msgstr "Konduktansi Aliran"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "hot fluid flow conductance"
+msgstr "konduktansi aliran fluida panas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "cold fluid flow conductance"
+msgstr "konduktansi aliran fluida dingin"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "flow conductance"
+msgstr "konduktansi aliran"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "This is a product stream, but it is specified by flow."
+msgstr "Ini adalah aliran produk, tetapi dispesifikasikan berdasarkan laju alir."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "This is a feed stream, but it is specified by pressure."
+msgstr "Ini adalah aliran umpan, tetapi dispesifikasikan berdasarkan tekanan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specify it by pressure; its flow is then whatever the network resolves to."
+msgstr "Spesifikasikan berdasarkan tekanan; laju alirnya kemudian ditentukan oleh penyelesaian jaringan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specify it by mass flow; its pressure is then whatever the network resolves to."
+msgstr "Spesifikasikan berdasarkan laju alir massa; tekanannya kemudian ditentukan oleh penyelesaian jaringan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The level in {0} isn't controlled, and it drains through {1}. It will fill or empty without limit."
+msgstr "Level di {0} tidak dikendalikan, dan isinya keluar melalui {1}. Level akan naik atau turun tanpa batas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Add a level controller holding {0} m by moving the opening of {1}."
+msgstr "Tambahkan pengendali level yang menahan {0} m dengan mengubah bukaan {1}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Level setpoint"
+msgstr "Set point level"
+
+#. the tag of the level controller that the wizard creates; LIC is the ISA code of a level controller and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "LIC-{0}"
+msgstr "LIC-{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Integration step (s)"
+msgstr "Langkah integrasi (s)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Create an integrator stepping every {0} s over {1} minutes, and a schedule to run it."
+msgstr "Buat integrator dengan langkah setiap {0} s selama {1} menit, beserta jadwal untuk menjalankannya."
+
+#. the verb, not the noun
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Record"
+msgstr "Catatan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Record the {0} variable that shows how the run behaved: vessel levels, valve openings and controller outputs."
+msgid_plural "Record the {0} variables that show how the run behaved: vessel levels, valve openings and controller outputs."
+msgstr[0] "Rekam {0} variabel yang menunjukkan perilaku simulasi dinamis: level bejana, bukaan katup, dan keluaran pengendali."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Check"
+msgstr "Pemeriksaan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard reads the simulation and lists the changes that the dynamic model needs. Solve the simulation at steady state first, because the suggested volumes and flow coefficients come from the converged operating point."
+msgstr "Asisten membaca simulasi dan mencantumkan perubahan yang diperlukan model dinamis. Selesaikan simulasi pada keadaan tunak terlebih dahulu, karena volume dan koefisien aliran yang disarankan berasal dari titik operasi yang telah konvergen."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Scan Again"
+msgstr "Pindai Ulang"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "These values set the numbers that the next steps suggest. You can still change each value row by row."
+msgstr "Nilai-nilai ini menentukan angka yang disarankan pada langkah berikutnya. Anda tetap dapat mengubah setiap nilai per baris."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Target residence time of a vessel"
+msgstr "Waktu tinggal target dalam bejana"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The residence time must be above zero."
+msgstr "Waktu tinggal harus lebih besar dari nol."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the residence time."
+msgstr "Masukkan waktu tinggal."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Design opening of a valve (%)"
+msgstr "Bukaan desain katup (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The valve opening must be between 1 and 100 %."
+msgstr "Bukaan katup harus antara 1 dan 100 %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the valve opening."
+msgstr "Masukkan bukaan katup."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Integration step"
+msgstr "Langkah integrasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The integration step must be above zero."
+msgstr "Langkah integrasi harus lebih besar dari nol."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the integration step."
+msgstr "Masukkan langkah integrasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Duration of the run"
+msgstr "Durasi simulasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The duration must be above zero."
+msgstr "Durasi harus lebih besar dari nol."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the duration."
+msgstr "Masukkan durasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Holdup"
+msgstr "Holdup"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
+msgstr "Bejana, tangki, dan reaktor memerlukan volume agar dapat menampung sesuatu. Pemanas, pendingin, penukar panas, mesin, dan drum kolom juga menampung material, dan asisten memeriksa setiap volume terhadap laju alir yang melewati unit. Volume yang disarankan menampung laju alir saat ini selama waktu tinggal dari langkah pertama."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Hydraulics"
+msgstr "Hidraulik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "In dynamic mode the pressures decide the flows. A valve needs a flow coefficient and an opening, a heater or an exchanger needs a flow conductance that gives its steady-state pressure drop, and a pump or a compressor needs one that gives it a small internal loss."
+msgstr "Dalam mode dinamis, tekanan menentukan laju alir. Katup memerlukan koefisien aliran dan bukaan, pemanas atau penukar panas memerlukan konduktansi aliran yang menghasilkan penurunan tekanan keadaan tunaknya, dan pompa atau kompresor memerlukan konduktansi aliran yang menghasilkan kerugian internal kecil."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Boundary Specifications"
+msgstr "Spesifikasi Batas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The feeds and the products are the edges of the pressure and flow network. A feed holds its flow, a product holds its pressure, and the network calculates the streams in between."
+msgstr "Umpan dan produk adalah batas jaringan tekanan dan laju alir. Umpan menetapkan laju alirnya, produk menetapkan tekanannya, dan jaringan menghitung aliran di antaranya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Control"
+msgstr "Kendali"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Control loops keep the process where you want it. If a vessel doesn't have a level controller, it fills or empties until the run fails. The table lists the loops that the wizard adds and the problems of the loops that the simulation already has."
+msgstr "Loop kendali menjaga proses pada kondisi yang Anda inginkan. Jika sebuah bejana tidak memiliki pengendali level, bejana akan terisi penuh atau kosong hingga simulasi dinamis gagal. Tabel mencantumkan loop yang ditambahkan asisten dan masalah pada loop yang sudah ada dalam simulasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Integrator"
+msgstr "Integrator"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The integrator sets the step, the duration and the variables that the run records. If a run doesn't record any variable, it finishes normally but it doesn't leave any results."
+msgstr "Integrator menetapkan langkah, durasi, dan variabel yang direkam selama simulasi dinamis. Jika simulasi tidak merekam variabel apa pun, simulasi selesai secara normal tetapi tidak meninggalkan hasil apa pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "When you click Finish, the wizard applies the ticked changes in the order of the steps."
+msgstr "Saat Anda mengklik Selesai, asisten menerapkan perubahan yang dicentang sesuai urutan langkah."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Run a short test after applying the changes ({0} steps at most)"
+msgstr "Jalankan uji singkat setelah menerapkan perubahan (paling banyak {0} langkah)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Result"
+msgstr "Hasil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard applied the changes to the simulation."
+msgstr "Asisten telah menerapkan perubahan pada simulasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Apply"
+msgstr "Terapkan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Object"
+msgstr "Objek"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "What is wrong"
+msgstr "Apa yang salah"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Setting"
+msgstr "Pengaturan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "Nilai"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Unit"
+msgstr "Satuan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Tick All"
+msgstr "Centang Semua"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Untick All"
+msgstr "Hapus Semua Centang"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard couldn't scan the simulation: {0}"
+msgstr "Asisten tidak dapat memindai simulasi: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "There isn't anything to change: this simulation is ready to run dynamically."
+msgstr "Tidak ada yang perlu diubah: simulasi ini siap dijalankan secara dinamis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Every object of the simulation has a dynamic model."
+msgstr "Setiap objek dalam simulasi memiliki model dinamis."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "These objects don't have a dynamic model, so DWSIM solves them at steady state on every step: {0}."
+msgstr "Objek-objek ini tidak memiliki model dinamis, sehingga DWSIM menyelesaikannya pada keadaan tunak di setiap langkah: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The next steps list the findings in the order they matter."
+msgstr "Langkah berikutnya mencantumkan temuan sesuai urutan kepentingannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "You didn't tick any change, so Finish doesn't change the simulation."
+msgstr "Anda tidak mencentang perubahan apa pun, sehingga Selesai tidak mengubah simulasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard didn't change the simulation."
+msgstr "Asisten tidak mengubah simulasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "(simulation)"
+msgstr "(simulasi)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Yes"
+msgstr "Ya"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "No"
+msgstr "Tidak"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Applying the changes..."
+msgstr "Menerapkan perubahan..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The Dynamics Wizard couldn't apply {0}"
+msgstr "Asisten Dinamika tidak dapat menerapkan {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Running the test..."
+msgstr "Menjalankan uji..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Running the test: t = {0} s"
+msgstr "Menjalankan uji: t = {0} s"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Another integration is already running. Stop it with the integrator controls, and run the test again."
+msgstr "Integrasi lain sedang berjalan. Hentikan integrasi tersebut dengan kontrol integrator, lalu jalankan uji kembali."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test couldn't start: {0}"
+msgstr "Uji tidak dapat dimulai: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The scan found {0} blocker, and the run can't start until it is settled."
+msgid_plural "The scan found {0} blockers, and the run can't start until they are settled."
+msgstr[0] "Pemindaian menemukan {0} masalah penghalang, dan simulasi dinamis tidak dapat dimulai sampai masalah tersebut diselesaikan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "It found {0} warning: the run starts, but the result may mislead."
+msgid_plural "It found {0} warnings: the run starts, but the result may mislead."
+msgstr[0] "Pemindaian juga menemukan {0} peringatan: simulasi dinamis dapat dimulai, tetapi hasilnya mungkin menyesatkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Finish applies {0} change:"
+msgid_plural "Finish applies {0} changes:"
+msgstr[0] "Selesai akan menerapkan {0} perubahan:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "and {0} more."
+msgid_plural "and {0} more."
+msgstr[0] "dan {0} lainnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "{0} blocker stays after Finish, and the run fails until it is settled."
+msgid_plural "{0} blockers stay after Finish, and the run fails until they are settled."
+msgstr[0] "{0} masalah penghalang tetap ada setelah Selesai, dan simulasi dinamis akan gagal sampai masalah tersebut diselesaikan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard applied {0} change:"
+msgid_plural "The wizard applied {0} changes:"
+msgstr[0] "Asisten telah menerapkan {0} perubahan:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard couldn't apply {0} change:"
+msgid_plural "The wizard couldn't apply {0} changes:"
+msgstr[0] "Asisten tidak dapat menerapkan {0} perubahan:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "{0} blocker is left, and the run fails until it is settled:"
+msgid_plural "{0} blockers are left, and the run fails until they are settled:"
+msgstr[0] "Masih tersisa {0} masalah penghalang, dan simulasi dinamis akan gagal sampai masalah tersebut diselesaikan:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The Dynamics Wizard applied {0} change."
+msgid_plural "The Dynamics Wizard applied {0} changes."
+msgstr[0] "Asisten Dinamika telah menerapkan {0} perubahan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard didn't run the test, because {0} blocker is left."
+msgid_plural "The wizard didn't run the test, because {0} blockers are left."
+msgstr[0] "Asisten tidak menjalankan uji, karena masih tersisa {0} masalah penghalang."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test stopped after {0} step: {1}"
+msgid_plural "The test stopped after {0} steps: {1}"
+msgstr[0] "Uji berhenti setelah {0} langkah: {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test ran {0} step to t = {1} s without an error, so the simulation integrates."
+msgid_plural "The test ran {0} steps to t = {1} s without an error, so the simulation integrates."
+msgstr[0] "Uji menjalankan {0} langkah hingga t = {1} s tanpa kesalahan, sehingga simulasi dapat diintegrasikan."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
@@ -14661,10 +15402,6 @@ msgstr "Tekanan"
 msgid "Pressure Difference"
 msgstr "Beda Tekanan"
 
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Volume"
-msgstr "Volume"
-
 #: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
 #, csharp-format
 msgid "The Case Library could not be reached: {0}."
@@ -15653,14 +16390,6 @@ msgstr "Integrator tidak merekam variabel apa pun, sehingga simulasi tidak mengh
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
 msgid "Some objects have never been solved; dynamics starts from an undefined state."
 msgstr "Beberapa objek belum pernah diselesaikan; dinamika dimulai dari keadaan yang tidak terdefinisi."
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "The flowsheet doesn't have a property package, so streams can't be flashed."
-msgstr "Diagram alir tidak memiliki paket properti, sehingga flash pada aliran tidak dapat dilakukan."
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
-msgid "The flowsheet doesn't have any compounds."
-msgstr "Diagram alir tidak memiliki senyawa apa pun."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
 msgid "The schedule starts from a stored state that does not exist."
@@ -19402,10 +20131,6 @@ msgstr "Pengendali Prediktif Model (DMC)"
 #: engine/DWSIM.UnitOperations/Controllers/MPCController.vb engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "Step"
 msgstr "Langkah"
-
-#: engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "Nilai"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "Active"
@@ -23764,10 +24489,6 @@ msgstr "Menetapkan toleransi konvergensi loop suhu pada suatu segmen."
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Includes the Joule-Thomson effect in the calculation of the fluid temperature as it flows through the pipe."
 msgstr "Menyertakan efek Joule-Thomson dalam perhitungan suhu fluida saat mengalir melalui pipa."
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
-msgid "Holdup"
-msgstr "Holdup"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
 #, csharp-format

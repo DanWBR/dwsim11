@@ -61,6 +61,8 @@ internal sealed class WelcomeWizardWindow : Window
     private WizardStep? _current;
     private bool _finished;
     private bool _busy;
+    // Finish has done its work, and the window shows the result step with a Close button
+    private bool _showingResult;
 
     /// <summary>Shows the wizard over the owner. Returns True when the user clicked Finish.</summary>
     public static async Task<bool> RunAsync(Window owner, WelcomeWizard wizard)
@@ -68,7 +70,7 @@ internal sealed class WelcomeWizardWindow : Window
         var w = new WelcomeWizardWindow(wizard);
         if (!w.ShowFirstStep()) return false;
         await w.ShowDialog(owner);
-        return w._finished;
+        return w._finished || w._showingResult;
     }
 
     internal WelcomeWizardWindow(WelcomeWizard wizard)
@@ -213,7 +215,7 @@ internal sealed class WelcomeWizardWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         base.OnClosed(e);
-        if (!_finished)
+        if (!_finished && !_showingResult)
         {
             try { _wizard.Cancelled?.Invoke(); }
             catch (Exception) { }
@@ -233,6 +235,7 @@ internal sealed class WelcomeWizardWindow : Window
         if (!e.Handled && e.Key == Key.Escape && !_busy)
         {
             e.Handled = true;
+            if (_showingResult) _finished = true;
             Close();
         }
     }
@@ -240,7 +243,7 @@ internal sealed class WelcomeWizardWindow : Window
     private void ShowStep(WizardStep st)
     {
         _current = st;
-        _nav.Enter(st);
+        if (!_showingResult) _nav.Enter(st);
         st.Entering?.Invoke();
         _views.Clear();
         _fieldsHost.Children.Clear();
@@ -272,12 +275,14 @@ internal sealed class WelcomeWizardWindow : Window
         _back.IsEnabled = !_busy && _nav.CanGoBack();
         _next.IsEnabled = !_busy;
         _cancel.IsEnabled = !_busy;
-        _next.Content = _nav.IsLast() ? L10n.T("Finish") : L10n.T("Next");
+        _back.IsVisible = !_showingResult;
+        _cancel.IsVisible = !_showingResult;
+        _next.Content = _showingResult ? L10n.T("Close") : _nav.IsLast() ? L10n.T("Finish") : L10n.T("Next");
     }
 
     private void GoBack()
     {
-        if (_busy) return;
+        if (_busy || _showingResult) return;
         var st = _nav.Previous();
         if (st != null) ShowStep(st);
     }
@@ -285,7 +290,7 @@ internal sealed class WelcomeWizardWindow : Window
     /// <summary>A click on a step of the list on the left, which the user saw before.</summary>
     private void JumpTo(WizardStep st)
     {
-        if (_busy || _current == null) return;
+        if (_busy || _showingResult || _current == null) return;
         string? msg = null;
         var target = _nav.JumpTarget(st, ref msg);
         if (target != null && target != _current) ShowStep(target);
@@ -295,6 +300,12 @@ internal sealed class WelcomeWizardWindow : Window
     private async Task GoNextAsync()
     {
         if (_current == null || _busy) return;
+        if (_showingResult)
+        {
+            _finished = true;
+            Close();
+            return;
+        }
         var msg = _current.Check();
         if (msg != null)
         {
@@ -331,6 +342,12 @@ internal sealed class WelcomeWizardWindow : Window
         if (msg != null)
         {
             _error.Text = msg;
+            return;
+        }
+        if (_wizard.ShowsResult())
+        {
+            _showingResult = true;
+            ShowStep(_wizard.ResultStep!);
             return;
         }
         _finished = true;
@@ -407,7 +424,7 @@ internal sealed class WelcomeWizardWindow : Window
     {
         _stepRows.Children.Clear();
         var steps = VisibleSteps();
-        var ci = steps.IndexOf(_current!);
+        var ci = _showingResult ? steps.Count : steps.IndexOf(_current!);
         for (int i = 0; i < steps.Count; i++)
         {
             var done = i < ci;
@@ -477,7 +494,7 @@ internal sealed class WelcomeWizardWindow : Window
             };
             // a step the user saw before takes a click, and the row lights up under the pointer
             var st = steps[i];
-            if (!_busy && _nav.CanJumpTo(st))
+            if (!_busy && !_showingResult && _nav.CanJumpTo(st))
             {
                 row.Cursor = new Cursor(StandardCursorType.Hand);
                 row.PointerEntered += (_, _) => row.Background = Brush("#253140");

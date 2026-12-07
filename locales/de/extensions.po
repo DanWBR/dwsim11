@@ -1654,10 +1654,6 @@ msgid "Number"
 msgstr "Zahl"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
-msgid "Unit"
-msgstr "Einheit"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
 msgid "Stands for"
 msgstr "Steht für"
 
@@ -1760,10 +1756,6 @@ msgstr "Prozessart"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Energy"
 msgstr "Energie"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Check"
-msgstr "Prüfung"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Item or line"
@@ -3456,6 +3448,12 @@ msgstr "3D-Designer/-Viewer"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "Record 3D Flyby Video (DWSIM 3D)"
 msgstr "3D-Überflugvideo aufnehmen (DWSIM 3D)"
+
+#~ msgid "Unit"
+#~ msgstr "Einheit"
+
+#~ msgid "Check"
+#~ msgstr "Prüfung"
 
 #~ msgid "The 3D view of this flowsheet is open already."
 #~ msgstr "Die 3D-Ansicht dieses Fließbilds ist bereits geöffnet."

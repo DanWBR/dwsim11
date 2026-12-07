@@ -75,6 +75,24 @@ Public Class WelcomeWizard
     Public Property Cancelled As Action
 
     ''' <summary>
+    ''' A step that the window shows after Finish has done its work, when the step is visible: the result of
+    ''' Finish (for example a test run). The step isn't listed with the other steps, the window shows only a
+    ''' Close button on it, and closing the window from it doesn't call <see cref="Cancelled"/>.
+    ''' </summary>
+    Public Property ResultStep As WizardStep
+
+    ''' <summary>Creates the <see cref="ResultStep"/> of the wizard and returns it.</summary>
+    Public Function AddResultStep(title As String, Optional description As String = "") As WizardStep
+        ResultStep = New WizardStep With {.Wizard = Me, .Title = title, .Description = description}
+        Return ResultStep
+    End Function
+
+    ''' <summary>True when Finish has done its work and the window should show <see cref="ResultStep"/>.</summary>
+    Public Function ShowsResult() As Boolean
+        Return ResultStep IsNot Nothing AndAlso ResultStep.Visible()
+    End Function
+
+    ''' <summary>
     ''' Runs the actions that need a window of the interface, for example the editor of a property package. When
     ''' it is Nothing, only the actions with a <see cref="WizardAction.Run"/> function show.
     ''' </summary>
@@ -109,7 +127,7 @@ Public Class WelcomeWizard
 
     ''' <summary>The field with the given id in any step, or Nothing.</summary>
     Public Function Field(id As String) As WizardField
-        For Each s In Steps
+        For Each s In If(ResultStep Is Nothing, Steps, Steps.Concat({ResultStep}))
             For Each f In s.Fields
                 If String.Equals(f.Id, id, StringComparison.OrdinalIgnoreCase) Then Return f
             Next

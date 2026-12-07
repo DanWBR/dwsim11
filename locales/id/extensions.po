@@ -1651,10 +1651,6 @@ msgid "Number"
 msgstr "Angka"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
-msgid "Unit"
-msgstr "Satuan"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
 msgid "Stands for"
 msgstr "Mewakili"
 
@@ -1757,10 +1753,6 @@ msgstr "Jenis proses"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Energy"
 msgstr "Energi"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Check"
-msgstr "Pemeriksaan"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Item or line"
@@ -3430,6 +3422,12 @@ msgstr "Desainer/Penampil 3D"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "Record 3D Flyby Video (DWSIM 3D)"
 msgstr "Rekam Video Terbang Lintas 3D (DWSIM 3D)"
+
+#~ msgid "Unit"
+#~ msgstr "Satuan"
+
+#~ msgid "Check"
+#~ msgstr "Pemeriksaan"
 
 #~ msgid "The 3D view of this flowsheet is open already."
 #~ msgstr "Tampilan 3D diagram alir ini sudah terbuka."

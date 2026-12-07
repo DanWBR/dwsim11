@@ -13298,7 +13298,7 @@ msgstr "背壓必須低於初始壓力。"
 msgid "The target pressure must be below the initial pressure."
 msgstr "目標壓力必須低於初始壓力。"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Summary"
 msgstr "摘要"
 
@@ -13454,6 +13454,747 @@ msgstr "一個使用三甘醇的天然氣脫水裝置"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "一個帶循環和弛放氣的甲醇合成迴路"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "This flowsheet doesn't have a dynamics schedule."
+msgstr "此流程圖沒有動態計劃表。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Create one, together with an integrator, on the integrator step."
+msgstr "請在積分器步驟中建立一個計劃表，同時建立一個積分器。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Pass one of the schedule names the message lists."
+msgstr "請傳入訊息中列出的計劃表名稱之一。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Schedule '{0}' doesn't have an integrator assigned."
+msgstr "計劃表「{0}」未指派積分器。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Assign one on the integrator step."
+msgstr "請在積分器步驟中指派一個積分器。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Dynamic mode is off."
+msgstr "動態模式已關閉。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The run turns it on for its duration; you don't need to do anything unless you are solving by hand."
+msgstr "執行期間會自動開啟動態模式；除非您手動求解，否則不需要進行任何操作。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
+msgid "The flowsheet doesn't have a property package, so streams can't be flashed."
+msgstr "流程圖沒有物性包，因此無法對物流進行閃蒸。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add one before anything else."
+msgstr "請先新增一個，再進行其他操作。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
+msgid "The flowsheet doesn't have any compounds."
+msgstr "流程圖中沒有任何組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add them before anything else."
+msgstr "請先新增它們，再進行其他操作。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Solve the flowsheet at steady state first; dynamics integrates forward from that state."
+msgstr "請先在穩態下求解流程圖；動態計算會從該狀態向前積分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Integrator '{0}' doesn't record any variables, so the run won't produce any series."
+msgstr "積分器「{0}」沒有記錄任何變數，因此執行不會產生任何資料序列。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add some on the integrator step."
+msgstr "請在積分器步驟中新增一些變數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The duration and step give {0} integration steps."
+msgstr "依此時長和步長計算，共有 {0} 個積分步。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Raise the integration step, or shorten the duration."
+msgstr "請增大積分步長，或縮短時長。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Schedule '{0}' starts from stored state '{1}', which does not exist."
+msgstr "計劃表「{0}」從已儲存狀態「{1}」開始，但該狀態不存在。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Start from the current state instead, or store the state it names."
+msgstr "請改為從目前狀態開始，或儲存它所指定的狀態。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Use current state"
+msgstr "使用目前狀態"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The material streams aren't specified by pressure, so the pressure-flow network doesn't have anything to resolve against."
+msgstr "物流未按壓力規定，因此壓力-流量網路沒有可求解的參照。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Mark the boundary streams: pressure on the product side, flow on the feed."
+msgstr "請標記邊界物流：產品側按壓力規定，進料按流量規定。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Every material stream is specified by pressure; the flow isn't held anywhere."
+msgstr "所有物流均按壓力規定；沒有任何位置固定流量。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Mark the feed by flow if you meant to fix its flow rate."
+msgstr "如果您想固定進料的流量，請將進料設為按流量規定。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "{0} doesn't have a dynamic model; it is solved at steady state on every step."
+msgstr "{0} 沒有動態模型；它在每一步都按穩態求解。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "You don't need to do anything, unless you expected it to hold up material."
+msgstr "除非您希望它能存留物料，否則不需要進行任何操作。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The valve doesn't have a flow coefficient (Kv = {0})."
+msgstr "閥門沒有流量係數（Kv = {0}）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Size it from the converged operating point. Without a Kv the valve cannot pass a computed flow."
+msgstr "請依據收斂的操作點確定其尺寸。沒有 Kv，閥門無法通過計算得到的流量。"
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The valve is in {0} mode, so it cannot compute its own flow and demands a flow specification on one side."
+msgstr "閥門處於 {0} 模式，因此無法自行計算流量，需要在某一側規定流量。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch to a Kv mode so the valve resolves flow from the pressures on either side."
+msgstr "請切換到 Kv 模式，使閥門依據兩側的壓力求解流量。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Calculation mode"
+msgstr "計算模式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The valve passes its full Kv at any opening, so closing it does not stop the flow."
+msgstr "閥門在任何開度下都按全部 Kv 通過流量，因此關閉閥門並不能切斷流量。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Enable the opening-Kv characteristic. A controller manipulating the opening doesn't have any effect without it."
+msgstr "請啟用開度-Kv 特性。如果不啟用，操縱開度的控制器不會產生任何作用。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Opening affects Kv"
+msgstr "開度影響 Kv"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The vessel doesn't have a volume, so material doesn't accumulate in it."
+msgstr "容器沒有體積，因此物料不會在其中累積。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a volume, or take it from the vessel dimensions."
+msgstr "請設定體積，或依據容器尺寸取值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The tank doesn't have a volume, so material doesn't accumulate in it."
+msgstr "儲罐沒有體積，因此物料不會在其中累積。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a volume and a height."
+msgstr "請設定體積和高度。"
+
+#. {0} is the name of the separator's calculation mode. Adiabatic and Legacy are names of modes too.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The separator is in {0} mode; only Adiabatic and Legacy run in dynamic mode."
+msgstr "分離器處於 {0} 模式；動態模式下僅支援絕熱和舊版模式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch it to Adiabatic."
+msgstr "請將其切換為絕熱模式。"
+
+#. {0} is the name of the heater's calculation mode, such as OutletTemperature.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The heater is in {0} mode, which the dynamic model refuses."
+msgstr "加熱器處於 {0} 模式，動態模型不接受該模式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch to a duty-based mode, which the dynamic model integrates."
+msgstr "請切換到基於熱負荷的模式，動態模型可以對其積分。"
+
+#. {0} is the name of the cooler's calculation mode, such as OutletTemperature.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The cooler is in {0} mode, which the dynamic model refuses."
+msgstr "冷卻器處於 {0} 模式，動態模型不接受該模式。"
+
+#. {0} is the name of the pipe's specification mode, such as OutletPressure. Length is a mode too.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The pipe is in {0} mode, which the dynamic model refuses."
+msgstr "管段處於 {0} 模式，動態模型不接受該模式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch it to Length, so the hydraulic profile sets the pressure drop."
+msgstr "請將其切換為 Length 模式，由水力分佈決定壓降。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specification"
+msgstr "規定"
+
+#. {0} is the name of the reactor's operation mode, such as Isothermic.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The reactor is in {0} mode, which the dynamic model refuses."
+msgstr "反應器處於 {0} 模式，動態模型不接受該模式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Operation mode"
+msgstr "操作模式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is missing its process or manipulated variable."
+msgstr "控制器缺少製程變數或操縱變數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Wire both on the control step."
+msgstr "請在控制步驟中連接這兩個變數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The output minimum ({0}) is not below the maximum ({1})."
+msgstr "輸出最小值（{0}）不低於最大值（{1}）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set them to the manipulated variable's physical range, e.g. 0 to 100 for a valve opening."
+msgstr "請將它們設為操縱變數的物理範圍，例如閥門開度為 0 到 100。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Output maximum"
+msgstr "輸出最大值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The setpoint is zero. The controller scales its output by the magnitude of the setpoint, so the output cannot move."
+msgstr "設定值為零。控制器按設定值的大小縮放其輸出，因此輸出無法變化。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a non-zero setpoint, in the controlled variable's units."
+msgstr "請以被控變數的單位設定一個非零設定值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is in manual."
+msgstr "控制器處於手動狀態。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is switched off."
+msgstr "控制器已關閉。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Put it in automatic."
+msgstr "請將其切換到自動。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Automatic"
+msgstr "自動"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "This object has not been solved: {0}."
+msgid_plural "These objects have not been solved: {0}."
+msgstr[0] "以下物件尚未求解：{0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Dynamics Wizard"
+msgstr "動態嚮導"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Size it at {0}, which passes the current flow with the valve {1} % open, leaving room to open further or close down."
+msgstr "請將其尺寸設為 {0}，此時閥門開度為 {1} % 即可通過目前流量，並保留繼續開大或關小的餘裕。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Volume"
+msgstr "體積"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Give it {0} m³, which is {1} minutes of the flow it carries now."
+msgstr "請設為 {0} m³，相當於目前流量 {1} 分鐘的量。"
+
+#. {0} is the name of a holdup volume, such as "holdup volume" or "casing volume".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} is zero, so material doesn't accumulate and the unit doesn't show any lag."
+msgstr "{0}為零，因此物料不會累積，該單元也不會表現出任何滯後。"
+
+#. {0} is the name of a holdup volume, such as "holdup volume"; {2} and {3} are times with their units.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} of {1} m³ holds the flow for {2}, which is much shorter than the {3} this kind of equipment usually has."
+msgstr "{0}為 {1} m³，停留時間為 {2}，遠短於此類設備通常的 {3}。"
+
+#. {0} is the name of a holdup volume, such as "holdup volume"; {2} and {3} are times with their units.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} of {1} m³ holds the flow for {2}, which is much longer than the {3} this kind of equipment usually has."
+msgstr "{0}為 {1} m³，停留時間為 {2}，遠長於此類設備通常的 {3}。"
+
+#. {1} is a time with its unit, such as "30 s" or "5 min".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Give it {0} m³, which is {1} of the flow it carries now. Keep your own value if the real volume is known."
+msgstr "請設為 {0} m³，相當於目前流量 {1} 的量。如果已知實際體積，請保留您自己的值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "The wall doesn't have thermal mass, so the outlet temperature answers a change in duty or flow without any lag from the metal."
+msgstr "壁面沒有熱質量，因此出口溫度會隨熱負荷或流量的變化立即響應，不存在金屬帶來的任何滯後。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Enter the metal's mass times its specific heat (Wall Thermal Mass, kJ/K) if that lag matters to the study."
+msgstr "如果該滯後對研究很重要，請輸入金屬質量與其比熱容的乘積（壁面熱質量，kJ/K）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "holdup volume"
+msgstr "持液體積"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "casing volume"
+msgstr "殼體體積"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "reactor volume"
+msgstr "反應器體積"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "condenser drum volume"
+msgstr "冷凝器罐體積"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "reboiler volume"
+msgstr "再沸器體積"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "hot-side volume"
+msgstr "熱側體積"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "cold-side volume"
+msgstr "冷側體積"
+
+#. {1} is the name of a flow conductance, such as "flow conductance" or "hot fluid flow conductance".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "At its converged flow of {0} kg/s the {1} of {2} gives an internal pressure drop of {3} kPa in dynamic mode; a machine's suction and volute losses run to {4} % of its differential, {5} kPa here."
+msgstr "在收斂流量 {0} kg/s 下，{1}為 {2} 時，動態模式下的內部壓降為 {3} kPa；而機器的吸入和蝸殼損失可達其壓差的 {4} %，此處為 {5} kPa。"
+
+#. {1} is the name of a flow conductance, such as "flow conductance" or "hot fluid flow conductance".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "At its converged flow of {0} kg/s the {1} of {2} gives an internal pressure drop of {3} kPa in dynamic mode; the steady state has {4} kPa."
+msgstr "在收斂流量 {0} kg/s 下，{1}為 {2} 時，動態模式下的內部壓降為 {3} kPa；而穩態下為 {4} kPa。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop, with a token 1 kPa drop since the steady state doesn't have one), so the machine carries a realistic internal loss."
+msgstr "請將其設為 {0}（流量除以壓降的平方根；由於穩態下沒有壓降，這裡取象徵性的 1 kPa 壓降），使機器具有符合實際的內部損失。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop), so the machine carries a realistic internal loss."
+msgstr "請將其設為 {0}（流量除以壓降的平方根），使機器具有符合實際的內部損失。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop, with a token 1 kPa drop since the steady state doesn't have one), so the unit reproduces its steady-state pressure drop."
+msgstr "請將其設為 {0}（流量除以壓降的平方根；由於穩態下沒有壓降，這裡取象徵性的 1 kPa 壓降），使該單元重現其穩態壓降。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop), so the unit reproduces its steady-state pressure drop."
+msgstr "請將其設為 {0}（流量除以壓降的平方根），使該單元重現其穩態壓降。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Hot Fluid Flow Conductance"
+msgstr "熱流體流動傳導率"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Cold Fluid Flow Conductance"
+msgstr "冷流體流動傳導率"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Flow Conductance"
+msgstr "流動傳導率"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "hot fluid flow conductance"
+msgstr "熱流體流動傳導率"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "cold fluid flow conductance"
+msgstr "冷流體流動傳導率"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "flow conductance"
+msgstr "流動傳導率"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "This is a product stream, but it is specified by flow."
+msgstr "這是產品物流，但它按流量規定。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "This is a feed stream, but it is specified by pressure."
+msgstr "這是進料物流，但它按壓力規定。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specify it by pressure; its flow is then whatever the network resolves to."
+msgstr "請按壓力規定該物流；其流量將由網路求解決定。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specify it by mass flow; its pressure is then whatever the network resolves to."
+msgstr "請按質量流量規定該物流；其壓力將由網路求解決定。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The level in {0} isn't controlled, and it drains through {1}. It will fill or empty without limit."
+msgstr "{0} 的液位未受控制，且經由 {1} 排出。它將無限制地充滿或排空。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Add a level controller holding {0} m by moving the opening of {1}."
+msgstr "新增一個液位控制器，透過調節 {1} 的開度將液位保持在 {0} m。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Level setpoint"
+msgstr "液位設定值"
+
+#. the tag of the level controller that the wizard creates; LIC is the ISA code of a level controller and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "LIC-{0}"
+msgstr "LIC-{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Integration step (s)"
+msgstr "積分步長（s）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Create an integrator stepping every {0} s over {1} minutes, and a schedule to run it."
+msgstr "建立一個積分器（步長 {0} s，時長 {1} 分鐘），並建立一個執行它的計劃表。"
+
+#. the verb, not the noun
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Record"
+msgstr "記錄"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Record the {0} variable that shows how the run behaved: vessel levels, valve openings and controller outputs."
+msgid_plural "Record the {0} variables that show how the run behaved: vessel levels, valve openings and controller outputs."
+msgstr[0] "記錄能反映執行情況的 {0} 個變數：容器液位、閥門開度和控制器輸出。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Check"
+msgstr "檢查"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard reads the simulation and lists the changes that the dynamic model needs. Solve the simulation at steady state first, because the suggested volumes and flow coefficients come from the converged operating point."
+msgstr "嚮導會讀取模擬，並列出動態模型所需的變更。請先在穩態下求解模擬，因為建議的體積和流量係數來自收斂的操作點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Scan Again"
+msgstr "重新掃描"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "These values set the numbers that the next steps suggest. You can still change each value row by row."
+msgstr "這些值決定後續步驟提供的建議數值。您仍可以逐列變更每個值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Target residence time of a vessel"
+msgstr "容器的目標停留時間"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The residence time must be above zero."
+msgstr "停留時間必須大於零。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the residence time."
+msgstr "請輸入停留時間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Design opening of a valve (%)"
+msgstr "閥門的設計開度（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The valve opening must be between 1 and 100 %."
+msgstr "閥門開度必須介於 1 到 100 % 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the valve opening."
+msgstr "請輸入閥門開度。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Integration step"
+msgstr "積分步長"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The integration step must be above zero."
+msgstr "積分步長必須大於零。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the integration step."
+msgstr "請輸入積分步長。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Duration of the run"
+msgstr "執行時長"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The duration must be above zero."
+msgstr "時長必須大於零。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the duration."
+msgstr "請輸入時長。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Holdup"
+msgstr "持液量"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
+msgstr "容器、儲罐和反應器必須先設定體積，才能存留物料。加熱器、冷卻器、換熱器、機器和塔的罐體也會存留物料，嚮導會依據各單元輸送的流量檢查每個體積。建議的體積可使目前流量停留第一步中設定的停留時間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Hydraulics"
+msgstr "水力學"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "In dynamic mode the pressures decide the flows. A valve needs a flow coefficient and an opening, a heater or an exchanger needs a flow conductance that gives its steady-state pressure drop, and a pump or a compressor needs one that gives it a small internal loss."
+msgstr "在動態模式下，壓力決定流量。閥門需要流量係數和開度；加熱器或換熱器需要一個能給出其穩態壓降的流動傳導率；泵或壓縮機則需要一個能產生較小內部損失的流動傳導率。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Boundary Specifications"
+msgstr "邊界規定"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The feeds and the products are the edges of the pressure and flow network. A feed holds its flow, a product holds its pressure, and the network calculates the streams in between."
+msgstr "進料和產品是壓力-流量網路的邊界。進料固定其流量，產品固定其壓力，網路則計算兩者之間的物流。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Control"
+msgstr "控制"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Control loops keep the process where you want it. If a vessel doesn't have a level controller, it fills or empties until the run fails. The table lists the loops that the wizard adds and the problems of the loops that the simulation already has."
+msgstr "控制迴路使製程保持在您期望的狀態。如果容器沒有液位控制器，它會一直充滿或排空，直到執行失敗。表格列出了嚮導新增的迴路，以及模擬中既有迴路存在的問題。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Integrator"
+msgstr "積分器"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The integrator sets the step, the duration and the variables that the run records. If a run doesn't record any variable, it finishes normally but it doesn't leave any results."
+msgstr "積分器設定步長、時長以及執行中記錄的變數。如果執行沒有記錄任何變數，它會正常結束，但不會留下任何結果。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "When you click Finish, the wizard applies the ticked changes in the order of the steps."
+msgstr "點選「完成」後，嚮導將按步驟順序應用已勾選的變更。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Run a short test after applying the changes ({0} steps at most)"
+msgstr "應用變更後執行一次簡短測試（最多 {0} 步）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Result"
+msgstr "結果"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard applied the changes to the simulation."
+msgstr "嚮導已將變更應用到模擬。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Apply"
+msgstr "應用"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Object"
+msgstr "物件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "What is wrong"
+msgstr "問題所在"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Setting"
+msgstr "設定"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Unit"
+msgstr "單位"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Tick All"
+msgstr "全部勾選"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Untick All"
+msgstr "全部取消勾選"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard couldn't scan the simulation: {0}"
+msgstr "嚮導無法掃描模擬：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "There isn't anything to change: this simulation is ready to run dynamically."
+msgstr "不需要變更任何內容：此模擬已可以動態執行。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Every object of the simulation has a dynamic model."
+msgstr "模擬中的每個物件都有動態模型。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "These objects don't have a dynamic model, so DWSIM solves them at steady state on every step: {0}."
+msgstr "以下物件沒有動態模型，因此 DWSIM 在每一步都按穩態求解它們：{0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The next steps list the findings in the order they matter."
+msgstr "後續步驟將依重要程度列出檢查結果。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "You didn't tick any change, so Finish doesn't change the simulation."
+msgstr "您沒有勾選任何變更，因此「完成」不會變更模擬。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard didn't change the simulation."
+msgstr "嚮導沒有變更模擬。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "(simulation)"
+msgstr "（模擬）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Yes"
+msgstr "是"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "No"
+msgstr "否"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Applying the changes..."
+msgstr "正在應用變更..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The Dynamics Wizard couldn't apply {0}"
+msgstr "動態嚮導無法應用 {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Running the test..."
+msgstr "正在執行測試..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Running the test: t = {0} s"
+msgstr "正在執行測試：t = {0} s"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Another integration is already running. Stop it with the integrator controls, and run the test again."
+msgstr "另一個積分已在執行。請使用積分器控制項將其停止，然後重新執行測試。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test couldn't start: {0}"
+msgstr "測試無法啟動：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The scan found {0} blocker, and the run can't start until it is settled."
+msgid_plural "The scan found {0} blockers, and the run can't start until they are settled."
+msgstr[0] "掃描發現 {0} 個阻礙性問題，解決之前無法開始執行。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "It found {0} warning: the run starts, but the result may mislead."
+msgid_plural "It found {0} warnings: the run starts, but the result may mislead."
+msgstr[0] "還發現 {0} 個警告：執行可以開始，但結果可能具有誤導性。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Finish applies {0} change:"
+msgid_plural "Finish applies {0} changes:"
+msgstr[0] "「完成」將應用 {0} 項變更："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "and {0} more."
+msgid_plural "and {0} more."
+msgstr[0] "以及另外 {0} 項。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "{0} blocker stays after Finish, and the run fails until it is settled."
+msgid_plural "{0} blockers stay after Finish, and the run fails until they are settled."
+msgstr[0] "「完成」後仍有 {0} 個阻礙性問題，解決之前執行會失敗。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard applied {0} change:"
+msgid_plural "The wizard applied {0} changes:"
+msgstr[0] "嚮導已應用 {0} 項變更："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard couldn't apply {0} change:"
+msgid_plural "The wizard couldn't apply {0} changes:"
+msgstr[0] "嚮導無法應用 {0} 項變更："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "{0} blocker is left, and the run fails until it is settled:"
+msgid_plural "{0} blockers are left, and the run fails until they are settled:"
+msgstr[0] "仍有 {0} 個阻礙性問題，解決之前執行會失敗："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The Dynamics Wizard applied {0} change."
+msgid_plural "The Dynamics Wizard applied {0} changes."
+msgstr[0] "動態嚮導已應用 {0} 項變更。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard didn't run the test, because {0} blocker is left."
+msgid_plural "The wizard didn't run the test, because {0} blockers are left."
+msgstr[0] "由於仍有 {0} 個阻礙性問題，嚮導沒有執行測試。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test stopped after {0} step: {1}"
+msgid_plural "The test stopped after {0} steps: {1}"
+msgstr[0] "測試在 {0} 步後停止：{1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test ran {0} step to t = {1} s without an error, so the simulation integrates."
+msgid_plural "The test ran {0} steps to t = {1} s without an error, so the simulation integrates."
+msgstr[0] "測試執行了 {0} 步，到 t = {1} s 時沒有出錯，因此模擬可以正常積分。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
@@ -14661,10 +15402,6 @@ msgstr "壓力"
 msgid "Pressure Difference"
 msgstr "壓差"
 
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Volume"
-msgstr "體積"
-
 #: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
 #, csharp-format
 msgid "The Case Library could not be reached: {0}."
@@ -15653,14 +16390,6 @@ msgstr "積分器不記錄任何變數，因此執行不會產生任何序列。
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
 msgid "Some objects have never been solved; dynamics starts from an undefined state."
 msgstr "有些物件從未求解；動態從未定義的狀態開始。"
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "The flowsheet doesn't have a property package, so streams can't be flashed."
-msgstr "流程圖沒有物性包，因此無法對物流進行閃蒸。"
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
-msgid "The flowsheet doesn't have any compounds."
-msgstr "流程圖中沒有任何組分。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
 msgid "The schedule starts from a stored state that does not exist."
@@ -19402,10 +20131,6 @@ msgstr "模型預測控制器（DMC）"
 #: engine/DWSIM.UnitOperations/Controllers/MPCController.vb engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "Step"
 msgstr "步長"
-
-#: engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "值"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "Active"
@@ -23764,10 +24489,6 @@ msgstr "定義管段溫度循環收斂的容差。"
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Includes the Joule-Thomson effect in the calculation of the fluid temperature as it flows through the pipe."
 msgstr "在計算流體流經管道時的溫度時計入焦耳-湯姆遜效應。"
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
-msgid "Holdup"
-msgstr "持液量"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
 #, csharp-format

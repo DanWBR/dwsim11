@@ -13297,7 +13297,7 @@ msgstr "A contrapressão deve estar abaixo da pressão inicial."
 msgid "The target pressure must be below the initial pressure."
 msgstr "A pressão alvo deve estar abaixo da pressão inicial."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Summary"
 msgstr "Resumo"
 
@@ -13453,6 +13453,761 @@ msgstr "Uma unidade de desidratação de gás natural com trietilenoglicol"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "Um circuito de síntese de metanol com reciclo e purga"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "This flowsheet doesn't have a dynamics schedule."
+msgstr "Este fluxograma não tem um cronograma de dinâmica."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Create one, together with an integrator, on the integrator step."
+msgstr "Crie um, junto com um integrador, na etapa do integrador."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Pass one of the schedule names the message lists."
+msgstr "Informe um dos nomes de cronograma que a mensagem lista."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Schedule '{0}' doesn't have an integrator assigned."
+msgstr "O cronograma '{0}' não tem um integrador atribuído."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Assign one on the integrator step."
+msgstr "Atribua um na etapa do integrador."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Dynamic mode is off."
+msgstr "O modo dinâmico está desligado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The run turns it on for its duration; you don't need to do anything unless you are solving by hand."
+msgstr "A execução o liga durante a sua duração; você não precisa fazer nada, a menos que esteja resolvendo manualmente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
+msgid "The flowsheet doesn't have a property package, so streams can't be flashed."
+msgstr "O fluxograma não tem um pacote de propriedades, por isso não é possível fazer o flash das correntes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add one before anything else."
+msgstr "Adicione um antes de qualquer outra coisa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
+msgid "The flowsheet doesn't have any compounds."
+msgstr "O fluxograma não tem nenhum componente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add them before anything else."
+msgstr "Adicione-os antes de qualquer outra coisa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Solve the flowsheet at steady state first; dynamics integrates forward from that state."
+msgstr "Resolva primeiro o fluxograma em estado estacionário; a dinâmica integra a partir desse estado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Integrator '{0}' doesn't record any variables, so the run won't produce any series."
+msgstr "O integrador '{0}' não registra nenhuma variável, então a execução não produzirá nenhuma série."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Add some on the integrator step."
+msgstr "Adicione algumas na etapa do integrador."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The duration and step give {0} integration steps."
+msgstr "A duração e o passo resultam em {0} passos de integração."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Raise the integration step, or shorten the duration."
+msgstr "Aumente o passo de integração, ou encurte a duração."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "Schedule '{0}' starts from stored state '{1}', which does not exist."
+msgstr "O cronograma '{0}' parte do estado armazenado '{1}', que não existe."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Start from the current state instead, or store the state it names."
+msgstr "Parta do estado atual em vez disso, ou armazene o estado que ele indica."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Use current state"
+msgstr "Usar o estado atual"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The material streams aren't specified by pressure, so the pressure-flow network doesn't have anything to resolve against."
+msgstr "As correntes de matéria não estão especificadas por pressão, então a rede pressão-vazão não tem nenhuma referência para ser resolvida."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Mark the boundary streams: pressure on the product side, flow on the feed."
+msgstr "Marque as correntes de fronteira: pressão no lado do produto, vazão na alimentação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Every material stream is specified by pressure; the flow isn't held anywhere."
+msgstr "Todas as correntes de matéria estão especificadas por pressão; a vazão não está fixada em nenhum ponto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Mark the feed by flow if you meant to fix its flow rate."
+msgstr "Especifique a alimentação por vazão se você queria fixar a sua vazão."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "{0} doesn't have a dynamic model; it is solved at steady state on every step."
+msgstr "{0} não tem modelo dinâmico; ele é resolvido em estado estacionário a cada passo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "You don't need to do anything, unless you expected it to hold up material."
+msgstr "Você não precisa fazer nada, a menos que esperasse que ele retivesse material."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The valve doesn't have a flow coefficient (Kv = {0})."
+msgstr "A válvula não tem coeficiente de vazão (Kv = {0})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Size it from the converged operating point. Without a Kv the valve cannot pass a computed flow."
+msgstr "Dimensione-a a partir do ponto de operação convergido. Sem um Kv, a válvula não pode passar uma vazão calculada."
+
+#. {0} is the name of the valve's calculation mode, such as DeltaP or OutletPressure.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The valve is in {0} mode, so it cannot compute its own flow and demands a flow specification on one side."
+msgstr "A válvula está no modo {0}, então ela não pode calcular a sua própria vazão e exige uma especificação de vazão em um dos lados."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch to a Kv mode so the valve resolves flow from the pressures on either side."
+msgstr "Mude para um modo Kv para que a válvula calcule a vazão a partir das pressões de cada lado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Calculation mode"
+msgstr "Modo de cálculo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The valve passes its full Kv at any opening, so closing it does not stop the flow."
+msgstr "A válvula passa o seu Kv total em qualquer abertura, então fechá-la não interrompe a vazão."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Enable the opening-Kv characteristic. A controller manipulating the opening doesn't have any effect without it."
+msgstr "Ative a característica abertura-Kv. Sem ela, um controlador que manipula a abertura não tem nenhum efeito."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Opening affects Kv"
+msgstr "A abertura afeta o Kv"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The vessel doesn't have a volume, so material doesn't accumulate in it."
+msgstr "O vaso não tem volume, então o material não se acumula nele."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a volume, or take it from the vessel dimensions."
+msgstr "Defina um volume, ou calcule-o a partir das dimensões do vaso."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The tank doesn't have a volume, so material doesn't accumulate in it."
+msgstr "O tanque não tem volume, então o material não se acumula nele."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a volume and a height."
+msgstr "Defina um volume e uma altura."
+
+#. {0} is the name of the separator's calculation mode. Adiabatic and Legacy are names of modes too.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The separator is in {0} mode; only Adiabatic and Legacy run in dynamic mode."
+msgstr "O separador está no modo {0}; apenas Adiabatic e Legacy funcionam no modo dinâmico."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch it to Adiabatic."
+msgstr "Mude-o para Adiabatic."
+
+#. {0} is the name of the heater's calculation mode, such as OutletTemperature.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The heater is in {0} mode, which the dynamic model refuses."
+msgstr "O aquecedor está no modo {0}, que o modelo dinâmico recusa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch to a duty-based mode, which the dynamic model integrates."
+msgstr "Mude para um modo baseado na carga térmica, que o modelo dinâmico integra."
+
+#. {0} is the name of the cooler's calculation mode, such as OutletTemperature.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The cooler is in {0} mode, which the dynamic model refuses."
+msgstr "O resfriador está no modo {0}, que o modelo dinâmico recusa."
+
+#. {0} is the name of the pipe's specification mode, such as OutletPressure. Length is a mode too.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The pipe is in {0} mode, which the dynamic model refuses."
+msgstr "A tubulação está no modo {0}, que o modelo dinâmico recusa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Switch it to Length, so the hydraulic profile sets the pressure drop."
+msgstr "Mude-a para Length, para que o perfil hidráulico defina a queda de pressão."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specification"
+msgstr "Especificação"
+
+#. {0} is the name of the reactor's operation mode, such as Isothermic.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The reactor is in {0} mode, which the dynamic model refuses."
+msgstr "O reator está no modo {0}, que o modelo dinâmico recusa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Operation mode"
+msgstr "Modo de operação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is missing its process or manipulated variable."
+msgstr "Falta ao controlador a variável de processo ou a variável manipulada."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Wire both on the control step."
+msgstr "Conecte as duas na etapa de controle."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "The output minimum ({0}) is not below the maximum ({1})."
+msgstr "O mínimo da saída ({0}) não está abaixo do máximo ({1})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set them to the manipulated variable's physical range, e.g. 0 to 100 for a valve opening."
+msgstr "Ajuste-os para a faixa física da variável manipulada, por exemplo, 0 a 100 para a abertura de uma válvula."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Output maximum"
+msgstr "Saída máxima"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The setpoint is zero. The controller scales its output by the magnitude of the setpoint, so the output cannot move."
+msgstr "O set point é zero. O controlador escalona a sua saída pela magnitude do set point, então a saída não pode variar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Set a non-zero setpoint, in the controlled variable's units."
+msgstr "Defina um set point diferente de zero, nas unidades da variável controlada."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is in manual."
+msgstr "O controlador está em manual."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "The controller is switched off."
+msgstr "O controlador está desligado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Put it in automatic."
+msgstr "Coloque-o em automático."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Automatic"
+msgstr "Automático"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "This object has not been solved: {0}."
+msgid_plural "These objects have not been solved: {0}."
+msgstr[0] "Este objeto não foi resolvido: {0}."
+msgstr[1] "Estes objetos não foram resolvidos: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Dynamics Wizard"
+msgstr "Assistente de Dinâmica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Size it at {0}, which passes the current flow with the valve {1} % open, leaving room to open further or close down."
+msgstr "Dimensione-a com {0}, que passa a vazão atual com a válvula {1} % aberta e deixa margem para abrir mais ou fechar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Volume"
+msgstr "Volume"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Give it {0} m³, which is {1} minutes of the flow it carries now."
+msgstr "Atribua {0} m³, o que corresponde a {1} minutos da vazão que ele conduz agora."
+
+#. {0} is the name of a holdup volume, such as "holdup volume" or "casing volume".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} is zero, so material doesn't accumulate and the unit doesn't show any lag."
+msgstr "O {0} é zero, então o material não se acumula e a unidade não apresenta nenhum atraso."
+
+#. {0} is the name of a holdup volume, such as "holdup volume"; {2} and {3} are times with their units.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} of {1} m³ holds the flow for {2}, which is much shorter than the {3} this kind of equipment usually has."
+msgstr "O {0} de {1} m³ retém a vazão por {2}, o que é muito menos que os {3} que esse tipo de equipamento costuma ter."
+
+#. {0} is the name of a holdup volume, such as "holdup volume"; {2} and {3} are times with their units.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The {0} of {1} m³ holds the flow for {2}, which is much longer than the {3} this kind of equipment usually has."
+msgstr "O {0} de {1} m³ retém a vazão por {2}, o que é muito mais que os {3} que esse tipo de equipamento costuma ter."
+
+#. {1} is a time with its unit, such as "30 s" or "5 min".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Give it {0} m³, which is {1} of the flow it carries now. Keep your own value if the real volume is known."
+msgstr "Atribua {0} m³, o que corresponde a {1} da vazão que ele conduz agora. Mantenha o seu próprio valor se o volume real for conhecido."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "The wall doesn't have thermal mass, so the outlet temperature answers a change in duty or flow without any lag from the metal."
+msgstr "A parede não tem massa térmica, então a temperatura de saída responde a uma mudança de carga térmica ou de vazão sem nenhum atraso do metal."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Enter the metal's mass times its specific heat (Wall Thermal Mass, kJ/K) if that lag matters to the study."
+msgstr "Informe a massa do metal vezes o seu calor específico (Massa Térmica da Parede, kJ/K) se esse atraso for importante para o estudo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "holdup volume"
+msgstr "volume de holdup"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "casing volume"
+msgstr "volume da carcaça"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "reactor volume"
+msgstr "volume do reator"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "condenser drum volume"
+msgstr "volume do tambor do condensador"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "reboiler volume"
+msgstr "volume do refervedor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "hot-side volume"
+msgstr "volume do lado quente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "cold-side volume"
+msgstr "volume do lado frio"
+
+#. {1} is the name of a flow conductance, such as "flow conductance" or "hot fluid flow conductance".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "At its converged flow of {0} kg/s the {1} of {2} gives an internal pressure drop of {3} kPa in dynamic mode; a machine's suction and volute losses run to {4} % of its differential, {5} kPa here."
+msgstr "Na vazão convergida de {0} kg/s, a {1} de {2} resulta em uma queda de pressão interna de {3} kPa no modo dinâmico; as perdas na sucção e na voluta de uma máquina chegam a {4} % do seu diferencial, {5} kPa aqui."
+
+#. {1} is the name of a flow conductance, such as "flow conductance" or "hot fluid flow conductance".
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "At its converged flow of {0} kg/s the {1} of {2} gives an internal pressure drop of {3} kPa in dynamic mode; the steady state has {4} kPa."
+msgstr "Na vazão convergida de {0} kg/s, a {1} de {2} resulta em uma queda de pressão interna de {3} kPa no modo dinâmico; o estado estacionário tem {4} kPa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop, with a token 1 kPa drop since the steady state doesn't have one), so the machine carries a realistic internal loss."
+msgstr "Ajuste-a para {0} (vazão dividida pela raiz quadrada da queda de pressão, com uma queda simbólica de 1 kPa, já que o estado estacionário não tem uma), para que a máquina tenha uma perda interna realista."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop), so the machine carries a realistic internal loss."
+msgstr "Ajuste-a para {0} (vazão dividida pela raiz quadrada da queda de pressão), para que a máquina tenha uma perda interna realista."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop, with a token 1 kPa drop since the steady state doesn't have one), so the unit reproduces its steady-state pressure drop."
+msgstr "Ajuste-a para {0} (vazão dividida pela raiz quadrada da queda de pressão, com uma queda simbólica de 1 kPa, já que o estado estacionário não tem uma), para que a unidade reproduza a sua queda de pressão do estado estacionário."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Set it to {0} (flow over the square root of the pressure drop), so the unit reproduces its steady-state pressure drop."
+msgstr "Ajuste-a para {0} (vazão dividida pela raiz quadrada da queda de pressão), para que a unidade reproduza a sua queda de pressão do estado estacionário."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Hot Fluid Flow Conductance"
+msgstr "Condutância de Escoamento do Fluido Quente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Cold Fluid Flow Conductance"
+msgstr "Condutância de Escoamento do Fluido Frio"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Flow Conductance"
+msgstr "Condutância de Escoamento"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "hot fluid flow conductance"
+msgstr "condutância de escoamento do fluido quente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "cold fluid flow conductance"
+msgstr "condutância de escoamento do fluido frio"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "flow conductance"
+msgstr "condutância de escoamento"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "This is a product stream, but it is specified by flow."
+msgstr "Esta é uma corrente de produto, mas está especificada por vazão."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "This is a feed stream, but it is specified by pressure."
+msgstr "Esta é uma corrente de alimentação, mas está especificada por pressão."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specify it by pressure; its flow is then whatever the network resolves to."
+msgstr "Especifique-a por pressão; a vazão será então a que a rede calcular."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Specify it by mass flow; its pressure is then whatever the network resolves to."
+msgstr "Especifique-a por vazão mássica; a pressão será então a que a rede calcular."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "The level in {0} isn't controlled, and it drains through {1}. It will fill or empty without limit."
+msgstr "O nível em {0} não é controlado, e o equipamento drena por {1}. Ele vai encher ou esvaziar sem limite."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Add a level controller holding {0} m by moving the opening of {1}."
+msgstr "Adicione um controlador de nível que mantenha {0} m movendo a abertura de {1}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Level setpoint"
+msgstr "Set point de nível"
+
+#. the tag of the level controller that the wizard creates; LIC is the ISA code of a level controller and {0} is the vessel's tag.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "LIC-{0}"
+msgstr "LIC-{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Integration step (s)"
+msgstr "Passo de integração (s)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Create an integrator stepping every {0} s over {1} minutes, and a schedule to run it."
+msgstr "Crie um integrador com passo de {0} s ao longo de {1} minutos, e um cronograma para executá-lo."
+
+#. the verb, not the noun
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+msgid "Record"
+msgstr "Registro"
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs
+#, csharp-format
+msgid "Record the {0} variable that shows how the run behaved: vessel levels, valve openings and controller outputs."
+msgid_plural "Record the {0} variables that show how the run behaved: vessel levels, valve openings and controller outputs."
+msgstr[0] "Registre {0} variável que mostra como a execução se comportou: níveis dos vasos, aberturas das válvulas e saídas dos controladores."
+msgstr[1] "Registre as {0} variáveis que mostram como a execução se comportou: níveis dos vasos, aberturas das válvulas e saídas dos controladores."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Check"
+msgstr "Verificação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard reads the simulation and lists the changes that the dynamic model needs. Solve the simulation at steady state first, because the suggested volumes and flow coefficients come from the converged operating point."
+msgstr "O assistente lê a simulação e lista as alterações de que o modelo dinâmico precisa. Resolva primeiro a simulação em estado estacionário, porque os volumes e os coeficientes de vazão sugeridos vêm do ponto de operação convergido."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Scan Again"
+msgstr "Examinar Novamente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "These values set the numbers that the next steps suggest. You can still change each value row by row."
+msgstr "Estes valores definem os números que as próximas etapas sugerem. Você ainda pode alterar cada valor linha por linha."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Target residence time of a vessel"
+msgstr "Tempo de residência alvo de um vaso"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The residence time must be above zero."
+msgstr "O tempo de residência deve ser maior que zero."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the residence time."
+msgstr "Informe o tempo de residência."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Design opening of a valve (%)"
+msgstr "Abertura de projeto de uma válvula (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The valve opening must be between 1 and 100 %."
+msgstr "A abertura da válvula deve estar entre 1 e 100 %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the valve opening."
+msgstr "Informe a abertura da válvula."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Integration step"
+msgstr "Passo de integração"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The integration step must be above zero."
+msgstr "O passo de integração deve ser maior que zero."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the integration step."
+msgstr "Informe o passo de integração."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Duration of the run"
+msgstr "Duração da execução"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The duration must be above zero."
+msgstr "A duração deve ser maior que zero."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Enter the duration."
+msgstr "Informe a duração."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Holdup"
+msgstr "Holdup"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Vessels, tanks and reactors need a volume before they can hold anything. Heaters, coolers, exchangers, machines and column drums hold material too, and the wizard checks each volume against the flow that the unit carries. The suggested volume holds the current flow for the residence time of the first step."
+msgstr "Vasos, tanques e reatores precisam de um volume antes de poderem reter qualquer coisa. Aquecedores, resfriadores, trocadores, máquinas e tambores de coluna também retêm material, e o assistente compara cada volume com a vazão que a unidade conduz. O volume sugerido retém a vazão atual durante o tempo de residência da primeira etapa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Hydraulics"
+msgstr "Hidráulica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "In dynamic mode the pressures decide the flows. A valve needs a flow coefficient and an opening, a heater or an exchanger needs a flow conductance that gives its steady-state pressure drop, and a pump or a compressor needs one that gives it a small internal loss."
+msgstr "No modo dinâmico, as pressões determinam as vazões. Uma válvula precisa de um coeficiente de vazão e de uma abertura, um aquecedor ou um trocador precisa de uma condutância de escoamento que reproduza a sua queda de pressão em estado estacionário, e uma bomba ou um compressor precisa de uma condutância que lhe dê uma pequena perda interna."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Boundary Specifications"
+msgstr "Especificações de Fronteira"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The feeds and the products are the edges of the pressure and flow network. A feed holds its flow, a product holds its pressure, and the network calculates the streams in between."
+msgstr "As alimentações e os produtos são as bordas da rede de pressão e vazão. Uma alimentação mantém a sua vazão, um produto mantém a sua pressão, e a rede calcula as correntes intermediárias."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Control"
+msgstr "Controle"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Control loops keep the process where you want it. If a vessel doesn't have a level controller, it fills or empties until the run fails. The table lists the loops that the wizard adds and the problems of the loops that the simulation already has."
+msgstr "As malhas de controle mantêm o processo onde você quer. Se um vaso não tiver um controlador de nível, ele enche ou esvazia até a execução falhar. A tabela lista as malhas que o assistente adiciona e os problemas das malhas que a simulação já tem."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Integrator"
+msgstr "Integrador"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The integrator sets the step, the duration and the variables that the run records. If a run doesn't record any variable, it finishes normally but it doesn't leave any results."
+msgstr "O integrador define o passo, a duração e as variáveis que a execução registra. Se uma execução não registrar nenhuma variável, ela termina normalmente, mas não deixa nenhum resultado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "When you click Finish, the wizard applies the ticked changes in the order of the steps."
+msgstr "Quando você clicar em Concluir, o assistente aplicará as alterações marcadas na ordem das etapas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Run a short test after applying the changes ({0} steps at most)"
+msgstr "Executar um teste curto após aplicar as alterações ({0} passos no máximo)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Result"
+msgstr "Resultado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard applied the changes to the simulation."
+msgstr "O assistente aplicou as alterações à simulação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Apply"
+msgstr "Aplicar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Object"
+msgstr "Objeto"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "What is wrong"
+msgstr "O que está errado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Setting"
+msgstr "Configuração"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "Valor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Unit"
+msgstr "Unidade"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Tick All"
+msgstr "Marcar Tudo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Untick All"
+msgstr "Desmarcar Tudo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard couldn't scan the simulation: {0}"
+msgstr "O assistente não conseguiu examinar a simulação: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "There isn't anything to change: this simulation is ready to run dynamically."
+msgstr "Não há nada a alterar: esta simulação está pronta para rodar em modo dinâmico."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Every object of the simulation has a dynamic model."
+msgstr "Todos os objetos da simulação têm um modelo dinâmico."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "These objects don't have a dynamic model, so DWSIM solves them at steady state on every step: {0}."
+msgstr "Estes objetos não têm modelo dinâmico, então o DWSIM os resolve em estado estacionário a cada passo: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The next steps list the findings in the order they matter."
+msgstr "As próximas etapas listam os achados em ordem de importância."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "You didn't tick any change, so Finish doesn't change the simulation."
+msgstr "Você não marcou nenhuma alteração, então Concluir não altera a simulação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "The wizard didn't change the simulation."
+msgstr "O assistente não alterou a simulação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "(simulation)"
+msgstr "(simulação)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Yes"
+msgstr "Sim"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "No"
+msgstr "Não"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Applying the changes..."
+msgstr "Aplicando as alterações..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The Dynamics Wizard couldn't apply {0}"
+msgstr "O Assistente de Dinâmica não conseguiu aplicar {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Running the test..."
+msgstr "Executando o teste..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Running the test: t = {0} s"
+msgstr "Executando o teste: t = {0} s"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Another integration is already running. Stop it with the integrator controls, and run the test again."
+msgstr "Outra integração já está em execução. Pare-a com os controles do integrador e execute o teste novamente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test couldn't start: {0}"
+msgstr "O teste não pôde iniciar: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The scan found {0} blocker, and the run can't start until it is settled."
+msgid_plural "The scan found {0} blockers, and the run can't start until they are settled."
+msgstr[0] "O exame encontrou {0} impedimento, e a execução não pode começar até que ele seja resolvido."
+msgstr[1] "O exame encontrou {0} impedimentos, e a execução não pode começar até que eles sejam resolvidos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "It found {0} warning: the run starts, but the result may mislead."
+msgid_plural "It found {0} warnings: the run starts, but the result may mislead."
+msgstr[0] "Ele encontrou {0} aviso: a execução começa, mas o resultado pode enganar."
+msgstr[1] "Ele encontrou {0} avisos: a execução começa, mas o resultado pode enganar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "Finish applies {0} change:"
+msgid_plural "Finish applies {0} changes:"
+msgstr[0] "Concluir aplica {0} alteração:"
+msgstr[1] "Concluir aplica {0} alterações:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "and {0} more."
+msgid_plural "and {0} more."
+msgstr[0] "e mais {0}."
+msgstr[1] "e mais {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "{0} blocker stays after Finish, and the run fails until it is settled."
+msgid_plural "{0} blockers stay after Finish, and the run fails until they are settled."
+msgstr[0] "{0} impedimento permanece após Concluir, e a execução falha até que ele seja resolvido."
+msgstr[1] "{0} impedimentos permanecem após Concluir, e a execução falha até que eles sejam resolvidos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard applied {0} change:"
+msgid_plural "The wizard applied {0} changes:"
+msgstr[0] "O assistente aplicou {0} alteração:"
+msgstr[1] "O assistente aplicou {0} alterações:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard couldn't apply {0} change:"
+msgid_plural "The wizard couldn't apply {0} changes:"
+msgstr[0] "O assistente não conseguiu aplicar {0} alteração:"
+msgstr[1] "O assistente não conseguiu aplicar {0} alterações:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "{0} blocker is left, and the run fails until it is settled:"
+msgid_plural "{0} blockers are left, and the run fails until they are settled:"
+msgstr[0] "Resta {0} impedimento, e a execução falha até que ele seja resolvido:"
+msgstr[1] "Restam {0} impedimentos, e a execução falha até que eles sejam resolvidos:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The Dynamics Wizard applied {0} change."
+msgid_plural "The Dynamics Wizard applied {0} changes."
+msgstr[0] "O Assistente de Dinâmica aplicou {0} alteração."
+msgstr[1] "O Assistente de Dinâmica aplicou {0} alterações."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The wizard didn't run the test, because {0} blocker is left."
+msgid_plural "The wizard didn't run the test, because {0} blockers are left."
+msgstr[0] "O assistente não executou o teste, porque resta {0} impedimento."
+msgstr[1] "O assistente não executou o teste, porque restam {0} impedimentos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test stopped after {0} step: {1}"
+msgid_plural "The test stopped after {0} steps: {1}"
+msgstr[0] "O teste parou após {0} passo: {1}"
+msgstr[1] "O teste parou após {0} passos: {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#, csharp-format
+msgid "The test ran {0} step to t = {1} s without an error, so the simulation integrates."
+msgid_plural "The test ran {0} steps to t = {1} s without an error, so the simulation integrates."
+msgstr[0] "O teste executou {0} passo até t = {1} s sem erro, então a simulação integra."
+msgstr[1] "O teste executou {0} passos até t = {1} s sem erro, então a simulação integra."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
@@ -14661,10 +15416,6 @@ msgstr "Pressão"
 msgid "Pressure Difference"
 msgstr "Diferença de Pressão"
 
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Volume"
-msgstr "Volume"
-
 #: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
 #, csharp-format
 msgid "The Case Library could not be reached: {0}."
@@ -15658,14 +16409,6 @@ msgstr "O integrador não registra nenhuma variável, por isso a execução não
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
 msgid "Some objects have never been solved; dynamics starts from an undefined state."
 msgstr "Alguns objetos nunca foram resolvidos; a dinâmica parte de um estado indefinido."
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "The flowsheet doesn't have a property package, so streams can't be flashed."
-msgstr "O fluxograma não tem um pacote de propriedades, por isso não é possível fazer o flash das correntes."
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
-msgid "The flowsheet doesn't have any compounds."
-msgstr "O fluxograma não tem nenhum componente."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/Finding.cs
 msgid "The schedule starts from a stored state that does not exist."
@@ -19407,10 +20150,6 @@ msgstr "Controlador Preditivo por Modelo (DMC)"
 #: engine/DWSIM.UnitOperations/Controllers/MPCController.vb engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "Step"
 msgstr "Passo"
-
-#: engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "Valor"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "Active"
@@ -23769,10 +24508,6 @@ msgstr "Define a tolerância para a convergência do laço de temperatura de um 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Includes the Joule-Thomson effect in the calculation of the fluid temperature as it flows through the pipe."
 msgstr "Inclui o efeito Joule-Thomson no cálculo da temperatura do fluido enquanto ele escoa pela tubulação."
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
-msgid "Holdup"
-msgstr "Holdup"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
 #, csharp-format
