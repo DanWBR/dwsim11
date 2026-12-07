@@ -96,6 +96,27 @@ LABELS = {
         "dark": "Zum dunklen Modus wechseln", "light": "Zum hellen Modus wechseln",
         "FIG": "Abbildung", "TAB": "Tabelle", "EQ": "Gleichung",
     },
+    "fr": {
+        "site_name": "Guide de l'utilisateur de DWSIM",
+        "site_description": "Guide de l'utilisateur de DWSIM, le simulateur de procédés chimiques open source",
+        "home": "Accueil", "overview": "Vue d'ensemble",
+        "dark": "Passer au mode sombre", "light": "Passer au mode clair",
+        "FIG": "Figure", "TAB": "Tableau", "EQ": "Équation",
+    },
+    "id": {
+        "site_name": "Panduan Pengguna DWSIM",
+        "site_description": "Panduan pengguna DWSIM, simulator proses kimia sumber terbuka",
+        "home": "Beranda", "overview": "Ikhtisar",
+        "dark": "Beralih ke mode gelap", "light": "Beralih ke mode terang",
+        "FIG": "Gambar", "TAB": "Tabel", "EQ": "Persamaan",
+    },
+    "ru": {
+        "site_name": "Руководство пользователя DWSIM",
+        "site_description": "Руководство пользователя DWSIM, симулятора химико-технологических процессов с открытым исходным кодом",
+        "home": "Главная", "overview": "Обзор",
+        "dark": "Переключиться на тёмную тему", "light": "Переключиться на светлую тему",
+        "FIG": "Рисунок", "TAB": "Таблица", "EQ": "Уравнение",
+    },
     "zh-CN": {
         "site_name": "DWSIM 用户指南",
         "site_description": "DWSIM 用户指南，开源化工过程模拟器",
