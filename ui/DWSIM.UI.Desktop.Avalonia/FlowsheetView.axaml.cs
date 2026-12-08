@@ -925,6 +925,7 @@ public partial class FlowsheetView : UserControl
 
             _flowsheet = fs;
             _watchPanel.SetFlowsheet(fs);
+            RegisterReportWindow(fs);
             // Without this, Save silently degrades to Save As for every opened file.
             _flowsheet.FilePath = path;
             if (_flowsheet.Options != null) _flowsheet.Options.FilePath = path;
@@ -1079,6 +1080,7 @@ public partial class FlowsheetView : UserControl
 
         _flowsheet = fs;
         _watchPanel.SetFlowsheet(fs);
+        RegisterReportWindow(fs);
         _surface = (GraphicsSurface)fs.GetSurface();
         _surface.Flowsheet = _flowsheet;
 
@@ -2426,7 +2428,7 @@ public partial class FlowsheetView : UserControl
         MenuResultsReport.Click += (_, _) =>
         {
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            new ReportWindow(_flowsheet, SimulationName + " - Report").Show(HostWindow);
+            ShowReportWindow(null);
         };
         MenuMarkdownReport.Click += (_, _) =>
         {
@@ -4193,6 +4195,29 @@ public partial class FlowsheetView : UserControl
             window.Show(HostWindow);
         }
         catch (Exception ex) { AppendLog(L10n.T("Utility error: {0}", ex.Message)); }
+    }
+
+    private ReportWindow? _reportWindow;
+
+    /// <summary>Lets the tools of the flowsheet (the pipe network designer) open the report window on a report of their own.</summary>
+    private void RegisterReportWindow(AvaloniaFlowsheet fs)
+    {
+        DWSIM.Reports.ReportWindows.Register(fs, show => Dispatcher.UIThread.Post(() => ShowReportWindow(show)));
+    }
+
+    /// <summary>Opens the report window, or brings it to the front, on a report of a tool when <paramref name="show"/> is not null.</summary>
+    private void ShowReportWindow(DWSIM.Reports.ReportDefinition? show)
+    {
+        if (_flowsheet == null) return;
+        if (_reportWindow != null && _reportWindow.IsVisible)
+        {
+            if (show != null) _reportWindow.ShowReport(show);
+            _reportWindow.Activate();
+            return;
+        }
+        _reportWindow = new ReportWindow(_flowsheet, SimulationName + " - Report", show);
+        _reportWindow.Closed += (_, _) => _reportWindow = null;
+        _reportWindow.Show(HostWindow);
     }
 
     private void OpenMarkdownReportViewer()
