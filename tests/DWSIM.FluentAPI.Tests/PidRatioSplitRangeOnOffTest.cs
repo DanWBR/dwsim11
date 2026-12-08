@@ -325,8 +325,19 @@ namespace DWSIM.FluentAPI.Tests
                 new[] { ("W", "PROP_ES_0", 50.0, 20.0) });
             double[] b = s["B1.PROP_MS_2"], sp = s["FIC-B.SetPointAbs"], open = s["FV-B.PROP_VA_5"];
             var pid = Pid(fs, "FIC-B");
+            double[] t = s["t"];
+            for (int k = 0; k < t.Length && t[k] <= 30.0; k++)
+                TestContext.WriteLine($"t {t[k],5:F0} s: SP {sp[k],7:F1} kg/h, B {b[k],7:F1} kg/h, FV-B {open[k],6:F2} %");
             TestContext.WriteLine($"end: SP {sp.Last():F1} kg/h, B {b.Last():F1} kg/h, FV-B {open.Last():F1} %, BaseSP {pid.BaseSP}, output {pid.OutputAbs}");
             Assert.That(b.Concat(open).All(x => !double.IsNaN(x) && !double.IsInfinity(x)), Is.True, "no NaN anywhere");
+            // while the wild variable is zero the setpoint is zero and FV-B closes from its offset (50 %) at the pace
+            // of the tuning; measured against a scale of 1 (DanWBR/dwsim11#175, second review) the error was the
+            // flow in kg/h and FV-B chattered between 0 and 50 % on alternate steps, B between 0 and 1000 kg/h
+            int[] zero = Enumerable.Range(1, t.Length - 1).Where(k => sp[k] == 0.0).ToArray();
+            Assert.That(zero.Length, Is.GreaterThanOrEqualTo(10), "the setpoint is zero for the first 20 s");
+            Assert.That(zero.Max(k => open[k]), Is.LessThan(25.0), "FV-B never goes back to its offset");
+            Assert.That(zero.Skip(zero.Length - 2).Max(k => b[k]), Is.LessThan(0.04 * 900.0), "B is below 4 % of the later setpoint over the last two steps of the zero setpoint");
+            Assert.That(pid.BaseSP.GetValueOrDefault(), Is.EqualTo(900.0), "the base is the setpoint entered");
             Assert.That(double.IsNaN(pid.OutputAbs), Is.False);
             Assert.That(sp.Last(), Is.EqualTo(900.0).Within(1e-9), "18 kg/h per kW x 50 kW");
             Assert.That(b.Last(), Is.EqualTo(900.0).Within(9.0), "the loop holds B once the wild variable rises");

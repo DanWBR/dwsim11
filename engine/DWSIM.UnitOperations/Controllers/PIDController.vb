@@ -1397,6 +1397,10 @@ Namespace SpecialOps
                 End Try
             End If
 
+            'the setpoint entered for the controller, before a ratio replaces it: the scale of the error when the
+            'first ratio setpoint is zero
+            Dim enteredSP = AdjustValue
+
             'ratio control: the setpoint follows the wild variable, read in this step, so the loop sees a change
             'of the wild variable in the same step; a cascade master, when there is one, keeps the setpoint
             If RatioActive Then
@@ -1414,7 +1418,7 @@ Namespace SpecialOps
                         AdjustValue = Ratio * wildValue + RatioBias
                     ElseIf Not RatioMissingWarned Then
                         RatioMissingWarned = True
-                        FlowSheet?.ShowMessage(L10n.T("{0}: the ratio variable's object is no longer in the flowsheet; the setpoint stays at {1}.", GraphicObject?.Tag, AdjustValue),
+                        FlowSheet?.ShowMessage(L10n.T("{0}: the ratio variable's object is no longer in the flowsheet; the setpoint stays at {1}.", GraphicObject?.Tag, AdjustValue.ToString(Globalization.CultureInfo.InvariantCulture)),
                             Interfaces.IFlowsheet.MessageType.Warning)
                     End If
                 End If
@@ -1422,10 +1426,14 @@ Namespace SpecialOps
 
             SPValue = AdjustValue
 
-            'the error is normalized by the first setpoint; while that is zero (a fixed setpoint of 0, a ratio whose
-            'wild variable starts at 0) the scale is 1, and the first setpoint away from zero becomes the base, the
-            'state carried over to it so the output doesn't move
-            If BaseSP Is Nothing OrElse (BaseSP.Value = 0.0 AndAlso AdjustValue <> 0.0) Then
+            'the error is normalized by the first setpoint. A ratio whose wild variable starts at 0 takes the setpoint
+            'entered for the controller instead, the scale its tuning was made for. When both are zero (or a fixed
+            'setpoint of 0) the scale is 1, and the first setpoint away from zero becomes the base, the integral, the
+            'error and the histories carried over to it - with a span the output doesn't move; without one the output
+            'is (1 -/+ normalized output) times the base, and it moves to the new base
+            If BaseSP Is Nothing AndAlso AdjustValue = 0.0 AndAlso RatioActive AndAlso enteredSP <> 0.0 Then
+                BaseSP = Math.Abs(enteredSP)
+            ElseIf BaseSP Is Nothing OrElse (BaseSP.Value = 0.0 AndAlso AdjustValue <> 0.0) Then
                 Dim newBase = Math.Abs(AdjustValue)
                 If BaseSP.HasValue AndAlso newBase > 0.0 Then
                     ITerm /= newBase
@@ -1621,7 +1629,7 @@ Namespace SpecialOps
                         'switch points the wrong way round: the output holds until they are corrected
                         If Not OnOffSwitchWarned Then
                             OnOffSwitchWarned = True
-                            FlowSheet?.ShowMessage(L10n.T("{0}: the on-off high switch point ({1}) is not above the low switch point ({2}); the output holds its value until they are corrected.", GraphicObject?.Tag, OnOffSwitchHigh, OnOffSwitchLow),
+                            FlowSheet?.ShowMessage(L10n.T("{0}: the on-off high switch point ({1}) is not above the low switch point ({2}); the output holds its value until they are corrected.", GraphicObject?.Tag, OnOffSwitchHigh.ToString(Globalization.CultureInfo.InvariantCulture), OnOffSwitchLow.ToString(Globalization.CultureInfo.InvariantCulture)),
                                 Interfaces.IFlowsheet.MessageType.Warning)
                         End If
                     ElseIf PVValue >= OnOffSwitchHigh Then
@@ -1663,7 +1671,7 @@ Namespace SpecialOps
             If secondObject IsNot Nothing AndAlso Not SplitLimitsWarned AndAlso
                 ((OutputMin <= -1000.0 AndAlso OutputMax >= 1000.0) OrElse SplitPoint <= OutputMin OrElse SplitPoint >= OutputMax) Then
                 SplitLimitsWarned = True
-                FlowSheet?.ShowMessage(L10n.T("{0}: the split range is spread over the output limits {1} to {2}, with the split point at {3}; set the minimum and maximum output to the range the split is meant for (0 and 100 for valve openings).", GraphicObject?.Tag, OutputMin, OutputMax, SplitPoint),
+                FlowSheet?.ShowMessage(L10n.T("{0}: the split range is spread over the output limits {1} to {2}, with the split point at {3}; set the minimum and maximum output to the range the split is meant for (0 and 100 for valve openings).", GraphicObject?.Tag, OutputMin.ToString(Globalization.CultureInfo.InvariantCulture), OutputMax.ToString(Globalization.CultureInfo.InvariantCulture), SplitPoint.ToString(Globalization.CultureInfo.InvariantCulture)),
                     Interfaces.IFlowsheet.MessageType.Warning)
             End If
             If secondObject IsNot Nothing Then
