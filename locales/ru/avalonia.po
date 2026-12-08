@@ -12350,7 +12350,7 @@ msgid "The absolute output, between its minimum and maximum, is split at the spl
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
-msgid "Instead of the PID law, the output goes to its high value when the process variable reaches the high switch point, to its low value when it falls to the low one, and keeps its value between them."
+msgid "Instead of the PID law, the output goes to its high value when the process variable reaches the high switch point, to its low value when it falls to the low one, and keeps its value between them. The high switch point must be above the low one."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs

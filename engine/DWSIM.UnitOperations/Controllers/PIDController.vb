@@ -407,6 +407,15 @@ Namespace SpecialOps
         ''' <summary>The log already says that a cascade master and a ratio both claim the setpoint.</summary>
         Private RatioCascadeWarned As Boolean = False
 
+        ''' <summary>The log already says that the ratio variable's object is gone.</summary>
+        Private RatioMissingWarned As Boolean = False
+
+        ''' <summary>The log already says that the split range doesn't fit the output limits.</summary>
+        Private SplitLimitsWarned As Boolean = False
+
+        ''' <summary>The log already says that the on-off switch points are the wrong way round.</summary>
+        Private OnOffSwitchWarned As Boolean = False
+
         Protected m_SplitRangeObjectData As New SpecialOps.Helpers.SpecialOpObjectInfo
 
         ''' <summary>
@@ -1227,6 +1236,9 @@ Namespace SpecialOps
 
             OnOffState = Nothing
             RatioCascadeWarned = False
+            RatioMissingWarned = False
+            SplitLimitsWarned = False
+            OnOffSwitchWarned = False
 
             PVHistory.Clear()
             MVHistory.Clear()
@@ -1341,6 +1353,20 @@ Namespace SpecialOps
             ' MVValue is in SI, as the manipulated object reports it and as Calculate writes it back.
             If Not ManualOverride Then MVValue = CDbl(manipulated.GetPropertyValue(ManipulatedObjectData.PropertyName))
 
+            ' With a split range the first manipulated variable alone doesn't say where the output is: MVValue holds the
+            ' output that puts both where they are, which is what the manual branch of Calculate starts from (the
+            ' drawing calls this on every redraw, and an operator ticking Manual otherwise sent the first valve's
+            ' opening through the map as if it were the output - DanWBR/dwsim11#175).
+            If Not ManualOverride Then
+                Dim second = SecondManipulatedObject()
+                If second IsNot Nothing Then
+                    Dim first = SharedClasses.SystemsOfUnits.Converter.ConvertFromSI(ManipulatedObjectData.Units, MVValue)
+                    Dim other = SharedClasses.SystemsOfUnits.Converter.ConvertFromSI(m_SplitRangeObjectData.Units,
+                        Convert.ToDouble(second.GetPropertyValue(m_SplitRangeObjectData.PropertyName)))
+                    MVValue = SharedClasses.SystemsOfUnits.Converter.ConvertToSI(ManipulatedObjectData.Units, SplitInverse(first, other))
+                End If
+            End If
+
         End Sub
 
 
@@ -1386,24 +1412,41 @@ Namespace SpecialOps
                         Dim wildValue = SystemsOfUnits.Converter.ConvertFromSI(m_RatioObjectData.Units,
                             wild.GetPropertyValue(m_RatioObjectData.PropertyName))
                         AdjustValue = Ratio * wildValue + RatioBias
+                    ElseIf Not RatioMissingWarned Then
+                        RatioMissingWarned = True
+                        FlowSheet?.ShowMessage(L10n.T("{0}: the ratio variable's object is no longer in the flowsheet; the setpoint stays at {1}.", GraphicObject?.Tag, AdjustValue),
+                            Interfaces.IFlowsheet.MessageType.Warning)
                     End If
                 End If
             End If
 
             SPValue = AdjustValue
 
-            If BaseSP Is Nothing Then BaseSP = Math.Abs(AdjustValue)
+            'the error is normalized by the first setpoint; while that is zero (a fixed setpoint of 0, a ratio whose
+            'wild variable starts at 0) the scale is 1, and the first setpoint away from zero becomes the base, the
+            'state carried over to it so the output doesn't move
+            If BaseSP Is Nothing OrElse (BaseSP.Value = 0.0 AndAlso AdjustValue <> 0.0) Then
+                Dim newBase = Math.Abs(AdjustValue)
+                If BaseSP.HasValue AndAlso newBase > 0.0 Then
+                    ITerm /= newBase
+                    CurrentError /= newBase
+                    LastPV /= newBase
+                    FilteredDerivative /= newBase
+                End If
+                BaseSP = newBase
+            End If
+            Dim scale = ErrorScale()
 
-            SPHistory.Add(AdjustValue / BaseSP)
+            SPHistory.Add(AdjustValue / scale)
 
-            PVHistory.Add(PVValue / BaseSP)
+            PVHistory.Add(PVValue / scale)
 
             Dim prevPV = LastPV
-            LastPV = PVValue / BaseSP
+            LastPV = PVValue / scale
 
             LastError = CurrentError
 
-            CurrentError = (PVValue - AdjustValue) / BaseSP
+            CurrentError = (PVValue - AdjustValue) / scale
 
             CumulativeError += Math.Abs(CurrentError)
 
@@ -1431,7 +1474,7 @@ Namespace SpecialOps
                 'derivative setpoint weight gamma: the derivative acts on (PV - gamma SP) / BaseSP, which is the
                 'error plus (1 - gamma) SP / BaseSP, so its change adds (1 - gamma) times the setpoint change
                 If SetpointWeightD <> 1.0 AndAlso LastSetPoint.HasValue Then
-                    delta_error += (1.0 - SetpointWeightD) * (AdjustValue - LastSetPoint.Value) / BaseSP
+                    delta_error += (1.0 - SetpointWeightD) * (AdjustValue - LastSetPoint.Value) / scale
                 End If
                 If Math.Abs(LastError) > 0.0 Then rawDerivative = delta_error / timestep
             End If
@@ -1469,9 +1512,9 @@ Namespace SpecialOps
                     If ManipulatedVariableSpan > 0.0 Then
                         Output = If(ReverseActing, (mvNow - Offset) / ManipulatedVariableSpan, (Offset - mvNow) / ManipulatedVariableSpan)
                     ElseIf ReverseActing Then
-                        Output = mvNow / BaseSP - 1.0
+                        Output = mvNow / scale - 1.0
                     Else
-                        Output = 1.0 - mvNow / BaseSP
+                        Output = 1.0 - mvNow / scale
                     End If
                     WasManualOverride = True
                 End If
@@ -1483,7 +1526,7 @@ Namespace SpecialOps
                     Dim manualOutput = Output
                     Dim pContrib = PTerm
                     Dim dContrib = Kd * DTerm
-                    Dim handoverBias = If(ManipulatedVariableSpan > 0.0, 0.0, Offset / BaseSP)
+                    Dim handoverBias = If(ManipulatedVariableSpan > 0.0, 0.0, Offset / scale)
                     ITerm = (manualOutput - handoverBias - pContrib - dContrib) / Math.Max(Ki, 1.0E-20)
                     If ITerm < -WindupGuard Then ITerm = -WindupGuard
                     If ITerm > WindupGuard Then ITerm = WindupGuard
@@ -1494,7 +1537,7 @@ Namespace SpecialOps
 
                     ' with a span, the bias is applied on the manipulated variable's own scale further down,
                     ' so it must not be folded into the dimensionless controller output here
-                    Dim bias As Double = If(ManipulatedVariableSpan > 0.0, 0.0, Offset / BaseSP)
+                    Dim bias As Double = If(ManipulatedVariableSpan > 0.0, 0.0, Offset / scale)
 
                     'with Ti = Kp / Ki and Td = Kd / Kp, the ISA form Kp (beta e + ITerm / Ti + Td DTerm) is
                     'PTerm + Ki ITerm + Kd DTerm, which stays finite at Kp = 0; the series form differs only by the
@@ -1556,9 +1599,9 @@ Namespace SpecialOps
                             OutputAbs = Offset + Output * ManipulatedVariableSpan + ffOutput
                         End If
                     ElseIf Not ReverseActing Then
-                        OutputAbs = (1.0 - Output) * BaseSP + ffOutput
+                        OutputAbs = (1.0 - Output) * scale + ffOutput
                     Else
-                        OutputAbs = (1.0 + Output) * BaseSP + ffOutput
+                        OutputAbs = (1.0 + Output) * scale + ffOutput
                     End If
 
                     'no integration while the output sits beyond a limit: the integral would wind up through a long
@@ -1574,7 +1617,14 @@ Namespace SpecialOps
 
                     'on-off: the output switches at the two switch points and keeps its value between them; before the
                     'process variable first reaches one, the manipulated variables stay where they are
-                    If PVValue >= OnOffSwitchHigh Then
+                    If OnOffSwitchHigh <= OnOffSwitchLow Then
+                        'switch points the wrong way round: the output holds until they are corrected
+                        If Not OnOffSwitchWarned Then
+                            OnOffSwitchWarned = True
+                            FlowSheet?.ShowMessage(L10n.T("{0}: the on-off high switch point ({1}) is not above the low switch point ({2}); the output holds its value until they are corrected.", GraphicObject?.Tag, OnOffSwitchHigh, OnOffSwitchLow),
+                                Interfaces.IFlowsheet.MessageType.Warning)
+                        End If
+                    ElseIf PVValue >= OnOffSwitchHigh Then
                         OnOffState = OnOffOutputHigh
                     ElseIf PVValue <= OnOffSwitchLow Then
                         OnOffState = OnOffOutputLow
@@ -1582,15 +1632,14 @@ Namespace SpecialOps
                     If OnOffState.HasValue Then
                         OutputAbs = Math.Max(OutputMin, Math.Min(OutputMax, OnOffState.Value))
                     Else
-                        Dim held = SystemsOfUnits.Converter.ConvertFromSI(ManipulatedObjectData.Units, MVValue)
-                        Dim second = SecondManipulatedObject()
-                        If second IsNot Nothing Then
-                            held = SplitInverse(held, SystemsOfUnits.Converter.ConvertFromSI(m_SplitRangeObjectData.Units,
-                                second.GetPropertyValue(m_SplitRangeObjectData.PropertyName)))
-                        End If
-                        OutputAbs = held
+                        'MVValue is the output that puts the manipulated variables where they are (UpdateVars)
+                        OutputAbs = SystemsOfUnits.Converter.ConvertFromSI(ManipulatedObjectData.Units, MVValue)
                     End If
                     Output = NormalizedOutput(OutputAbs)
+                    'the PID law is not acting: its integral stays where it was, and when on-off is switched off the PID
+                    'takes over from this output, as it does from manual
+                    ITerm = ITermBefore
+                    WasManualOverride = True
 
                 End If
 
@@ -1611,6 +1660,12 @@ Namespace SpecialOps
             'split range: the output is mapped onto the two manipulated variables, each in its own units
             Dim firstSI = MVValue
             Dim secondObject = SecondManipulatedObject()
+            If secondObject IsNot Nothing AndAlso Not SplitLimitsWarned AndAlso
+                ((OutputMin <= -1000.0 AndAlso OutputMax >= 1000.0) OrElse SplitPoint <= OutputMin OrElse SplitPoint >= OutputMax) Then
+                SplitLimitsWarned = True
+                FlowSheet?.ShowMessage(L10n.T("{0}: the split range is spread over the output limits {1} to {2}, with the split point at {3}; set the minimum and maximum output to the range the split is meant for (0 and 100 for valve openings).", GraphicObject?.Tag, OutputMin, OutputMax, SplitPoint),
+                    Interfaces.IFlowsheet.MessageType.Warning)
+            End If
             If secondObject IsNot Nothing Then
                 firstSI = SystemsOfUnits.Converter.ConvertToSI(ManipulatedObjectData.Units, SplitFirstValue(OutputAbs))
                 secondObject.SetPropertyValue(m_SplitRangeObjectData.PropertyName,
@@ -1625,13 +1680,16 @@ Namespace SpecialOps
         Private Function NormalizedOutput(outputAbs As Double) As Double
             If ManipulatedVariableSpan > 0.0 Then
                 Return If(ReverseActing, (outputAbs - Offset) / ManipulatedVariableSpan, (Offset - outputAbs) / ManipulatedVariableSpan)
-            ElseIf BaseSP.GetValueOrDefault() = 0.0 Then
-                Return 0.0
             ElseIf Not ReverseActing Then
-                Return 1.0 - outputAbs / BaseSP.Value
+                Return 1.0 - outputAbs / ErrorScale()
             Else
-                Return outputAbs / BaseSP.Value - 1.0
+                Return outputAbs / ErrorScale() - 1.0
             End If
+        End Function
+
+        ''' <summary>What the error is divided by: <see cref="BaseSP"/>, or 1 while it is zero or not set yet.</summary>
+        Private Function ErrorScale() As Double
+            Return If(BaseSP.GetValueOrDefault() > 0.0, BaseSP.Value, 1.0)
         End Function
 
         ''' <summary>The second manipulated object of a split range, or Nothing without one.</summary>

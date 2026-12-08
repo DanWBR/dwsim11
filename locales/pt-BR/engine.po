@@ -20719,8 +20719,23 @@ msgstr ""
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
+msgid "{0}: the ratio variable's object is no longer in the flowsheet; the setpoint stays at {1}."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
+#, csharp-format
 msgid "{0}: the feedforward gain is {1}, but the controller doesn't have a measured disturbance, so the feedforward doesn't act. Choose the disturbance in the controller's editor."
 msgstr "{0}: o ganho de feedforward é {1}, mas o controlador não tem uma perturbação medida, então o feedforward não atua. Escolha a perturbação no editor do controlador."
+
+#: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
+#, csharp-format
+msgid "{0}: the on-off high switch point ({1}) is not above the low switch point ({2}); the output holds its value until they are corrected."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
+#, csharp-format
+msgid "{0}: the split range is spread over the output limits {1} to {2}, with the split point at {3}; set the minimum and maximum output to the range the split is meant for (0 and 100 for valve openings)."
+msgstr ""
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "SP/PV"

@@ -256,13 +256,24 @@ namespace DWSIM.UI.Desktop.Editors
                 (tb, e) => { if (UnitOpEditorRows.TryParse(tb.Text, out var v)) pid.SplitSecondAtMaximum = v; });
 
             panel.CreateAndAddLabelRow("On-Off");
-            panel.CreateAndAddDescriptionRow(L10n.T("Instead of the PID law, the output goes to its high value when the process variable reaches the high switch point, to its low value when it falls to the low one, and keeps its value between them."));
+            panel.CreateAndAddDescriptionRow(L10n.T("Instead of the PID law, the output goes to its high value when the process variable reaches the high switch point, to its low value when it falls to the low one, and keeps its value between them. The high switch point must be above the low one."));
             panel.CreateAndAddCheckBoxRow("On-Off Control", pid.OnOffControl,
                 (cb, e) => pid.OnOffControl = cb.IsChecked.GetValueOrDefault());
+            // a switch point that would cross the other is refused, and the box shows the value kept
             panel.CreateAndAddTextBoxRow(nf, "High Switch Point", pid.OnOffSwitchHigh,
-                (tb, e) => { if (UnitOpEditorRows.TryParse(tb.Text, out var v)) pid.OnOffSwitchHigh = v; });
+                (tb, e) =>
+                {
+                    if (!UnitOpEditorRows.TryParse(tb.Text, out var v)) return;
+                    if (v > pid.OnOffSwitchLow) pid.OnOffSwitchHigh = v;
+                    else tb.Text = pid.OnOffSwitchHigh.ToString(nf, CultureInfo.CurrentCulture);
+                });
             panel.CreateAndAddTextBoxRow(nf, "Low Switch Point", pid.OnOffSwitchLow,
-                (tb, e) => { if (UnitOpEditorRows.TryParse(tb.Text, out var v)) pid.OnOffSwitchLow = v; });
+                (tb, e) =>
+                {
+                    if (!UnitOpEditorRows.TryParse(tb.Text, out var v)) return;
+                    if (v < pid.OnOffSwitchHigh) pid.OnOffSwitchLow = v;
+                    else tb.Text = pid.OnOffSwitchLow.ToString(nf, CultureInfo.CurrentCulture);
+                });
             panel.CreateAndAddTextBoxRow(nf, "Output at High Switch", pid.OnOffOutputHigh,
                 (tb, e) => { if (UnitOpEditorRows.TryParse(tb.Text, out var v)) pid.OnOffOutputHigh = v; });
             panel.CreateAndAddTextBoxRow(nf, "Output at Low Switch", pid.OnOffOutputLow,

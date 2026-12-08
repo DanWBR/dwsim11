@@ -281,6 +281,110 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         [Test]
+        public void ASplitRangeGoesToManualWithoutABump()
+        {
+            // DanWBR/dwsim11#175 review: the editor's drawing calls UpdateVars on every redraw, which read the first
+            // manipulated variable's opening as the controller's output; ticking Manual then sent it through the map
+            var fs = Vessel("PIDSplitManual", feedB: false);
+            LevelPid(fs);
+            BlanketPid(fs);
+            Run(fs, 1200.0, 2.0, new[] { ("V-100", "Operating Pressure", "bar") },
+                new[] { ("LIC", "SetPointAbs", 1.4, 300.0) });
+            var pid = Pid(fs, "PIC");
+            var n2 = fs.Inner.SimulationObjects.Values.Single(o => o.GraphicObject.Tag == "XV-N2");
+            var vent = fs.Inner.SimulationObjects.Values.Single(o => o.GraphicObject.Tag == "PV");
+            double n2Before = Convert.ToDouble(n2.GetPropertyValue("PROP_VA_5")), ventBefore = Convert.ToDouble(vent.GetPropertyValue("PROP_VA_5"));
+            var outputBefore = pid.OutputAbs;
+
+            pid.UpdateVars();              // what PIDControllerGraphic does on every draw
+            pid.ManualOverride = true;     // the operator ticks Manual
+            pid.Solve();
+
+            double n2After = Convert.ToDouble(n2.GetPropertyValue("PROP_VA_5")), ventAfter = Convert.ToDouble(vent.GetPropertyValue("PROP_VA_5"));
+            TestContext.WriteLine($"automatic: output {outputBefore:F2}, nitrogen {n2Before:F2} %, vent {ventBefore:F2} %; manual: output {pid.OutputAbs:F2}, nitrogen {n2After:F2} %, vent {ventAfter:F2} %");
+            Assert.That(ventBefore, Is.GreaterThan(0.0), "the run ends with the vent open");
+            Assert.That(n2After, Is.EqualTo(n2Before).Within(1e-9));
+            Assert.That(ventAfter, Is.EqualTo(ventBefore).Within(1e-9));
+            Assert.That(pid.OutputAbs, Is.EqualTo(outputBefore).Within(1e-9));
+        }
+
+        [Test]
+        public void ARatioWhoseWildVariableStartsAtZeroTakesOverWhenItRises()
+        {
+            // DanWBR/dwsim11#175 review: a wild variable at 0 on the first step left BaseSP at 0, the error infinite
+            // and the output NaN for the rest of the run
+            var fs = Vessel("PIDRatioFromZero", feedB: true);
+            LevelPid(fs);
+            fs.AddEnergyStream("W");
+            fs.Inner.SimulationObjects.Values.Single(o => o.GraphicObject.Tag == "W").SetPropertyValue("PROP_ES_0", 0.0);
+            fs.Solve();
+            fs.AddPIDController("FIC-B").Controls("B1", "PROP_MS_2", "kg/h").Manipulates("FV-B", "PROP_VA_5", "")
+                .WithSetPoint(900.0).WithTuning(0.2, 0.1, 0.0).WithOffset(50.0).WithOutputLimits(0.0, 100.0)
+                .WithSpan(100.0).WithRatio("W", "PROP_ES_0", 18.0, 0.0, "kW");
+            var s = Run(fs, 400.0, 2.0, new[] { ("B1", "PROP_MS_2", "kg/h"), ("FIC-B", "SetPointAbs", ""), ("FV-B", "PROP_VA_5", "") },
+                new[] { ("W", "PROP_ES_0", 50.0, 20.0) });
+            double[] b = s["B1.PROP_MS_2"], sp = s["FIC-B.SetPointAbs"], open = s["FV-B.PROP_VA_5"];
+            var pid = Pid(fs, "FIC-B");
+            TestContext.WriteLine($"end: SP {sp.Last():F1} kg/h, B {b.Last():F1} kg/h, FV-B {open.Last():F1} %, BaseSP {pid.BaseSP}, output {pid.OutputAbs}");
+            Assert.That(b.Concat(open).All(x => !double.IsNaN(x) && !double.IsInfinity(x)), Is.True, "no NaN anywhere");
+            Assert.That(double.IsNaN(pid.OutputAbs), Is.False);
+            Assert.That(sp.Last(), Is.EqualTo(900.0).Within(1e-9), "18 kg/h per kW x 50 kW");
+            Assert.That(b.Last(), Is.EqualTo(900.0).Within(9.0), "the loop holds B once the wild variable rises");
+            Assert.That(pid.BaseSP.GetValueOrDefault(), Is.GreaterThan(0.0));
+        }
+
+        [Test]
+        public void OnOffHandsOverToThePidWithoutABump()
+        {
+            var fs = Vessel("PIDOnOffToPid", feedB: false);
+            BlanketPid(fs);
+            fs.AddPIDController("LSHL").Controls("V-100", "Liquid Level", "m").Manipulates("LV", "PROP_VA_5", "")
+                .WithSetPoint(1.0).WithTuning(1.0, 0.1, 0.0).WithOffset(50.0).ReverseActing().WithOutputLimits(0.0, 100.0)
+                .WithSpan(100.0).OnOff(0.8, 1.2, 0.0, 100.0);
+            // the handover sets the integral to what holds the last output; the wind-up guard (20) bounds it, so a
+            // handover needing more - an integral gain of 0.01 here - bumps, as one from manual does
+            // switched to PID at 1500 s, while on-off holds the drain shut and the level, between the switch points,
+            // is above the PID's setpoint: the PID starts from the shut drain and opens it gradually
+            var s = Run(fs, 1600.0, 5.0, new[] { ("LV", "PROP_VA_5", ""), ("V-100", "Liquid Level", "m") },
+                new[] { ("LV", "PROP_VA_5", 0.0, 0.0), ("LSHL", "OnOffControl", 0.0, 1500.0) });
+            double[] t = s["t"], open = s["LV.PROP_VA_5"], level = s["V-100.Liquid Level"];
+            int i = Array.IndexOf(t, 1505.0);      // the event acts after the controllers of the 1500 s step
+            TestContext.WriteLine($"level {level[i]:F3} m; drain {open[i - 1]:F2} % before the PID takes over, then {open[i]:F2}, {open[i + 1]:F2}, {open[i + 2]:F2} %");
+            Assert.That(open[i - 1], Is.EqualTo(0.0), "on-off holds the drain shut");
+            Assert.That(level[i], Is.GreaterThan(1.0).And.LessThan(1.2), "between the switch points, above the setpoint");
+            Assert.That(open[i + 1], Is.EqualTo(open[i]).Within(1e-6), "the PID's first output is the on-off's last one");
+            // and it acts at once: an integral wound up while on-off ran (DanWBR/dwsim11#175 review) held the drain
+            // shut at its limit here, with the level above the setpoint
+            Assert.That(open[i + 2], Is.GreaterThan(0.0), "the PID opens the drain on the next step");
+        }
+
+        [Test]
+        public void TheLogSaysWhatTheModesCannotDo()
+        {
+            var fs = Vessel("PIDModeWarnings", feedB: true);
+            var messages = new List<string>();
+            fs.Inner.SetMessageListener((text, type) => messages.Add(text));
+            // a split range over the default output limits, -1000 to 1000
+            fs.AddPIDController("PIC").Controls("V-100", "Operating Pressure", "bar").Manipulates("XV-N2", "PROP_VA_5", "")
+                .WithSetPoint(2.0).WithTuning(20.0, 0.1, 0.0).WithOffset(50.0).ReverseActing().WithSpan(100.0)
+                .SplitRange("PV", "PROP_VA_5", 50.0, 100.0, 0.0, 0.0, 100.0, "");
+            // on-off with the switch points the wrong way round, set as the editor or an event would
+            fs.AddPIDController("LSHL").Controls("V-100", "Liquid Level", "m").Manipulates("LV", "PROP_VA_5", "")
+                .WithOutputLimits(0.0, 100.0).OnOff(0.8, 1.2);
+            Pid(fs, "LSHL").SetPropertyValue("OnOffSwitchLow", 1.5);
+            // a ratio whose object was deleted
+            fs.AddPIDController("FIC-B").Controls("B1", "PROP_MS_2", "kg/h").Manipulates("FV-B", "PROP_VA_5", "")
+                .WithSetPoint(900.0).WithOutputLimits(0.0, 100.0).WithSpan(100.0).WithRatio("A1", "PROP_MS_2", 0.25, 0.0, "kg/h");
+            Pid(fs, "FIC-B").RatioObjectData.ID = "a deleted stream";
+            Run(fs, 20.0, 2.0, new[] { ("V-100", "Liquid Level", "m") });
+            foreach (var m in messages.Where(m => m.StartsWith("PIC") || m.StartsWith("LSHL") || m.StartsWith("FIC-B")).Distinct())
+                TestContext.WriteLine(m);
+            Assert.That(messages.Count(m => m.StartsWith("PIC:") && m.Contains("output limits")), Is.EqualTo(1), "split range over the default limits, said once");
+            Assert.That(messages.Count(m => m.StartsWith("LSHL:") && m.Contains("switch point")), Is.EqualTo(1), "inverted switch points, said once");
+            Assert.That(messages.Count(m => m.StartsWith("FIC-B:") && m.Contains("ratio variable")), Is.EqualTo(1), "missing ratio object, said once");
+        }
+
+        [Test]
         public void TheSplitMapCoversBothArrangements()
         {
             var pid = new PIDController { OutputMin = 0.0, OutputMax = 100.0, SplitPoint = 50.0 };
