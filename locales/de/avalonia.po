@@ -5675,6 +5675,11 @@ msgstr "Verbindungen von '{0}' bearbeiten."
 msgid "Debug mode for '{0}' - use right-click > Debug Object."
 msgstr "Debug-Modus für '{0}' - Rechtsklick > Objekt debuggen."
 
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
+#, csharp-format
+msgid "Could not add '{0}': {1}"
+msgstr "'{0}' konnte nicht hinzugefügt werden: {1}"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
 msgid "Opening {0}"
@@ -10302,11 +10307,6 @@ msgstr "Die Komponente konnte nicht importiert werden: {0}"
 #, csharp-format
 msgid "'{0}' added."
 msgstr "'{0}' wurde hinzugefügt."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
-#, csharp-format
-msgid "Could not add '{0}': {1}"
-msgstr "'{0}' konnte nicht hinzugefügt werden: {1}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
 #, csharp-format

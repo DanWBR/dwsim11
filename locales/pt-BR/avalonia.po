@@ -5674,6 +5674,11 @@ msgstr "Editar as conexões de '{0}'."
 msgid "Debug mode for '{0}' - use right-click > Debug Object."
 msgstr "Modo de depuração para '{0}' - use o botão direito > Depurar Objeto."
 
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
+#, csharp-format
+msgid "Could not add '{0}': {1}"
+msgstr "Não foi possível adicionar '{0}': {1}"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
 msgid "Opening {0}"
@@ -10301,11 +10306,6 @@ msgstr "Não foi possível importar o componente: {0}"
 #, csharp-format
 msgid "'{0}' added."
 msgstr "'{0}' adicionado."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
-#, csharp-format
-msgid "Could not add '{0}': {1}"
-msgstr "Não foi possível adicionar '{0}': {1}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
 #, csharp-format

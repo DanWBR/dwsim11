@@ -5674,6 +5674,11 @@ msgstr "Sunting koneksi untuk '{0}'."
 msgid "Debug mode for '{0}' - use right-click > Debug Object."
 msgstr "Mode debug untuk '{0}' - gunakan klik kanan > Debug Objek."
 
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
+#, csharp-format
+msgid "Could not add '{0}': {1}"
+msgstr "Tidak dapat menambahkan '{0}': {1}"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
 msgid "Opening {0}"
@@ -10301,11 +10306,6 @@ msgstr "Tidak dapat mengimpor senyawa: {0}"
 #, csharp-format
 msgid "'{0}' added."
 msgstr "'{0}' ditambahkan."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
-#, csharp-format
-msgid "Could not add '{0}': {1}"
-msgstr "Tidak dapat menambahkan '{0}': {1}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
 #, csharp-format

@@ -5674,6 +5674,11 @@ msgstr "编辑'{0}'的连接。"
 msgid "Debug mode for '{0}' - use right-click > Debug Object."
 msgstr "'{0}'的调试模式 - 请右键单击 > 调试对象。"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
+#, csharp-format
+msgid "Could not add '{0}': {1}"
+msgstr "无法添加“{0}”：{1}"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
 msgid "Opening {0}"
@@ -10301,11 +10306,6 @@ msgstr "无法导入组分：{0}"
 #, csharp-format
 msgid "'{0}' added."
 msgstr "已添加“{0}”。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
-#, csharp-format
-msgid "Could not add '{0}': {1}"
-msgstr "无法添加“{0}”：{1}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs
 #, csharp-format
