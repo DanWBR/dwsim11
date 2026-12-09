@@ -101,7 +101,7 @@ Hay una hoja de datos para cada equipo (sus condiciones de operación corriente 
 
 #### Plano de implantación
 
-El plano de implantación muestra cada elemento en planta donde lo ubica el modelo 3D, con su tag y sus coordenadas, el rack de tuberías con sus vanos, el camino de acceso alrededor de la planta y el límite de batería, una cuadrícula de coordenadas, las dimensiones totales, una flecha de norte y la tabla de ubicación de equipos, a una escala normalizada.
+El plano de implantación muestra cada elemento en planta donde lo coloca el modelo 3D, con su etiqueta y sus coordenadas, el puente de tuberías con sus vanos, el límite de batería, una cuadrícula de coordenadas, las dimensiones generales, una flecha del norte y la tabla de ubicación de los equipos, a una escala estándar. También dibuja el sitio que usted construyó en DWSIM 3D: los edificios con sus nombres y una etiqueta (B-1, B-2 y así sucesivamente) que figura en la tabla de ubicación, los caminos con sus ejes, las áreas pavimentadas, las cercas y los muros, los árboles y las curvas de nivel del terreno cuando usted le dio forma. Mientras la ventana 3D todavía dibuja su propio sitio alrededor de la planta, el plano de implantación también dibuja un camino de acceso alrededor de la planta; una vez que usted adopta el sitio como objetos, el plano de implantación dibuja solamente sus caminos.
 
 
 
@@ -128,6 +128,8 @@ Los planos de equipos, los isométricos y las hojas de datos listan sus elemento
 #### Los isométricos, el plano de implantación y el modelo 3D
 
 Los isométricos y el plano de implantación ubican los elementos donde los tiene el modelo 3D, a partir de las posiciones guardadas con la simulación. Si el diseño se guardó en SolidCraft después de que DWSIM lo leyó por última vez, los elementos pueden haberse movido allí desde entonces: el diálogo lo indica en naranja y ofrece leer las posiciones primero, lo que requiere SolidCraft y tarda unos segundos. La exportación del modelo 3D también las lee.
+
+Si usted mueve o cambia el tamaño de elementos en DWSIM 3D, o cambia el sitio, después de exportar el modelo 3D, el diseño en SolidCraft todavía tiene las ubicaciones anteriores. Los planos siempre usan las ubicaciones que tiene DWSIM, de modo que están actualizados, y el cuadro de diálogo indica que el modelo de SolidCraft mostrará los cambios después de la próxima exportación. Actualizar los datos del modelo 3D de la planta (*Update 3D Plant Model Data*) también lo advierte, porque una actualización de datos no mueve nada.
 
 #### Exportar todos los planos y el conjunto de planos
 

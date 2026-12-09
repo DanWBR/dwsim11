@@ -101,7 +101,7 @@ Ada lembar data untuk setiap peralatan (kondisi operasinya aliran demi aliran, d
 
 #### Denah tata letak
 
-Denah tata letak menampilkan setiap item pada denah di tempat model 3D menempatkannya, dengan tag dan koordinatnya, rak pipa beserta bentangnya, jalan akses di sekeliling pabrik dan batas baterai, grid koordinat, dimensi keseluruhan, panah utara, dan tabel lokasi peralatan, pada skala standar.
+Denah tata letak menampilkan setiap item dalam tampak atas di tempat model 3D menempatkannya, dengan tag dan koordinatnya, rak pipa beserta bay-nya, batas baterai, kisi koordinat, dimensi keseluruhan, panah utara, dan tabel lokasi peralatan, pada skala standar. Denah ini juga menggambar tapak yang Anda bangun di DWSIM 3D: bangunan dengan namanya dan sebuah tag (B-1, B-2, dan seterusnya) yang tercantum dalam tabel lokasi, jalan dengan garis tengahnya, area perkerasan, pagar dan dinding, pohon, serta kontur tanah jika Anda membentuknya. Selama jendela 3D masih menggambar tapaknya sendiri di sekitar pabrik, denah tata letak juga menggambar jalan akses di sekitar pabrik; setelah Anda mengambil alih tapak sebagai objek, denah tata letak hanya menggambar jalan Anda.
 
 
 
@@ -128,6 +128,8 @@ Gambar peralatan, isometrik, dan lembar data mencantumkan item, jalur, atau lemb
 #### Isometrik, denah tata letak, dan model 3D
 
 Isometrik dan denah tata letak menempatkan item di tempat model 3D memilikinya, dari posisi yang disimpan bersama simulasi. Jika desain disimpan di SolidCraft setelah DWSIM terakhir membacanya, item mungkin sudah berpindah di sana: dialog menyatakannya dengan warna oranye dan menawarkan untuk membaca posisinya terlebih dahulu, yang membutuhkan SolidCraft dan memakan waktu beberapa detik. Mengekspor model 3D juga membacanya.
+
+Jika Anda memindahkan atau mengubah ukuran item di DWSIM 3D, atau mengubah tapak, setelah model 3D diekspor, desain di SolidCraft masih memiliki posisi yang lama. Gambar selalu menggunakan posisi yang dimiliki DWSIM, sehingga gambar itu mutakhir, dan dialog menyatakan bahwa model SolidCraft akan menampilkan perubahan setelah ekspor berikutnya. Update 3D Plant Model Data juga memberi peringatan tentang hal ini, karena pembaruan data tidak memindahkan apa pun.
 
 #### Ekspor Semua Gambar dan set gambar
 

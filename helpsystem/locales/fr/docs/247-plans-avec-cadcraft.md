@@ -101,7 +101,7 @@ Il existe une fiche technique pour chaque équipement (ses conditions de service
 
 #### Plan d’implantation
 
-Le plan d’implantation montre chaque élément en plan là où le modèle 3D le place, avec son repère et ses coordonnées, le pont de tuyauterie avec ses travées, la route d’accès autour de l’installation et la limite de batterie, une grille de coordonnées, les dimensions hors tout, une flèche du nord et le tableau de position des équipements, à une échelle normalisée.
+Le plan de masse montre chaque élément en plan à l’endroit où le modèle 3D le place, avec son repère et ses coordonnées, le pipe rack avec ses travées, la limite de batterie, une grille de coordonnées, les dimensions hors tout, une flèche du nord et le tableau d’emplacement des équipements, à une échelle normalisée. Il dessine aussi le site que vous avez construit dans DWSIM 3D: les bâtiments avec leurs noms et un repère (B-1, B-2, etc.) que le tableau d’emplacement énumère, les routes avec leurs axes, les zones revêtues, les clôtures et les murs, les arbres, et les courbes de niveau du terrain lorsque vous l’avez modelé. Tant que la fenêtre 3D dessine encore son propre site autour de l’unité, le plan de masse dessine aussi une route d’accès autour de l’unité; une fois que vous reprenez le site sous forme d’objets, le plan de masse ne dessine que vos routes.
 
 
 
@@ -128,6 +128,8 @@ Les plans d’équipements, les isométriques et les fiches techniques listent l
 #### Les isométriques, le plan d’implantation et le modèle 3D
 
 Les isométriques et le plan d’implantation placent les éléments là où le modèle 3D les a, d’après les positions conservées avec la simulation. Lorsque la conception a été enregistrée dans SolidCraft après la dernière lecture par DWSIM, des éléments ont pu y être déplacés depuis : la boîte de dialogue l’indique en orange et propose de lire d’abord les positions, ce qui demande SolidCraft et prend quelques secondes. Exporter le modèle 3D les lit aussi.
+
+Si vous déplacez ou redimensionnez des éléments dans DWSIM 3D, ou si vous modifiez le site, après l’exportation du modèle 3D, la conception dans SolidCraft a encore les anciens emplacements. Les dessins utilisent toujours les emplacements que DWSIM possède, ils sont donc à jour, et la boîte de dialogue indique que le modèle SolidCraft montrera les modifications après la prochaine exportation. Update 3D Plant Model Data avertit aussi de cela, parce qu’une mise à jour des données ne déplace rien.
 
 #### Exporter tous les plans et le jeu de plans
 

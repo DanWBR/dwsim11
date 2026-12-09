@@ -101,7 +101,7 @@ There is a data sheet for each item of equipment (its operating conditions strea
 
 #### Plot plan
 
-The plot plan shows each item in plan where the 3D model places it, with its tag and coordinates, the pipe rack with its bays, the access road round the plant and the battery limit, a coordinate grid, the overall dimensions, a north arrow and the equipment location table, at a standard scale.
+The plot plan shows each item in plan where the 3D model places it, with its tag and coordinates, the pipe rack with its bays, the battery limit, a coordinate grid, the overall dimensions, a north arrow and the equipment location table, at a standard scale. It also draws the site you built in DWSIM 3D: the buildings with their names and a tag (B-1, B-2 and so on) that the location table lists, the roads with their centre lines, the paved areas, the fences and walls, the trees, and the contours of the ground when you shaped it. While the 3D window still draws its own site round the plant, the plot plan draws an access road round the plant as well; once you take the site over as objects, the plot plan draws only your roads.
 
 
 
@@ -128,6 +128,8 @@ The equipment drawings, the isometrics and the data sheets list their items, lin
 #### The isometrics, the plot plan and the 3D model
 
 The isometrics and the plot plan place the items where the 3D model has them, from the places kept with the simulation. When the design was saved in SolidCraft after DWSIM last read it, items may have moved there since: the dialog says so in orange and offers to read the places first, which needs SolidCraft and takes a few seconds. Exporting the 3D model reads them too.
+
+If you move or resize items in DWSIM 3D, or change the site, after the 3D model was exported, the design in SolidCraft still has the old places. The drawings always use the places that DWSIM has, so they are up to date, and the dialog says that the SolidCraft model will show the changes after the next export. Update 3D Plant Model Data warns about it too, because a data update does not move anything.
 
 #### Export All Drawings and the drawing set
 

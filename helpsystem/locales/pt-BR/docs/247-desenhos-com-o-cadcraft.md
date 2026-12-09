@@ -101,7 +101,7 @@ Há uma folha de dados para cada item de equipamento (as suas condições de ope
 
 #### Planta de locação
 
-A planta de locação mostra cada item em planta onde o modelo 3D o posiciona, com a sua tag e as suas coordenadas, o pipe rack com os seus vãos, a via de acesso em volta da planta e o limite de bateria, uma malha de coordenadas, as dimensões totais, uma seta de norte e a tabela de localização dos equipamentos, em uma escala padrão.
+A planta de locação mostra cada item em planta no lugar onde o modelo 3D o coloca, com a sua tag e as suas coordenadas, o pipe rack com os seus vãos, o limite de bateria, uma grade de coordenadas, as dimensões globais, uma seta do norte e a tabela de localização dos equipamentos, em uma escala padrão. Ela também desenha o terreno que você construiu no DWSIM 3D: os prédios com os seus nomes e uma tag (B-1, B-2 e assim por diante) que a tabela de localização lista, as estradas com os seus eixos, as áreas pavimentadas, as cercas e os muros, as árvores e as curvas de nível do solo, quando você o modelou. Enquanto a janela 3D ainda desenha o seu próprio terreno ao redor da planta, a planta de locação também desenha uma estrada de acesso ao redor da planta; quando você assume o terreno como objetos, a planta de locação desenha apenas as suas estradas.
 
 
 
@@ -128,6 +128,8 @@ Os desenhos de equipamentos, os isométricos e as folhas de dados listam os seus
 #### Os isométricos, a planta de locação e o modelo 3D
 
 Os isométricos e a planta de locação posicionam os itens onde o modelo 3D os tem, a partir das posições guardadas com a simulação. Se o projeto foi salvo no SolidCraft depois da última vez que o DWSIM o leu, os itens podem ter sido movidos lá desde então: o diálogo avisa isso em laranja e oferece ler as posições primeiro, o que precisa do SolidCraft e leva alguns segundos. A exportação do modelo 3D também lê as posições.
+
+Se você mover ou redimensionar itens no DWSIM 3D, ou alterar o terreno, depois que o modelo 3D foi exportado, o projeto no SolidCraft continua com as posições antigas. Os desenhos sempre usam as posições que o DWSIM tem, portanto estão atualizados, e a caixa de diálogo informa que o modelo do SolidCraft mostrará as alterações após a próxima exportação. Update 3D Plant Model Data também avisa sobre isso, porque uma atualização de dados não move nada.
 
 #### Exportar Todos os Desenhos e o conjunto de desenhos
 

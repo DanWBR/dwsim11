@@ -101,7 +101,7 @@ Es gibt ein Datenblatt für jeden Apparat (seine Betriebsbedingungen Strom für 
 
 #### Aufstellungsplan
 
-Der Aufstellungsplan zeigt jeden Apparat in der Draufsicht an dem Ort, an dem ihn das 3D-Modell platziert, mit seinem Kennzeichen und seinen Koordinaten, den Rohrbrücken mit ihren Feldern, der Zufahrtsstraße rund um die Anlage und der Anlagengrenze, einem Koordinatenraster, den Gesamtabmessungen, einem Nordpfeil und der Aufstellungsliste der Apparate, in einem Standardmaßstab.
+Der Aufstellungsplan zeigt jedes Element in der Draufsicht an der Stelle, an die das 3D-Modell es setzt, mit seinem Kennzeichen und seinen Koordinaten, dazu das Rohrbrückengestell mit seinen Feldern, die Batteriegrenze, ein Koordinatenraster, die Gesamtabmessungen, einen Nordpfeil und die Aufstellungstabelle der Ausrüstung, und zwar in einem Standardmaßstab. Er zeichnet auch das Gelände ein, das Sie in DWSIM 3D aufgebaut haben: die Gebäude mit ihren Namen und einem Kennzeichen (B-1, B-2 und so weiter), das die Aufstellungstabelle aufführt, die Straßen mit ihren Mittellinien, die befestigten Flächen, die Zäune und Mauern, die Bäume und die Höhenlinien des Geländes, wenn Sie es geformt haben. Solange das 3D-Fenster noch sein eigenes Gelände um die Anlage zeichnet, zeichnet der Aufstellungsplan zusätzlich eine Zufahrtsstraße um die Anlage; sobald Sie das Gelände als Objekte übernehmen, zeichnet der Aufstellungsplan nur noch Ihre Straßen.
 
 
 
@@ -128,6 +128,8 @@ Die Apparatezeichnungen, die Isometrien und die Datenblätter führen ihre Appar
 #### Die Isometrien, der Aufstellungsplan und das 3D-Modell
 
 Die Isometrien und der Aufstellungsplan platzieren die Apparate dort, wo das 3D-Modell sie hat, und zwar nach den Orten, die mit der Simulation gespeichert sind. Wenn der Entwurf in SolidCraft gespeichert wurde, nachdem DWSIM ihn zuletzt gelesen hat, können sich Apparate dort seitdem verschoben haben. Der Dialog weist dann in Orange darauf hin und bietet an, zuerst die Orte einzulesen. Dafür wird SolidCraft benötigt, und es dauert einige Sekunden. Auch der Export des 3D-Modells liest sie ein.
+
+Wenn Sie in DWSIM 3D Elemente verschieben oder in der Größe ändern oder das Gelände ändern, nachdem das 3D-Modell exportiert wurde, hat der Entwurf in SolidCraft weiterhin die alten Positionen. Die Zeichnungen verwenden immer die Positionen, die DWSIM hat, sodass sie auf dem aktuellen Stand sind, und der Dialog weist darauf hin, dass das SolidCraft-Modell die Änderungen nach dem nächsten Export zeigt. Update 3D Plant Model Data warnt ebenfalls davor, weil eine Datenaktualisierung nichts verschiebt.
 
 #### Alle Zeichnungen exportieren und der Zeichnungssatz
 
