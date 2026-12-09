@@ -17,6 +17,10 @@ msgid "The flowsheet bridge this process had on port 5002 stopped answering; sta
 msgstr "Мост схемы, запущенный этим процессом на порту 5002, перестал отвечать; выполняется повторный запуск."
 
 #: extensions/DWSIM.Extensions.AI.Assistant/Extension.vb
+msgid "The DWSIM Assistant server did not start. Check that AIAssistantFiles sits next to the extension."
+msgstr "Сервер ассистента DWSIM не запустился. Убедитесь, что папка AIAssistantFiles находится рядом с расширением."
+
+#: extensions/DWSIM.Extensions.AI.Assistant/Extension.vb
 msgid "Starting the DWSIM Assistant..."
 msgstr "Запуск ассистента DWSIM..."
 
@@ -24,10 +28,6 @@ msgstr "Запуск ассистента DWSIM..."
 #, csharp-format
 msgid "The assistant could not reach the simulation: {0}"
 msgstr "Ассистенту не удалось подключиться к моделированию: {0}"
-
-#: extensions/DWSIM.Extensions.AI.Assistant/Extension.vb
-msgid "The DWSIM Assistant server did not start. Check that AIAssistantFiles sits next to the extension."
-msgstr "Сервер ассистента DWSIM не запустился. Убедитесь, что папка AIAssistantFiles находится рядом с расширением."
 
 #: extensions/DWSIM.Extensions.AI.Assistant/Extension.vb
 msgid "AI Assistant for DWSIM"

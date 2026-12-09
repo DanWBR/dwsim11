@@ -17,6 +17,10 @@ msgid "The flowsheet bridge this process had on port 5002 stopped answering; sta
 msgstr "El puente del diagrama de flujo que este proceso tenía en el puerto 5002 dejó de responder; se está iniciando de nuevo."
 
 #: extensions/DWSIM.Extensions.AI.Assistant/Extension.vb
+msgid "The DWSIM Assistant server did not start. Check that AIAssistantFiles sits next to the extension."
+msgstr "El servidor del asistente de DWSIM no se inició. Verifique que la carpeta AIAssistantFiles esté junto a la extensión."
+
+#: extensions/DWSIM.Extensions.AI.Assistant/Extension.vb
 msgid "Starting the DWSIM Assistant..."
 msgstr "Iniciando el asistente de DWSIM..."
 
@@ -24,10 +28,6 @@ msgstr "Iniciando el asistente de DWSIM..."
 #, csharp-format
 msgid "The assistant could not reach the simulation: {0}"
 msgstr "El asistente no pudo acceder a la simulación: {0}"
-
-#: extensions/DWSIM.Extensions.AI.Assistant/Extension.vb
-msgid "The DWSIM Assistant server did not start. Check that AIAssistantFiles sits next to the extension."
-msgstr "El servidor del asistente de DWSIM no se inició. Verifique que la carpeta AIAssistantFiles esté junto a la extensión."
 
 #: extensions/DWSIM.Extensions.AI.Assistant/Extension.vb
 msgid "AI Assistant for DWSIM"
