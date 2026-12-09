@@ -58,6 +58,10 @@ Namespace SpecialOps
 
         Protected m_AdjustValue As Double = 1.0#
 
+        'the setpoint entered for the controller (editor, Fluent API, an event); a ratio or a cascade master writes the
+        'setpoint in use into m_AdjustValue without touching it. Nothing until a setpoint is first set or loaded.
+        Private m_EnteredSetPoint As Nullable(Of Double) = Nothing
+
         Protected m_IsReferenced As Boolean = False
         Protected m_IsSimultAdjustEnabled As Boolean = False
 
@@ -732,13 +736,33 @@ Namespace SpecialOps
             End Set
         End Property
 
+        ''' <summary>
+        ''' The setpoint in use, in the controlled variable's units. Setting it enters a setpoint (<see
+        ''' cref="EnteredSetPoint"/>); while a ratio or a cascade master acts, the controller writes the setpoint it
+        ''' computes here at every step, and <see cref="Reset"/> puts the entered one back.
+        ''' </summary>
         Public Property AdjustValue() As Double Implements Interfaces.IAdjust.AdjustValue
             Get
                 Return Me.m_AdjustValue
             End Get
             Set(ByVal value As Double)
                 Me.m_AdjustValue = value
+                Me.m_EnteredSetPoint = value
             End Set
+        End Property
+
+        ''' <summary>
+        ''' The setpoint entered for the controller - in the editor, through the Fluent API or by an event - as opposed
+        ''' to the one a ratio or a cascade master computes into <see cref="AdjustValue"/>; <c>Nothing</c> while none
+        ''' has been entered (a new controller, or a file saved before it). A ratio takes the base of its normalized
+        ''' error from it, so every run of the same flowsheet has the same scale whatever setpoint the last run ended
+        ''' on, and <see cref="Reset"/> puts it back as the setpoint in use. Saved with the controller, as its own
+        ''' element (SaveData): the serializer would write it only when it has a value, and read it never.
+        ''' </summary>
+        <Xml.Serialization.XmlIgnore> Public ReadOnly Property EnteredSetPoint As Nullable(Of Double)
+            Get
+                Return m_EnteredSetPoint
+            End Get
         End Property
 
         Public Property Referenced() As Boolean Implements Interfaces.IAdjust.Referenced
@@ -859,6 +883,15 @@ Namespace SpecialOps
             m_RatioObjectData = ReadObjectData(data, "RatioObjectData")
             m_SplitRangeObjectData = ReadObjectData(data, "SplitRangeObjectData")
 
+            ' the entered setpoint: MyBase.LoadData went through the AdjustValue setter, which would take the saved
+            ' setpoint in use - perhaps the last one a ratio computed - as entered. Only the saved element says it.
+            m_EnteredSetPoint = Nothing
+            Dim entered = (From xel2 As XElement In data Select xel2 Where xel2.Name = "EnteredSetPoint").SingleOrDefault
+            If entered IsNot Nothing Then
+                Dim v As Double
+                If Double.TryParse(entered.Value, Globalization.NumberStyles.Float, ci, v) Then m_EnteredSetPoint = v
+            End If
+
             Return True
         End Function
 
@@ -929,6 +962,7 @@ Namespace SpecialOps
                                   New XAttribute("PropertyUnits", If(m_DisturbanceObjectData.Units, ""))))
                 .Add(ObjectDataElement("RatioObjectData", m_RatioObjectData))
                 .Add(ObjectDataElement("SplitRangeObjectData", m_SplitRangeObjectData))
+                If m_EnteredSetPoint.HasValue Then .Add(New XElement("EnteredSetPoint", m_EnteredSetPoint.Value.ToString("R", ci)))
             End With
 
             Return elements
@@ -1103,7 +1137,9 @@ Namespace SpecialOps
                 Case "Active"
                     Active = propval
                 Case "SetPointAbs"
-                    AdjustValue = propval
+                    'a cascade master that manipulates its slave's setpoint writes the setpoint in use, as the cascade
+                    'itself does; anything else - an event, a script - enters a setpoint
+                    If CascadeMasterID <> "" Then m_AdjustValue = propval Else AdjustValue = propval
                 Case "OutputMin"
                     OutputMin = propval
                 Case "OutputMax"
@@ -1245,6 +1281,9 @@ Namespace SpecialOps
             SPHistory.Clear()
 
             BaseSP = Nothing
+
+            'a ratio or a cascade master left the last setpoint it computed: the next run starts from the entered one
+            If m_EnteredSetPoint.HasValue Then m_AdjustValue = m_EnteredSetPoint.Value
 
         End Sub
 
@@ -1391,15 +1430,11 @@ Namespace SpecialOps
                     Dim master = DirectCast(FlowSheet.SimulationObjects.Values.Where(
                         Function(x) x.Name = CascadeMasterID).SingleOrDefault(), PIDController)
                     If master IsNot Nothing Then
-                        AdjustValue = master.OutputAbs
+                        m_AdjustValue = master.OutputAbs
                     End If
                 Catch
                 End Try
             End If
-
-            'the setpoint entered for the controller, before a ratio replaces it: the scale of the error when the
-            'first ratio setpoint is zero
-            Dim enteredSP = AdjustValue
 
             'ratio control: the setpoint follows the wild variable, read in this step, so the loop sees a change
             'of the wild variable in the same step; a cascade master, when there is one, keeps the setpoint
@@ -1415,7 +1450,7 @@ Namespace SpecialOps
                     If wild IsNot Nothing Then
                         Dim wildValue = SystemsOfUnits.Converter.ConvertFromSI(m_RatioObjectData.Units,
                             wild.GetPropertyValue(m_RatioObjectData.PropertyName))
-                        AdjustValue = Ratio * wildValue + RatioBias
+                        m_AdjustValue = Ratio * wildValue + RatioBias
                     ElseIf Not RatioMissingWarned Then
                         RatioMissingWarned = True
                         FlowSheet?.ShowMessage(L10n.T("{0}: the ratio variable's object is no longer in the flowsheet; the setpoint stays at {1}.", GraphicObject?.Tag, AdjustValue.ToString(Globalization.CultureInfo.InvariantCulture)),
@@ -1426,13 +1461,15 @@ Namespace SpecialOps
 
             SPValue = AdjustValue
 
-            'the error is normalized by the first setpoint. A ratio whose wild variable starts at 0 takes the setpoint
-            'entered for the controller instead, the scale its tuning was made for. When both are zero (or a fixed
-            'setpoint of 0) the scale is 1, and the first setpoint away from zero becomes the base, the integral, the
-            'error and the histories carried over to it - with a span the output doesn't move; without one the output
-            'is (1 -/+ normalized output) times the base, and it moves to the new base
-            If BaseSP Is Nothing AndAlso AdjustValue = 0.0 AndAlso RatioActive AndAlso enteredSP <> 0.0 Then
-                BaseSP = Math.Abs(enteredSP)
+            'the error is normalized by the first setpoint. A ratio takes the setpoint entered for the controller
+            'instead, when one was entered: the scale its tuning was made for, the same in every run whatever the wild
+            'variable is when the run starts. When neither gives a scale (a ratio whose first setpoint is 0 and nothing
+            'entered, or a fixed setpoint of 0) the scale is 1, and the first setpoint away from zero becomes the base,
+            'the integral, the error and the histories carried over to it - with a span the output doesn't move;
+            'without one the output is (1 -/+ normalized output) times the base, and it moves to the new base
+            If BaseSP Is Nothing AndAlso RatioActive AndAlso CascadeMasterID = "" AndAlso
+                m_EnteredSetPoint.GetValueOrDefault() <> 0.0 Then
+                BaseSP = Math.Abs(m_EnteredSetPoint.Value)
             ElseIf BaseSP Is Nothing OrElse (BaseSP.Value = 0.0 AndAlso AdjustValue <> 0.0) Then
                 Dim newBase = Math.Abs(AdjustValue)
                 If BaseSP.HasValue AndAlso newBase > 0.0 Then

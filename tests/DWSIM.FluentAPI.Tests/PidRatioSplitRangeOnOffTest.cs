@@ -112,6 +112,30 @@ namespace DWSIM.FluentAPI.Tests
             return series;
         }
 
+        // the schedule of the last Run again, from the state the last run left (no stored state is restored)
+        private static Dictionary<string, double[]> RunAgain(Flowsheet fs)
+        {
+            var result = fs.RunDynamics("S").Execute();
+            if (result.Errors.Count > 0) throw new Exception(string.Join("; ", result.Errors.Select(e => e.Message)));
+            var series = result.Series.ToDictionary(x => x.Name, x => x.Values.ToArray());
+            series["t"] = result.Series[0].TimeSeconds.ToArray();
+            return series;
+        }
+
+        // a ratio of 18 kg/h of B per kW of the energy stream W, which is at 0 kW; 900 kg/h entered as the setpoint
+        private static Flowsheet RatioOnAZeroWildVariable(string name)
+        {
+            var fs = Vessel(name, feedB: true);
+            LevelPid(fs);
+            fs.AddEnergyStream("W");
+            fs.Inner.SimulationObjects.Values.Single(o => o.GraphicObject.Tag == "W").SetPropertyValue("PROP_ES_0", 0.0);
+            fs.Solve();
+            fs.AddPIDController("FIC-B").Controls("B1", "PROP_MS_2", "kg/h").Manipulates("FV-B", "PROP_VA_5", "")
+                .WithSetPoint(900.0).WithTuning(0.2, 0.1, 0.0).WithOffset(50.0).WithOutputLimits(0.0, 100.0)
+                .WithSpan(100.0).WithRatio("W", "PROP_ES_0", 18.0, 0.0, "kW");
+            return fs;
+        }
+
         private static PIDController Pid(Flowsheet fs, string tag) =>
             (PIDController)fs.Inner.SimulationObjects.Values.Single(o => o.GraphicObject.Tag == tag);
 
@@ -342,6 +366,134 @@ namespace DWSIM.FluentAPI.Tests
             Assert.That(sp.Last(), Is.EqualTo(900.0).Within(1e-9), "18 kg/h per kW x 50 kW");
             Assert.That(b.Last(), Is.EqualTo(900.0).Within(9.0), "the loop holds B once the wild variable rises");
             Assert.That(pid.BaseSP.GetValueOrDefault(), Is.GreaterThan(0.0));
+        }
+
+        [Test]
+        public void ARatioRunAgainStartsFromTheSetPointEntered()
+        {
+            // DanWBR/dwsim11#175, Daniel's approval: a run whose ratio setpoint ended at 0 left AdjustValue at 0, and
+            // the next run took that as the setpoint entered - a scale of 1 and FV-B chattering between 0 and 50 %
+            var fs = RatioOnAZeroWildVariable("PIDRatioRunAgain");
+            var monitors = new[] { ("B1", "PROP_MS_2", "kg/h"), ("FIC-B", "SetPointAbs", ""), ("FV-B", "PROP_VA_5", "") };
+            Run(fs, 60.0, 2.0, monitors);
+            var pid = Pid(fs, "FIC-B");
+            TestContext.WriteLine($"after the first run: setpoint in use {pid.AdjustValue}, entered {pid.EnteredSetPoint}");
+            Assert.That(pid.AdjustValue, Is.EqualTo(0.0), "the ratio's setpoint is in use at the end of the run");
+            Assert.That(pid.EnteredSetPoint, Is.EqualTo(900.0), "the setpoint entered is kept apart");
+
+            var s = RunAgain(fs);
+            double[] open = s["FV-B.PROP_VA_5"], b = s["B1.PROP_MS_2"], sp = s["FIC-B.SetPointAbs"];
+            TestContext.WriteLine($"second run: FV-B {string.Join(" ", open.Take(8).Select(x => x.ToString("F2")))} %; BaseSP {pid.BaseSP}");
+            Assert.That(sp[0], Is.EqualTo(900.0), "the run starts from the setpoint entered");
+            // the reset sends the output back to its offset on the first step, as in the first run; from there FV-B
+            // closes at the pace of the tuning, without going back to the offset
+            Assert.That(open.Skip(2).Max(), Is.LessThan(25.0), "FV-B doesn't chatter");
+            Assert.That(b.Skip(b.Length - 2).Max(), Is.LessThan(0.04 * 900.0));
+            Assert.That(pid.BaseSP.GetValueOrDefault(), Is.EqualTo(900.0));
+        }
+
+        [Test]
+        public void ARatioKeepsTheBaseOfItsErrorWhateverTheLastRunEndedOn()
+        {
+            // a run that ended at a ratio setpoint of 500 made 500 the base of the next run instead of the 900 entered
+            var fs = RatioOnAZeroWildVariable("PIDRatioSameBase");
+            var w = fs.Inner.SimulationObjects.Values.Single(o => o.GraphicObject.Tag == "W");
+            w.SetPropertyValue("PROP_ES_0", 500.0 / 18.0);
+            var monitors = new[] { ("B1", "PROP_MS_2", "kg/h"), ("FIC-B", "SetPointAbs", "") };
+            var first = Run(fs, 200.0, 2.0, monitors);
+            var pid = Pid(fs, "FIC-B");
+            TestContext.WriteLine($"first run: SP {first["FIC-B.SetPointAbs"].Last():F1}, B {first["B1.PROP_MS_2"].Last():F1} kg/h, BaseSP {pid.BaseSP}");
+            Assert.That(pid.BaseSP.GetValueOrDefault(), Is.EqualTo(900.0), "the base is the setpoint entered");
+            var second = RunAgain(fs);
+            TestContext.WriteLine($"second run: SP {second["FIC-B.SetPointAbs"].Last():F1}, B {second["B1.PROP_MS_2"].Last():F1} kg/h, BaseSP {pid.BaseSP}");
+            Assert.That(pid.BaseSP.GetValueOrDefault(), Is.EqualTo(900.0), "and again in the next run");
+            Assert.That(second["B1.PROP_MS_2"].Last(), Is.EqualTo(500.0).Within(5.0));
+        }
+
+        [Test]
+        public void TheSetPointEnteredSurvivesSaveAndOpen()
+        {
+            var fs = RatioOnAZeroWildVariable("PIDRatioEnteredFile");
+            Run(fs, 30.0, 2.0, new[] { ("FV-B", "PROP_VA_5", "") });
+            Assert.That(Pid(fs, "FIC-B").AdjustValue, Is.EqualTo(0.0));
+            var path = Path.Combine(Path.GetTempPath(), "dwsim-pid-entered-" + Guid.NewGuid().ToString("N") + ".dwxmz");
+            try
+            {
+                fs.Save(path);
+                var reopened = Flowsheet.Load(path);
+                var pid = Pid(reopened, "FIC-B");
+                Assert.That(pid.EnteredSetPoint, Is.EqualTo(900.0), "the setpoint entered is saved");
+                Assert.That(pid.AdjustValue, Is.EqualTo(0.0), "and the one in use, as it was");
+                pid.Reset();
+                Assert.That(pid.AdjustValue, Is.EqualTo(900.0), "a reset goes back to the setpoint entered");
+            }
+            finally { try { File.Delete(path); } catch (Exception) { } }
+
+            // a file saved before it has no setpoint entered, and the saved setpoint stays in use through a reset
+            var legacy = new PIDController();
+            legacy.LoadData(Pid(fs, "FIC-B").SaveData().Where(e => e.Name != "EnteredSetPoint").ToList());
+            Assert.That(legacy.EnteredSetPoint, Is.Null);
+            legacy.Reset();
+            Assert.That(legacy.AdjustValue, Is.EqualTo(0.0));
+        }
+
+        [Test]
+        public void ARatioWithNoSetPointEnteredTakesItsBaseFromItsFirstSetPoint()
+        {
+            // a controller made without a setpoint keeps the default 1.0 in AdjustValue: that isn't a setpoint
+            // entered, and a base of 1 would measure the error in kg/h
+            var fs = Vessel("PIDRatioNothingEntered", feedB: true);
+            LevelPid(fs);
+            fs.AddEnergyStream("W");
+            fs.Inner.SimulationObjects.Values.Single(o => o.GraphicObject.Tag == "W").SetPropertyValue("PROP_ES_0", 500.0 / 18.0);
+            fs.Solve();
+            // tuned for a base of 500: the 0.2 and 0.1 of the other tests, made for 900, are 1.8 times stronger here
+            fs.AddPIDController("FIC-B").Controls("B1", "PROP_MS_2", "kg/h").Manipulates("FV-B", "PROP_VA_5", "")
+                .WithTuning(0.1, 0.05, 0.0).WithOffset(50.0).WithOutputLimits(0.0, 100.0)
+                .WithSpan(100.0).WithRatio("W", "PROP_ES_0", 18.0, 0.0, "kW");
+            Assert.That(Pid(fs, "FIC-B").EnteredSetPoint, Is.Null);
+            // saved and reopened as a controller made in the editor is: the default 1.0 is saved as the setpoint in
+            // use, and must not come back as a setpoint entered
+            var path = Path.Combine(Path.GetTempPath(), "dwsim-pid-nothing-entered-" + Guid.NewGuid().ToString("N") + ".dwxmz");
+            try
+            {
+                fs.Save(path);
+                var reopened = Flowsheet.Load(path);
+                var pid = Pid(reopened, "FIC-B");
+                Assert.That(pid.AdjustValue, Is.EqualTo(1.0), "the default, saved");
+                Assert.That(pid.EnteredSetPoint, Is.Null, "and not taken as entered");
+                var s = Run(reopened, 200.0, 2.0, new[] { ("B1", "PROP_MS_2", "kg/h") });
+                TestContext.WriteLine($"B {s["B1.PROP_MS_2"].Last():F1} kg/h, BaseSP {pid.BaseSP}");
+                Assert.That(pid.BaseSP.GetValueOrDefault(), Is.EqualTo(500.0).Within(1e-6), "the first ratio setpoint");
+                Assert.That(s["B1.PROP_MS_2"].Last(), Is.EqualTo(500.0).Within(5.0));
+            }
+            finally { try { File.Delete(path); } catch (Exception) { } }
+        }
+
+        [Test]
+        public void ACascadeSlaveKeepsTheSetPointEnteredForIt()
+        {
+            // the master writes the slave's setpoint at every step, through the cascade and through the slave's
+            // setpoint as its manipulated variable; neither replaces the setpoint entered for the slave
+            var fs = Vessel("PIDCascadeEntered", feedB: false);
+            fs.AddPIDController("FIC").Controls("Out", "PROP_MS_2", "kg/h").Manipulates("LV", "PROP_VA_5", "")
+                .WithSetPoint(3000.0).WithTuning(0.5, 0.2, 0.0).WithOffset(50.0).WithOutputLimits(0.0, 100.0)
+                .WithSpan(100.0).WithExecutionOrder(2);
+            fs.AddPIDController("LIC-M").Controls("V-100", "Liquid Level", "m").Manipulates("FIC", "SetPointAbs", "")
+                .WithSetPoint(0.9).WithTuning(2.0, 0.01, 0.0).WithOffset(3600.0).ReverseActing()
+                .WithOutputLimits(0.0, 7200.0).WithSpan(3600.0).WithExecutionOrder(1);
+            fs.Inner.SimulationObjects.Values.OfType<PIDController>().Single(c => c.GraphicObject.Tag == "FIC")
+                .CascadeMasterID = Pid(fs, "LIC-M").Name;
+            var s = Run(fs, 120.0, 2.0, new[] { ("FIC", "SetPointAbs", ""), ("LIC-M", "OutputAbs", "") });
+            var slave = Pid(fs, "FIC");
+            double[] sp = s["FIC.SetPointAbs"], master = s["LIC-M.OutputAbs"];
+            TestContext.WriteLine($"slave setpoint in use {sp.Last():F1} kg/h, master output {master.Last():F1} kg/h, entered {slave.EnteredSetPoint}");
+            Assert.That(sp.Skip(2).Zip(master.Skip(2), (a, b) => Math.Abs(a - b)).Max(), Is.LessThan(1e-6),
+                "the slave's setpoint in use is the master's output, as before");
+            Assert.That(sp.Last(), Is.Not.EqualTo(3000.0).Within(1.0), "the master moved it");
+            Assert.That(slave.EnteredSetPoint, Is.EqualTo(3000.0), "the setpoint entered for the slave is kept");
+            slave.Reset();
+            Assert.That(slave.AdjustValue, Is.EqualTo(3000.0));
         }
 
         [Test]
