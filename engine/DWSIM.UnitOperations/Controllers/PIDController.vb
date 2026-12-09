@@ -1137,9 +1137,10 @@ Namespace SpecialOps
                 Case "Active"
                     Active = propval
                 Case "SetPointAbs"
-                    'a cascade master that manipulates its slave's setpoint writes the setpoint in use, as the cascade
-                    'itself does; anything else - an event, a script - enters a setpoint
-                    If CascadeMasterID <> "" Then m_AdjustValue = propval Else AdjustValue = propval
+                    'when another controller drives the setpoint (a cascade master, or a controller that manipulates
+                    'it), every write is the setpoint in use, since that controller replaces it at the next step;
+                    'otherwise a write from an event or a script enters a setpoint
+                    If SetPointDrivenByAController() Then m_AdjustValue = propval Else AdjustValue = propval
                 Case "OutputMin"
                     OutputMin = propval
                 Case "OutputMax"
@@ -1242,6 +1243,31 @@ Namespace SpecialOps
             Reset()
             InitializeFromMV = True
         End Sub
+
+        ''' <summary>
+        ''' True when another controller drives this controller's setpoint: the cascade master chosen for it, or an
+        ''' active PID, Python or MPC controller whose manipulated variable is this controller's SetPointAbs. A write
+        ''' to the setpoint is then the setpoint in use, and <see cref="EnteredSetPoint"/> is left alone.
+        ''' </summary>
+        Private Function SetPointDrivenByAController() As Boolean
+            If CascadeMasterID <> "" Then Return True
+            Dim fs = FlowSheet
+            If fs Is Nothing Then Return False
+            Dim drives = Function(data As Interfaces.ISpecialOpObjectInfo)
+                             Return data IsNot Nothing AndAlso data.ID = Name AndAlso data.PropertyName = "SetPointAbs"
+                         End Function
+            For Each obj In fs.SimulationObjects.Values
+                If obj Is Me Then Continue For
+                Dim pid = TryCast(obj, PIDController)
+                If pid IsNot Nothing AndAlso pid.Active AndAlso drives(pid.ManipulatedObjectData) Then Return True
+                Dim py = TryCast(obj, PythonController)
+                If py IsNot Nothing AndAlso py.Active AndAlso drives(py.ManipulatedObjectData) Then Return True
+                Dim mpc = TryCast(obj, MPCController)
+                If mpc IsNot Nothing AndAlso mpc.Active AndAlso
+                    mpc.ManipulatedVariables.Any(Function(v) v.ObjectID = Name AndAlso v.PropertyName = "SetPointAbs") Then Return True
+            Next
+            Return False
+        End Function
 
         ''' <summary>
         ''' Clears the controller state: the P, I and D terms, the errors, the output, the derivative filter,

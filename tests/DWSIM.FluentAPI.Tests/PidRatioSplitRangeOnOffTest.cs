@@ -470,11 +470,13 @@ namespace DWSIM.FluentAPI.Tests
             finally { try { File.Delete(path); } catch (Exception) { } }
         }
 
-        [Test]
-        public void ACascadeSlaveKeepsTheSetPointEnteredForIt()
+        [TestCase(true)]
+        [TestCase(false)]
+        public void ACascadeSlaveKeepsTheSetPointEnteredForIt(bool masterChosenForTheSlave)
         {
-            // the master writes the slave's setpoint at every step, through the cascade and through the slave's
-            // setpoint as its manipulated variable; neither replaces the setpoint entered for the slave
+            // the master writes the slave's setpoint at every step through the slave's setpoint as its manipulated
+            // variable, and also through the cascade when it is chosen as the slave's cascade master; neither
+            // replaces the setpoint entered for the slave
             var fs = Vessel("PIDCascadeEntered", feedB: false);
             fs.AddPIDController("FIC").Controls("Out", "PROP_MS_2", "kg/h").Manipulates("LV", "PROP_VA_5", "")
                 .WithSetPoint(3000.0).WithTuning(0.5, 0.2, 0.0).WithOffset(50.0).WithOutputLimits(0.0, 100.0)
@@ -482,8 +484,7 @@ namespace DWSIM.FluentAPI.Tests
             fs.AddPIDController("LIC-M").Controls("V-100", "Liquid Level", "m").Manipulates("FIC", "SetPointAbs", "")
                 .WithSetPoint(0.9).WithTuning(2.0, 0.01, 0.0).WithOffset(3600.0).ReverseActing()
                 .WithOutputLimits(0.0, 7200.0).WithSpan(3600.0).WithExecutionOrder(1);
-            fs.Inner.SimulationObjects.Values.OfType<PIDController>().Single(c => c.GraphicObject.Tag == "FIC")
-                .CascadeMasterID = Pid(fs, "LIC-M").Name;
+            if (masterChosenForTheSlave) Pid(fs, "FIC").CascadeMasterID = Pid(fs, "LIC-M").Name;
             var s = Run(fs, 120.0, 2.0, new[] { ("FIC", "SetPointAbs", ""), ("LIC-M", "OutputAbs", "") });
             var slave = Pid(fs, "FIC");
             double[] sp = s["FIC.SetPointAbs"], master = s["LIC-M.OutputAbs"];
