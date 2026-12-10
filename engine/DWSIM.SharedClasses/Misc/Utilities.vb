@@ -271,7 +271,9 @@ Public Class Utility
         If xel.Value = "Referencia" Then xel.Value = "Referenced"
         If xel.Value = "Controlada" Then xel.Value = "Controlled"
 
-        If xel.Name = "Fill" Then xel.Value = "True"
+        'shapes of the old interface were always filled; when a simulation object has a property named Fill (the drum fill
+        'of the DDG dryer), it is a number and stays as it is
+        If xel.Name = "Fill" AndAlso xel.Parent?.Name <> "SimulationObject" Then xel.Value = "True"
 
         If xel.Value.Equals("DWSIM.DrawingTools.GraphicObjects.ReactorEquilibriumGraphic") Then
             xel.Value = "DWSIM.Drawing.SkiaSharp.GraphicObjects.Shapes.EquilibriumReactorGraphic"
@@ -399,7 +401,9 @@ Public Class Utility
         If xel.Value = "Referencia" Then xel.Value = "Referenced"
         If xel.Value = "Controlada" Then xel.Value = "Controlled"
 
-        If xel.Name = "Fill" Then xel.Value = "True"
+        'shapes of the old interface were always filled; when a simulation object has a property named Fill (the drum fill
+        'of the DDG dryer), it is a number and stays as it is
+        If xel.Name = "Fill" AndAlso xel.Parent?.Name <> "SimulationObject" Then xel.Value = "True"
 
         If xel.Value.Equals("PortableFlowsheetDrawing.GraphicObjects.Shapes.EquilibriumReactorGraphic") Then
             xel.Value = "DWSIM.DrawingTools.GraphicObjects.ReactorEquilibriumGraphic"
@@ -470,7 +474,9 @@ Public Class Utility
         If xel.Value = "Referencia" Then xel.Value = "Referenced"
         If xel.Value = "Controlada" Then xel.Value = "Controlled"
 
-        If xel.Name = "Fill" Then xel.Value = "True"
+        'shapes of the old interface were always filled; when a simulation object has a property named Fill (the drum fill
+        'of the DDG dryer), it is a number and stays as it is
+        If xel.Name = "Fill" AndAlso xel.Parent?.Name <> "SimulationObject" Then xel.Value = "True"
 
         If xel.Value.Equals("PortableFlowsheetDrawing.GraphicObjects.Shapes.HeaterCoolerGraphic") Then
             xel.Value = "DWSIM.Drawing.SkiaSharp.GraphicObjects.Shapes.HeaterGraphic"
