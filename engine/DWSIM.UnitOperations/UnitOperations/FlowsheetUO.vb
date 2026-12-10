@@ -365,8 +365,9 @@ Label_00CC:
                         obj = New Thermodynamics.Streams.MaterialStream()
                     Else
                         Dim uokey As String = xel.Element("ComponentDescription").Value
-                        If mainfs.AvailableExternalUnitOperations.ContainsKey(uokey) Then
-                            obj = mainfs.AvailableExternalUnitOperations(uokey).ReturnInstance(xel.Element("Type").Value)
+                        Dim registered = SharedClasses.Utility.FindExternalUnitOperation(mainfs.AvailableExternalUnitOperations.Values, uokey)
+                        If registered IsNot Nothing Then
+                            obj = registered.ReturnInstance(xel.Element("Type").Value)
                         Else
                             obj = Resolver.ReturnInstance(xel.Element("Type").Value)
                         End If
