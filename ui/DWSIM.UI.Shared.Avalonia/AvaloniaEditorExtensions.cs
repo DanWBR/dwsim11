@@ -461,20 +461,12 @@ public static class AvaloniaEditorExtensions
     }
 
     /// <summary>
-    /// Shows a list of fixed options in the interface language, while the items stay in English for the
-    /// code that reads SelectedItem. A list whose items aren't all interface texts (compounds, streams)
-    /// keeps its names.
+    /// The drop-down lists show their options as the code adds them: the interface doesn't translate them.
     /// </summary>
     public static void TranslateOptions(this ComboBox cb, IEnumerable<string> options)
     {
-        var all = options.ToList();
-        var translate = all.Count > 0 && all.All(o => !string.IsNullOrEmpty(o)
-            && ((L10n.TryTranslate(o, out var t) && !string.IsNullOrEmpty(t)) || L10n.IsTranslation(o)));
-        cb.ItemTemplate = translate ? OptionTemplate : null;
+        cb.ItemTemplate = null;
     }
-
-    static readonly IDataTemplate OptionTemplate = new FuncDataTemplate<object>((o, _) =>
-        new TextBlock { Text = o is string s && L10n.TryTranslate(s, out var t) && !string.IsNullOrEmpty(t) ? t : o?.ToString() });
 
     public static AutoCompleteBox CreateAndAddEditableDropDownRow(this AvaloniaEditorPanel panel,
         string label, List<string> options, int position,
