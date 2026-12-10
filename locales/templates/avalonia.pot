@@ -15233,6 +15233,11 @@ msgid "Fluid Residence Time"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
+#, csharp-format
+msgid "Calculated ({0})"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Linked to"
 msgstr ""
 

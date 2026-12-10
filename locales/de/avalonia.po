@@ -15330,6 +15330,11 @@ msgid "Fluid Residence Time"
 msgstr "Verweilzeit des Fluids"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
+#, csharp-format
+msgid "Calculated ({0})"
+msgstr "Berechnet ({0})"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Linked to"
 msgstr "Verknüpft mit"
 
