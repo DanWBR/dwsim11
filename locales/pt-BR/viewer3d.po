@@ -109,7 +109,7 @@ msgstr "Abrir no DWSIM"
 msgid "Opens the assistant's page in the DWSIM window with a question about the selection, for a long answer, a report or a file."
 msgstr "Abre a página do assistente na janela do DWSIM com uma pergunta sobre a seleção, para uma resposta longa, um relatório ou um arquivo."
 
-#: scripts/assistant_chat.gd scripts/cloud_bridge.gd scripts/cloud_check.gd scripts/cloud_tools.gd scripts/main.gd scripts/model_review.gd
+#: scripts/assistant_chat.gd scripts/cloud_bridge.gd scripts/cloud_check.gd scripts/cloud_tools.gd scripts/main.gd scripts/model_review.gd scripts/room_screens.gd
 msgid "Close"
 msgstr "Fechar"
 
@@ -2616,8 +2616,16 @@ msgid "Deviation"
 msgstr "Desvio"
 
 #: scripts/room.gd
+msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
+msgstr "O clique abre um faceplate ou outra tela, arrastar move a vista, a roda aproxima; Esc: volta à mesa"
+
+#: scripts/room.gd
 msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
 msgstr "Clique seleciona, clique duplo abre o editor, arrastar move, a roda aproxima, Home enquadra; Esc: voltar à mesa"
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely, the yellow button to acknowledge the alarms of the area, or the red button twice for the emergency stop; E or Esc: stand up"
+msgstr "Clique num monitor para vê-lo de perto, no botão amarelo para reconhecer os alarmes da área ou duas vezes no botão vermelho para a parada de emergência; E ou Esc: levantar"
 
 #: scripts/room.gd
 msgid "Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around"
@@ -2658,6 +2666,10 @@ msgstr "Área %d"
 #: scripts/room_cctv.gd
 msgid "%d cameras"
 msgstr "%d câmeras"
+
+#: scripts/room_screens.gd
+msgid "Set"
+msgstr "Aplicar"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"

@@ -117,6 +117,97 @@ namespace DWSIM.FluentAPI.Tests
             }
         }
 
+        sealed class Painted : IScreenSource
+        {
+            public string Src, Id, WhoOnClick;
+            public void Draw(SKCanvas c, int w, int h) { c.Clear(SKColors.Purple); }
+            public void Pointer(string kind, float x, float y, int button, float delta, int w, int h) { if (kind == "up") WhoOnClick = ScreenHost.Who; }
+            public void Key(string key, int w, int h) { }
+        }
+
+        [Test]
+        public void AnExtensionPutsItsOwnScreensAndFaceplatesOnTheMonitors()
+        {
+            var fs = Plant();
+            var sink = new Sink();
+            var made = new List<Painted>();
+            var applied = new List<string>();
+            ControlRoomHooks.Screen = (f, src, id, host) =>
+            {
+                if (!src.StartsWith("area:", StringComparison.Ordinal)) return null;
+                var p = new Painted { Src = src, Id = id };
+                made.Add(p);
+                return p;
+            };
+            try
+            {
+                using (var host = new ScreenHost(fs.Inner, sink.Add, a => a(), new TrendStore()))
+                {
+                    host.Subscribe(Subscribe(new object[] { "b0.d2.m0", "area:2", 320, 180 }, new object[] { "b0.d2.m2", "flowsheet", 320, 180 }));
+                    var f = sink.Wait("b0.d2.m0", 0);
+                    using (var bmp = SKBitmap.Decode(Convert.FromBase64String((string)f["full"])))
+                        Assert.That(bmp.GetPixel(10, 10), Is.EqualTo(SKColors.Purple), "the extension draws the area monitor");
+                    Assert.That(host.SourceOf("b0.d2.m2"), Is.InstanceOf<FlowsheetScreen>(), "the others keep DWSIM's drawing");
+                    host.Input(new JObject { ["id"] = "b0.d2.m0", ["kind"] = "up", ["x"] = 1, ["y"] = 1 });
+                    Assert.That(made[0].WhoOnClick, Is.EqualTo("Console 3"), "the source knows the desk");
+
+                    // a faceplate over the monitor: it goes now, its row runs as the desk, and it closes
+                    var value = 1.0;
+                    host.OpenFaceplate("b0.d2.m0", () => new JObject { ["title"] = "PIC-100", ["rows"] = new JArray(new JObject { ["kind"] = "Entry", ["caption"] = "SP", ["text"] = value.ToString() }) },
+                        (row, v) => { applied.Add(ScreenHost.Who + ":" + row + ":" + v); value = v; });
+                    var plate = sink.Wait("b0.d2.m0", 1);
+                    Assert.That((string)plate["type"], Is.EqualTo(SceneProtocol.ScreenFaceplate));
+                    Assert.That((string)plate["title"], Is.EqualTo("PIC-100"));
+                    host.FaceplateRow("b0.d2.m0", 0, 32.5);
+                    Assert.That(applied, Is.EqualTo(new[] { "Console 3:0:32.5" }));
+                    Thread.Sleep(700);
+                    Assert.That(sink.Of("b0.d2.m0").Any(m => (string)m["type"] == SceneProtocol.ScreenFaceplate && (string)m["rows"][0]["text"] == "32.5"), Is.True, "the faceplate keeps up with the plant");
+                    host.CloseFaceplate("b0.d2.m0");
+                    Assert.That(host.FaceplateCount, Is.EqualTo(0));
+                    Assert.That((bool?)sink.Of("b0.d2.m0").Last()["closed"], Is.True);
+
+                    // a new session: the monitors take their sources again
+                    var before = made.Count;
+                    ControlRoomHooks.Version++;
+                    host.Input(new JObject { ["id"] = "b0.d2.m0", ["kind"] = "move", ["x"] = 1, ["y"] = 1 });
+                    Assert.That(made.Count, Is.EqualTo(before + 1));
+                }
+            }
+            finally { ControlRoomHooks.Screen = null; }
+        }
+
+        [Test]
+        public void ADeskButtonReachesTheExtensionAsItsDeskAndTheStateGoesToTheWindow()
+        {
+            var fs = Plant();
+            var link = new FlowsheetLink(fs.Inner);
+            var sent = new List<JObject>();
+            link.MessageSent += m => { lock (sent) sent.Add(m); };
+            string seen = null;
+            ControlRoomHooks.Request = (f, m) => { seen = (string)m["action"] + "@" + ScreenHost.Who; return new JObject { ["acked"] = 3 }; };
+            ControlRoomHooks.State = f => new JObject { ["alarms"] = new JArray(new JObject { ["tag"] = "PIC-100", ["desk"] = 0 }) };
+            try
+            {
+                var answer = link.Handle(new JObject { ["type"] = SceneProtocol.RoomRequest, ["action"] = "ack", ["desk"] = 1 });
+                Assert.That(seen, Is.EqualTo("ack@Console 2"));
+                Assert.That((int)answer["acked"], Is.EqualTo(3));
+                link.Sync();
+                JObject state;
+                lock (sent) state = sent.LastOrDefault(m => (string)m["type"] == SceneProtocol.RoomState);
+                Assert.That(state, Is.Not.Null, "the state of the room goes with the values");
+                Assert.That((string)state["alarms"][0]["tag"], Is.EqualTo("PIC-100"));
+                var count = sent.Count(m => (string)m["type"] == SceneProtocol.RoomState);
+                link.Sync();
+                Assert.That(sent.Count(m => (string)m["type"] == SceneProtocol.RoomState), Is.EqualTo(count), "the same state is not sent again");
+            }
+            finally
+            {
+                ControlRoomHooks.Request = null;
+                ControlRoomHooks.State = null;
+                link.Stop();
+            }
+        }
+
         [Test]
         public void TheLinkHandsTheScreensToItsHost()
         {

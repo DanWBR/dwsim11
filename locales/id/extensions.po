@@ -2014,6 +2014,11 @@ msgstr "Kenaikan (m)"
 msgid "OD / ID (in)"
 msgstr "OD / ID (in)"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
+#, csharp-format
+msgid "Console {0}"
+msgstr "Konsol {0}"
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr "bukaan harus berada antara 0 dan 100 %"

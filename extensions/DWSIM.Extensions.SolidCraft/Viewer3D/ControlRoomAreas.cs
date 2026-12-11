@@ -82,7 +82,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                         if (fs.SimulationObjects.TryGetValue(id, out var o) && o?.GraphicObject != null) graphics.Add(o.GraphicObject);
                 }
                 else
-                    graphics.AddRange(fs.SimulationObjects.Values.Where(o => o?.GraphicObject != null).Select(o => o.GraphicObject));
+                    // the gauges are left out: their drawing grows and shrinks with the text of their value
+                    graphics.AddRange(fs.SimulationObjects.Values.Where(o => o?.GraphicObject != null && !(o is IIndicator)).Select(o => o.GraphicObject));
             }
             if (graphics.Count == 0)
             {

@@ -2017,6 +2017,11 @@ msgstr "Desnivel (m)"
 msgid "OD / ID (in)"
 msgstr "DE / DI (pulg)"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
+#, csharp-format
+msgid "Console {0}"
+msgstr "Consola {0}"
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr "una apertura debe estar entre 0 y 100 %"

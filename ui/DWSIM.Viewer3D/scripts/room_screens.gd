@@ -53,13 +53,15 @@ func _init(owner_main: Node, owner_keeper: Node) -> void:
 static func sources_for(desk: int, count: int) -> Array:
 	var area := "area:%d" % desk
 	var trend := "trend:%d" % desk
+	# "area2" is the drawing of the area as DWSIM draws it, also when a training session puts its own
+	# operator screen on "area"
 	match count:
 		2:
 			return [area, trend]
 		3:
-			return [trend, area, "flowsheet"]
+			return [trend, area, "area2:%d" % desk]
 	# 2 x 2: the lower row (indices 0, 1) is the one the operator works on
-	return [area, area, "flowsheet", trend]
+	return [area, "area2:%d" % desk, "flowsheet", trend]
 
 
 func _rebuild() -> void:
@@ -123,8 +125,10 @@ func _subscribe() -> void:
 		var seen := []
 		for id in monitors.keys():
 			var m: Dictionary = monitors[id]
+			if not is_instance_valid(m["mesh"]):
+				continue
 			var mesh: MeshInstance3D = m["mesh"]
-			if not is_instance_valid(mesh) or not mesh.is_visible_in_tree():
+			if not mesh.is_visible_in_tree():
 				continue
 			var c := mesh.global_position
 			var d := cam.global_position.distance_to(c)
@@ -252,8 +256,10 @@ func monitor_at(screen_pos: Vector2) -> Array:
 	var hit := []
 	for id in monitors.keys():
 		var m: Dictionary = monitors[id]
+		if not is_instance_valid(m["mesh"]):
+			continue
 		var mesh: MeshInstance3D = m["mesh"]
-		if not is_instance_valid(mesh) or not mesh.is_visible_in_tree():
+		if not mesh.is_visible_in_tree():
 			continue
 		var uv = _uv(mesh, m["size"], from, dir)
 		if uv == null:
@@ -291,6 +297,7 @@ func focus(id: String) -> void:
 
 
 func unfocus() -> void:
+	close_faceplate()
 	focused = ""
 	_down = false
 	_last_sub = ""
@@ -302,10 +309,11 @@ func place_camera(cam: Camera3D, from: Transform3D) -> bool:
 	if focused == "" or not monitors.has(focused):
 		return false
 	var m: Dictionary = monitors[focused]
-	var mesh: MeshInstance3D = m["mesh"]
-	if not is_instance_valid(mesh):
+	# the room may have been built again under the monitor
+	if not is_instance_valid(m["mesh"]):
 		focused = ""
 		return false
+	var mesh: MeshInstance3D = m["mesh"]
 	var size: Vector2 = m["size"]
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	var aspect := vp.x / maxf(1.0, vp.y)
@@ -336,12 +344,18 @@ func handle(event: InputEvent) -> bool:
 			KEY_UP: name = "up"
 			KEY_DOWN: name = "down"
 			KEY_ESCAPE:
-				unfocus()
+				if faceplate_panel != null and faceplate_panel.visible:
+					close_faceplate()
+				else:
+					unfocus()
 				return true
 		if name != "":
 			_send_input({"kind": "key", "key": name})
 		return true
 	if event is InputEventMouseButton or event is InputEventMouseMotion:
+		if faceplate_panel != null and faceplate_panel.visible and faceplate_panel.get_global_rect().has_point((event as InputEventMouse).position):
+			# the faceplate takes its own clicks (it is a panel of the window)
+			return false
 		var hit := monitor_at((event as InputEventMouse).position)
 		if hit.is_empty() or str(hit[0]) != focused:
 			if event is InputEventMouseButton and (event as InputEventMouseButton).pressed and not hit.is_empty():
@@ -374,6 +388,208 @@ func handle(event: InputEvent) -> bool:
 
 ## What the focused monitor was last sent (for the checks).
 var last_input: Dictionary = {}
+
+
+# --- the faceplate over a monitor ----------------------------------------------------------------------
+
+## The faceplate shown now: the monitor it belongs to, and the panel.
+var faceplate_id := ""
+var faceplate_panel: PanelContainer
+var _fp_rows: VBoxContainer
+var _fp_title: Label
+var _fp_shape := ""
+var _fp_controls: Array = []
+## The last faceplate message (for the checks).
+var last_faceplate: Dictionary = {}
+
+const TONES := {"Normal": Color(0.92, 0.93, 0.95), "Bright": Color(1, 1, 1), "Dim": Color(0.55, 0.58, 0.62), "Amber": Color(1.0, 0.7, 0.2),
+	"Alarm": Color(1.0, 0.35, 0.3), "Ok": Color(0.45, 0.9, 0.5), "Cyan": Color(0.45, 0.85, 1.0)}
+
+
+func build_ui(parent: Node) -> void:
+	faceplate_panel = PanelContainer.new()
+	faceplate_panel.name = "room_faceplate"
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.09, 0.1, 0.12, 0.96)
+	st.border_color = Color(0.3, 0.34, 0.4)
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(4)
+	st.set_content_margin_all(10)
+	faceplate_panel.add_theme_stylebox_override("panel", st)
+	faceplate_panel.visible = false
+	faceplate_panel.custom_minimum_size = Vector2(260, 0)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	faceplate_panel.add_child(vb)
+	var head := HBoxContainer.new()
+	_fp_title = Label.new()
+	_fp_title.add_theme_font_size_override("font_size", 16)
+	_fp_title.add_theme_color_override("font_color", Color(1, 1, 1))
+	_fp_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_fp_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	head.add_child(_fp_title)
+	var close := Button.new()
+	close.text = "Close"
+	close.focus_mode = Control.FOCUS_NONE
+	close.pressed.connect(func(): close_faceplate())
+	head.add_child(close)
+	vb.add_child(head)
+	_fp_rows = VBoxContainer.new()
+	_fp_rows.add_theme_constant_override("separation", 4)
+	vb.add_child(_fp_rows)
+	parent.add_child(faceplate_panel)
+
+
+## A faceplate from DWSIM: shown beside the monitor it belongs to while that monitor is up close.
+func on_faceplate(m: Dictionary) -> void:
+	last_faceplate = m
+	var id := str(m.get("id", ""))
+	if bool(m.get("closed", false)):
+		if id == faceplate_id:
+			faceplate_id = ""
+			faceplate_panel.visible = false
+		return
+	faceplate_id = id
+	_fp_title.text = str(m.get("title", ""))
+	_fp_title.add_theme_color_override("font_color", Color(1.0, 0.4, 0.35) if bool(m.get("alarmed", false)) else Color(1, 1, 1))
+	var rows: Array = m.get("rows", [])
+	var shape := ",".join(PackedStringArray(rows.map(func(r): return str(r.get("kind", "")) + ":" + str(r.get("caption", "")))))
+	if shape != _fp_shape:
+		_fp_shape = shape
+		_build_rows(rows)
+	for i in rows.size():
+		_fill_row(i, rows[i])
+	faceplate_panel.visible = focused == faceplate_id
+	_place_faceplate()
+
+
+func _build_rows(rows: Array) -> void:
+	for c in _fp_rows.get_children():
+		c.free()
+	_fp_controls.clear()
+	for i in rows.size():
+		var r: Dictionary = rows[i]
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 6)
+		var cap := Label.new()
+		cap.text = str(r.get("caption", ""))
+		cap.custom_minimum_size.x = 80
+		cap.add_theme_color_override("font_color", Color(0.7, 0.74, 0.8))
+		cap.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		cap.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var kind := str(r.get("kind", ""))
+		var ctl := {}
+		match kind:
+			"Entry":
+				h.add_child(cap)
+				var e := LineEdit.new()
+				e.custom_minimum_size.x = 100
+				e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				var row := i
+				e.text_submitted.connect(func(t): _apply_entry(row, t))
+				h.add_child(e)
+				var b := Button.new()
+				b.text = "Set"
+				b.focus_mode = Control.FOCUS_NONE
+				b.pressed.connect(func(): _apply_entry(row, e.text))
+				h.add_child(b)
+				ctl = {"edit": e, "button": b}
+			"Button":
+				var b := Button.new()
+				b.focus_mode = Control.FOCUS_NONE
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+				var row := i
+				b.pressed.connect(func(): _send_row(row, 0.0))
+				h.add_child(b)
+				ctl = {"button": b}
+			"Lamps":
+				h.add_child(cap)
+				var box := HBoxContainer.new()
+				for l in r.get("lamps", []):
+					var lamp := Label.new()
+					lamp.text = str(l.get("label", ""))
+					lamp.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+					box.add_child(lamp)
+				h.add_child(box)
+				ctl = {"lamps": box}
+			_:
+				h.add_child(cap)
+				var v := Label.new()
+				v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+				v.add_theme_font_size_override("font_size", 15)
+				h.add_child(v)
+				ctl = {"value": v}
+		_fp_rows.add_child(h)
+		_fp_controls.append(ctl)
+
+
+func _fill_row(i: int, r: Dictionary) -> void:
+	if i >= _fp_controls.size():
+		return
+	var ctl: Dictionary = _fp_controls[i]
+	var enabled := bool(r.get("enabled", true))
+	var tone: Color = TONES.get(str(r.get("tone", "Cyan")), TONES["Cyan"])
+	if ctl.has("value"):
+		(ctl["value"] as Label).text = str(r.get("text", ""))
+		(ctl["value"] as Label).add_theme_color_override("font_color", tone)
+	if ctl.has("edit"):
+		var e := ctl["edit"] as LineEdit
+		e.editable = enabled
+		if not e.has_focus():
+			e.text = str(r.get("text", ""))
+		(ctl["button"] as Button).disabled = not enabled
+	elif ctl.has("button"):
+		(ctl["button"] as Button).text = str(r.get("text", ""))
+		(ctl["button"] as Button).disabled = not enabled
+	if ctl.has("lamps"):
+		var lamps: Array = r.get("lamps", [])
+		var box := ctl["lamps"] as HBoxContainer
+		for k in mini(lamps.size(), box.get_child_count()):
+			var lamp := box.get_child(k) as Label
+			lamp.visible = bool(lamps[k].get("shown", true))
+			lamp.add_theme_color_override("font_color", Color(1.0, 0.35, 0.3) if bool(lamps[k].get("on", false)) else Color(0.35, 0.38, 0.42))
+
+
+func _apply_entry(row: int, text: String) -> void:
+	var t := text.strip_edges().replace(",", ".")
+	if not t.is_valid_float():
+		return
+	_send_row(row, t.to_float())
+	var e = _fp_controls[row].get("edit")
+	if e is LineEdit:
+		(e as LineEdit).release_focus()
+
+
+## What the faceplate rows sent (for the checks).
+var faceplate_sent: Array = []
+
+
+func _send_row(row: int, value: float) -> void:
+	var m := {"type": "room.request", "action": "faceplate.row", "id": faceplate_id, "row": row, "value": value}
+	faceplate_sent.append(m)
+	if main.link != null:
+		main.link.send(m)
+
+
+func close_faceplate() -> void:
+	if faceplate_id == "":
+		return
+	if main.link != null:
+		main.link.send({"type": "room.request", "action": "faceplate.close", "id": faceplate_id})
+	faceplate_id = ""
+	faceplate_panel.visible = false
+
+
+## The panel at the right of the window, below the title strip.
+func _place_faceplate() -> void:
+	if faceplate_panel == null or not faceplate_panel.visible:
+		return
+	var size: Vector2 = get_viewport().get_visible_rect().size
+	faceplate_panel.reset_size()
+	# below the title band of the screen, where its clock is
+	faceplate_panel.position = Vector2(size.x - faceplate_panel.size.x - 24.0, size.y * 0.16)
 
 
 func _send_input(d: Dictionary) -> void:

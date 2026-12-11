@@ -2014,6 +2014,11 @@ msgstr "高差 (m)"
 msgid "OD / ID (in)"
 msgstr "外径 / 内径 (in)"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
+#, csharp-format
+msgid "Console {0}"
+msgstr "操作台 {0}"
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr "开度必须在 0 到 100 % 之间"

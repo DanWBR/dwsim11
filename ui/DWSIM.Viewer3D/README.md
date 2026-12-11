@@ -734,6 +734,24 @@ under the pointer (in DWSIM and in the window), a double click opens its editor 
 pans, the wheel zooms, Home frames it again, and Esc goes back to the desk (`screen.input`). The
 clock over the door shows the time of the simulation while DWSIM sends it.
 
+When a training session of the operator training extension runs, that extension puts its own screens
+on the monitors through ControlRoomHooks (on DWSIM's side): the operator screen of the area (the
+screen whose widgets name most of the units of the desk), the home screen and the alarm summary of
+the area, while the second monitor keeps the drawing of the area as DWSIM draws it ("area2"). A click
+on a widget navigates or opens its faceplate, which comes to the window as `screen.faceplate` (the
+rows with their text, tone and state) and shows beside the monitor; its fields and buttons go back
+as `room.request` "faceplate.row", run as the desk ("Console 1" or the unit of its plate), and the
+journal of the session names the desk and marks the commands on objects outside its area. Esc closes
+the faceplate first. The session sends `room.state` when it changes: the alarms with the desk of
+their area, the clock and the speed. Each desk has a beacon (red blinking for an unacknowledged high
+alarm of its area, amber for a low one, amber steady while acknowledged alarms stay active), and the
+horn sounds in the room while an alarm waits. The yellow button of the desk acknowledges the alarms
+of its area, and the red button under its clear cover (two clicks: the cover, then the button) trips
+the interlocks marked "Emergency button of the control room trips it"; both go as `room.request`
+("ack", "esd") and the answers come back as `room.reply`. A change of the flowsheet keeps the
+building, with whoever sits in it, as long as the desks don't change and its automatic place moves
+less than 2 m.
+
 The screens on the front wall show the security cameras of the plant (scripts/room_cctv.gd): the
 Security Camera objects of the site (a camera on a 6 m pole), or, when the site has none, one on a
 pole beside each area, looking at it. Each camera draws the plant into a picture of 512 x 288 px,
@@ -746,6 +764,12 @@ its picture.
 monitors fill, a click brings the first one up close, the wheel zooms it, a click selects what is
 under the middle, Esc twice stands up, the monitors of the other desks fill, and the camera screens
 draw; the checks and the frame times go to selftest_screens.json.
+
+`--selftest-item=ots` needs DWSIM with a training session on the other side: the operator sits at
+the free desk, the beacon and the horn show the alarm of its area, clicks over the home screen open
+faceplates until one has a button, which is pressed, Esc closes the faceplate and leaves the monitor,
+and then the acknowledge button and the emergency button (cover and button) are pressed; the checks
+go to selftest_ots.json, and the journal on DWSIM's side shows the commands with the desk.
 
 `--selftest-item=room` (with `--dwsim-scene=`) takes pictures of the building from outside (and of
 the side with the windows, by day and at night), walks

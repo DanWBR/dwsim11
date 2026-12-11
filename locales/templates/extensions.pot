@@ -2013,6 +2013,11 @@ msgstr ""
 msgid "OD / ID (in)"
 msgstr ""
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
+#, csharp-format
+msgid "Console {0}"
+msgstr ""
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr ""

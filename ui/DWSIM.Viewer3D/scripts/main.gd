@@ -752,6 +752,12 @@ func _on_message(m: Dictionary) -> void:
 			_start_flyby(m.get("ids", []))
 		"screen.frame":
 			room.screens.receive(m)
+		"screen.faceplate":
+			room.screens.on_faceplate(m)
+		"room.state":
+			room.on_room_state(m)
+		"room.reply":
+			room.last_reply = m
 		"values":
 			room.on_values(m)
 			_apply_values(m)

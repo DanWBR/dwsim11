@@ -80,6 +80,21 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// <summary>Frames sent and bytes in them, since the start (for the checks).</summary>
         public long FramesSent, BytesSent;
 
+        /// <summary>
+        /// The desk the window acts from, while a source runs the mouse, a key or a faceplate of a
+        /// monitor of that desk (its name, as <see cref="ControlRoomHooks.DeskName"/> gives it); null otherwise.
+        /// </summary>
+        [ThreadStatic] public static string Who;
+
+        sealed class Faceplate
+        {
+            public Func<JObject> Snapshot;
+            public Action<int, double> Apply;
+        }
+
+        readonly Dictionary<string, Faceplate> faceplates = new Dictionary<string, Faceplate>();
+        DateTime nextFaceplates = DateTime.MinValue;
+
         sealed class Screen
         {
             public string Id, Src;
@@ -89,6 +104,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             public byte[] Last;
             public long Seq;
             public DateTime Next = DateTime.MinValue;
+            public int HookVersion;
         }
 
         public ScreenHost(IFlowsheet flowsheet, Action<JObject> sender, Action<Action> uiThread, TrendStore trendStore)
@@ -150,7 +166,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     // the window lost what it had (its monitors were drawn again): a whole frame
                     if ((bool?)it["fresh"] == true) s.Last = null;
                 }
-                foreach (var gone in screens.Keys.Where(k => !keep.Contains(k)).ToList()) screens.Remove(gone);
+                foreach (var gone in screens.Keys.Where(k => !keep.Contains(k)).ToList())
+                {
+                    screens.Remove(gone);
+                    faceplates.Remove(gone);
+                }
             }
             wake.Set();
         }
@@ -164,21 +184,40 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             lock (gate)
                 if (!screens.TryGetValue((string)m["id"] ?? "", out s)) return;
             var kind = (string)m["kind"] ?? "";
-            onUi(() =>
+            onUi(() => As(s.Id, () =>
             {
                 var src = SourceOf(s);
                 if (kind == "key") src.Key((string)m["key"] ?? "", s.W, s.H);
                 else src.Pointer(kind, (float?)m["x"] ?? 0f, (float?)m["y"] ?? 0f, (int?)m["button"] ?? 1, (float?)m["delta"] ?? 0f, s.W, s.H);
-            });
+            }));
             // the screen answers the hand at once
             lock (gate) s.Next = DateTime.MinValue;
             wake.Set();
         }
 
+        /// <summary>Runs an action as the desk of a monitor (see <see cref="Who"/>).</summary>
+        void As(string screenId, Action act)
+        {
+            var desk = ControlRoomHooks.DeskOf(screenId);
+            var before = Who;
+            Who = desk >= 0 ? ControlRoomHooks.DeskName(fs, desk) : null;
+            try { act(); }
+            finally { Who = before; }
+        }
+
         /// <summary>The source of a screen, made on first use (on the interface thread).</summary>
         IScreenSource SourceOf(Screen s)
         {
-            if (s.Source != null) return s.Source;
+            if (s.Source != null && s.HookVersion == ControlRoomHooks.Version) return s.Source;
+            s.HookVersion = ControlRoomHooks.Version;
+            s.Source = null;
+            var hook = ControlRoomHooks.Screen;
+            if (hook != null)
+            {
+                IScreenSource ext = null;
+                try { ext = hook(fs, s.Src, s.Id, this); } catch (Exception) { }
+                if (ext != null) return s.Source = ext;
+            }
             var parts = s.Src.Split(':');
             var areas = ControlRoomAreas.Of(fs, ControlRoomLayout.Load(fs));
             int i = -1;
@@ -187,7 +226,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (parts[0] == "trend")
                 s.Source = new TrendScreen(fs, trends, area?.Ids ?? new List<string>(), title);
             else
-                s.Source = new FlowsheetScreen(fs, parts[0] == "area" ? area : null, title, this);
+                s.Source = new FlowsheetScreen(fs, parts[0] == "area" || parts[0] == "area2" ? area : null, title, this);
             return s.Source;
         }
 
@@ -203,6 +242,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 {
                     due = screens.Values.Where(s => now >= s.Next).ToList();
                     foreach (var s in due) s.Next = now.AddSeconds(1.0 / s.Fps);
+                }
+                if (now >= nextFaceplates)
+                {
+                    nextFaceplates = now.AddSeconds(0.5);
+                    try { SendFaceplates(); } catch (Exception) { }
                 }
                 if (due.Count == 0) continue;
                 try { Render(due); }
@@ -309,6 +353,68 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     Interlocked.Add(ref BytesSent, bytes);
                     return m;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Shows a faceplate over a monitor in the window (<see cref="SceneProtocol.ScreenFaceplate"/>):
+        /// the snapshot (title, rows, alarmed) goes now and every half second while it is open; the
+        /// window's entries and buttons come back as (row, value) through <paramref name="apply"/>, run as
+        /// the desk of the monitor.
+        /// </summary>
+        public void OpenFaceplate(string screenId, Func<JObject> snapshot, Action<int, double> apply)
+        {
+            lock (gate) faceplates[screenId] = new Faceplate { Snapshot = snapshot, Apply = apply };
+            nextFaceplates = DateTime.MinValue;
+            wake.Set();
+        }
+
+        /// <summary>Closes the faceplate of a monitor; the window hears of it.</summary>
+        public void CloseFaceplate(string screenId)
+        {
+            bool had;
+            lock (gate) had = faceplates.Remove(screenId);
+            if (!had) return;
+            var m = SceneProtocol.Message(SceneProtocol.ScreenFaceplate);
+            m["id"] = screenId;
+            m["closed"] = true;
+            send(m);
+        }
+
+        /// <summary>A row of the faceplate of a monitor was used in the window: an entry's number or a button (value ignored).</summary>
+        public void FaceplateRow(string screenId, int row, double value)
+        {
+            Faceplate f;
+            lock (gate) if (!faceplates.TryGetValue(screenId ?? "", out f)) return;
+            onUi(() => As(screenId, () => f.Apply?.Invoke(row, value)));
+            nextFaceplates = DateTime.MinValue;
+            wake.Set();
+        }
+
+        /// <summary>The faceplates open now (for the checks).</summary>
+        public int FaceplateCount { get { lock (gate) return faceplates.Count; } }
+
+        void SendFaceplates()
+        {
+            List<KeyValuePair<string, Faceplate>> open;
+            lock (gate) open = faceplates.ToList();
+            if (open.Count == 0) return;
+            var snaps = new List<KeyValuePair<string, JObject>>();
+            onUi(() =>
+            {
+                foreach (var kv in open)
+                {
+                    JObject snap = null;
+                    try { snap = kv.Value.Snapshot(); } catch (Exception) { }
+                    if (snap != null) snaps.Add(new KeyValuePair<string, JObject>(kv.Key, snap));
+                }
+            });
+            foreach (var kv in snaps)
+            {
+                var m = SceneProtocol.Message(SceneProtocol.ScreenFaceplate);
+                m["id"] = kv.Key;
+                foreach (var p in kv.Value.Properties()) m[p.Name] = p.Value;
+                send(m);
             }
         }
 

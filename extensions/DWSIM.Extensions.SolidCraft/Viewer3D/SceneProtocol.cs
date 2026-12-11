@@ -185,6 +185,16 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string ScreenInput = "screen.input";
 
         /// <summary>
+        /// {action, desk, ...}: a button of a desk of the control room (an extension answers it, see
+        /// <see cref="ControlRoomHooks.Request"/>), or a faceplate over a monitor: "faceplate.row"
+        /// {id, row, value} and "faceplate.close" {id}.
+        /// </summary>
+        public const string RoomRequest = "room.request";
+
+        /// <summary>DWSIM → window: the answer to a room.request (what the hook of an extension returned).</summary>
+        public const string RoomReply = "room.reply";
+
+        /// <summary>
         /// {doors: [[x, y, z], ...]}: the doors of the control rooms of the window's site (its own
         /// or the surroundings it makes), mm in the plant's frame. DWSIM keeps them for the
         /// estimates of the walking times (a HAZOP's manual isolation, for example).
@@ -377,6 +387,15 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         /// <summary>{id, seq, w, h, full | tiles: [{x, y, w, h, png}]}: a new frame of a monitor, whole or the tiles that changed (PNG in base64).</summary>
         public const string ScreenFrame = "screen.frame";
+
+        /// <summary>
+        /// {id, title, rows: [{kind, caption, text, tone, enabled, lamps}], alarmed} or {id, closed}: the
+        /// faceplate of an object over a monitor, while it is open (see <see cref="ScreenHost.OpenFaceplate"/>).
+        /// </summary>
+        public const string ScreenFaceplate = "screen.faceplate";
+
+        /// <summary>{alarms: [{id, tag, text, priority, state, desk}], clock, ...}: the state of the room from an extension (see <see cref="ControlRoomHooks.State"/>).</summary>
+        public const string RoomState = "room.state";
 
         /// <summary>{version, name, palette, site}: the window was let in; "site" is the catalog of <see cref="SiteCatalog"/>.</summary>
         public const string Welcome = "welcome";

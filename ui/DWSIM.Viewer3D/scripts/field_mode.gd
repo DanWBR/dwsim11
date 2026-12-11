@@ -108,7 +108,9 @@ func build_hint(parent: Node) -> void:
 	ppe.build_ui(parent)
 
 
-func enter() -> void:
+## Starts walking; kit says whether the protective equipment opens at the door the first time (not
+## for someone who goes straight into the control room to sit at a desk).
+func enter(kit := true) -> void:
 	if active:
 		return
 	active = true
@@ -119,7 +121,8 @@ func enter() -> void:
 		_make_body()
 		_place_at_door()
 		# the first time out: the protective equipment at the door
-		ppe.open_kit()
+		if kit:
+			ppe.open_kit()
 	cam.make_current()
 	_follow()
 	if _hint != null:

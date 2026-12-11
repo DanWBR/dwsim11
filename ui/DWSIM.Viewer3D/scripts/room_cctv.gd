@@ -49,7 +49,7 @@ func _ready() -> void:
 # --- the cameras -----------------------------------------------------------------------------------
 
 func _signature() -> String:
-	var parts := [str(main.entries.size()), str(main.scenes_loaded), JSON.stringify(ControlRoomModel.layout.get("areas", []))]
+	var parts := [str(main.entries.size()), str(main.scenes_loaded), JSON.stringify((ControlRoomModel.layout.get("areas", []) as Array).map(func(a): return a.get("ids", [])))]
 	for n in _site_cameras():
 		parts.append(str((n as Node3D).global_position.snapped(Vector3.ONE * 0.1)) + str((n as Node3D).global_rotation.y))
 	for b in keeper.buildings():

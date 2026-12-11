@@ -33,6 +33,8 @@ func _ready() -> void:
 		_run_room()
 	elif item_id == "screens":
 		_run_screens()
+	elif item_id == "ots":
+		_run_ots()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4069,6 +4071,131 @@ func _run_screens() -> void:
 		if shot != null:
 			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
 	_save_json("selftest_screens.json", res)
+	get_tree().quit()
+
+
+## The control room with a training session on DWSIM's side ("--selftest-item=ots"): the operator
+## sits at the free desk, whose beacon shows the alarm of its area; its first monitor shows the
+## session's screen of the area and comes up close; clicks over it open faceplates beside it until one
+## has a button (the mode of a controller), which is pressed; Esc closes the faceplate and leaves the
+## monitor; the acknowledge button of the desk is pressed, then the emergency button (two clicks: the
+## cover, then the button). The checks go to
+## selftest_ots.json; DWSIM's side reads the journal.
+func _run_ots() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var r = main.room
+	var sc = r.screens
+	var fm = main.field_mode
+	var res := {}
+	r.go_inside(true)
+	if fm.ppe.is_open():
+		fm.ppe.go()
+	await _wait(6.0)
+	res["room_state"] = r.room_state.has("alarms")
+	res["alarms_seen"] = (r.room_state.get("alarms", []) as Array).size()
+	res["clock"] = str(r.room_state.get("clock", ""))
+	res["subscribed"] = sc.subscribed.map(func(x): return [x["id"], x["src"]])
+	var first_building: Node3D = r.buildings()[0]
+	res["alarms_before"] = (r.room_state.get("alarms", []) as Array).map(func(x): return str(x.get("tag", "")) + ":" + str(x.get("priority", "")) + ":" + str(x.get("desk", "")) + ":" + ("acked" if bool(x.get("acked", false)) else "unacked"))
+	res["horn"] = r._horn != null and r._horn.playing
+	var seat0: Dictionary = {}
+	for s0 in r.buildings()[0].get_meta("room")["seats"]:
+		if int(s0["index"]) == 0:
+			seat0 = s0
+	var red_seen := 0.0
+	for k in 10:
+		red_seen = maxf(red_seen, ((seat0["beacon_red"] as MeshInstance3D).material_override as StandardMaterial3D).emission_energy_multiplier)
+		await _wait(0.1)
+	res["beacon_red"] = red_seen
+	await _grab("ots_1_seated")
+	# the monitor of the home screen (upper left), whose controllers have buttons on their faceplates
+	var mesh: MeshInstance3D = sc.monitors["b0.d0.m2"]["mesh"]
+	var at: Vector2 = fm.cam.unproject_position(mesh.global_position)
+	_mouse_move(at, 0)
+	_mouse_button(at, true)
+	await get_tree().process_frame
+	_mouse_button(at, false)
+	await _wait(2.5)
+	await _grab("ots_2_focus")
+	var size: Vector2 = main.get_viewport().get_visible_rect().size
+	var tries := 0
+	var titles := []
+	var found := false
+	for gy in range(10, 90, 6):
+		for gx in range(6, 96, 6):
+			if found:
+				break
+			var p := Vector2(size.x * gx / 100.0, size.y * gy / 100.0)
+			_mouse_move(p, 0)
+			_mouse_button(p, true)
+			await get_tree().process_frame
+			_mouse_button(p, false)
+			tries += 1
+			await _wait(0.35)
+			if sc.faceplate_panel.visible:
+				titles.append(str(sc.last_faceplate.get("title", "")))
+				for row in sc.last_faceplate.get("rows", []):
+					if str(row.get("kind", "")) == "Button":
+						found = true
+				if not found:
+					sc.close_faceplate()
+					await _wait(0.2)
+	res["faceplates_seen"] = titles
+	res["faceplate_tries"] = tries
+	res["faceplate_open"] = sc.faceplate_panel.visible
+	res["faceplate_title"] = str(sc.last_faceplate.get("title", ""))
+	if sc.faceplate_panel.visible:
+		await _grab("ots_3_faceplate")
+		var rows: Array = sc.last_faceplate.get("rows", [])
+		for i in rows.size():
+			if str(rows[i].get("kind", "")) == "Button" and bool(rows[i].get("enabled", true)):
+				res["pressed"] = str(rows[i].get("text", ""))
+				(sc._fp_controls[i]["button"] as Button).pressed.emit()
+				break
+		await _wait(2.0)
+		res["faceplate_after"] = sc.last_faceplate.get("rows", []).map(func(x): return str(x.get("caption", "")) + "=" + str(x.get("text", "")))
+		await _grab("ots_4_after")
+	# Esc closes the faceplate first, then leaves the monitor
+	if sc.faceplate_panel.visible:
+		_key(KEY_ESCAPE)
+		await _wait(0.4)
+	res["faceplate_closed"] = not sc.faceplate_panel.visible
+	_key(KEY_ESCAPE)
+	await _wait(0.8)
+	res["back_at_desk"] = r.seated() and sc.focused == ""
+	# the buttons of the desk
+	var seat: Dictionary = {}
+	var b: Node3D = r.buildings()[0]
+	for s2 in b.get_meta("room")["seats"]:
+		if int(s2["index"]) == 0:
+			seat = s2
+	for key in ["ack", "esd", "esd"]:
+		var p2: Vector2 = fm.cam.unproject_position((seat[key] as Node3D).global_position)
+		_mouse_move(p2, 0)
+		_mouse_button(p2, true)
+		await get_tree().process_frame
+		_mouse_button(p2, false)
+		await _wait(0.8)
+	res["desk_sent"] = r.desk_sent.map(func(x): return str(x.get("action", "")))
+	await _wait(1.5)
+	await _grab("ots_5_buttons")
+	# the trips changed the flowsheet meanwhile: the room stays the one built at the start
+	res["same_building"] = r.buildings()[0] == first_building
+	res["alarms_after"] = (r.room_state.get("alarms", []) as Array).map(func(x): return str(x.get("tag", "")) + ":" + ("acked" if bool(x.get("acked", false)) else "unacked"))
+	_key(KEY_ESCAPE)
+	await _wait(0.6)
+	var box: AABB = b.get_meta("room")["rooms"]["main"]
+	fm.body.global_position = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.end.z - 1.0)
+	var to_back: Vector3 = b.global_transform.basis * Vector3(0, 0, -1)
+	fm.yaw = atan2(-to_back.x, -to_back.z)
+	await _wait(4.0)
+	await _grab("ots_6_room")
+	_save_json("selftest_ots.json", res)
 	get_tree().quit()
 
 

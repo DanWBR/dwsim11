@@ -107,7 +107,7 @@ msgstr ""
 msgid "Opens the assistant's page in the DWSIM window with a question about the selection, for a long answer, a report or a file."
 msgstr ""
 
-#: scripts/assistant_chat.gd scripts/cloud_bridge.gd scripts/cloud_check.gd scripts/cloud_tools.gd scripts/main.gd scripts/model_review.gd
+#: scripts/assistant_chat.gd scripts/cloud_bridge.gd scripts/cloud_check.gd scripts/cloud_tools.gd scripts/main.gd scripts/model_review.gd scripts/room_screens.gd
 msgid "Close"
 msgstr ""
 
@@ -2612,7 +2612,15 @@ msgid "Deviation"
 msgstr ""
 
 #: scripts/room.gd
+msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
+msgstr ""
+
+#: scripts/room.gd
 msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
+msgstr ""
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely, the yellow button to acknowledge the alarms of the area, or the red button twice for the emergency stop; E or Esc: stand up"
 msgstr ""
 
 #: scripts/room.gd
@@ -2653,6 +2661,10 @@ msgstr ""
 
 #: scripts/room_cctv.gd
 msgid "%d cameras"
+msgstr ""
+
+#: scripts/room_screens.gd
+msgid "Set"
 msgstr ""
 
 #: scripts/site_builder.gd

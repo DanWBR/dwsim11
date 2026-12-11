@@ -64,22 +64,46 @@ var doors: Array = []
 
 
 func refresh() -> void:
+	# a control room that doesn't change stays as it is, with the people at its desks and the monitors
+	# on its walls, so that a change of the flowsheet doesn't build it again under whoever sits in it
+	var kept := []
 	for c in get_children():
-		c.queue_free()
+		if c.has_meta("kept_as"):
+			kept.append(c)
+		else:
+			c.queue_free()
 	doors.clear()
 	_foundations_and_ladders()
 	if not main.site_adopted:
 		for it in auto_items():
-			var node := Node3D.new()
-			add_child(node)
 			var d: Dictionary = it.duplicate()
 			d["o"] = [float(it.get("x", 0.0)), float(it.get("y", 0.0)), float(it.get("z", 0.0))]
 			if it.has("points"):
 				d["o"] = [float(it["points"][0][0]), float(it["points"][0][1]), float(it.get("z", 0.0))]
-			node.position = SceneBuilder.vec(d["o"])
+			var key := ""
+			var at := SceneBuilder.vec(d["o"])
+			if str(it["kind"]) == "controlroom":
+				key = JSON.stringify([it.get("rot", 0), ControlRoomModel.building_key(), SiteObjects.realistic])
+				# the place of the automatic building moves a little with the equipment round it:
+				# less than 2 m keeps the building where it stands
+				var same: Node3D = null
+				for old in kept:
+					if str(old.get_meta("kept_as")) == key and (old as Node3D).position.distance_to(at) < 2.0:
+						same = old
+				if same != null:
+					kept.erase(same)
+					doors.append([same.transform * Vector3(same.get_meta("door", ControlRoomModel.door())), same.transform.basis * Vector3(0, 0, 1)])
+					continue
+			var node := Node3D.new()
+			add_child(node)
+			node.position = at
 			SiteObjects.build(node, d)
+			if key != "":
+				node.set_meta("kept_as", key)
 			if str(it["kind"]) == "controlroom":
 				doors.append([node.transform * Vector3(node.get_meta("door", ControlRoomModel.door())), node.transform.basis * Vector3(0, 0, 1)])
+	for old in kept:
+		old.queue_free()
 	for id in main.entries.keys():
 		var e: Dictionary = main.entries[id]
 		if str(e["data"].get("site", "")) == "controlroom":

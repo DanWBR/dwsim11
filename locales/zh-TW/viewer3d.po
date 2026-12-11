@@ -108,7 +108,7 @@ msgstr "在 DWSIM 中開啟"
 msgid "Opens the assistant's page in the DWSIM window with a question about the selection, for a long answer, a report or a file."
 msgstr "在 DWSIM 視窗中開啟助手頁面，並附帶一個關於所選內容的問題，適用於較長的回答、報告或檔案。"
 
-#: scripts/assistant_chat.gd scripts/cloud_bridge.gd scripts/cloud_check.gd scripts/cloud_tools.gd scripts/main.gd scripts/model_review.gd
+#: scripts/assistant_chat.gd scripts/cloud_bridge.gd scripts/cloud_check.gd scripts/cloud_tools.gd scripts/main.gd scripts/model_review.gd scripts/room_screens.gd
 msgid "Close"
 msgstr "關閉"
 
@@ -2615,8 +2615,16 @@ msgid "Deviation"
 msgstr "偏差"
 
 #: scripts/room.gd
+msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
+msgstr "按一下開啟面板或其他畫面，拖曳平移，滾輪縮放；Esc：回到操作台"
+
+#: scripts/room.gd
 msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
 msgstr "按一下選取，按兩下開啟編輯器，拖曳平移，滾輪縮放，Home 適配；Esc：返回操作台"
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely, the yellow button to acknowledge the alarms of the area, or the red button twice for the emergency stop; E or Esc: stand up"
+msgstr "按一下顯示器可近看，按一下黃色按鈕確認本區域的警報，或按兩下紅色按鈕進行緊急停機；E 或 Esc：起身"
 
 #: scripts/room.gd
 msgid "Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around"
@@ -2657,6 +2665,10 @@ msgstr "區域 %d"
 #: scripts/room_cctv.gd
 msgid "%d cameras"
 msgstr "%d 台攝影機"
+
+#: scripts/room_screens.gd
+msgid "Set"
+msgstr "設定"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"

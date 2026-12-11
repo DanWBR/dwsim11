@@ -202,7 +202,41 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// <summary>The monitors of the control room this window subscribed (null before it did; for the checks).</summary>
         public ScreenHost Monitors => monitors;
 
-        ScreenHost MonitorHost()
+        /// <summary>A button of a desk or a faceplate row, from the window (see <see cref="SceneProtocol.RoomRequest"/>).</summary>
+        JObject RoomRequest(JObject m)
+        {
+            var action = (string)m["action"] ?? "";
+            if (action == "faceplate.row")
+            {
+                double v;
+                MonitorHost().FaceplateRow((string)m["id"], (int?)m["row"] ?? -1, Finite(m["value"], out v) ? v : 0.0);
+                return null;
+            }
+            if (action == "faceplate.close")
+            {
+                MonitorHost().CloseFaceplate((string)m["id"]);
+                return null;
+            }
+            var hook = ControlRoomHooks.Request;
+            if (hook == null) return null;
+            JObject reply = null;
+            var desk = (int?)m["desk"] ?? -1;
+            OnUi(() =>
+            {
+                var before = ScreenHost.Who;
+                ScreenHost.Who = desk >= 0 ? ControlRoomHooks.DeskName(fs, desk) : null;
+                try { reply = hook(fs, m); }
+                finally { ScreenHost.Who = before; }
+            });
+            // the answer to a request, which the state of the room (sent on its own) doesn't replace
+            if (reply != null && reply["type"] == null) reply["type"] = SceneProtocol.RoomReply;
+            wake.Set();
+            return reply;
+        }
+
+        string lastRoomState;
+
+                ScreenHost MonitorHost()
         {
             if (monitors != null) return monitors;
             var host = new ScreenHost(fs, Send, OnUi, trends);
@@ -405,7 +439,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// </summary>
         public void Sync()
         {
-            JObject delta = null, select = null, values = null;
+            JObject delta = null, select = null, values = null, roomState = null;
             OnUi(() =>
             {
                 lock (gate)
@@ -446,6 +480,19 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     {
                         try { values["twin"] = JObject.Parse(twin); } catch (Exception) { }
                     }
+                    // the state of the room from an extension (alarms by desk, the clock of the session)
+                    var stateHook = ControlRoomHooks.State;
+                    if (stateHook != null)
+                    {
+                        JObject st = null;
+                        try { st = stateHook(fs); } catch (Exception) { }
+                        var text = st?.ToString(Newtonsoft.Json.Formatting.None);
+                        if (text != lastRoomState)
+                        {
+                            lastRoomState = text;
+                            roomState = st ?? new JObject();
+                        }
+                    }
                     var sel = string.Join("\n", Selection.Get(fs));
                     if (sel != selection)
                     {
@@ -473,6 +520,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 Send(values);
             }
             if (select != null) Send(select);
+            if (roomState != null)
+            {
+                var rs = SceneProtocol.Message(SceneProtocol.RoomState);
+                foreach (var p in roomState.Properties()) rs[p.Name] = p.Value;
+                Send(rs);
+            }
             if (delta != null || ModelCheckEverySync || (DateTime.UtcNow - lastModelCheck).TotalSeconds >= 5) CheckModelFile();
             if (delta != null || (DateTime.UtcNow - lastCloudCheck).TotalSeconds >= 5) CheckCloudFiles();
         }
@@ -2345,6 +2398,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 if (Role != RoleWindow) return null;
                 MonitorHost().Input(message);
                 return null;
+            }
+            if (type == SceneProtocol.RoomRequest)
+            {
+                if (Role != RoleWindow) return null;
+                answer = RoomRequest(message);
+                if (answer != null) Send(answer);
+                return answer;
             }
             if (type.StartsWith(SceneProtocol.TwinPrefix, StringComparison.Ordinal))
             {

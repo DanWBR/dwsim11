@@ -60,7 +60,24 @@ func on_values(m: Dictionary) -> void:
 		sim_time = float(t["sim"])
 
 
+## The state of the room from DWSIM (a training session): the alarms with their desks, the clock.
+var room_state: Dictionary = {}
+var _horn: AudioStreamPlayer
+var _esd_open_until := 0.0
+## What the desk buttons sent (for the checks).
+var desk_sent: Array = []
+
+
+## The last answer to a button of a desk (for the checks).
+var last_reply: Dictionary = {}
+
+
+func on_room_state(m: Dictionary) -> void:
+	room_state = m
+
+
 func build_hint(parent: Node) -> void:
+	screens.build_ui(parent)
 	_hint = Label.new()
 	_hint.add_theme_font_size_override("font_size", 16)
 	_hint.add_theme_color_override("font_color", Color(1, 1, 1))
@@ -107,11 +124,12 @@ func floor_at(p: Vector3) -> float:
 ## The arrangement of the scene changed: the buildings are drawn again with it.
 func set_layout(room) -> void:
 	var lay: Dictionary = room if room is Dictionary else {}
-	var key := JSON.stringify(lay)
+	# the areas only change what the monitors and the cameras show; the building changes with the desks
+	ControlRoomModel.layout = lay
+	var key := ControlRoomModel.building_key()
 	if key == _layout_key:
 		return
 	_layout_key = key
-	ControlRoomModel.layout = lay
 	stand_up()
 	for b in buildings():
 		_rebuild(b)
@@ -173,11 +191,18 @@ func _process(delta: float) -> void:
 		if sim_time >= 0.0:
 			var s := int(sim_time)
 			t = "%02d:%02d:%02d" % [s / 3600, (s / 60) % 60, s % 60]
+		if room_state.has("clock"):
+			# the clock of the training session, with its speed when it isn't real time
+			t = str(room_state["clock"])
+			var speed := float(room_state.get("speed", 1.0))
+			if absf(speed - 1.0) > 0.01:
+				t += "  x%s" % str(snappedf(speed, 0.1))
 		for b in buildings():
 			var c = info(b).get("clock")
 			if c is Label3D and is_instance_valid(c):
 				(c as Label3D).text = t
 	_show_hint(walking, here)
+	_desks(delta)
 
 
 ## The entrance door swings in while the operator or someone of the rounds is close to it.
@@ -503,7 +528,9 @@ func handle(event: InputEvent) -> bool:
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
-			# a click on a monitor brings it up close
+			# the buttons of the desk first, then a monitor, which a click brings up close
+			if _press_desk_button(mb.position):
+				return true
 			var hit: Array = screens.monitor_at(mb.position)
 			if not hit.is_empty():
 				screens.focus(str(hit[0]))
@@ -525,8 +552,14 @@ func _show_hint(walking: bool, here: Vector3) -> void:
 		return
 	var text := ""
 	if walking:
-		if seated() and screens.focused != "":
+		# with a training session, the monitors show its operator screens and the desks have their buttons
+		var training := room_state.has("alarms")
+		if seated() and screens.focused != "" and training:
+			text = TranslationServer.translate("Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk")
+		elif seated() and screens.focused != "":
 			text = TranslationServer.translate("Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk")
+		elif seated() and training:
+			text = TranslationServer.translate("Click a monitor to look at it closely, the yellow button to acknowledge the alarms of the area, or the red button twice for the emergency stop; E or Esc: stand up")
 		elif seated():
 			text = TranslationServer.translate("Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around")
 		else:
@@ -552,7 +585,8 @@ func go_inside(and_sit := false) -> void:
 		return
 	var fm = main.field_mode
 	if not fm.active:
-		fm.enter()
+		# straight into the control room: the protective equipment of the field stays at the door
+		fm.enter(false)
 	if fm.body == null:
 		return
 	stand_up()
@@ -733,3 +767,139 @@ func apply_panel() -> void:
 	if main.link != null:
 		main.link.send({"type": "room.edit", "room": lay})
 	main.dock.close()
+
+
+
+# --- the hardware of the desks ---------------------------------------------------------------------
+
+## The beacons of the desks show the alarms of their areas: red blinking for an unacknowledged
+## high alarm, amber blinking for an unacknowledged low one, amber steady while acknowledged alarms
+## stay active. The horn sounds in the room while an alarm waits to be acknowledged.
+func _desks(_delta: float) -> void:
+	var alarms: Array = room_state.get("alarms", [])
+	var per_desk := {}
+	var unacked_high := false
+	var unacked_any := false
+	for a in alarms:
+		var d := int(a.get("desk", -1))
+		var e: Dictionary = per_desk.get(d, {"high": false, "low": false, "active": false})
+		if not bool(a.get("acked", false)):
+			unacked_any = true
+			if str(a.get("priority", "")) == "high":
+				e["high"] = true
+				unacked_high = true
+			else:
+				e["low"] = true
+		if bool(a.get("active", false)):
+			e["active"] = true
+		per_desk[d] = e
+	var blink := fmod(Time.get_ticks_msec() / 1000.0, 1.0) < 0.5
+	var everywhere: Dictionary = per_desk.get(-1, {})
+	for b in buildings():
+		for seat in info(b).get("seats", []):
+			var e: Dictionary = per_desk.get(int(seat["index"]), {})
+			# alarms of objects outside every area light every desk
+			var high := bool(e.get("high", false)) or bool(everywhere.get("high", false))
+			var low := bool(e.get("low", false)) or bool(everywhere.get("low", false))
+			var active := bool(e.get("active", false)) or bool(everywhere.get("active", false))
+			_lamp(seat.get("beacon_red"), 4.0 if high and blink else 0.0)
+			_lamp(seat.get("beacon_amber"), 3.0 if (low and blink) or (active and not high and not low) else 0.0)
+	# the cover of the emergency buttons closes again after a while
+	if _esd_open_until > 0.0 and Time.get_ticks_msec() / 1000.0 > _esd_open_until:
+		_esd_open_until = 0.0
+		_cover_all(false)
+	_sound_horn(unacked_any and camera_in != null, unacked_high)
+
+
+static func _lamp(mi, energy: float) -> void:
+	if mi is MeshInstance3D and is_instance_valid(mi):
+		var m := (mi as MeshInstance3D).material_override as StandardMaterial3D
+		if m != null and m.emission_energy_multiplier != energy:
+			m.emission_energy_multiplier = energy
+
+
+func _sound_horn(on: bool, high: bool) -> void:
+	var env = main.surroundings
+	var gain: float = env.volume if env != null and env.sound_on else 0.0
+	if _horn == null:
+		_horn = AudioStreamPlayer.new()
+		_horn.stream = _horn_sound()
+		add_child(_horn)
+	if on and gain > 0.01:
+		_horn.volume_db = (-10.0 if high else -16.0) + linear_to_db(gain)
+		_horn.pitch_scale = 1.0 if high else 0.8
+		if not _horn.playing:
+			_horn.play()
+	elif _horn.playing:
+		_horn.stop()
+
+
+## Two tones that take turns, half a second each, as the horn of a control room.
+static func _horn_sound() -> AudioStreamWAV:
+	var rate := 22050
+	var s := PackedFloat32Array()
+	s.resize(rate)
+	for i in rate:
+		var t := float(i) / rate
+		var f := 880.0 if t < 0.5 else 660.0
+		var env := minf(1.0, minf(fmod(t, 0.5) * 40.0, (0.5 - fmod(t, 0.5)) * 40.0))
+		s[i] = 0.35 * env * (sin(TAU * f * t) + 0.3 * sin(TAU * 2.0 * f * t))
+	return PlantLife._wav(s, rate)
+
+
+## A click on the acknowledge button or on the emergency button of the desk the operator sits at.
+## The emergency button takes two clicks: the first lifts its cover.
+func _press_desk_button(at: Vector2) -> bool:
+	var now := _seat_now()
+	if now.is_empty():
+		return false
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null:
+		return false
+	var seat: Dictionary = now["seat"]
+	var from := cam.project_ray_origin(at)
+	var dir := cam.project_ray_normal(at)
+	for key in ["ack", "esd"]:
+		var mi = seat.get(key)
+		if not (mi is Node3D) or not is_instance_valid(mi):
+			continue
+		var c: Vector3 = (mi as Node3D).global_position
+		var along := (c - from).dot(dir)
+		if along <= 0.0 or (from + dir * along).distance_to(c) > 0.045:
+			continue
+		var desk := int(seat["index"])
+		if key == "ack":
+			_desk_request({"action": "ack", "desk": desk})
+			_flash(mi)
+		elif _esd_open_until > 0.0:
+			_desk_request({"action": "esd", "desk": desk})
+			_flash(mi)
+			_esd_open_until = Time.get_ticks_msec() / 1000.0 + 1.5
+		else:
+			_cover_all(true)
+			_esd_open_until = Time.get_ticks_msec() / 1000.0 + 6.0
+		return true
+	return false
+
+
+func _desk_request(m: Dictionary) -> void:
+	m["type"] = "room.request"
+	desk_sent.append(m)
+	if main.link != null:
+		main.link.send(m)
+
+
+func _flash(mi) -> void:
+	var m := (mi as MeshInstance3D).material_override as StandardMaterial3D
+	if m == null:
+		return
+	m.emission_energy_multiplier = 2.5
+	get_tree().create_timer(0.25).timeout.connect(func(): if is_instance_valid(mi): m.emission_energy_multiplier = 0.15)
+
+
+func _cover_all(open: bool) -> void:
+	for b in buildings():
+		for seat in info(b).get("seats", []):
+			var c = seat.get("esd_cover")
+			if c is Node3D and is_instance_valid(c):
+				(c as Node3D).rotation.x = -1.4 if open else 0.0

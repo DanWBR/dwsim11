@@ -2020,6 +2020,11 @@ msgstr "Перепад высот (m)"
 msgid "OD / ID (in)"
 msgstr "Нар. / вн. диам. (in)"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
+#, csharp-format
+msgid "Console {0}"
+msgstr "Пульт {0}"
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr "открытие должно быть в пределах от 0 до 100 %"

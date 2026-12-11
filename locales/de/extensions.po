@@ -2017,6 +2017,11 @@ msgstr "Höhenunterschied (m)"
 msgid "OD / ID (in)"
 msgstr "AD / ID (in)"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
+#, csharp-format
+msgid "Console {0}"
+msgstr "Konsole {0}"
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr "eine Öffnung muss zwischen 0 und 100 % liegen"

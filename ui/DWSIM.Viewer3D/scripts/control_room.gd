@@ -50,6 +50,14 @@ const EYES_FORWARD := 0.1
 ## The arrangement in use: what DWSIM sent, or a default one until it does.
 static var layout: Dictionary = {}
 
+
+## What the building is made from: the layout without the areas, which only change what the monitors
+## and the cameras show.
+static func building_key() -> String:
+	var d := layout.duplicate()
+	d.erase("areas")
+	return JSON.stringify(d)
+
 static var _mats := {}
 static var _shaders := {}
 
@@ -680,6 +688,9 @@ static func _positions(b: Batch, interior: Node3D, solids: Node3D, positions: Ar
 		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.45, 0.02, 0.15), Vector3(0, 0.75, 0.5)))
 		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.06, 0.025, 0.1), Vector3(0.32, 0.75, 0.5)))
 		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.2, 0.07, 0.18), Vector3(-0.62, 0.775, 0.32)))
+		# the hardware of the desk: the alarm beacon on its post at the back corner, the acknowledge
+		# button and the emergency button under its clear cover at the front corner
+		var hw := _hardware(interior, b, f)
 		# the chair, pushed in a little
 		var chair_at := Vector3(0, 0, DESK_D + 0.42)
 		_chair(b, f * Transform3D(Basis.IDENTITY, chair_at))
@@ -705,7 +716,75 @@ static func _positions(b: Batch, interior: Node3D, solids: Node3D, positions: Ar
 			"index": i, "unit": plate.text, "screens": screens,
 			"chair": f * chair_at, "stand": f * Vector3(0, 0, DESK_D + 1.0),
 			"face": -(f.basis * Vector3(0, 0, 1)), "eyes": f * Vector3(0, EYES_H, DESK_D + 0.42 - EYES_FORWARD),
-			"look": f * Vector3(0, 1.12, 0.12)})
+			"look": f * Vector3(0, 1.12, 0.12),
+			"beacon_red": hw["red"], "beacon_amber": hw["amber"], "ack": hw["ack"], "esd": hw["esd"], "esd_cover": hw["cover"]})
+
+
+## The beacon, the acknowledge button and the emergency button of a desk, in the frame of its position.
+static func _hardware(interior: Node3D, b: Batch, f: Transform3D) -> Dictionary:
+	var out := {}
+	var post := Vector3(POSITION_W / 2.0 - 0.14, 0.74, 0.12)
+	b.add("steel", INTERIOR_LAYER, f * _xf(Vector3(0.025, 0.5, 0.025), post + Vector3(0, 0.25, 0)))
+	for k in [["amber", Color(1.0, 0.62, 0.1), 0.53], ["red", Color(1.0, 0.12, 0.08), 0.62]]:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = (k[1] as Color).darkened(0.55)
+		m.emission_enabled = true
+		m.emission = k[1]
+		m.emission_energy_multiplier = 0.0
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.035
+		cyl.bottom_radius = 0.035
+		cyl.height = 0.085
+		var mi := MeshInstance3D.new()
+		mi.mesh = cyl
+		mi.material_override = m
+		mi.transform = f * Transform3D(Basis.IDENTITY, post + Vector3(0, float(k[2]), 0))
+		mi.layers = INTERIOR_LAYER
+		interior.add_child(mi)
+		out[k[0]] = mi
+	# the buttons on a small plate at the front right of the desk
+	var plate := Vector3(POSITION_W / 2.0 - 0.33, 0.745, DESK_D - 0.17)
+	b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.26, 0.03, 0.12), plate))
+	var ack := _round_button(Color(1.0, 0.82, 0.1), 0.028)
+	ack.transform = f * Transform3D(Basis.IDENTITY, plate + Vector3(-0.06, 0.025, 0))
+	interior.add_child(ack)
+	out["ack"] = ack
+	var esd := _round_button(Color(0.85, 0.06, 0.04), 0.032)
+	esd.transform = f * Transform3D(Basis.IDENTITY, plate + Vector3(0.06, 0.025, 0))
+	interior.add_child(esd)
+	out["esd"] = esd
+	# the clear cover over the emergency button, hinged at its back edge
+	var hinge := Node3D.new()
+	hinge.transform = f * Transform3D(Basis.IDENTITY, plate + Vector3(0.06, 0.06, -0.045))
+	var cover := MeshInstance3D.new()
+	var cm := BoxMesh.new()
+	cm.size = Vector3(0.09, 0.05, 0.09)
+	cover.mesh = cm
+	cover.material_override = _mat("glass")
+	cover.position = Vector3(0, -0.02, 0.045)
+	cover.layers = INTERIOR_LAYER
+	hinge.add_child(cover)
+	interior.add_child(hinge)
+	out["cover"] = hinge
+	return out
+
+
+static func _round_button(colour: Color, radius: float) -> MeshInstance3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = colour
+	m.roughness = 0.35
+	m.emission_enabled = true
+	m.emission = colour
+	m.emission_energy_multiplier = 0.15
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = radius
+	cyl.bottom_radius = radius
+	cyl.height = 0.025
+	var mi := MeshInstance3D.new()
+	mi.mesh = cyl
+	mi.material_override = m
+	mi.layers = INTERIOR_LAYER
+	return mi
 
 
 ## Where the monitors of a desk go, in the frame of the position: [centre, turn about y].
