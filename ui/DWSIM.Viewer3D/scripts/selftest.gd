@@ -39,6 +39,8 @@ func _ready() -> void:
 		_run_console()
 	elif item_id == "fieldroom":
 		_run_fieldroom()
+	elif item_id == "budget":
+		_run_budget()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4076,6 +4078,86 @@ func _run_screens() -> void:
 			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
 	_save_json("selftest_screens.json", res)
 	get_tree().quit()
+
+
+## The frame budget of the control room ("--selftest-item=budget", with DWSIM on the other side):
+## the frame time, the GPU time, the time of the scripts and the draw calls outside by the
+## entrance, standing at the back of the main room with every desk in view, and sitting at a desk,
+## by day and at night, with the monitors the window subscribes and the pictures the cameras draw.
+## The numbers go to selftest_budget.json.
+func _run_budget() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var r = main.room
+	var sc = r.screens
+	var fm = main.field_mode
+	var res := {}
+	var env = main.surroundings
+	# the real cost of a frame: without waiting for the screen, with the GPU time measured
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = 0
+	RenderingServer.viewport_set_measure_render_time(main.get_viewport().get_viewport_rid(), true)
+	for phase in ["day", "night"]:
+		if phase == "night" and env != null and env.has_method("set_hour"):
+			env.set_hour(23.0)
+			await _wait(1.5)
+		r.go_inside(false)
+		if fm.ppe.is_open():
+			fm.ppe.go()
+		var b: Node3D = r.buildings()[0]
+		var inf: Dictionary = b.get_meta("room")
+		# outside, a few metres out of the entrance, looking at the plant
+		var out_door: Vector3 = b.global_transform * (inf.get("door", Vector3.ZERO) as Vector3)
+		var away: Vector3 = b.global_transform.basis * Vector3(0, 0, 1)
+		fm.body.global_position = out_door + away * 6.0
+		fm.yaw = atan2(-away.x, -away.z)
+		await _wait(3.0)
+		res[phase + "_outside"] = await _budget_sample(r, sc)
+		# the back of the main room, every desk in view
+		var box: AABB = inf["rooms"]["main"]
+		fm.body.global_position = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.end.z - 0.8)
+		var to_back: Vector3 = b.global_transform.basis * Vector3(0, 0, -1)
+		fm.yaw = atan2(-to_back.x, -to_back.z)
+		await _wait(5.0)
+		res[phase + "_room"] = await _budget_sample(r, sc)
+		await _grab("budget_" + phase + "_room")
+		# the camera screens on the front wall, which draw while they are seen
+		fm.body.global_position = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.position.z + 5.5)
+		var to_front: Vector3 = b.global_transform.basis * Vector3(0, 0, 1)
+		fm.yaw = atan2(-to_front.x, -to_front.z)
+		await _wait(3.0)
+		res[phase + "_cameras"] = await _budget_sample(r, sc)
+		await _grab("budget_" + phase + "_cameras")
+		r.go_inside(true)
+		await _wait(4.0)
+		res[phase + "_seated"] = await _budget_sample(r, sc)
+		r.stand_up()
+		await _wait(0.5)
+	res["night_dimmed"] = r.night_dimmed
+	res["supervisor"] = r._supervisors.size()
+	_save_json("selftest_budget.json", res)
+	get_tree().quit()
+
+
+func _budget_sample(r, sc) -> Dictionary:
+	var renders0: int = r.cctv.renders
+	var applied0: int = sc.frames_applied
+	var cpu := 0.0
+	var calls := 0.0
+	var n := 0
+	var t := await _frames(4.0)
+	var vp := main.get_viewport().get_viewport_rid()
+	for k in 30:
+		await RenderingServer.frame_post_draw
+		cpu += RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu()
+		calls += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+		n += 1
+	return {"frame_ms": t[0], "worst_ms": t[1], "gpu_ms": t[2], "render_cpu_ms": snappedf(cpu / n, 0.01), "draw_calls": int(calls / n),
+		"monitors": sc.subscribed.size(), "camera_pictures": r.cctv.renders - renders0, "frames_in": sc.frames_applied - applied0}
 
 
 ## The field from the control room ("--selftest-item=fieldroom", with a field station walking and

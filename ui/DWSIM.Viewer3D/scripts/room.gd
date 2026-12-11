@@ -37,6 +37,10 @@ var _lights_fixed := false
 var _clock := 0.0
 var _people := {}
 var _hums := {}
+## The supervisor of each building: {node, path, i, wait, walking}.
+var _supervisors := {}
+## Whether the lights of the rooms are dimmed for the night (for the checks).
+var night_dimmed := false
 var _layout_key := ""
 ## The monitors (room_screens.gd).
 var screens: Node
@@ -103,6 +107,7 @@ func _reset_people() -> void:
 		if is_instance_valid(crowd):
 			crowd.queue_free()
 	_people.clear()
+	_supervisors.clear()
 
 
 ## The state of the room from DWSIM (a training session): the alarms with their desks, the clock.
@@ -189,6 +194,7 @@ func _rebuild(b: Node3D) -> void:
 		c.queue_free()
 	_people.erase(b.get_instance_id())
 	_hums.erase(b.get_instance_id())
+	_supervisors.erase(b.get_instance_id())
 	ControlRoomModel.build(b)
 	var site := b.get_parent() as Node3D
 	if site != null and site.has_meta("door"):
@@ -226,8 +232,10 @@ func _process(delta: float) -> void:
 		_door(b, inf, here, delta)
 		if near:
 			_ensure_people(b)
+			_supervise(b, delta)
 		_hum(b, camera_in == b)
 	_camera_inside(cam, walking)
+	_night_lights()
 	if walking:
 		_outside_things(delta)
 	_clock -= delta
@@ -385,6 +393,74 @@ func _ensure_people(b: Node3D) -> void:
 			p.rotation.y = PI
 			_inside_only(p)
 			PlantPeople.play(p, "idle")
+	# the supervisor of the shift walks behind the desks and stops at one now and then
+	var path := []
+	for seat in inf.get("seats", []):
+		path.append({"at": (seat["stand"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0) - (seat["face"] as Vector3) * 0.15, "face": seat["face"]})
+	if not path.is_empty():
+		var boss := PlantPeople.make("character-male-c", rng, "engineer", true)
+		if boss != null:
+			boss.name = "supervisor"
+			crowd.add_child(boss)
+			boss.position = path[0]["at"]
+			_inside_only(boss)
+			PlantPeople.play(boss, "idle")
+			_supervisors[key] = {"node": boss, "path": path, "i": 0, "wait": 4.0, "walking": false, "rng": rng}
+
+
+## The supervisor stands behind a desk for a few seconds, looking at its monitors, and then walks to
+## another one, at an easy pace, across the free centre of the room.
+func _supervise(b: Node3D, delta: float) -> void:
+	var s = _supervisors.get(b.get_instance_id())
+	if s == null or not is_instance_valid(s["node"]):
+		return
+	var boss: Node3D = s["node"]
+	var path: Array = s["path"]
+	if float(s["wait"]) > 0.0:
+		s["wait"] = float(s["wait"]) - delta
+		if float(s["wait"]) <= 0.0:
+			var rng: RandomNumberGenerator = s["rng"]
+			var next := int(s["i"])
+			while path.size() > 1 and next == int(s["i"]):
+				next = rng.randi_range(0, path.size() - 1)
+			s["i"] = next
+		return
+	var to: Vector3 = path[int(s["i"])]["at"] - boss.position
+	to.y = 0.0
+	if to.length() > 0.05:
+		if not bool(s["walking"]):
+			s["walking"] = true
+			PlantPeople.play(boss, "walk", 0.8)
+		boss.position += to.normalized() * minf(to.length(), 0.9 * delta)
+		boss.rotation.y = atan2(to.x, to.z)
+		return
+	# at the desk: facing its monitors, for 5 to 12 s
+	var face: Vector3 = path[int(s["i"])]["face"]
+	boss.rotation.y = atan2(face.x, face.z)
+	s["walking"] = false
+	PlantPeople.play(boss, "idle")
+	s["wait"] = (s["rng"] as RandomNumberGenerator).randf_range(5.0, 12.0)
+
+
+## The lights of the rooms come down a little at night, as the people of a night shift keep them so
+## that the monitors stand out (ISO 11064-6 asks for lighting that can be dimmed).
+func _night_lights() -> void:
+	var env = main.surroundings
+	var night: bool = env != null and bool(env.get("_night"))
+	# each building, also one built while it was night
+	for b in buildings():
+		if b.get_meta("dimmed", false) == night:
+			continue
+		b.set_meta("dimmed", night)
+		for l in info(b).get("lights", []):
+			if l is OmniLight3D and is_instance_valid(l):
+				(l as OmniLight3D).light_energy = 0.5 * (0.65 if night else 1.0)
+	if night == night_dimmed:
+		return
+	night_dimmed = night
+	var panel = ControlRoomModel.material("panel_light")
+	if panel is StandardMaterial3D:
+		(panel as StandardMaterial3D).emission_energy_multiplier = 1.1 * (0.65 if night else 1.0)
 
 
 ## Where a person sitting goes from the middle of the seat, so that the hips rest at the back of the

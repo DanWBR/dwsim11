@@ -36,6 +36,8 @@ const INNER := 0.2
 const POSITION_W := 1.8
 const DESK_D := 0.8
 const CORNER := 0.95
+## The floor of the main room for each desk, at least, m2.
+const AREA_PER_DESK := 9.0
 ## The depth of the corridor and the widths of the rooms beside the main room.
 const CORRIDOR := 1.8
 const EQUIPMENT_W := 4.2
@@ -84,9 +86,17 @@ static func split(count: int) -> Array:
 
 ## The inside of the main room (width along x, depth along z), m.
 static func main_room(lay: Dictionary) -> Vector2:
-	var s := split((lay.get("positions", []) as Array).size())
+	var count := (lay.get("positions", []) as Array).size()
+	var s := split(count)
 	var w := maxf(6.0, int(s[0]) * POSITION_W + 2.0 * CORNER)
 	var d := maxf(6.0, maxi(int(s[1]), int(s[2])) * POSITION_W + CORNER + 1.6)
+	# at least AREA_PER_DESK for each desk (ISO 11064-3 puts a working position at 9 to 15 m2):
+	# the room grows alike in both directions, and the centre stays free
+	var need := AREA_PER_DESK * maxi(1, count)
+	if w * d < need:
+		var k := sqrt(need / (w * d))
+		w = snappedf(w * k + 0.049, 0.1)
+		d = snappedf(d * k + 0.049, 0.1)
 	return Vector2(w, d)
 
 
@@ -115,6 +125,11 @@ static func _entrance_x(lay: Dictionary) -> float:
 
 # --- materials ----------------------------------------------------------------------------------
 
+## A material of the building by its name (the same one every building shares).
+static func material(key: String) -> Material:
+	return _mat(key)
+
+
 static func _mat(key: String) -> Material:
 	if _mats.has(key):
 		return _mats[key]
@@ -140,7 +155,8 @@ static func _mat(key: String) -> Material:
 			m.albedo_texture = _tiles(0.6, Color(0.62, 0.64, 0.66), Color(0.5, 0.52, 0.55))
 			m.uv1_triplanar = true
 			m.uv1_scale = Vector3.ONE / 1.2
-			m.roughness = 0.7
+			# the sealed tiles of a raised floor shine a little under the lights
+			m.roughness = 0.45
 		"vinyl":
 			m.albedo_texture = _tiles(1.0, Color(0.5, 0.47, 0.43), Color(0.46, 0.43, 0.4))
 			m.uv1_triplanar = true
@@ -671,7 +687,8 @@ static func _positions(b: Batch, interior: Node3D, solids: Node3D, positions: Ar
 		for m in _monitor_spots(n):
 			var at: Vector3 = m[0]
 			var yaw: float = m[1]
-			var mf := f * Transform3D(Basis(Vector3.UP, yaw), at)
+			var tilt: float = m[2] if m.size() > 2 else 0.0
+			var mf := f * Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, tilt), at)
 			b.add("black", INTERIOR_LAYER, mf * _xf(Vector3(0.565, 0.345, 0.035), Vector3.ZERO))
 			b.add("plastic", INTERIOR_LAYER, mf * _xf(Vector3(0.05, 0.05, 0.12), Vector3(0, 0, -0.07)))
 			var q := QuadMesh.new()
@@ -683,11 +700,11 @@ static func _positions(b: Batch, interior: Node3D, solids: Node3D, positions: Ar
 			screen.layers = INTERIOR_LAYER
 			interior.add_child(screen)
 			screens.append(screen)
-		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.1, 0.5, 0.06), Vector3(0, 0.98, 0.12)))
-		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.3, 0.02, 0.2), Vector3(0, 0.75, 0.14)))
+		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.1, 0.5, 0.06), Vector3(0, 0.98, 0.17)))
+		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.3, 0.02, 0.2), Vector3(0, 0.75, 0.19)))
 		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.45, 0.02, 0.15), Vector3(0, 0.75, 0.5)))
 		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.06, 0.025, 0.1), Vector3(0.32, 0.75, 0.5)))
-		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.2, 0.07, 0.18), Vector3(-0.62, 0.775, 0.32)))
+		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.2, 0.07, 0.18), Vector3(-0.66, 0.775, 0.5)))
 		# the hardware of the desk: the alarm beacon on its post at the back corner, the acknowledge
 		# button and the emergency button under its clear cover at the front corner
 		var hw := _hardware(interior, b, f)
@@ -796,11 +813,12 @@ static func _round_button(colour: Color, radius: float) -> MeshInstance3D:
 static func _monitor_spots(n: int) -> Array:
 	match n:
 		2:
-			return [[Vector3(-0.3, 1.05, 0.2), 0.12], [Vector3(0.3, 1.05, 0.2), -0.12]]
+			return [[Vector3(-0.3, 1.02, 0.3), 0.12], [Vector3(0.3, 1.02, 0.3), -0.12]]
 		3:
-			return [[Vector3(-0.6, 1.05, 0.26), 0.3], [Vector3(0, 1.05, 0.2), 0.0], [Vector3(0.6, 1.05, 0.26), -0.3]]
-	return [[Vector3(-0.3, 0.95, 0.2), 0.12], [Vector3(0.3, 0.95, 0.2), -0.12],
-		[Vector3(-0.3, 1.3, 0.18), 0.12], [Vector3(0.3, 1.3, 0.18), -0.12]]
+			return [[Vector3(-0.6, 1.02, 0.36), 0.3], [Vector3(0, 1.02, 0.3), 0.0], [Vector3(0.6, 1.02, 0.36), -0.3]]
+	# 2 x 2: about 0.85 m from the eyes; the upper row leans towards them
+	return [[Vector3(-0.3, 0.95, 0.3), 0.12], [Vector3(0.3, 0.95, 0.3), -0.12],
+		[Vector3(-0.3, 1.29, 0.29), 0.12, 0.17], [Vector3(0.3, 1.29, 0.29), -0.12, 0.17]]
 
 
 ## The chair of a control room, made for sitting round the clock: a five-star base on castors, the
@@ -1064,3 +1082,16 @@ static func _lights(b: Batch, interior: Node3D, info: Dictionary) -> void:
 			light.layers = INTERIOR_LAYER
 			interior.add_child(light)
 			info["lights"].append(light)
+		if rk == "main":
+			# what the floor, the desks and the glass of the main room reflect: the room itself, taken once
+			var probe := ReflectionProbe.new()
+			probe.name = "main_reflections"
+			probe.size = Vector3(r.size.x, HEIGHT, r.size.z)
+			probe.position = Vector3(r.position.x + r.size.x / 2.0, FLOOR + HEIGHT / 2.0, r.position.z + r.size.z / 2.0)
+			probe.box_projection = true
+			probe.interior = true
+			probe.update_mode = ReflectionProbe.UPDATE_ONCE
+			probe.cull_mask = INTERIOR_LAYER
+			probe.layers = INTERIOR_LAYER
+			probe.intensity = 0.8
+			interior.add_child(probe)

@@ -67,7 +67,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         public static readonly Entry[] Entries =
         {
-            P("controlroom", "Control Room", Buildings, 18.8, 10.5, 4.0, 450000),
+            P("controlroom", "Control Room", Buildings, 19.7, 11.4, 4.0, 450000),
             P("admin", "Administration Building", Buildings, 20, 12, 8, 1200000),
             P("workshop", "Maintenance Workshop", Buildings, 16, 10, 6, 380000),
             P("warehouse", "Warehouse", Buildings, 24, 16, 8, 900000),

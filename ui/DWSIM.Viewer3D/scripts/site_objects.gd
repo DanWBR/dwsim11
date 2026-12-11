@@ -226,7 +226,7 @@ static func set_catalog(entries: Array) -> void:
 ## Shapes and sizes (w, d, h, m) of the kinds, for when the window runs without DWSIM's catalog
 ## (offline pictures): the same as SiteCatalog.cs.
 const FALLBACK := {
-	"controlroom": ["point", 18.8, 10.5, 4.0], "admin": ["point", 20, 12, 8], "workshop": ["point", 16, 10, 6],
+	"controlroom": ["point", 19.7, 11.4, 4.0], "admin": ["point", 20, 12, 8], "workshop": ["point", 16, 10, 6],
 	"warehouse": ["point", 24, 16, 8], "substation": ["point", 12, 8, 4], "canteen": ["point", 14, 10, 4],
 	"guardhouse": ["point", 4, 4, 3], "road": ["line", 7, 0, 0], "path": ["line", 1.5, 0, 0],
 	"asphalt": ["area", 0, 0, 0], "concrete": ["area", 0, 0, 0], "gravel": ["area", 0, 0, 0], "parking": ["area", 0, 0, 0],

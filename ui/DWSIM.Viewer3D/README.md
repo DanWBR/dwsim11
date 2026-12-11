@@ -792,6 +792,22 @@ its journal keeps it like the board's radio. When the field calls, the camera of
 to the field operator turns to the operator for a minute, and its picture goes on the first screen
 of the wall with the operator's name. Each desk has a radio on its charger.
 
+The sizes follow ergonomic reference values: the main room has at least 9 m2 for each desk (ISO
+11064-3 puts a working position at 9 to 15 m2), so it grows alike in both directions when the desks
+along the walls alone would leave less, and the centre stays free. With 8 desks the main room is
+8.2 x 8.9 m and the building 19.7 x 11.4 m. The desks are 0.74 m high, and the monitors stand about
+0.88 m from the eyes of someone sitting. In a stack of 2 x 2 the upper row leans towards the eyes,
+and its upper edge is about 19 degrees above the line of sight; a desk of two or three monitors keeps
+them all below it. The supervisor of the shift walks behind the desks and stops at one now and then.
+At night the lights of the rooms come down to 65 % (ISO 11064-6 asks for lighting that can be
+dimmed). The sealed tiles of the raised floor shine a little, and a reflection probe of the main room,
+taken once, gives the floor and the desks the room to reflect.
+
+`--selftest-item=budget` (with DWSIM on the other side) measures the frame time without waiting for
+the screen, the GPU time, the render time on the CPU and the draw calls outside by the entrance, at
+the back of the main room with every desk in view, in front of the camera screens and sitting at a
+desk, by day and at night; the numbers go to selftest_budget.json.
+
 `--selftest-item=fieldroom` needs a field station on DWSIM's side that walks and calls: the operator
 sits at the free desk, waits for the field operator and the call, checks that a camera follows,
 answers with a ready phrase, and takes pictures of the desk, the camera screens and the field
