@@ -2087,6 +2087,10 @@ msgid "{0} is hot ({1} C): keep your hands off without gloves"
 msgstr "{0} 很燙（{1} C）：未戴手套請勿觸控"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "Board"
+msgstr "控制台"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the window did not say hello with the right token"
 msgstr "視窗握手時未使用正確的令牌"
 
@@ -2677,6 +2681,10 @@ msgstr "讀數不是數字"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the position is not a number"
 msgstr "位置不是數字"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "Field operator"
+msgstr "現場操作員"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the arrangement of the control room has no positions"

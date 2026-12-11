@@ -826,6 +826,10 @@ func _on_message(m: Dictionary) -> void:
 			room.on_console_desk(m)
 		"room.occupants":
 			room.set_occupants(m)
+		"room.field":
+			room.field.on_field(m)
+		"room.radio":
+			room.field.on_radio(m)
 		"view.status":
 			field_station.on_view_status(m)
 		"field.readings":

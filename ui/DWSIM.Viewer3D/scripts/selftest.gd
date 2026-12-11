@@ -37,6 +37,8 @@ func _ready() -> void:
 		_run_ots()
 	elif item_id == "console":
 		_run_console()
+	elif item_id == "fieldroom":
+		_run_fieldroom()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4073,6 +4075,62 @@ func _run_screens() -> void:
 		if shot != null:
 			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
 	_save_json("selftest_screens.json", res)
+	get_tree().quit()
+
+
+## The field from the control room ("--selftest-item=fieldroom", with a field station walking and
+## calling on DWSIM's side): the operator sits at the free desk, waits until the field operator shows
+## in the plant and calls, checks that a camera of the wall follows it, answers with a ready phrase,
+## and looks at the camera screens from the back of the room. The checks go to selftest_fieldroom.json.
+func _run_fieldroom() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var r = main.room
+	var fm = main.field_mode
+	var res := {}
+	r.go_inside(true)
+	if fm.ppe.is_open():
+		fm.ppe.go()
+	for i in 300:
+		if r.field.person != null and not r.field.messages.is_empty():
+			break
+		await _wait(0.1)
+	res["positions"] = r.field.positions
+	res["who"] = r.field.who
+	res["person"] = r.field.person != null
+	res["messages"] = r.field.messages.duplicate()
+	await _wait(1.0)
+	res["follow_cam"] = r.cctv.follow_cam
+	res["radio_panel"] = r.field._panel.visible
+	r.field.say(r.field.PHRASES[6])
+	await _wait(2.5)
+	res["sent"] = r.field.sent.map(func(x): return str(x.get("text", "")))
+	res["messages_after"] = r.field.messages.map(func(x): return str(x["from"]) + "|" + str(x["who"]) + "|" + str(x["text"]))
+	await _grab("fieldroom_1_desk")
+	r.stand_up()
+	await _wait(0.5)
+	var b: Node3D = r.buildings()[0]
+	var box: AABB = b.get_meta("room")["rooms"]["main"]
+	fm.body.global_position = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.position.z + 5.5)
+	var to_front: Vector3 = b.global_transform.basis * Vector3(0, 0, 1)
+	fm.yaw = atan2(-to_front.x, -to_front.z)
+	await _wait(3.0)
+	res["cctv_live"] = r.cctv.live
+	res["renders"] = r.cctv.renders
+	await _grab("fieldroom_2_cameras")
+	# the field operator, from above
+	if r.field.person != null:
+		fm.leave()
+		await _wait(0.5)
+		main.rig.target = r.field.person.global_position
+		main.rig.view_size = 22.0
+		await _wait(2.0)
+		await _grab("fieldroom_3_operator")
+	_save_json("selftest_fieldroom.json", res)
 	get_tree().quit()
 
 

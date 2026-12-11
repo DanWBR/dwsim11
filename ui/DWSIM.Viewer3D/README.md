@@ -781,6 +781,22 @@ takes. A screen two windows see at the same size and view is drawn once: the fra
 and of the training session's screens go through SharedFrames, and each window only gets the tiles
 that changed for it.
 
+The room sees the field (scripts/room_field.gd). When a field station tells DWSIM where its operator
+stands, DWSIM passes it to every other window of the room (`room.field`), and the field operator walks
+there in the plant, with the name over the head, so that the windows and the security cameras show
+the operator. The radio between the board and the field reaches the desks too (`room.radio`, from
+"field" or "board"): sitting at a desk, the operator reads the last messages in the Radio panel and
+speaks to the field from it (T, a typed message or a ready phrase). The message goes as
+`room.request` "radio" and the field hears it with the name of the desk. With a training session,
+its journal keeps it like the board's radio. When the field calls, the camera of the wall nearest
+to the field operator turns to the operator for a minute, and its picture goes on the first screen
+of the wall with the operator's name. Each desk has a radio on its charger.
+
+`--selftest-item=fieldroom` needs a field station on DWSIM's side that walks and calls: the operator
+sits at the free desk, waits for the field operator and the call, checks that a camera follows,
+answers with a ready phrase, and takes pictures of the desk, the camera screens and the field
+operator; the checks go to selftest_fieldroom.json.
+
 `--selftest-item=console` runs in a console (it waits for its desk, sits, checks the monitors of its
 desk, presses the acknowledge button and looks at the room) and in the window of DWSIM's computer (it
 waits for two consoles and checks the Consoles row and the names over their heads); the checks go to

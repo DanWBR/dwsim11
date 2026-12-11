@@ -303,6 +303,18 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// <summary>DWSIM → every window: {desks: [{desk, name}]}: the desks the consoles sit at.</summary>
         public const string RoomOccupants = "room.occupants";
 
+        /// <summary>
+        /// DWSIM → the windows of the room: {x, y, z, who}: where the field operator stands (mm, DWSIM's frame), as
+        /// the field station tells it; the windows show the operator in the plant and on the security cameras.
+        /// </summary>
+        public const string RoomField = "room.field";
+
+        /// <summary>
+        /// DWSIM → the windows of the room: {text, who, from}: a radio message between the board and the field,
+        /// "from" being "field" or "board"; the desks show it on their radio.
+        /// </summary>
+        public const string RoomRadio = "room.radio";
+
         /// <summary>{path}: the window on another computer asks for a file the scene names (the plant model, a prop); DWSIM answers {path, size, sha}.</summary>
         public const string FileInfo = "file.info";
 

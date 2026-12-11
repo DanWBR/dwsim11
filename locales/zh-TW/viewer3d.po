@@ -128,7 +128,7 @@ msgstr "不儲存"
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr "詢問有關工廠的問題，然後按 Enter（Esc 離開輸入框）"
 
-#: scripts/assistant_chat.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr "傳送"
 
@@ -1574,11 +1574,11 @@ msgstr "已讀數。"
 msgid "I see a leak."
 msgstr "我看到洩漏。"
 
-#: scripts/field_radio.gd
+#: scripts/field_radio.gd scripts/room_field.gd
 msgid "Say again, please."
 msgstr "請再說一遍。"
 
-#: scripts/field_radio.gd
+#: scripts/field_radio.gd scripts/room_field.gd
 msgid "Copy."
 msgstr "收到。"
 
@@ -2715,8 +2715,52 @@ msgid "Area %d"
 msgstr "區域 %d"
 
 #: scripts/room_cctv.gd
+msgid "Field: %s"
+msgstr "現場：%s"
+
+#: scripts/room_cctv.gd
 msgid "%d cameras"
 msgstr "%d 台攝影機"
+
+#: scripts/room_field.gd
+msgid "Ready phrases"
+msgstr "常用語"
+
+#: scripts/room_field.gd
+msgid "Go to the area and report."
+msgstr "前往該區域並彙報。"
+
+#: scripts/room_field.gd
+msgid "Open the bypass slowly."
+msgstr "緩慢開啟旁路。"
+
+#: scripts/room_field.gd
+msgid "Close the valve."
+msgstr "關閉閥門。"
+
+#: scripts/room_field.gd
+msgid "Read the gauge and report."
+msgstr "讀取儀表並彙報。"
+
+#: scripts/room_field.gd
+msgid "Hold your position."
+msgstr "原地待命。"
+
+#: scripts/room_field.gd
+msgid "Report when done."
+msgstr "完成後彙報。"
+
+#: scripts/room_field.gd
+msgid "Radio"
+msgstr "對講機"
+
+#: scripts/room_field.gd
+msgid "The field hasn't called yet."
+msgstr "現場還沒有呼叫。"
+
+#: scripts/room_field.gd
+msgid "Message to the field"
+msgstr "發給現場的訊息"
 
 #: scripts/room_screens.gd
 msgid "Set"

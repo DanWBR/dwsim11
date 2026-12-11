@@ -146,6 +146,76 @@ func _add_camera(title: String, eye: Vector3, at: Vector3) -> void:
 	cams.append({"name": title, "eye": eye, "look": at, "vp": vp, "cam": cam})
 
 
+# --- following the field operator ----------------------------------------------------------------
+
+## The camera that follows the field operator after a call (an index of cams; -1: none), what it
+## follows, until when (s of the clock of the window) and the name on its screen.
+var follow_cam := -1
+var _follow_target: Node3D
+var _follow_until := 0.0
+var _follow_name := ""
+var _follow_clock := 0.0
+
+
+## Turns the camera nearest to the field operator to it and puts its picture on the first screen of
+## the wall, with the operator's name, for a while.
+func follow(target: Node3D, name: String, seconds: float) -> void:
+	if cams.is_empty() or target == null or not is_instance_valid(target):
+		return
+	var best := -1
+	var near := INF
+	for i in cams.size():
+		var d := (cams[i]["eye"] as Vector3).distance_to(target.global_position)
+		if d < near:
+			near = d
+			best = i
+	if follow_cam >= 0 and follow_cam != best:
+		_unfollow()
+	follow_cam = best
+	_follow_target = target
+	_follow_until = Time.get_ticks_msec() / 1000.0 + seconds
+	_follow_name = name
+	var tex: Texture2D = (cams[best]["vp"] as SubViewport).get_texture()
+	for b in keeper.buildings():
+		var screens: Array = keeper.info(b).get("cameras", [])
+		var tags: Array = keeper.info(b).get("camera_tags", [])
+		if screens.is_empty():
+			continue
+		(screens[0] as MeshInstance3D).material_override = _screen_material(tex)
+		if not tags.is_empty() and is_instance_valid(tags[0]):
+			(tags[0] as Label3D).set_meta("name", String(TranslationServer.translate("Field: %s")) % name)
+
+
+## The camera looks where it looked before, and the screens show their cameras again.
+func _unfollow() -> void:
+	if follow_cam >= 0 and follow_cam < cams.size():
+		var c: Dictionary = cams[follow_cam]
+		var cam: Camera3D = c["cam"]
+		if (c["eye"] as Vector3).distance_to(c["look"]) > 0.1:
+			cam.look_at(c["look"], Vector3.UP)
+	follow_cam = -1
+	_follow_target = null
+	_wire_screens()
+
+
+func _follow_step(delta: float) -> void:
+	if follow_cam < 0:
+		return
+	if follow_cam >= cams.size() or _follow_target == null or not is_instance_valid(_follow_target) or Time.get_ticks_msec() / 1000.0 > _follow_until:
+		_unfollow()
+		return
+	var cam: Camera3D = cams[follow_cam]["cam"]
+	var at := _follow_target.global_position + Vector3(0, 1.0, 0)
+	if cam.global_position.distance_to(at) > 0.5:
+		cam.look_at(at, Vector3.UP)
+	# the camera that follows draws more often than the others, in turn
+	_follow_clock -= delta
+	if _follow_clock <= 0.0:
+		_follow_clock = 0.15
+		(cams[follow_cam]["vp"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_ONCE
+		renders += 1
+
+
 ## The pictures on the screens of each building: one camera a screen, and four on the last screen
 ## when there are more cameras than screens.
 func _wire_screens() -> void:
@@ -227,10 +297,12 @@ func _process(delta: float) -> void:
 	if _check <= 0.0:
 		_check = 2.0
 		if _signature() != _built_for:
+			follow_cam = -1
 			_rebuild()
 	live = _wall_seen()
 	if not live or cams.is_empty():
 		return
+	_follow_step(delta)
 	if _check >= 1.95:
 		# the labels of the window are for the eyes of the user, not for the cameras of the plant
 		for l in get_tree().get_nodes_in_group("screen_label"):

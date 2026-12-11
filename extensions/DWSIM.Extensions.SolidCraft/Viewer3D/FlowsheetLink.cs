@@ -110,6 +110,15 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             FieldStationHost.Changed += OnStationChanged;
             ViewHost.Changed += OnScreensChanged;
             ConsoleHost.Changed += OnConsolesChanged;
+            FieldOperations.Heard += OnField;
+            FieldStationHost.HearBoard();
+        }
+
+        /// <summary>The field operator moved or the radio spoke: the windows of the room hear it, but not the field station nor the window it came from.</summary>
+        void OnField(IFlowsheet changed, JObject message, object source)
+        {
+            if (changed != fs || source == this || Role == RoleField || !IsConnected) return;
+            Send(message);
         }
 
         /// <summary>
@@ -183,6 +192,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             FieldStationHost.Changed -= OnStationChanged;
             ViewHost.Changed -= OnScreensChanged;
             ConsoleHost.Changed -= OnConsolesChanged;
+            FieldOperations.Heard -= OnField;
             if (!running) return;
             running = false;
             try { Send(SceneProtocol.Message(SceneProtocol.Bye)); } catch (Exception) { }
@@ -221,9 +231,19 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 return null;
             }
             var hook = ControlRoomHooks.Request;
-            if (hook == null) return null;
-            JObject reply = null;
             var desk = (int?)m["desk"] ?? -1;
+            if (hook == null)
+            {
+                // without a training session, the radio of a desk still reaches the field
+                if (action == "radio" && !string.IsNullOrWhiteSpace((string)m["text"]))
+                {
+                    var from = Role == RoleConsole ? ConsoleHost.DeskOf(this) : desk;
+                    var speaker = from >= 0 ? ControlRoomHooks.WhoAt(fs, from, Role == RoleConsole ? StationName : null) : L10n.T("Board");
+                    OnUi(() => DWSIM.GlobalSettings.Settings.FieldRadioToField?.Invoke(fs, ((string)m["text"]).Trim(), speaker));
+                }
+                return null;
+            }
+            JObject reply = null;
             if (Role == RoleConsole)
             {
                 // a console presses the buttons of its own desk, whatever the message says
@@ -2601,6 +2621,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.FieldRadio:
                     {
                         var problem = FieldOperations.Radio(fs, (string)m["text"], (string)m["who"]);
+                        if (problem == null) FieldOperations.Tell(fs, FieldOperations.RadioMessage(((string)m["text"] ?? "").Trim(), (string)m["who"] ?? "", "field"), this);
                         return problem != null ? Error(problem, type) : null;
                     }
                 case SceneProtocol.SiteDoors:
@@ -2618,6 +2639,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                         JObject current;
                         lock (gate) current = scene;
                         FieldOperations.Position(fs, x, y, z, (string)m["who"], current?["items"] as JArray);
+                        var seen = SceneProtocol.Message(SceneProtocol.RoomField);
+                        seen["x"] = Math.Round(x);
+                        seen["y"] = Math.Round(y);
+                        seen["z"] = Math.Round(z);
+                        seen["who"] = (string)m["who"] ?? (Role == RoleField ? StationName : L10n.T("Field operator"));
+                        FieldOperations.Tell(fs, seen, this);
                         return null;
                     }
                 case SceneProtocol.FieldPpe:

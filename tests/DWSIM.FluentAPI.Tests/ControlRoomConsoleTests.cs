@@ -193,6 +193,54 @@ namespace DWSIM.FluentAPI.Tests
             }
         }
 
+        [Test]
+        public void TheRoomSeesTheFieldOperatorAndTalksToItOnTheRadio()
+        {
+            var fs = Plant();
+            var consolePort = FreePort();
+            var fieldPort = FreePort();
+            ConsoleHost.Start(fs.Inner, consolePort, "room-12", false);
+            FieldStationHost.Start(fs.Inner, fieldPort, "field-12");
+            var before = ControlRoomHooks.Request;
+            ControlRoomHooks.Request = null;
+            try
+            {
+                using (var ana = Join(consolePort, "room-12", "Ana"))
+                using (var carlos = Join(fieldPort, "field-12", "Carlos"))
+                {
+                    Assert.That((string)carlos.Until(SceneProtocol.Welcome)["role"], Is.EqualTo(FlowsheetLink.RoleField));
+                    ana.Until(SceneProtocol.Welcome);
+                    Assert.That((int)Claim(ana, -1)["desk"], Is.EqualTo(0));
+
+                    // the field operator walks: the console sees where
+                    carlos.Send(new JObject { ["type"] = SceneProtocol.FieldPosition, ["x"] = 12000, ["y"] = -3000, ["z"] = 0 });
+                    var seen = ana.Until(SceneProtocol.RoomField);
+                    Assert.That((double)seen["x"], Is.EqualTo(12000));
+                    Assert.That((string)seen["who"], Is.EqualTo("Carlos"));
+
+                    // the field calls: the desks hear it
+                    carlos.Send(new JObject { ["type"] = SceneProtocol.FieldRadio, ["text"] = "At the separator." });
+                    var call = ana.Until(SceneProtocol.RoomRadio);
+                    Assert.That((string)call["from"], Is.EqualTo("field"));
+                    Assert.That((string)call["text"], Is.EqualTo("At the separator."));
+
+                    // the desk answers: the field hears it with the desk's name, and the desks see it too
+                    ana.Send(new JObject { ["type"] = SceneProtocol.RoomRequest, ["action"] = "radio", ["text"] = "Copy.", ["desk"] = 6 });
+                    var heard = carlos.Until(SceneProtocol.FieldRadio);
+                    Assert.That((string)heard["text"], Is.EqualTo("Copy."));
+                    Assert.That((string)heard["who"], Is.EqualTo("Console 1 (Ana)"));
+                    var echo = ana.Until(SceneProtocol.RoomRadio, m => (string)m["from"] == "board");
+                    Assert.That((string)echo["who"], Is.EqualTo("Console 1 (Ana)"));
+                }
+            }
+            finally
+            {
+                ControlRoomHooks.Request = before;
+                FieldStationHost.Stop(fs.Inner);
+                ConsoleHost.Stop(fs.Inner);
+            }
+        }
+
         /// <summary>A screen that counts the pointer events it gets.</summary>
         sealed class Counting : IScreenSource
         {

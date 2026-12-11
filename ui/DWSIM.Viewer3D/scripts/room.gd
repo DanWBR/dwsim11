@@ -42,6 +42,8 @@ var _layout_key := ""
 var screens: Node
 ## The security cameras and their screens (room_cctv.gd).
 var cctv: Node
+## The field seen from the room: the field operator in the plant and the radio of the desks (room_field.gd).
+var field: Node
 ## The time of the simulation in the last values from DWSIM, s; negative when there is none.
 var sim_time := -1.0
 
@@ -54,6 +56,9 @@ func _init(owner_main: Node) -> void:
 	cctv = preload("res://scripts/room_cctv.gd").new(owner_main, self)
 	cctv.name = "room_cctv"
 	add_child(cctv)
+	field = preload("res://scripts/room_field.gd").new(owner_main, self)
+	field.name = "room_field"
+	add_child(field)
 
 
 ## The values DWSIM sent: the clock of the room shows the time of the simulation when it runs.
@@ -118,6 +123,7 @@ func on_room_state(m: Dictionary) -> void:
 
 func build_hint(parent: Node) -> void:
 	screens.build_ui(parent)
+	field.build_ui(parent)
 	_hint = Label.new()
 	_hint.add_theme_font_size_override("font_size", 16)
 	_hint.add_theme_color_override("font_color", Color(1, 1, 1))
@@ -581,7 +587,13 @@ func place_camera(cam: Camera3D) -> void:
 func handle(event: InputEvent) -> bool:
 	if not seated():
 		return false
+	if event is InputEventMouse and field.under((event as InputEventMouse).position):
+		# the radio panel takes its own clicks
+		return false
 	if screens.handle(event):
+		return true
+	if event is InputEventKey and (event as InputEventKey).pressed and (event as InputEventKey).keycode == KEY_T and screens.focused == "":
+		field.focus_radio()
 		return true
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton

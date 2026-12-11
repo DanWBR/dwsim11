@@ -2090,6 +2090,10 @@ msgid "{0} is hot ({1} C): keep your hands off without gloves"
 msgstr "{0} está caliente ({1} C): no lo toque sin guantes"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "Board"
+msgstr "Tablero"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the window did not say hello with the right token"
 msgstr "la ventana no se presentó con el token correcto"
 
@@ -2680,6 +2684,10 @@ msgstr "la lectura no es un número"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the position is not a number"
 msgstr "la posición no es un número"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "Field operator"
+msgstr "Operador de campo"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the arrangement of the control room has no positions"

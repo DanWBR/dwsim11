@@ -127,7 +127,7 @@ msgstr ""
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr ""
 
-#: scripts/assistant_chat.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr ""
 
@@ -1573,11 +1573,11 @@ msgstr ""
 msgid "I see a leak."
 msgstr ""
 
-#: scripts/field_radio.gd
+#: scripts/field_radio.gd scripts/room_field.gd
 msgid "Say again, please."
 msgstr ""
 
-#: scripts/field_radio.gd
+#: scripts/field_radio.gd scripts/room_field.gd
 msgid "Copy."
 msgstr ""
 
@@ -2712,7 +2712,51 @@ msgid "Area %d"
 msgstr ""
 
 #: scripts/room_cctv.gd
+msgid "Field: %s"
+msgstr ""
+
+#: scripts/room_cctv.gd
 msgid "%d cameras"
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Ready phrases"
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Go to the area and report."
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Open the bypass slowly."
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Close the valve."
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Read the gauge and report."
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Hold your position."
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Report when done."
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Radio"
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "The field hasn't called yet."
+msgstr ""
+
+#: scripts/room_field.gd
+msgid "Message to the field"
 msgstr ""
 
 #: scripts/room_screens.gd

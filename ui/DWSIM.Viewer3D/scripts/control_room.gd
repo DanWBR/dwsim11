@@ -766,6 +766,11 @@ static func _hardware(interior: Node3D, b: Batch, f: Transform3D) -> Dictionary:
 	hinge.add_child(cover)
 	interior.add_child(hinge)
 	out["cover"] = hinge
+	# the radio to the field on its charger, at the front left of the desk
+	var dock := Vector3(-POSITION_W / 2.0 + 0.2, 0.745, DESK_D - 0.16)
+	b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.09, 0.035, 0.08), dock))
+	b.add("steel", INTERIOR_LAYER, f * _xf(Vector3(0.06, 0.15, 0.035), dock + Vector3(0, 0.09, 0)))
+	b.add("steel", INTERIOR_LAYER, f * _xf(Vector3(0.01, 0.09, 0.01), dock + Vector3(0.018, 0.2, 0)))
 	return out
 
 

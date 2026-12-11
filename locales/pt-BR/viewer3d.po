@@ -129,7 +129,7 @@ msgstr "Não salvar"
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr "Pergunte sobre a planta e tecle Enter (Esc sai da caixa)"
 
-#: scripts/assistant_chat.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr "Enviar"
 
@@ -1575,11 +1575,11 @@ msgstr "Leitura feita."
 msgid "I see a leak."
 msgstr "Vejo um vazamento."
 
-#: scripts/field_radio.gd
+#: scripts/field_radio.gd scripts/room_field.gd
 msgid "Say again, please."
 msgstr "Repita, por favor."
 
-#: scripts/field_radio.gd
+#: scripts/field_radio.gd scripts/room_field.gd
 msgid "Copy."
 msgstr "Entendido."
 
@@ -2716,8 +2716,52 @@ msgid "Area %d"
 msgstr "Área %d"
 
 #: scripts/room_cctv.gd
+msgid "Field: %s"
+msgstr "Campo: %s"
+
+#: scripts/room_cctv.gd
 msgid "%d cameras"
 msgstr "%d câmeras"
+
+#: scripts/room_field.gd
+msgid "Ready phrases"
+msgstr "Frases prontas"
+
+#: scripts/room_field.gd
+msgid "Go to the area and report."
+msgstr "Vá até a área e informe."
+
+#: scripts/room_field.gd
+msgid "Open the bypass slowly."
+msgstr "Abra o bypass devagar."
+
+#: scripts/room_field.gd
+msgid "Close the valve."
+msgstr "Feche a válvula."
+
+#: scripts/room_field.gd
+msgid "Read the gauge and report."
+msgstr "Leia o manômetro e informe."
+
+#: scripts/room_field.gd
+msgid "Hold your position."
+msgstr "Mantenha a sua posição."
+
+#: scripts/room_field.gd
+msgid "Report when done."
+msgstr "Informe quando terminar."
+
+#: scripts/room_field.gd
+msgid "Radio"
+msgstr "Rádio"
+
+#: scripts/room_field.gd
+msgid "The field hasn't called yet."
+msgstr "O campo ainda não chamou."
+
+#: scripts/room_field.gd
+msgid "Message to the field"
+msgstr "Mensagem para o campo"
 
 #: scripts/room_screens.gd
 msgid "Set"
