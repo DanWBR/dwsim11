@@ -34,9 +34,11 @@ const CORRIDOR := 1.8
 const EQUIPMENT_W := 4.2
 const KITCHEN_W := 3.4
 const RESTROOMS_W := 2.8
-## The seat of a chair and where the eyes of someone sitting are.
-const SEAT_H := 0.48
-const EYES_H := 1.2
+## The top of the seat of a chair, and where the eyes of someone sitting are: as high as the eyes
+## of the realistic people sitting, a little in front of the middle of the seat (they lean forward).
+const SEAT_H := 0.44
+const EYES_H := 1.15
+const EYES_FORWARD := 0.1
 
 ## The arrangement in use: what DWSIM sent, or a default one until it does.
 static var layout: Dictionary = {}
@@ -271,15 +273,23 @@ class Batch:
 	var tools := {}
 	var keys := {}
 	var cube := BoxMesh.new()
+	var rod := ControlRoomModel._cylinder()
 
 	func add(mat_key: String, layers: int, xform: Transform3D) -> void:
+		add_mesh(mat_key, layers, xform, cube)
+
+	## A cylinder of diameter 1 and height 1 along y, scaled and placed by the transform.
+	func add_round(mat_key: String, layers: int, xform: Transform3D) -> void:
+		add_mesh(mat_key, layers, xform, rod)
+
+	func add_mesh(mat_key: String, layers: int, xform: Transform3D, mesh: Mesh) -> void:
 		var k := mat_key + "|" + str(layers)
 		if not tools.has(k):
 			var st := SurfaceTool.new()
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[k] = st
 			keys[k] = [mat_key, layers]
-		(tools[k] as SurfaceTool).append_from(cube, 0, xform)
+		(tools[k] as SurfaceTool).append_from(mesh, 0, xform)
 
 	func commit(parent: Node3D) -> void:
 		for k in tools.keys():
@@ -294,7 +304,22 @@ class Batch:
 
 ## The transform of a box of a size centred at a point, turned about y.
 static func _xf(size: Vector3, at: Vector3, yaw := 0.0) -> Transform3D:
-	return Transform3D(Basis(Vector3.UP, yaw).scaled(size), at)
+	return Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(size), at)
+
+
+## The same with any turn: a box (or a cylinder) of a size in its own axes, turned by a basis.
+static func _xb(size: Vector3, at: Vector3, turn: Basis) -> Transform3D:
+	return Transform3D(turn * Basis.from_scale(size), at)
+
+
+static func _cylinder() -> CylinderMesh:
+	var c := CylinderMesh.new()
+	c.top_radius = 0.5
+	c.bottom_radius = 0.5
+	c.height = 1.0
+	c.radial_segments = 14
+	c.rings = 1
+	return c
 
 
 ## A wall or a piece of furniture someone walking cannot go through.
@@ -580,7 +605,7 @@ static func _positions(b: Batch, interior: Node3D, solids: Node3D, positions: Ar
 		info["seats"].append({
 			"index": i, "unit": plate.text, "screens": screens,
 			"chair": f * chair_at, "stand": f * Vector3(0, 0, DESK_D + 1.0),
-			"face": -(f.basis * Vector3(0, 0, 1)), "eyes": f * Vector3(0, EYES_H, DESK_D + 0.42),
+			"face": -(f.basis * Vector3(0, 0, 1)), "eyes": f * Vector3(0, EYES_H, DESK_D + 0.42 - EYES_FORWARD),
 			"look": f * Vector3(0, 1.12, 0.12)})
 
 
@@ -595,17 +620,50 @@ static func _monitor_spots(n: int) -> Array:
 		[Vector3(-0.3, 1.3, 0.18), 0.12], [Vector3(0.3, 1.3, 0.18), -0.12]]
 
 
-## An office chair: five feet on castors, the gas column, the seat, the back and two arms.
+## The chair of a control room, made for sitting round the clock: a five-star base on castors, the
+## gas column under the tilt mechanism, a seat with a rounded front edge, a high back that leans
+## back a little with its lumbar pad, a headrest, and two T-shaped arms set wide of the body. The
+## frame of the chair has +z behind the seat (the desk is towards -z).
 static func _chair(b: Batch, f: Transform3D) -> void:
+	var L := INTERIOR_LAYER
+	var side_x := Vector3(1, 0, 0)
+	# the star: a hub, five legs that slope down to the castors
+	b.add_round("plastic", L, f * _xf(Vector3(0.1, 0.05, 0.1), Vector3(0, 0.1, 0)))
 	for k in 5:
-		var a := TAU * k / 5.0
-		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.05, 0.04, 0.3), Vector3(sin(a) * 0.14, 0.07, cos(a) * 0.14), a))
-	b.add("steel", INTERIOR_LAYER, f * _xf(Vector3(0.05, 0.36, 0.05), Vector3(0, 0.27, 0)))
-	b.add("chair", INTERIOR_LAYER, f * _xf(Vector3(0.48, 0.08, 0.46), Vector3(0, SEAT_H - 0.04, 0)))
-	b.add("chair", INTERIOR_LAYER, f * _xf(Vector3(0.46, 0.6, 0.07), Vector3(0, SEAT_H + 0.36, 0.22)))
-	for side in [-1.0, 1.0]:
-		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.05, 0.05, 0.28), Vector3(side * 0.25, SEAT_H + 0.2, 0.02)))
-		b.add("plastic", INTERIOR_LAYER, f * _xf(Vector3(0.03, 0.2, 0.03), Vector3(side * 0.25, SEAT_H + 0.08, 0.1)))
+		var a := TAU * (k + 0.5) / 5.0
+		var dir := Vector3(sin(a), 0, cos(a))
+		var leg := Basis(Vector3.UP, a) * Basis(Vector3.RIGHT, 0.1)
+		b.add("plastic", L, f * _xb(Vector3(0.045, 0.03, 0.3), dir * 0.17 + Vector3(0, 0.085, 0), leg))
+		var caster := dir * 0.31 + Vector3(0, 0.032, 0)
+		b.add_round("black", L, f * _xb(Vector3(0.056, 0.03, 0.056), caster, Basis(Vector3.UP, a) * Basis(Vector3.FORWARD, PI / 2.0)))
+		b.add("plastic", L, f * _xf(Vector3(0.03, 0.03, 0.04), caster + Vector3(0, 0.035, 0), a))
+	# the column: the housing and the piston
+	b.add_round("plastic", L, f * _xf(Vector3(0.06, 0.2, 0.06), Vector3(0, 0.2, 0)))
+	b.add_round("steel", L, f * _xf(Vector3(0.036, SEAT_H - 0.4, 0.036), Vector3(0, (SEAT_H + 0.2) / 2.0, 0)))
+	b.add("plastic", L, f * _xf(Vector3(0.24, 0.05, 0.26), Vector3(0, SEAT_H - 0.105, 0.01)))
+	# the seat: the shell, the cushion and its rounded front edge (top at SEAT_H)
+	b.add("plastic", L, f * _xf(Vector3(0.5, 0.025, 0.47), Vector3(0, SEAT_H - 0.075, 0.0)))
+	b.add("chair", L, f * _xf(Vector3(0.49, 0.062, 0.42), Vector3(0, SEAT_H - 0.031, 0.02)))
+	b.add_round("chair", L, f * _xb(Vector3(0.062, 0.49, 0.062), Vector3(0, SEAT_H - 0.031, -0.19), Basis(Vector3.BACK, PI / 2.0)))
+	# the back: a steel spine from under the seat, the back leaning back 4.5 degrees, the lumbar pad
+	# that meets the small of the back of someone sitting
+	var lean := Basis(Vector3.RIGHT, 0.08)
+	b.add("steel", L, f * _xf(Vector3(0.06, 0.03, 0.2), Vector3(0, SEAT_H - 0.1, 0.2)))
+	b.add("steel", L, f * _xb(Vector3(0.06, 0.34, 0.025), Vector3(0, SEAT_H + 0.04, 0.3), lean))
+	var back_at := Vector3(0, SEAT_H + 0.4, 0.285)
+	b.add("chair", L, f * _xb(Vector3(0.46, 0.6, 0.07), back_at, lean))
+	b.add("plastic", L, f * _xb(Vector3(0.44, 0.58, 0.02), back_at + lean * Vector3(0, 0, 0.045), lean))
+	b.add("chair", L, f * _xb(Vector3(0.38, 0.14, 0.06), back_at + lean * Vector3(0, -0.19, -0.065), lean))
+	# the headrest on its stem
+	var head_at := back_at + lean * Vector3(0, 0.42, 0.0)
+	b.add("steel", L, f * _xb(Vector3(0.04, 0.14, 0.02), back_at + lean * Vector3(0, 0.33, 0.045), lean))
+	b.add("chair", L, f * _xb(Vector3(0.28, 0.14, 0.07), head_at, lean))
+	# the arms: a bracket under the seat, the post and a short pad, wide of the body so that the
+	# forearms of someone with the hands in the lap pass clear of them
+	for sx in [-1.0, 1.0]:
+		b.add("plastic", L, f * _xf(Vector3(0.2, 0.03, 0.05), side_x * sx * 0.215 + Vector3(0, SEAT_H - 0.09, 0.08)))
+		b.add("plastic", L, f * _xf(Vector3(0.035, 0.26, 0.05), side_x * sx * 0.31 + Vector3(0, SEAT_H + 0.04, 0.08)))
+		b.add("chair", L, f * _xf(Vector3(0.075, 0.03, 0.22), side_x * sx * 0.31 + Vector3(0, SEAT_H + 0.185, 0.03)))
 
 
 ## The camera screens on the front wall of the main room, beside the door, and the clock over it.

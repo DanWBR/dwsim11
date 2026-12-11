@@ -3909,6 +3909,12 @@ func _run_room() -> void:
 			eye_l = Vector3(box.get_center().x, ControlRoomModel.FLOOR + 1.7, box.end.z - 0.4)
 			far_l = Vector3(box.get_center().x, ControlRoomModel.FLOOR + 0.9, box.position.z + 0.5)
 		await _room_shot(b, eye_l, far_l, "room_7_" + which)
+	# a seated operator of the back wall from the side, to see that the operator faces the desk
+	for s2 in inf["seats"]:
+		if int(s2["index"]) == 1:
+			var chair: Vector3 = (s2["chair"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0)
+			await _room_shot(b, chair + Vector3(0.85, 0.95, 0.15), chair + Vector3(0, 0.6, -0.15), "room_9_side")
+			await _room_shot(b, chair + Vector3(0.6, 1.5, 1.2), chair + Vector3(0, 0.7, -0.2), "room_9_behind")
 
 	# ten desks from the panel of the arrangement
 	r.layout_panel()

@@ -690,7 +690,9 @@ the front, and the corridor leads to the main room, the equipment room, the kitc
 restrooms. In the main room the operator desks stand along three walls, at most four on each, and
 the centre stays free; the fourth wall holds the door and the grid of security-camera screens, with
 a clock over the door. Each desk has a plate with the unit it controls, two to four monitors, a
-keyboard, a phone and an office chair. The equipment room has a row of server racks with blinking
+keyboard, a phone and a high-back chair on castors, with a lumbar pad, a headrest and arms set wide
+of the body. The people sit with the hips at the back of the seat and the lower back on the lumbar
+pad (room.gd seat_offset, from the scale of each model). The equipment room has a row of server racks with blinking
 lights and a row of controller (PLC) cabinets behind glass, with the cooling unit at the back. The
 kitchen has a counter with the sink, the coffee machine and the microwave, a fridge, and a table
 with four chairs.

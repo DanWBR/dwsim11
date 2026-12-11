@@ -226,13 +226,8 @@ func _ensure_people(b: Node3D) -> void:
 			continue
 		crowd.add_child(p)
 		var face: Vector3 = seat["face"]
-		p.position = (seat["chair"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0)
 		p.rotation.y = atan2(face.x, face.z)
-		if PlantPeople.is_real(p):
-			# the sitting animation of the realistic people faces the other way from their walk, and
-			# its hips sit forward of the root: back into the chair
-			p.rotation.y += PI
-			p.position -= face.normalized() * 0.14
+		p.position = (seat["chair"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0) + seat_offset(p, face)
 		_inside_only(p)
 		PlantPeople.play(p, "sit")
 	if inf.has("coffee"):
@@ -243,6 +238,23 @@ func _ensure_people(b: Node3D) -> void:
 			p.rotation.y = PI
 			_inside_only(p)
 			PlantPeople.play(p, "idle")
+
+
+## Where a person sitting goes from the middle of the seat, so that the hips rest at the back of the
+## seat and the lower back on the lumbar pad. The sitting animation of the realistic people puts the
+## pelvis 0.315 m behind the root and 0.515 m high for the tallest of them (scale K0), and in
+## proportion for the others; the shorter ones go up a little, so their thighs stay on the cushion.
+const K0 := 0.9488
+const PELVIS_BACK := 0.315
+const PELVIS_ON_SEAT := 0.085
+
+
+static func seat_offset(p: Node3D, face: Vector3) -> Vector3:
+	if not PlantPeople.is_real(p):
+		return Vector3.ZERO
+	var r := float(p.get_meta("k", K0)) / K0
+	var forward := PELVIS_BACK * r - PELVIS_ON_SEAT
+	return face.normalized() * forward + Vector3(0, 0.45 * (1.0 - r) * 0.5, 0)
 
 
 static func _inside_only(n: Node) -> void:
@@ -351,6 +363,7 @@ func sit(spot: Dictionary) -> void:
 	var face: Vector3 = b.global_transform.basis * (seat["face"] as Vector3)
 	if fm.person != null:
 		fm.person.rotation.y = atan2(face.x, face.z)
+		fm.person.position = seat_offset(fm.person, face)
 		fm.person.visible = false
 	fm._play("sit")
 
@@ -368,6 +381,7 @@ func stand_up() -> void:
 		var face: Vector3 = b.global_transform.basis * (seat["face"] as Vector3)
 		fm.yaw = atan2(-face.x, -face.z)
 		if fm.person != null:
+			fm.person.position = Vector3.ZERO
 			fm.person.visible = true
 		fm._play("idle")
 
