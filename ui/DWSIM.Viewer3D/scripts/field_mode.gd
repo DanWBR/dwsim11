@@ -46,6 +46,8 @@ var positions_sent := 0
 var _last_sent_at := Vector3.INF
 var _position_clock := 0.0
 var active := false
+## Whether the operator is drawn realistic whatever the style of the window (inside a control room).
+var person_real := false
 var body: CharacterBody3D
 var person: Node3D
 var cam: Camera3D
@@ -160,7 +162,7 @@ func _make_body() -> void:
 
 ## The person in the body, in the style of the window (a capsule when the model is missing).
 func _make_person() -> void:
-	person = PlantPeople.make("character-worker", RandomNumberGenerator.new(), "operator")
+	person = PlantPeople.make("character-worker", RandomNumberGenerator.new(), "operator", person_real)
 	if person != null:
 		body.add_child(person)
 		PlantPeople.dress(person, "operator")

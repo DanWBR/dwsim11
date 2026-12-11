@@ -705,7 +705,9 @@ While the field operator walks (F2), the inside shows only to someone in the bui
 door (scripts/room.gd). When the camera is inside, it sees only the inside (render layer 11), in the
 building's own light, because the plant is out of sight; the sun and the moon don't light the
 inside. The entrance door swings open in front of whoever comes to it. The other desks have
-operators sitting at them, and someone stands at the coffee machine. At the free desk, E sits the
+operators sitting at them, and someone stands at the coffee machine. Inside the building everyone
+is realistic, whatever the style of the window: the field operator becomes realistic at the
+entrance and takes the style of the window again on the way out. At the free desk, E sits the
 field operator down and the view becomes the operator's eyes on the monitors; the right mouse
 button turns the head, and E or Esc stands up. The menu also has "Go into the control room" and
 "Sit at your desk". The air conditioning hums in the main room and the servers whirr in the

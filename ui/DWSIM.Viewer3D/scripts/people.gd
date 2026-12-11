@@ -67,10 +67,11 @@ static var _anims: AnimationLibrary
 static var _shader: Shader
 
 
-## A person for a role (operator, engineer or mechanic) in the style of the window. In the
-## stylized style the model is the Kenney one the caller names.
-static func make(model: String, rng: RandomNumberGenerator, role := "operator") -> Node3D:
-	if realistic:
+## A person for a role (operator, engineer or mechanic) in the style of the window, or realistic
+## whatever the style when `real` is set. In the stylized style the model is the Kenney one the
+## caller names (also when a realistic one is asked for and its files are missing).
+static func make(model: String, rng: RandomNumberGenerator, role := "operator", real := false) -> Node3D:
+	if realistic or real:
 		var r := _make_real(role, rng)
 		if r != null:
 			return r

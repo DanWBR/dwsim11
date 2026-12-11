@@ -125,6 +125,12 @@ func _process(delta: float) -> void:
 	var here: Vector3 = fm.position_now() if walking else Vector3.INF
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	camera_in = building_at(cam.global_position, -0.05) if cam != null and walking else null
+	if walking:
+		# inside a control room the operator is realistic, like everyone there
+		var real := building_at(here) != null
+		if fm.person_real != real:
+			fm.person_real = real
+			fm.restyle()
 	for b in buildings():
 		var inf := info(b)
 		var interior: Node3D = b.get_node_or_null("interior")
@@ -198,7 +204,8 @@ func _interior_env() -> Environment:
 
 # --- people at the desks -------------------------------------------------------------------------
 
-## An operator at each desk but the one kept for this window, and someone at the coffee machine.
+## An operator at each desk but the one kept for this window, and someone at the coffee machine;
+## the people of the control room are always the realistic ones, whatever the style of the window.
 func _ensure_people(b: Node3D) -> void:
 	var key := b.get_instance_id()
 	if _people.has(key):
@@ -214,7 +221,7 @@ func _ensure_people(b: Node3D) -> void:
 	for seat in inf.get("seats", []):
 		if int(seat["index"]) == OWN_SEAT:
 			continue
-		var p := PlantPeople.make(models[int(seat["index"]) % models.size()], rng, "engineer")
+		var p := PlantPeople.make(models[int(seat["index"]) % models.size()], rng, "engineer", true)
 		if p == null:
 			continue
 		crowd.add_child(p)
@@ -229,7 +236,7 @@ func _ensure_people(b: Node3D) -> void:
 		_inside_only(p)
 		PlantPeople.play(p, "sit")
 	if inf.has("coffee"):
-		var p := PlantPeople.make("character-female-b", rng, "engineer")
+		var p := PlantPeople.make("character-female-b", rng, "engineer", true)
 		if p != null:
 			crowd.add_child(p)
 			p.position = (inf["coffee"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0)

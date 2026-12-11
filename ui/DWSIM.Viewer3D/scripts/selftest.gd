@@ -3837,7 +3837,7 @@ func _run_room() -> void:
 	fm.ppe.go()
 	var door_w: Vector3 = b.global_transform * Vector3(inf["door"])
 	var out: Vector3 = b.global_transform.basis * Vector3(0, 0, 1)
-	var start := door_w + out * 3.0
+	var start := door_w + out * 1.8
 	start.y = r.floor_at(start)
 	fm.body.global_position = start
 	fm.yaw = atan2(out.x, out.z)
