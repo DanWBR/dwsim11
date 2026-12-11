@@ -1,5 +1,6 @@
-## A control room: a single-storey building without windows, centred on its parent's origin with
-## its front to +Z. Inside, a corridor along the front leads to the main room, where the desks of
+## A control room: a single-storey building centred on its parent's origin with its front to +Z. A
+## band of high windows runs along the two outer walls of the main room, over the plates of the
+## desks, so that the sky and the plant show from inside without a glare on the monitors. Inside, a corridor along the front leads to the main room, where the desks of
 ## the panel operators stand along three walls and the security-camera screens hang on the fourth,
 ## beside the door; to the equipment room, with the racks of the servers and the cabinets of the
 ## controllers (PLC); to the kitchen; and to the restrooms. The arrangement of the main room comes
@@ -18,6 +19,12 @@ const WALL_LAYER := 2
 
 ## The top of the floor, over the plinth.
 const FLOOR := 0.15
+## The band of windows of the main room, from the floor: over the plates of the desks (2.05 m), under
+## the ceiling.
+const WINDOW_SILL := 2.3
+const WINDOW_HEAD := 2.95
+const PANE_W := 1.2
+const MULLION := 0.2
 ## From the floor to the ceiling.
 const HEIGHT := 3.0
 ## The top of the roof slab.
@@ -204,6 +211,25 @@ static func _mat(key: String) -> Material:
 			m.emission = Color(1.0, 0.85, 0.55)
 			m.emission_energy_multiplier = 0.0
 			m.set_meta("night_glow", 2.5)
+		"window_glass":
+			m.albedo_color = Color(0.55, 0.68, 0.76, 0.22)
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.metallic = 0.4
+			m.roughness = 0.04
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		"window_frame":
+			m.albedo_color = Color(0.62, 0.64, 0.66)
+			m.metallic = 0.7
+			m.roughness = 0.35
+		"window_glow":
+			# the warm light of the room seen through the windows at night, from outside only (the
+			# quad faces out, so the camera inside never sees it); added, so by day it adds nothing
+			m.albedo_color = Color(0, 0, 0)
+			m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+			m.emission_enabled = true
+			m.emission = Color(1.0, 0.88, 0.62)
+			m.emission_energy_multiplier = 0.0
+			m.set_meta("night_glow", 0.9)
 		"exit":
 			m.albedo_color = Color(0.1, 0.6, 0.25)
 			m.emission_enabled = true
@@ -363,13 +389,16 @@ static func build(parent: Node3D, lay: Dictionary = {}) -> Dictionary:
 	parent.add_child(solids)
 	var both := 1 | INTERIOR_LAYER
 	parent.add_to_group("control_room")
-	var info := {"rooms": {}, "seats": [], "cameras": [], "lights": [], "leaves": [], "origin": origin,
+	var info := {"rooms": {}, "seats": [], "cameras": [], "lights": [], "leaves": [], "origin": origin, "windows": true,
 		"floor": FLOOR, "inner": inner, "main": mr}
 
 	# plinth, roof, parapet (all in the inner coordinates, moved to the centre at the end)
 	var o := size(l)
 	var mid := Vector3(inner.x / 2.0, 0.0, inner.y / 2.0)
-	outside.add("plinth", 1, _xf(Vector3(o.x + 1.2, FLOOR, o.y + 1.2), mid + Vector3(0, FLOOR / 2.0, 0)))
+	# the plinth: a band round the outer walls only, so it never meets the floor inside
+	for k in [[Vector3(o.x + 1.2, FLOOR, 0.6), Vector3(0, FLOOR / 2.0, o.y / 2.0 + 0.3)], [Vector3(o.x + 1.2, FLOOR, 0.6), Vector3(0, FLOOR / 2.0, -o.y / 2.0 - 0.3)],
+			[Vector3(0.6, FLOOR, o.y), Vector3(o.x / 2.0 + 0.3, FLOOR / 2.0, 0)], [Vector3(0.6, FLOOR, o.y), Vector3(-o.x / 2.0 - 0.3, FLOOR / 2.0, 0)]]:
+		outside.add("plinth", 1, _xf(k[0], mid + (k[1] as Vector3)))
 	outside.add("roof", 1, _xf(Vector3(o.x + 0.3, 0.2, o.y + 0.3), mid + Vector3(0, ROOF - 0.1, 0)))
 	outside.add("concrete", 1, _xf(Vector3(o.x + 0.3, 0.35, 0.15), mid + Vector3(0, ROOF + 0.12, o.y / 2.0 + 0.08)))
 	outside.add("concrete", 1, _xf(Vector3(o.x + 0.3, 0.35, 0.15), mid + Vector3(0, ROOF + 0.12, -o.y / 2.0 - 0.08)))
@@ -380,15 +409,19 @@ static func build(parent: Node3D, lay: Dictionary = {}) -> Dictionary:
 	var wall_h := ROOF - 0.2
 	var ex := _entrance_x(l)
 	var ent := [ex - 0.65, ex + 0.65]
-	_wall_x(outside, solids, -OUTER, inner.x + OUTER, -OUTER, 0.0, 0.0, wall_h, [], "concrete", both)
+	var mr0 := main_room(l)
+	var back_panes := _panes(0.0, mr0.x)
+	var left_panes := _panes(0.0, mr0.y)
+	_wall_x(outside, solids, -OUTER, inner.x + OUTER, -OUTER, 0.0, 0.0, wall_h, _band(back_panes), "concrete", both)
 	_wall_x(outside, solids, -OUTER, inner.x + OUTER, inner.y, inner.y + OUTER, 0.0, wall_h, [ent], "concrete", both)
-	_wall_z(outside, solids, -OUTER, 0.0, 0.0, inner.y, 0.0, wall_h, [], "concrete", both)
+	_wall_z(outside, solids, -OUTER, 0.0, 0.0, inner.y, 0.0, wall_h, _band(left_panes), "concrete", both)
 	_wall_z(outside, solids, inner.x, inner.x + OUTER, 0.0, inner.y, 0.0, wall_h, [], "concrete", both)
 	# their inner faces painted, seen only from inside
 	var lining := FLOOR + HEIGHT
-	_wall_x(inside, null, 0.0, inner.x, 0.0, 0.012, FLOOR, lining, [], "paint", INTERIOR_LAYER)
+	_wall_x(inside, null, 0.0, inner.x, 0.0, 0.012, FLOOR, lining, _band(back_panes), "paint", INTERIOR_LAYER)
 	_wall_x(inside, null, 0.0, inner.x, inner.y - 0.012, inner.y, FLOOR, lining, [ent], "paint", INTERIOR_LAYER)
-	_wall_z(inside, null, 0.0, 0.012, 0.0, inner.y, FLOOR, lining, [], "paint", INTERIOR_LAYER)
+	_wall_z(inside, null, 0.0, 0.012, 0.0, inner.y, FLOOR, lining, _band(left_panes), "paint", INTERIOR_LAYER)
+	_windows(outside, shell, back_panes, left_panes)
 	_wall_z(inside, null, inner.x - 0.012, inner.x, 0.0, inner.y, FLOOR, lining, [], "paint", INTERIOR_LAYER)
 
 	# floors and the ceiling
@@ -487,8 +520,8 @@ static func build(parent: Node3D, lay: Dictionary = {}) -> Dictionary:
 	return info
 
 
-## A wall along x, from x0 to x1, between z0 and z1, from y0 to y1, with openings [[a, b]] along x
-## (doors of 2.15 m, with the wall above them).
+## A wall along x, from x0 to x1, between z0 and z1, from y0 to y1, with openings along x: [a, b] is
+## a door of 2.15 m with the wall above it, [a, b, sill, head] a window.
 static func _wall_x(b: Batch, solids: Node3D, x0: float, x1: float, z0: float, z1: float, y0: float, y1: float, gaps: Array, mat: String, layers: int) -> void:
 	var cuts := gaps.duplicate()
 	cuts.sort_custom(func(p, q): return float(p[0]) < float(q[0]))
@@ -496,7 +529,12 @@ static func _wall_x(b: Batch, solids: Node3D, x0: float, x1: float, z0: float, z
 	var top := FLOOR + 2.15
 	for g in cuts:
 		_piece(b, solids, Vector3(at, y0, z0), Vector3(float(g[0]), y1, z1), mat, layers)
-		_piece(b, solids, Vector3(float(g[0]), top, z0), Vector3(float(g[1]), y1, z1), mat, layers, false)
+		if g.size() >= 4:
+			# a window: the wall under its sill and over its head
+			_piece(b, solids, Vector3(float(g[0]), y0, z0), Vector3(float(g[1]), float(g[2]), z1), mat, layers)
+			_piece(b, solids, Vector3(float(g[0]), float(g[3]), z0), Vector3(float(g[1]), y1, z1), mat, layers, false)
+		else:
+			_piece(b, solids, Vector3(float(g[0]), top, z0), Vector3(float(g[1]), y1, z1), mat, layers, false)
 		at = float(g[1])
 	_piece(b, solids, Vector3(at, y0, z0), Vector3(x1, y1, z1), mat, layers)
 
@@ -507,9 +545,70 @@ static func _wall_z(b: Batch, solids: Node3D, x0: float, x1: float, z0: float, z
 	var top := FLOOR + 2.15
 	for g in gaps:
 		_piece(b, solids, Vector3(x0, y0, at), Vector3(x1, y1, float(g[0])), mat, layers)
-		_piece(b, solids, Vector3(x0, top, float(g[0])), Vector3(x1, y1, float(g[1])), mat, layers, false)
+		if g.size() >= 4:
+			_piece(b, solids, Vector3(x0, y0, float(g[0])), Vector3(x1, float(g[2]), float(g[1])), mat, layers)
+			_piece(b, solids, Vector3(x0, float(g[3]), float(g[0])), Vector3(x1, y1, float(g[1])), mat, layers, false)
+		else:
+			_piece(b, solids, Vector3(x0, top, float(g[0])), Vector3(x1, y1, float(g[1])), mat, layers, false)
 		at = float(g[1])
 	_piece(b, solids, Vector3(x0, y0, at), Vector3(x1, y1, z1), mat, layers)
+
+
+## The panes of the band of windows along a stretch of wall: [a, b] each, about PANE_W wide, with a
+## mullion between two of them and 0.3 m of wall at each end.
+static func _panes(a0: float, a1: float) -> Array:
+	var span := a1 - a0 - 0.6
+	var n := maxi(1, int(round((span + MULLION) / (PANE_W + MULLION))))
+	var w := (span - (n - 1) * MULLION) / n
+	var out := []
+	for i in n:
+		var a := a0 + 0.3 + i * (w + MULLION)
+		out.append([a, a + w])
+	return out
+
+
+## The panes as openings of a wall, between the sill and the head of the band.
+static func _band(panes: Array) -> Array:
+	var out := []
+	for p in panes:
+		out.append([p[0], p[1], FLOOR + WINDOW_SILL, FLOOR + WINDOW_HEAD])
+	return out
+
+
+## The glass and the frame of each pane of the back and the left walls, an inner sill, and the glow
+## that the windows give at night, seen from outside.
+static func _windows(b: Batch, shell: Node3D, back: Array, left: Array) -> void:
+	var lo := FLOOR + WINDOW_SILL
+	var hi := FLOOR + WINDOW_HEAD
+	var h := hi - lo
+	var yc := (lo + hi) / 2.0
+	var both := 1 | INTERIOR_LAYER
+	for side in [["back", back], ["left", left]]:
+		for p in side[1]:
+			var a: float = p[0]
+			var c: float = p[1]
+			var w := c - a
+			var mid := (a + c) / 2.0
+			# along the wall: x for the back wall (in its middle, z = -OUTER / 2), z for the left one
+			var turn := Basis.IDENTITY if side[0] == "back" else Basis(Vector3.UP, PI / 2.0)
+			var at := Vector3(mid, yc, -OUTER / 2.0) if side[0] == "back" else Vector3(-OUTER / 2.0, yc, mid)
+			var inward := Vector3(0, 0, 1) if side[0] == "back" else Vector3(1, 0, 0)
+			b.add("window_glass", both, _xb(Vector3(w, h, 0.012), at, turn))
+			for e in [[Vector3(w + 0.06, 0.05, 0.08), Vector3(0, h / 2.0, 0)], [Vector3(w + 0.06, 0.05, 0.08), Vector3(0, -h / 2.0, 0)],
+					[Vector3(0.05, h, 0.08), Vector3(-w / 2.0, 0, 0)], [Vector3(0.05, h, 0.08), Vector3(w / 2.0, 0, 0)]]:
+				b.add("window_frame", both, _xb(e[0], at + turn * (e[1] as Vector3), turn))
+			# the inner sill
+			b.add("white", INTERIOR_LAYER, _xb(Vector3(w + 0.1, 0.03, 0.16), at + inward * (OUTER / 2.0 + 0.06) + Vector3(0, -h / 2.0 - 0.015, 0), turn))
+			var glow := MeshInstance3D.new()
+			var q := QuadMesh.new()
+			q.size = Vector2(w, h)
+			glow.mesh = q
+			glow.material_override = _mat("window_glow")
+			# the quad faces out of the wall, a little outside its outer face
+			glow.transform = Transform3D(turn * Basis(Vector3.UP, PI), at - inward * (OUTER / 2.0 + 0.006))
+			glow.layers = 1
+			glow.add_to_group("night_glow")
+			shell.add_child(glow)
 
 
 ## A box between two corners, solid unless it is above the heads (the lintel over a door).

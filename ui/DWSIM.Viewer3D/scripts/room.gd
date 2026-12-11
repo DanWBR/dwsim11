@@ -1,6 +1,6 @@
 ## The inside of the control rooms while the field operator walks (control_room.gd draws them):
-## the inside shows only to someone in or at the door, and then the camera sees nothing of the
-## plant (the building has no windows) and the light is the building's own; the entrance door
+## the inside shows only to someone in or at the door, and then the light is the building's own,
+## while the sky and the plant show through the band of windows of the main room; the entrance door
 ## swings open in front of the operator; E at a free desk sits the operator down and the view
 ## becomes the operator's eyes; the other desks have operators of their own, one person stands at
 ## the coffee machine; the clock over the door of the main room tells the time; the air
@@ -145,6 +145,8 @@ func _process(delta: float) -> void:
 			_ensure_people(b)
 		_hum(b, camera_in == b)
 	_camera_inside(cam, walking)
+	if walking:
+		_outside_things(delta)
 	_clock -= delta
 	if _clock <= 0.0:
 		_clock = 1.0
@@ -171,31 +173,65 @@ func _door(b: Node3D, inf: Dictionary, here: Vector3, delta: float) -> void:
 			(leaf as Node3D).rotation.y = move_toward((leaf as Node3D).rotation.y, want, delta * 2.2)
 
 
-## Someone inside sees the inside only, in its own light: the plant is out of sight.
+## Someone inside sees the inside in its own light; through the windows, the sky and the plant (a
+## building without windows hides the plant from the camera).
 func _camera_inside(cam: Camera3D, walking: bool) -> void:
 	var fm = main.field_mode
 	if fm == null or fm.cam == null:
 		return
 	var fc: Camera3D = fm.cam
 	if walking and camera_in != null:
-		fc.cull_mask = ControlRoomModel.INTERIOR_LAYER
+		fc.cull_mask = 0xFFFFF if bool(info(camera_in).get("windows", false)) else ControlRoomModel.INTERIOR_LAYER
 		fc.environment = _interior_env()
 	else:
 		fc.cull_mask = 0xFFFFF
 		fc.environment = null
 
 
+var _things_clock := 0.0
+
+## While someone walks: the lamps of the site do not light the inside of the buildings (like the sun),
+## and the people of the rounds and of the maintenance jobs do not show while their path crosses a
+## building (they walk round the equipment, not round the buildings).
+func _outside_things(delta: float) -> void:
+	_things_clock -= delta
+	if _things_clock <= 0.0:
+		_things_clock = 2.0
+		for l in main.find_children("*", "Light3D", true, false):
+			var light := l as Light3D
+			if light.light_cull_mask & ControlRoomModel.INTERIOR_LAYER == 0:
+				continue
+			var mine := false
+			for b in buildings():
+				if (b as Node).is_ancestor_of(light):
+					mine = true
+			if not mine:
+				light.light_cull_mask &= ~ControlRoomModel.INTERIOR_LAYER
+	for holder in [main.crew, main.maintenance]:
+		if holder == null:
+			continue
+		for c in (holder as Node).get_children():
+			if not (c is Node3D) or not c.has_meta("k"):
+				continue
+			var n := c as Node3D
+			var inside := building_at(n.global_position, 0.2) != null
+			if inside and n.visible:
+				n.visible = false
+				n.set_meta("room_hidden", true)
+			elif not inside and bool(n.get_meta("room_hidden", false)):
+				n.visible = true
+				n.remove_meta("room_hidden")
+
+
 func _interior_env() -> Environment:
 	if _env_inside != null:
 		return _env_inside
 	var e: Environment = (main.world_env as Environment).duplicate() if main.world_env != null else Environment.new()
-	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color(0.02, 0.02, 0.02)
+	# the sky of the window stays behind the windows; the light inside is the lamps' and an even ambient
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color(0.9, 0.9, 0.92)
 	e.ambient_light_energy = 0.28
 	e.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
-	e.fog_enabled = false
 	e.volumetric_fog_enabled = false
 	e.sdfgi_enabled = false
 	_env_inside = e

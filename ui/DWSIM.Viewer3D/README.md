@@ -685,7 +685,10 @@ by the road on its own.
 
 ### Inside the control room
 
-The building doesn't have windows (scripts/control_room.gd). Its entrance opens on a corridor along
+The main room has a band of high windows (2.3 to 2.95 m) along its two outer walls, over the
+plates of the desks, so that the sky and the plant show from inside and the monitors don't catch a
+glare; at night the windows glow from outside (scripts/control_room.gd). The building's entrance
+opens on a corridor along
 the front, and the corridor leads to the main room, the equipment room, the kitchen and the two
 restrooms. In the main room the operator desks stand along three walls, at most four on each, and
 the centre stays free; the fourth wall holds the door and the grid of security-camera screens, with
@@ -704,9 +707,10 @@ screens (1 to 3 by 1 to 3). The Control room menu of the bottom bar has "Arrange
 control room", whose panel sends `room.edit` to DWSIM; the building grows with the number of desks.
 
 While the field operator walks (F2), the inside shows only to someone in the building or near its
-door (scripts/room.gd). When the camera is inside, it sees only the inside (render layer 11), in the
-building's own light, because the plant is out of sight; the sun and the moon don't light the
-inside. The entrance door swings open in front of whoever comes to it. The other desks have
+door (scripts/room.gd). When the camera is inside, the inside (render layer 11) is in the building's
+own light: the sun, the moon and the lamps of the site don't light it, and the sky and the plant show
+through the windows. The site drawn on its own doesn't put anything inside the building, and the
+people of the rounds and of the maintenance jobs don't show while their path crosses it. The entrance door swings open in front of whoever comes to it. The other desks have
 operators sitting at them, and someone stands at the coffee machine. Inside the building everyone
 is realistic, whatever the style of the window: the field operator becomes realistic at the
 entrance and takes the style of the window again on the way out. At the free desk, E sits the
@@ -716,9 +720,10 @@ button turns the head, and E or Esc stands up. The menu also has "Go into the co
 equipment room, with the sound of the window. The monitors and the camera screens stay dark until
 they get pictures from DWSIM.
 
-`--selftest-item=room` (with `--dwsim-scene=`) takes a picture of the building from outside, walks
+`--selftest-item=room` (with `--dwsim-scene=`) takes pictures of the building from outside (and of
+the side with the windows, by day and at night), walks
 the operator in through the entrance, checks that the door opened, that the feet stand on the floor
-of the building and that the camera sees only the inside, sits at the free desk, looks at the
+of the building and that the plant shows through the windows, sits at the free desk, looks at the
 monitors and stands up, takes a picture of each room, changes the arrangement to ten desks from its
 panel and leaves. It writes the checks and the frame times inside and outside to selftest_room.json.
 

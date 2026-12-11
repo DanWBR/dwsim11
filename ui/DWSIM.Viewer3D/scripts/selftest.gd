@@ -3829,6 +3829,15 @@ func _run_room() -> void:
 	res["size"] = [ControlRoomModel.size().x, ControlRoomModel.size().y]
 	res["outside_ms"] = await _frames(2.0)
 	await _close_up(b.global_position, 30.0, 0.6, "room_0_outside")
+	# the side with the windows, by day and, glowing, at night
+	var sz := ControlRoomModel.size()
+	var eye_out := Vector3(-sz.x / 2.0 - 9.0, 4.5, -sz.y / 2.0 - 9.0)
+	await _outside_shot(b, eye_out, Vector3(-sz.x / 4.0, 2.0, 0.0), "room_0_windows")
+	_key(KEY_N)
+	await _wait(0.8)
+	await _outside_shot(b, eye_out, Vector3(-sz.x / 4.0, 2.0, 0.0), "room_0_night")
+	_key(KEY_N)
+	await _wait(0.5)
 
 	res["inside_hidden_outside"] = not (b.get_node("interior") as Node3D).visible
 	# out of the door, facing it
@@ -3868,7 +3877,7 @@ func _run_room() -> void:
 	fm.yaw = atan2(-to_back.x, -to_back.z)
 	await _wait(0.8)
 	res["camera_in"] = r.camera_in == b
-	res["plant_hidden"] = fm.cam.cull_mask == ControlRoomModel.INTERIOR_LAYER
+	res["plant_through_windows"] = (fm.cam.cull_mask & 1) != 0 and bool(inf.get("windows", false))
 	res["own_light"] = fm.cam.environment != null
 	await _grab("room_3_main")
 	res["main_ms"] = await _frames(3.0)
@@ -3949,6 +3958,22 @@ func _run_room() -> void:
 	get_tree().quit()
 
 
+## A picture of a building from outside, from a point to another of its frame, in the light of the plant.
+func _outside_shot(b: Node3D, eye: Vector3, at: Vector3, name: String) -> void:
+	var cam := Camera3D.new()
+	cam.fov = 55.0
+	main.add_child(cam)
+	cam.global_position = b.global_transform * eye
+	cam.look_at(b.global_transform * at, Vector3.UP)
+	cam.make_current()
+	main.hud.visible = false
+	await _wait(0.4)
+	await _grab(name)
+	main.hud.visible = true
+	main.rig.camera.make_current()
+	cam.queue_free()
+
+
 ## A picture of the inside of a building from a point to another (building frame), with the light and
 ## the layers of someone inside.
 func _room_shot(b: Node3D, eye: Vector3, at: Vector3, name: String) -> void:
@@ -3956,7 +3981,7 @@ func _room_shot(b: Node3D, eye: Vector3, at: Vector3, name: String) -> void:
 	var cam := Camera3D.new()
 	cam.fov = 70.0
 	cam.near = 0.05
-	cam.cull_mask = ControlRoomModel.INTERIOR_LAYER
+	cam.cull_mask = 0xFFFFF if bool(b.get_meta("room").get("windows", false)) else ControlRoomModel.INTERIOR_LAYER
 	cam.environment = fm.cam.environment if fm.cam.environment != null else main.room._interior_env()
 	main.add_child(cam)
 	cam.global_position = b.global_transform * eye

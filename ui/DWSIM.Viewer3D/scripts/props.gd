@@ -308,6 +308,15 @@ func auto_items(campus := false) -> Array:
 			out.append(_shape("woods", [Vector3(r[0], y, r[1]), Vector3(r[2], y, r[1]), Vector3(r[2], y, r[3]), Vector3(r[0], y, r[3])], y))
 	if campus:
 		out.append_array(_campus(box, gate_x, x0, x1, z0, z1, y))
+	# nothing of the site stands inside the control room drawn here (its windows would show it)
+	if not placed:
+		var keep_out := Rect2(at.x - w / 2.0 - 0.6, at.z - d / 2.0 - 0.6, w + 1.2, d + 1.2)
+		var kept := []
+		for it in out:
+			if str(it.get("kind", "")) == "controlroom" or not it.has("x") \
+					or not keep_out.has_point(Vector2(float(it["x"]) / 1000.0, -float(it["y"]) / 1000.0)):
+				kept.append(it)
+		out = kept
 	return out
 
 
