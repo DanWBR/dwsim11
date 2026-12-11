@@ -19,6 +19,7 @@ const _FieldStation = preload("res://scripts/field_station.gd")
 const _FieldConnect = preload("res://scripts/field_connect.gd")
 const _Hazard = preload("res://scripts/hazard.gd")
 const _FieldMode = preload("res://scripts/field_mode.gd")
+const _RoomKeeper = preload("res://scripts/room.gd")
 const _AssistantChat = preload("res://scripts/assistant_chat.gd")
 const _ModelReview = preload("res://scripts/model_review.gd")
 const _LabelBox = preload("res://scripts/label_box.gd")
@@ -168,6 +169,8 @@ var field_readings := {}
 var field_info := {}
 ## The field operator walking the plant (field_mode.gd).
 var field_mode: Node3D
+## The inside of the control rooms: who sits where, the lights, the door (room.gd).
+var room: Node3D
 ## The chat with the DWSIM Assistant inside the window (assistant_chat.gd).
 var assistant_chat: Node
 ## The panel of the layout editor (select, connect, delete), hidden in a field station.
@@ -393,6 +396,10 @@ func _ready() -> void:
 	field_mode.name = "field_mode"
 	world.add_child(field_mode)
 	field_mode.build_hint(hud)
+	room = _RoomKeeper.new(self)
+	room.name = "control_room_keeper"
+	world.add_child(room)
+	room.build_hint(hud)
 	assistant_chat = _AssistantChat.new(self)
 	assistant_chat.name = "assistant_chat_link"
 	add_child(assistant_chat)
@@ -1127,6 +1134,8 @@ func _load_scene(scene: Dictionary) -> void:
 	scene_name = str(scene.get("name", scene_name))
 	scene_file = str(scene.get("file", scene_file))
 	_read_site(scene.get("site"))
+	# the arrangement of the control room before the site objects, so that the building comes out with it
+	room.set_layout(scene.get("room"))
 	# the relief first, so the objects of the site sit on it
 	terrain.load_from(scene.get("terrain"), false)
 	for it in scene.get("items", []):
@@ -1150,6 +1159,8 @@ func _load_scene(scene: Dictionary) -> void:
 
 
 func _apply_delta(m: Dictionary) -> void:
+	if m.has("room"):
+		room.set_layout(m["room"])
 	var removed: Array = m.get("remove", [])
 	var fresh := []
 	for it in m.get("upsert", []):

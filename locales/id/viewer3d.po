@@ -268,7 +268,7 @@ msgstr "Centang terlebih dahulu besaran yang diambil objek dari lapangan."
 msgid "Closes the comparison."
 msgstr "Menutup perbandingan."
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
 msgid "Apply"
 msgstr "Terapkan"
 
@@ -892,9 +892,21 @@ msgstr "Mode simulasi: tata letak terkunci. Tekan F3 untuk mengeditnya."
 msgid "Search commands, equipment and tags"
 msgstr "Cari perintah, peralatan, dan tag"
 
+#: scripts/control_room.gd scripts/room.gd
+msgid "Console %d"
+msgstr "Konsol %d"
+
+#: scripts/control_room.gd
+msgid "EXIT"
+msgstr "KELUAR"
+
 #: scripts/control_room.gd
 msgid "CONTROL ROOM"
 msgstr "RUANG KENDALI"
+
+#: scripts/control_room.gd
+msgid "WC"
+msgstr "WC"
 
 #: scripts/crew.gd
 msgid "Engineer %d"
@@ -1075,6 +1087,22 @@ msgstr "Label disembunyikan karena kurang ruang"
 #: scripts/dock.gd scripts/main.gd
 msgid "Walk the plant (field operator)"
 msgstr "Berjalan di pabrik (operator lapangan)"
+
+#: scripts/dock.gd
+msgid "Control room"
+msgstr "Ruang kendali"
+
+#: scripts/dock.gd
+msgid "Go into the control room"
+msgstr "Masuk ke ruang kendali"
+
+#: scripts/dock.gd
+msgid "Sit at your desk"
+msgstr "Duduk di meja Anda"
+
+#: scripts/dock.gd scripts/room.gd
+msgid "Arrangement of the control room"
+msgstr "Tata letak ruang kendali"
 
 #: scripts/dock.gd
 msgid "Flyby of the plant"
@@ -2585,6 +2613,38 @@ msgstr "Kelas"
 #: scripts/point_cloud.gd
 msgid "Deviation"
 msgstr "Deviasi"
+
+#: scripts/room.gd
+msgid "E or Esc: stand up; right mouse: look around"
+msgstr "E atau Esc: berdiri; tombol kanan mouse: melihat sekeliling"
+
+#: scripts/room.gd
+msgid "E: sit at %s"
+msgstr "E: duduk di %s"
+
+#: scripts/room.gd
+msgid "The plant has no control room."
+msgstr "Pabrik ini tidak memiliki ruang kendali."
+
+#: scripts/room.gd
+msgid "Operator desks"
+msgstr "Meja operator"
+
+#: scripts/room.gd
+msgid "Camera screens on the wall"
+msgstr "Layar kamera di dinding"
+
+#: scripts/room.gd
+msgid "Unit of each desk and its monitors"
+msgstr "Unit setiap meja dan monitornya"
+
+#: scripts/room.gd
+msgid "Builds the control room again with this arrangement and keeps it in the flowsheet."
+msgstr "Membangun ulang ruang kendali dengan tata letak ini dan menyimpannya di diagram alir."
+
+#: scripts/room.gd
+msgid "Monitors on the desk"
+msgstr "Monitor di meja"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"

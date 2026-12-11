@@ -127,6 +127,8 @@ func enter() -> void:
 func leave() -> void:
 	if not active:
 		return
+	if main.room != null:
+		main.room.stand_up()
 	ops.leave()
 	radio.close()
 	if ppe.is_open():
@@ -162,6 +164,9 @@ func _make_person() -> void:
 	if person != null:
 		body.add_child(person)
 		PlantPeople.dress(person, "operator")
+		# the operator shows inside the control room as well, where the camera sees only the inside
+		for m in person.find_children("*", "VisualInstance3D", true, false):
+			(m as VisualInstance3D).layers |= ControlRoomModel.INTERIOR_LAYER
 	else:
 		var mi := MeshInstance3D.new()
 		var cm := CapsuleMesh.new()
@@ -278,6 +283,9 @@ func build_colliders() -> void:
 			continue
 		if kind == "gate":
 			# a gate stands open for the people of the plant
+			continue
+		if kind == "controlroom":
+			# the building has its own walls and furniture to bump into (control_room.gd), and a door
 			continue
 		var box := _bounds(node)
 		if box.size == Vector3.ZERO:
@@ -421,7 +429,9 @@ func handle(event: InputEvent) -> bool:
 	if event is InputEventKey:
 		var k := event as InputEventKey
 		if k.keycode == KEY_ESCAPE and k.pressed:
-			if ppe.is_open():
+			if main.room != null and main.room.seated():
+				main.room.stand_up()
+			elif ppe.is_open():
 				ppe.go()
 			elif ops.busy():
 				ops.cancel()
@@ -430,7 +440,9 @@ func handle(event: InputEvent) -> bool:
 			return true
 		if k.keycode == KEY_E:
 			if k.pressed and not k.echo:
-				ops.use()
+				# a desk of the control room first, then a valve or a dial
+				if main.room == null or ops.busy() or not main.room.use():
+					ops.use()
 			return true
 		if k.keycode == KEY_P:
 			if k.pressed and not k.echo and not ops.busy() and not radio.is_open() and not ppe.is_open():
@@ -445,6 +457,8 @@ func handle(event: InputEvent) -> bool:
 			return true
 		# the keys the mode keeps for itself
 		return k.keycode == KEY_Q
+	if main.room != null and main.room.handle(event):
+		return true
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		match mb.button_index:
@@ -483,6 +497,11 @@ func _physics_process(delta: float) -> void:
 	var f := (1.0 if _down([KEY_W, KEY_UP]) else 0.0) - (1.0 if _down([KEY_S, KEY_DOWN]) else 0.0)
 	var s := (1.0 if _down([KEY_D, KEY_RIGHT]) else 0.0) - (1.0 if _down([KEY_A, KEY_LEFT]) else 0.0)
 	var move := forward * f + right * s
+	if main.room != null and main.room.seated():
+		# sitting at a desk: the feet stay under it, the eyes on the monitors
+		body.velocity = Vector3.ZERO
+		_follow()
+		return
 	if ops.busy() or radio.is_open() or ppe.is_open() or main.assistant_chat != null and main.assistant_chat.typing():
 		# the hands are on a valve, the eyes on a dial, the radio or the chat: the feet stay
 		move = Vector3.ZERO
@@ -498,7 +517,7 @@ func _physics_process(delta: float) -> void:
 	body.move_and_slide()
 	_report_touches(delta)
 	var p := body.global_position
-	p.y = SiteObjects.ground_at(p.x, p.z)
+	p.y = main.room.floor_at(p) if main.room != null else SiteObjects.ground_at(p.x, p.z)
 	body.global_position = p
 	_count_walk(p)
 	_follow()
@@ -582,6 +601,9 @@ func _process(_delta: float) -> void:
 ## The camera behind the operator's head, turned and tilted, at its distance.
 func _follow() -> void:
 	if body == null:
+		return
+	if main.room != null and main.room.seated():
+		main.room.place_camera(cam)
 		return
 	if ops != null and ops.inspect(cam):
 		if person != null:

@@ -268,7 +268,7 @@ msgstr "Сначала отметьте величины, которые объ�
 msgid "Closes the comparison."
 msgstr "Закрывает сравнение."
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
 msgid "Apply"
 msgstr "Применить"
 
@@ -892,9 +892,21 @@ msgstr "Режим моделирования: компоновка заблок
 msgid "Search commands, equipment and tags"
 msgstr "Поиск команд, оборудования и тегов"
 
+#: scripts/control_room.gd scripts/room.gd
+msgid "Console %d"
+msgstr "Пульт %d"
+
+#: scripts/control_room.gd
+msgid "EXIT"
+msgstr "ВЫХОД"
+
 #: scripts/control_room.gd
 msgid "CONTROL ROOM"
 msgstr "ОПЕРАТОРНАЯ"
+
+#: scripts/control_room.gd
+msgid "WC"
+msgstr "WC"
 
 #: scripts/crew.gd
 msgid "Engineer %d"
@@ -1075,6 +1087,22 @@ msgstr "Метки скрыты из-за нехватки места"
 #: scripts/dock.gd scripts/main.gd
 msgid "Walk the plant (field operator)"
 msgstr "Пройти по установке (обходчик)"
+
+#: scripts/dock.gd
+msgid "Control room"
+msgstr "Операторная"
+
+#: scripts/dock.gd
+msgid "Go into the control room"
+msgstr "Войти в операторную"
+
+#: scripts/dock.gd
+msgid "Sit at your desk"
+msgstr "Сесть за своё рабочее место"
+
+#: scripts/dock.gd scripts/room.gd
+msgid "Arrangement of the control room"
+msgstr "Расстановка операторной"
 
 #: scripts/dock.gd
 msgid "Flyby of the plant"
@@ -2585,6 +2613,38 @@ msgstr "Класс"
 #: scripts/point_cloud.gd
 msgid "Deviation"
 msgstr "Отклонение"
+
+#: scripts/room.gd
+msgid "E or Esc: stand up; right mouse: look around"
+msgstr "E или Esc: встать; правая кнопка мыши: осмотреться"
+
+#: scripts/room.gd
+msgid "E: sit at %s"
+msgstr "E: сесть за %s"
+
+#: scripts/room.gd
+msgid "The plant has no control room."
+msgstr "На установке нет операторной."
+
+#: scripts/room.gd
+msgid "Operator desks"
+msgstr "Рабочие места операторов"
+
+#: scripts/room.gd
+msgid "Camera screens on the wall"
+msgstr "Экраны камер на стене"
+
+#: scripts/room.gd
+msgid "Unit of each desk and its monitors"
+msgstr "Участок каждого рабочего места и его мониторы"
+
+#: scripts/room.gd
+msgid "Builds the control room again with this arrangement and keeps it in the flowsheet."
+msgstr "Заново строит операторную с этой расстановкой и сохраняет её в схеме."
+
+#: scripts/room.gd
+msgid "Monitors on the desk"
+msgstr "Мониторы на столе"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"

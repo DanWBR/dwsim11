@@ -267,7 +267,7 @@ msgstr ""
 msgid "Closes the comparison."
 msgstr ""
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
 msgid "Apply"
 msgstr ""
 
@@ -891,8 +891,20 @@ msgstr ""
 msgid "Search commands, equipment and tags"
 msgstr ""
 
+#: scripts/control_room.gd scripts/room.gd
+msgid "Console %d"
+msgstr ""
+
+#: scripts/control_room.gd
+msgid "EXIT"
+msgstr ""
+
 #: scripts/control_room.gd
 msgid "CONTROL ROOM"
+msgstr ""
+
+#: scripts/control_room.gd
+msgid "WC"
 msgstr ""
 
 #: scripts/crew.gd
@@ -1073,6 +1085,22 @@ msgstr ""
 
 #: scripts/dock.gd scripts/main.gd
 msgid "Walk the plant (field operator)"
+msgstr ""
+
+#: scripts/dock.gd
+msgid "Control room"
+msgstr ""
+
+#: scripts/dock.gd
+msgid "Go into the control room"
+msgstr ""
+
+#: scripts/dock.gd
+msgid "Sit at your desk"
+msgstr ""
+
+#: scripts/dock.gd scripts/room.gd
+msgid "Arrangement of the control room"
 msgstr ""
 
 #: scripts/dock.gd
@@ -2581,6 +2609,38 @@ msgstr ""
 
 #: scripts/point_cloud.gd
 msgid "Deviation"
+msgstr ""
+
+#: scripts/room.gd
+msgid "E or Esc: stand up; right mouse: look around"
+msgstr ""
+
+#: scripts/room.gd
+msgid "E: sit at %s"
+msgstr ""
+
+#: scripts/room.gd
+msgid "The plant has no control room."
+msgstr ""
+
+#: scripts/room.gd
+msgid "Operator desks"
+msgstr ""
+
+#: scripts/room.gd
+msgid "Camera screens on the wall"
+msgstr ""
+
+#: scripts/room.gd
+msgid "Unit of each desk and its monitors"
+msgstr ""
+
+#: scripts/room.gd
+msgid "Builds the control room again with this arrangement and keeps it in the flowsheet."
+msgstr ""
+
+#: scripts/room.gd
+msgid "Monitors on the desk"
 msgstr ""
 
 #: scripts/site_builder.gd

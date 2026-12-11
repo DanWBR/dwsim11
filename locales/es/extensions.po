@@ -2664,6 +2664,10 @@ msgid "the position is not a number"
 msgstr "la posición no es un número"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the arrangement of the control room has no positions"
+msgstr "la disposición de la sala de control no tiene puestos"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
 msgid "{0} stands where the plant model puts it; clear its group in the review to move it"
 msgstr "{0} está donde lo coloca el modelo de la planta; quite su grupo en la revisión para moverlo"

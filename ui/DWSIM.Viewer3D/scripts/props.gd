@@ -79,12 +79,12 @@ func refresh() -> void:
 			node.position = SceneBuilder.vec(d["o"])
 			SiteObjects.build(node, d)
 			if str(it["kind"]) == "controlroom":
-				doors.append([node.transform * ControlRoomModel.DOOR, node.transform.basis * Vector3(0, 0, 1)])
+				doors.append([node.transform * Vector3(node.get_meta("door", ControlRoomModel.door())), node.transform.basis * Vector3(0, 0, 1)])
 	for id in main.entries.keys():
 		var e: Dictionary = main.entries[id]
 		if str(e["data"].get("site", "")) == "controlroom":
 			var n: Node3D = e["node"]
-			doors.append([n.transform * Vector3(n.get_meta("door", ControlRoomModel.DOOR)), n.transform.basis * Vector3(0, 0, 1)])
+			doors.append([n.transform * Vector3(n.get_meta("door", ControlRoomModel.door())), n.transform.basis * Vector3(0, 0, 1)])
 	_send_doors()
 	# the grass of the realistic style keeps off what was just drawn
 	if main.grass != null:
@@ -223,8 +223,8 @@ func auto_items(campus := false) -> Array:
 	out.append(_point("barrier", Vector3(gate_x - 6.0, y, z1 + 1.5), 0.0))
 	out.append(_point("barrier", Vector3(gate_x + 6.0, y, z1 + 1.5), 0.0))
 	# the control room in the corner, when the user has not placed one
-	var w := ControlRoomModel.WIDTH
-	var d := ControlRoomModel.DEPTH
+	var w := ControlRoomModel.size().x
+	var d := ControlRoomModel.size().y
 	var at := Vector3(x0 + 3.0 + w / 2.0, y, z1 - 2.5 - d / 2.0)
 	var placed := false
 	for id in main.entries.keys():
@@ -239,7 +239,7 @@ func auto_items(campus := false) -> Array:
 		# the realistic style has a service pickup for the plant
 		cars[3] = ["pickup", ""]
 	for i in cars.size():
-		out.append(_point(cars[i][0], Vector3(gate_x + 8.0 + i * 3.6, y, z1 - 5.0), 0.0, cars[i][1]))
+		out.append(_point(cars[i][0], Vector3(maxf(gate_x + 8.0, at.x + w / 2.0 + 10.0) + i * 3.6, y, z1 - 5.0), 0.0, cars[i][1]))
 	out.append(_point("firetruck", Vector3(gate_x - 9.0, y, z1 + 10.0), 90.0))
 	out.append(_point("loader", Vector3(at.x + w / 2.0 + 6.0, y, at.z - 1.0), 200.0))
 	# the storage corner

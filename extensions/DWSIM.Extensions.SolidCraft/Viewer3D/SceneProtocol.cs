@@ -169,6 +169,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string FieldTouch = "field.touch";
 
         /// <summary>
+        /// {room}: the arrangement of the inside of the control room changed in the window (see
+        /// <see cref="ControlRoomLayout.FromJson"/>); DWSIM keeps it, and the scene carries it back as "room".
+        /// </summary>
+        public const string RoomEdit = "room.edit";
+
+        /// <summary>
         /// {doors: [[x, y, z], ...]}: the doors of the control rooms of the window's site (its own
         /// or the surroundings it makes), mm in the plant's frame. DWSIM keeps them for the
         /// estimates of the walking times (a HAZOP's manual isolation, for example).

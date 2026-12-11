@@ -683,6 +683,41 @@ extra properties (key `Plant3DSite`), apart from the equipment layout. It has no
 not take part in the simulation. If the flowsheet doesn't have a control room, the window draws one
 by the road on its own.
 
+### Inside the control room
+
+The building doesn't have windows (scripts/control_room.gd). Its entrance opens on a corridor along
+the front, and the corridor leads to the main room, the equipment room, the kitchen and the two
+restrooms. In the main room the operator desks stand along three walls, at most four on each, and
+the centre stays free; the fourth wall holds the door and the grid of security-camera screens, with
+a clock over the door. Each desk has a plate with the unit it controls, two to four monitors, a
+keyboard, a phone and an office chair. The equipment room has a row of server racks with blinking
+lights and a row of controller (PLC) cabinets behind glass, with the cooling unit at the back. The
+kitchen has a counter with the sink, the coffee machine and the microwave, a fridge, and a table
+with four chairs.
+
+The arrangement comes from DWSIM in the scene ("room") and the flowsheet keeps it in its extra
+properties (key `Plant3DControlRoom`): the number of desks (1 to 12, eight when the flowsheet
+doesn't have an arrangement yet), the unit and the monitors of each desk, and the grid of camera
+screens (1 to 3 by 1 to 3). The Control room menu of the bottom bar has "Arrangement of the
+control room", whose panel sends `room.edit` to DWSIM; the building grows with the number of desks.
+
+While the field operator walks (F2), the inside shows only to someone in the building or near its
+door (scripts/room.gd). When the camera is inside, it sees only the inside (render layer 11), in the
+building's own light, because the plant is out of sight; the sun and the moon don't light the
+inside. The entrance door swings open in front of whoever comes to it. The other desks have
+operators sitting at them, and someone stands at the coffee machine. At the free desk, E sits the
+field operator down and the view becomes the operator's eyes on the monitors; the right mouse
+button turns the head, and E or Esc stands up. The menu also has "Go into the control room" and
+"Sit at your desk". The air conditioning hums in the main room and the servers whirr in the
+equipment room, with the sound of the window. The monitors and the camera screens stay dark until
+they get pictures from DWSIM.
+
+`--selftest-item=room` (with `--dwsim-scene=`) takes a picture of the building from outside, walks
+the operator in through the entrance, checks that the door opened, that the feet stand on the floor
+of the building and that the camera sees only the inside, sits at the free desk, looks at the
+monitors and stands up, takes a picture of each room, changes the arrangement to ten desks from its
+panel and leaves. It writes the checks and the frame times inside and outside to selftest_room.json.
+
 Every 20 to 45 s an operator or an engineer comes out of the control room door, walks round the
 equipment to two to four units (the ones in alarm first), stops by each one with a clipboard and
 writes a note about it: the alarm, the error, or its temperature, pressure, power or duty. A bubble

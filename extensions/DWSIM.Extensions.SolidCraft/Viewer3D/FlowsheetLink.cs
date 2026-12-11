@@ -2495,6 +2495,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                         }
                         return null;
                     }
+                case SceneProtocol.RoomEdit:
+                    {
+                        var layout = ControlRoomLayout.FromJson(m["room"] as JObject);
+                        if (layout == null) return Error(L10n.T("the arrangement of the control room has no positions"), type);
+                        ControlRoomLayout.Save(fs, layout);
+                        return null;
+                    }
                 case SceneProtocol.SiteRemove: return SiteRemove(m);
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
                 case SceneProtocol.Terrain: return SetTerrain(m);

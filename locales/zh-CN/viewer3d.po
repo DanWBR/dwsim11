@@ -268,7 +268,7 @@ msgstr "请先勾选该对象从现场取值的量。"
 msgid "Closes the comparison."
 msgstr "关闭比较。"
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
 msgid "Apply"
 msgstr "应用"
 
@@ -892,9 +892,21 @@ msgstr "模拟模式：布局已锁定。按 F3 进行编辑。"
 msgid "Search commands, equipment and tags"
 msgstr "搜索命令、设备和位号"
 
+#: scripts/control_room.gd scripts/room.gd
+msgid "Console %d"
+msgstr "控制台 %d"
+
+#: scripts/control_room.gd
+msgid "EXIT"
+msgstr "出口"
+
 #: scripts/control_room.gd
 msgid "CONTROL ROOM"
 msgstr "控制室"
+
+#: scripts/control_room.gd
+msgid "WC"
+msgstr "洗手间"
 
 #: scripts/crew.gd
 msgid "Engineer %d"
@@ -1075,6 +1087,22 @@ msgstr "因空间不足而隐藏的标签"
 #: scripts/dock.gd scripts/main.gd
 msgid "Walk the plant (field operator)"
 msgstr "在工厂中行走（现场操作员）"
+
+#: scripts/dock.gd
+msgid "Control room"
+msgstr "控制室"
+
+#: scripts/dock.gd
+msgid "Go into the control room"
+msgstr "进入控制室"
+
+#: scripts/dock.gd
+msgid "Sit at your desk"
+msgstr "坐到你的操作台"
+
+#: scripts/dock.gd scripts/room.gd
+msgid "Arrangement of the control room"
+msgstr "控制室布置"
 
 #: scripts/dock.gd
 msgid "Flyby of the plant"
@@ -2585,6 +2613,38 @@ msgstr "分类"
 #: scripts/point_cloud.gd
 msgid "Deviation"
 msgstr "偏差"
+
+#: scripts/room.gd
+msgid "E or Esc: stand up; right mouse: look around"
+msgstr "E 或 Esc：起身；鼠标右键：环顾四周"
+
+#: scripts/room.gd
+msgid "E: sit at %s"
+msgstr "E：坐到 %s"
+
+#: scripts/room.gd
+msgid "The plant has no control room."
+msgstr "该工厂没有控制室。"
+
+#: scripts/room.gd
+msgid "Operator desks"
+msgstr "操作员操作台"
+
+#: scripts/room.gd
+msgid "Camera screens on the wall"
+msgstr "墙上的摄像头屏幕"
+
+#: scripts/room.gd
+msgid "Unit of each desk and its monitors"
+msgstr "各操作台负责的装置及其显示器"
+
+#: scripts/room.gd
+msgid "Builds the control room again with this arrangement and keeps it in the flowsheet."
+msgstr "按此布置重建控制室，并将布置保存到流程图中。"
+
+#: scripts/room.gd
+msgid "Monitors on the desk"
+msgstr "操作台上的显示器"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"

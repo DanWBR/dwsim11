@@ -1,0 +1,611 @@
+## The inside of the control rooms while the field operator walks (control_room.gd draws them):
+## the inside shows only to someone in or at the door, and then the camera sees nothing of the
+## plant (the building has no windows) and the light is the building's own; the entrance door
+## swings open in front of the operator; E at a free desk sits the operator down and the view
+## becomes the operator's eyes; the other desks have operators of their own, one person stands at
+## the coffee machine; the clock over the door of the main room tells the time; the air
+## conditioning hums and the servers whirr.
+extends Node3D
+
+## How close to the stand of a desk or to its chair E sits down, m.
+const SIT_REACH := 1.1
+## How close to the entrance its door opens, m.
+const DOOR_REACH := 2.4
+## How far outside the door the inside still shows, m.
+const SHOW_REACH := 9.0
+## The desk kept free for the operator of this window.
+const OWN_SEAT := 0
+
+var main: Node
+
+## The seat the operator sits on: {building, seat}; empty when standing.
+var sitting: Dictionary = {}
+## The look of someone sitting: turn and tilt from the desk, radians.
+var look_yaw := 0.0
+var look_pitch := -0.08
+var _looking := false
+
+## The building the camera is in (its node), or null.
+var camera_in: Node3D = null
+
+var _hint: Label
+var _env_inside: Environment
+var _lights_fixed := false
+var _clock := 0.0
+var _people := {}
+var _hums := {}
+var _layout_key := ""
+
+
+func _init(owner_main: Node) -> void:
+	main = owner_main
+
+
+func build_hint(parent: Node) -> void:
+	_hint = Label.new()
+	_hint.add_theme_font_size_override("font_size", 16)
+	_hint.add_theme_color_override("font_color", Color(1, 1, 1))
+	_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_hint.add_theme_constant_override("outline_size", 5)
+	main.as_hint(_hint)
+	_hint.visible = false
+	parent.add_child(_hint)
+
+
+# --- the buildings -------------------------------------------------------------------------------
+
+## The nodes the control rooms are drawn under (each has the "room" information of control_room.gd).
+func buildings() -> Array:
+	var out := []
+	for n in get_tree().get_nodes_in_group("control_room"):
+		if n is Node3D and is_instance_valid(n) and n.is_inside_tree() and (n as Node3D).has_meta("room") and (n as Node3D).is_visible_in_tree():
+			out.append(n)
+	return out
+
+
+static func info(b: Node3D) -> Dictionary:
+	return b.get_meta("room", {})
+
+
+## Whether a point of the world is inside a building, and the building.
+func building_at(p: Vector3, margin := 0.0) -> Node3D:
+	for b in buildings():
+		var local: Vector3 = (b as Node3D).global_transform.affine_inverse() * p
+		var box: AABB = info(b).get("inside", AABB())
+		if box.grow(margin).has_point(Vector3(local.x, box.position.y + 0.1, local.z)):
+			return b
+	return null
+
+
+## The floor under a point: the floor of a building when the point is inside one, else the ground.
+func floor_at(p: Vector3) -> float:
+	var b := building_at(p)
+	if b != null:
+		return (b.global_transform * Vector3(0, ControlRoomModel.FLOOR, 0)).y
+	return SiteObjects.ground_at(p.x, p.z)
+
+
+## The arrangement of the scene changed: the buildings are drawn again with it.
+func set_layout(room) -> void:
+	var lay: Dictionary = room if room is Dictionary else {}
+	var key := JSON.stringify(lay)
+	if key == _layout_key:
+		return
+	_layout_key = key
+	ControlRoomModel.layout = lay
+	stand_up()
+	for b in buildings():
+		_rebuild(b)
+	if main.props != null:
+		main.props.refresh()
+
+
+func _rebuild(b: Node3D) -> void:
+	for c in b.get_children():
+		b.remove_child(c)
+		c.queue_free()
+	_people.erase(b.get_instance_id())
+	_hums.erase(b.get_instance_id())
+	ControlRoomModel.build(b)
+	var site := b.get_parent() as Node3D
+	if site != null and site.has_meta("door"):
+		site.set_meta("door", ControlRoomModel.door() * b.scale.x)
+
+
+# --- each frame ----------------------------------------------------------------------------------
+
+func _process(delta: float) -> void:
+	if not _lights_fixed:
+		_lights_fixed = true
+		# the sun and the moon light the plant, not the inside of the buildings
+		for l in main.find_children("*", "DirectionalLight3D", true, false):
+			(l as DirectionalLight3D).light_cull_mask &= ~ControlRoomModel.INTERIOR_LAYER
+	var fm = main.field_mode
+	var walking: bool = fm != null and fm.active and fm.body != null
+	var here: Vector3 = fm.position_now() if walking else Vector3.INF
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	camera_in = building_at(cam.global_position, -0.05) if cam != null and walking else null
+	for b in buildings():
+		var inf := info(b)
+		var interior: Node3D = b.get_node_or_null("interior")
+		var near := false
+		if walking:
+			var door_w: Vector3 = b.global_transform * Vector3(inf.get("door", Vector3.ZERO))
+			near = building_at(here) == b or Vector2(here.x - door_w.x, here.z - door_w.z).length() < SHOW_REACH
+		if interior != null:
+			interior.visible = near
+		_door(b, inf, here, delta)
+		if near:
+			_ensure_people(b)
+		_hum(b, camera_in == b)
+	_camera_inside(cam, walking)
+	_clock -= delta
+	if _clock <= 0.0:
+		_clock = 1.0
+		var t := Time.get_time_string_from_system().substr(0, 5)
+		for b in buildings():
+			var c = info(b).get("clock")
+			if c is Label3D and is_instance_valid(c):
+				(c as Label3D).text = t
+	_show_hint(walking, here)
+
+
+## The entrance door swings in while the operator or someone of the rounds is close to it.
+func _door(b: Node3D, inf: Dictionary, here: Vector3, delta: float) -> void:
+	var door_w: Vector3 = b.global_transform * Vector3(inf.get("door", Vector3.ZERO))
+	var open := here != Vector3.INF and here.distance_to(door_w + (b.global_transform.basis * Vector3(0, 0, -0.5))) < DOOR_REACH
+	if not open and main.crew != null:
+		for p in main.crew.get_children():
+			if p is Node3D and (p as Node3D).global_position.distance_to(door_w) < DOOR_REACH:
+				open = true
+				break
+	for leaf in inf.get("leaves", []):
+		if leaf is Node3D and is_instance_valid(leaf):
+			var want := -1.7 if open else 0.0
+			(leaf as Node3D).rotation.y = move_toward((leaf as Node3D).rotation.y, want, delta * 2.2)
+
+
+## Someone inside sees the inside only, in its own light: the plant is out of sight.
+func _camera_inside(cam: Camera3D, walking: bool) -> void:
+	var fm = main.field_mode
+	if fm == null or fm.cam == null:
+		return
+	var fc: Camera3D = fm.cam
+	if walking and camera_in != null:
+		fc.cull_mask = ControlRoomModel.INTERIOR_LAYER
+		fc.environment = _interior_env()
+	else:
+		fc.cull_mask = 0xFFFFF
+		fc.environment = null
+
+
+func _interior_env() -> Environment:
+	if _env_inside != null:
+		return _env_inside
+	var e: Environment = (main.world_env as Environment).duplicate() if main.world_env != null else Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(0.02, 0.02, 0.02)
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color(0.9, 0.9, 0.92)
+	e.ambient_light_energy = 0.28
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	e.fog_enabled = false
+	e.volumetric_fog_enabled = false
+	e.sdfgi_enabled = false
+	_env_inside = e
+	return e
+
+
+# --- people at the desks -------------------------------------------------------------------------
+
+## An operator at each desk but the one kept for this window, and someone at the coffee machine.
+func _ensure_people(b: Node3D) -> void:
+	var key := b.get_instance_id()
+	if _people.has(key):
+		return
+	var crowd := Node3D.new()
+	crowd.name = "room_people"
+	b.add_child(crowd)
+	_people[key] = crowd
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4242
+	var models := ["character-male-a", "character-female-a", "character-male-b", "character-female-b", "character-male-c", "character-female-c"]
+	var inf := info(b)
+	for seat in inf.get("seats", []):
+		if int(seat["index"]) == OWN_SEAT:
+			continue
+		var p := PlantPeople.make(models[int(seat["index"]) % models.size()], rng, "engineer")
+		if p == null:
+			continue
+		crowd.add_child(p)
+		var face: Vector3 = seat["face"]
+		p.position = (seat["chair"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0)
+		p.rotation.y = atan2(face.x, face.z)
+		if PlantPeople.is_real(p):
+			# the sitting animation of the realistic people faces the other way from their walk, and
+			# its hips sit forward of the root: back into the chair
+			p.rotation.y += PI
+			p.position -= face.normalized() * 0.14
+		_inside_only(p)
+		PlantPeople.play(p, "sit")
+	if inf.has("coffee"):
+		var p := PlantPeople.make("character-female-b", rng, "engineer")
+		if p != null:
+			crowd.add_child(p)
+			p.position = (inf["coffee"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0)
+			p.rotation.y = PI
+			_inside_only(p)
+			PlantPeople.play(p, "idle")
+
+
+static func _inside_only(n: Node) -> void:
+	for m in n.find_children("*", "VisualInstance3D", true, false):
+		(m as VisualInstance3D).layers = ControlRoomModel.INTERIOR_LAYER
+
+
+## The hum of the air conditioning in the main room and the whirr of the servers, while the camera
+## is inside.
+func _hum(b: Node3D, inside: bool) -> void:
+	var key := b.get_instance_id()
+	var env = main.surroundings
+	var gain: float = env.volume if env != null and env.sound_on else 0.0
+	if not inside or gain <= 0.01:
+		if _hums.has(key):
+			for a in _hums[key]:
+				if is_instance_valid(a):
+					(a as AudioStreamPlayer3D).stop()
+		return
+	if not _hums.has(key):
+		var players := []
+		var rooms: Dictionary = info(b).get("rooms", {})
+		for spec in [["main", 41, 0.25, -20.0], ["equipment", 42, 0.7, -12.0]]:
+			if not rooms.has(spec[0]):
+				continue
+			var a := AudioStreamPlayer3D.new()
+			a.stream = _noise(int(spec[1]), float(spec[2]))
+			a.unit_size = 4.0
+			a.max_distance = 30.0
+			a.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+			a.position = (rooms[spec[0]] as AABB).get_center()
+			a.set_meta("db", spec[3])
+			b.add_child(a)
+			players.append(a)
+		_hums[key] = players
+	for a in _hums[key]:
+		if not is_instance_valid(a):
+			continue
+		var p := a as AudioStreamPlayer3D
+		p.volume_db = float(p.get_meta("db", -18.0)) + linear_to_db(gain)
+		if not p.playing:
+			p.play()
+
+
+## A second of noise that loops: low and soft for the air (a heavy low-pass), brighter for the fans
+## (a light one, with the whine of the fans at 3 kHz).
+static func _noise(seed_: int, bright: float) -> AudioStreamWAV:
+	var rate := 22050
+	var s := PackedFloat32Array()
+	s.resize(rate)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_
+	var lp := 0.0
+	var k := clampf(bright * 0.35, 0.02, 0.6)
+	for i in rate:
+		var t := float(i) / rate
+		lp += k * (rng.randf_range(-1.0, 1.0) - lp)
+		s[i] = 0.6 * lp + bright * 0.02 * sin(TAU * 3000.0 * t) + 0.04 * sin(TAU * 120.0 * t)
+	return PlantLife._wav(s, rate)
+
+
+# --- sitting at a desk ---------------------------------------------------------------------------
+
+func seated() -> bool:
+	return not sitting.is_empty()
+
+
+## The free desk the operator stands at, or {}: {building, seat}.
+func _free_seat(here: Vector3) -> Dictionary:
+	var b := building_at(here, 0.3)
+	if b == null:
+		return {}
+	for seat in info(b).get("seats", []):
+		if int(seat["index"]) != OWN_SEAT:
+			continue
+		var stand: Vector3 = b.global_transform * (seat["stand"] as Vector3)
+		var chair: Vector3 = b.global_transform * (seat["chair"] as Vector3)
+		if Vector2(here.x - stand.x, here.z - stand.z).length() < SIT_REACH or Vector2(here.x - chair.x, here.z - chair.z).length() < SIT_REACH:
+			return {"building": b, "seat": seat}
+	return {}
+
+
+## E: sits at the free desk in front of the operator, or stands up. True when E was for the room.
+func use() -> bool:
+	if seated():
+		stand_up()
+		return true
+	var fm = main.field_mode
+	if fm == null or fm.body == null:
+		return false
+	var spot := _free_seat(fm.position_now())
+	if spot.is_empty():
+		return false
+	sit(spot)
+	return true
+
+
+func sit(spot: Dictionary) -> void:
+	var fm = main.field_mode
+	var b: Node3D = spot["building"]
+	var seat: Dictionary = spot["seat"]
+	sitting = spot
+	look_yaw = 0.0
+	look_pitch = -0.08
+	fm.body.global_position = b.global_transform * ((seat["chair"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0))
+	var face: Vector3 = b.global_transform.basis * (seat["face"] as Vector3)
+	if fm.person != null:
+		fm.person.rotation.y = atan2(face.x, face.z)
+		fm.person.visible = false
+	fm._play("sit")
+
+
+func stand_up() -> void:
+	if not seated():
+		return
+	var fm = main.field_mode
+	var b: Node3D = sitting["building"]
+	var seat: Dictionary = sitting["seat"]
+	sitting = {}
+	_looking = false
+	if fm != null and fm.body != null and is_instance_valid(b):
+		fm.body.global_position = b.global_transform * ((seat["stand"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0))
+		var face: Vector3 = b.global_transform.basis * (seat["face"] as Vector3)
+		fm.yaw = atan2(-face.x, -face.z)
+		if fm.person != null:
+			fm.person.visible = true
+		fm._play("idle")
+
+
+## The camera at the eyes of the operator sitting, looking at the monitors; the right mouse button
+## turns the head.
+func place_camera(cam: Camera3D) -> void:
+	var b: Node3D = sitting["building"]
+	var seat: Dictionary = sitting["seat"]
+	if not is_instance_valid(b):
+		sitting = {}
+		return
+	var eyes: Vector3 = b.global_transform * ((seat["eyes"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0))
+	var face: Vector3 = b.global_transform.basis * (seat["face"] as Vector3)
+	var yaw0 := atan2(-face.x, -face.z)
+	cam.global_position = eyes
+	cam.global_rotation = Vector3(look_pitch, yaw0 + look_yaw, 0.0)
+
+
+## The mouse of someone sitting: the right button turns the head. True when the event was used.
+func handle(event: InputEvent) -> bool:
+	if not seated():
+		return false
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_RIGHT:
+			_looking = mb.pressed
+			return true
+		return mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_DOWN
+	if event is InputEventMouseMotion and _looking:
+		var mm := event as InputEventMouseMotion
+		look_yaw = clampf(look_yaw - mm.relative.x * 0.004, -1.3, 1.3)
+		look_pitch = clampf(look_pitch - mm.relative.y * 0.004, -0.8, 0.5)
+		return true
+	return false
+
+
+func _show_hint(walking: bool, here: Vector3) -> void:
+	if _hint == null:
+		return
+	var text := ""
+	if walking:
+		if seated():
+			text = TranslationServer.translate("E or Esc: stand up; right mouse: look around")
+		else:
+			var spot := _free_seat(here)
+			if not spot.is_empty():
+				text = String(TranslationServer.translate("E: sit at %s")) % str(spot["seat"].get("unit", ""))
+	_hint.visible = text != ""
+	if _hint.visible:
+		_hint.text = text
+		var size: Vector2 = get_viewport().get_visible_rect().size
+		_hint.reset_size()
+		_hint.position = Vector2(roundf((size.x - _hint.size.x) / 2.0), roundf(size.y * 0.72))
+
+
+# --- going there ---------------------------------------------------------------------------------
+
+## The field operator inside the first control room, in the corridor, facing the door of the main
+## room; and sitting at the free desk when asked.
+func go_inside(and_sit := false) -> void:
+	var list := buildings()
+	if list.is_empty():
+		main._show_toast(TranslationServer.translate("The plant has no control room."))
+		return
+	var fm = main.field_mode
+	if not fm.active:
+		fm.enter()
+	if fm.body == null:
+		return
+	stand_up()
+	var b: Node3D = list[0]
+	var inf := info(b)
+	var at: Vector3 = b.global_transform * ((inf.get("entrance_in", Vector3.ZERO) as Vector3))
+	at.y = floor_at(at)
+	fm.body.global_position = at
+	var back: Vector3 = b.global_transform.basis * Vector3(0, 0, -1)
+	fm.yaw = atan2(-back.x, -back.z)
+	if fm.person != null:
+		fm.person.rotation.y = atan2(back.x, back.z)
+	if and_sit:
+		for seat in inf.get("seats", []):
+			if int(seat["index"]) == OWN_SEAT:
+				sit({"building": b, "seat": seat})
+				break
+
+
+# --- the arrangement, from the dock ----------------------------------------------------------------
+
+var _panel: PanelContainer
+var _count: SpinBox
+var _cols: SpinBox
+var _rows_box: SpinBox
+var _list: VBoxContainer
+var _units: Array = []
+var _monitors: Array = []
+
+
+## The panel of the arrangement of the control room, beside the menu of the dock: how many desks,
+## the unit and the monitors of each, and the grid of camera screens. Apply sends it to DWSIM,
+## which keeps it in the flowsheet.
+func layout_panel() -> Control:
+	if _panel == null:
+		_build_panel()
+	_fill_panel(ControlRoomModel.current())
+	return _panel
+
+
+func _build_panel() -> void:
+	_panel = PanelContainer.new()
+	_panel.name = "room_layout"
+	_panel.add_theme_stylebox_override("panel", main._panel_style())
+	main._glass(_panel)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	_panel.add_child(vb)
+	var title := Label.new()
+	title.text = "Arrangement of the control room"
+	title.add_theme_font_size_override("font_size", 13)
+	vb.add_child(title)
+	_count = _spin(1, 12)
+	_count.value_changed.connect(func(_v): _resize_list())
+	vb.add_child(_line(tr("Operator desks"), _count))
+	var grid := HBoxContainer.new()
+	grid.add_theme_constant_override("separation", 4)
+	_cols = _spin(1, 3)
+	_rows_box = _spin(1, 3)
+	grid.add_child(_cols)
+	var by := Label.new()
+	by.text = "x"
+	by.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	grid.add_child(by)
+	grid.add_child(_rows_box)
+	vb.add_child(_line(tr("Camera screens on the wall"), grid))
+	var head := Label.new()
+	head.text = "Unit of each desk and its monitors"
+	head.add_theme_font_size_override("font_size", 12)
+	head.add_theme_color_override("font_color", UiTheme.GREY)
+	vb.add_child(head)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(main.PANEL_W, 240)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(scroll)
+	_list = VBoxContainer.new()
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_list)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	var apply := Button.new()
+	apply.text = "Apply"
+	apply.tooltip_text = "Builds the control room again with this arrangement and keeps it in the flowsheet."
+	apply.focus_mode = Control.FOCUS_NONE
+	apply.pressed.connect(func(): apply_panel())
+	buttons.add_child(apply)
+	vb.add_child(buttons)
+
+
+func _spin(lo: int, hi: int) -> SpinBox:
+	var s := SpinBox.new()
+	s.min_value = lo
+	s.max_value = hi
+	s.step = 1
+	s.rounded = true
+	s.custom_minimum_size.x = 70
+	return s
+
+
+func _line(text: String, field: Control) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	var l := Label.new()
+	l.text = text
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	h.add_child(l)
+	h.add_child(field)
+	return h
+
+
+func _fill_panel(lay: Dictionary) -> void:
+	var positions: Array = lay.get("positions", [])
+	var cams: Array = lay.get("cameras", [3, 2])
+	_count.set_value_no_signal(positions.size())
+	_cols.set_value_no_signal(int(cams[0]) if cams.size() > 0 else 3)
+	_rows_box.set_value_no_signal(int(cams[1]) if cams.size() > 1 else 2)
+	for c in _list.get_children():
+		c.free()
+	_units.clear()
+	_monitors.clear()
+	for p in positions:
+		_add_row(str(p.get("unit", "")) if p is Dictionary else "", int(p.get("monitors", 4)) if p is Dictionary else 4)
+
+
+func _add_row(unit: String, monitors: int) -> void:
+	var i := _units.size()
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 4)
+	var n := Label.new()
+	n.text = str(i + 1)
+	n.custom_minimum_size.x = 22
+	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	h.add_child(n)
+	var e := LineEdit.new()
+	e.text = unit
+	e.placeholder_text = String(TranslationServer.translate("Console %d")) % (i + 1)
+	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	e.max_length = 40
+	h.add_child(e)
+	var o := OptionButton.new()
+	for k in [2, 3, 4]:
+		o.add_item(str(k), k)
+	o.select(clampi(monitors, 2, 4) - 2)
+	o.tooltip_text = "Monitors on the desk"
+	o.focus_mode = Control.FOCUS_NONE
+	h.add_child(o)
+	_list.add_child(h)
+	_units.append(e)
+	_monitors.append(o)
+
+
+func _resize_list() -> void:
+	var want := int(_count.value)
+	while _units.size() < want:
+		_add_row("", 4)
+	while _units.size() > want:
+		var row: Node = (_units.back() as Node).get_parent()
+		_units.pop_back()
+		_monitors.pop_back()
+		row.free()
+
+
+## The arrangement the panel shows.
+func panel_layout() -> Dictionary:
+	_resize_list()
+	var positions := []
+	for i in _units.size():
+		positions.append({"unit": (_units[i] as LineEdit).text.strip_edges(), "monitors": (_monitors[i] as OptionButton).get_selected_id()})
+	return {"positions": positions, "cameras": [int(_cols.value), int(_rows_box.value)]}
+
+
+## Sends the arrangement to DWSIM and builds the rooms with it at once (DWSIM sends it back in the
+## scene); without DWSIM, only the window changes.
+func apply_panel() -> void:
+	var lay := panel_layout()
+	set_layout(lay)
+	if main.link != null:
+		main.link.send({"type": "room.edit", "room": lay})
+	main.dock.close()

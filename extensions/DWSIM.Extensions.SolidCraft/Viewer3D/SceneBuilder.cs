@@ -144,6 +144,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 scene["model"] = PlantModelInfo(fs);
                 scene["clouds"] = PointCloud.CloudScene.Info(fs);
                 scene["field"] = FieldOperations.SceneInfo(fs);
+                scene["room"] = ControlRoomLayout.Load(fs).ToJson();
             }
             if (model.Rack != null)
                 scene["rack"] = new JObject

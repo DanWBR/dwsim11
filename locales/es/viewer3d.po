@@ -268,7 +268,7 @@ msgstr "Marque primero las magnitudes que el objeto toma del campo."
 msgid "Closes the comparison."
 msgstr "Cierra la comparación."
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -892,9 +892,21 @@ msgstr "Modo de simulación: la disposición está bloqueada. Pulse F3 para edit
 msgid "Search commands, equipment and tags"
 msgstr "Buscar comandos, equipos y etiquetas"
 
+#: scripts/control_room.gd scripts/room.gd
+msgid "Console %d"
+msgstr "Consola %d"
+
+#: scripts/control_room.gd
+msgid "EXIT"
+msgstr "SALIDA"
+
 #: scripts/control_room.gd
 msgid "CONTROL ROOM"
 msgstr "SALA DE CONTROL"
+
+#: scripts/control_room.gd
+msgid "WC"
+msgstr "WC"
 
 #: scripts/crew.gd
 msgid "Engineer %d"
@@ -1075,6 +1087,22 @@ msgstr "Etiquetas ocultas por falta de espacio"
 #: scripts/dock.gd scripts/main.gd
 msgid "Walk the plant (field operator)"
 msgstr "Recorrer la planta (operador de campo)"
+
+#: scripts/dock.gd
+msgid "Control room"
+msgstr "Sala de control"
+
+#: scripts/dock.gd
+msgid "Go into the control room"
+msgstr "Entrar en la sala de control"
+
+#: scripts/dock.gd
+msgid "Sit at your desk"
+msgstr "Sentarse en su puesto"
+
+#: scripts/dock.gd scripts/room.gd
+msgid "Arrangement of the control room"
+msgstr "Disposición de la sala de control"
 
 #: scripts/dock.gd
 msgid "Flyby of the plant"
@@ -2585,6 +2613,38 @@ msgstr "Clase"
 #: scripts/point_cloud.gd
 msgid "Deviation"
 msgstr "Desviación"
+
+#: scripts/room.gd
+msgid "E or Esc: stand up; right mouse: look around"
+msgstr "E o Esc: levantarse; botón derecho del ratón: mirar alrededor"
+
+#: scripts/room.gd
+msgid "E: sit at %s"
+msgstr "E: sentarse en %s"
+
+#: scripts/room.gd
+msgid "The plant has no control room."
+msgstr "La planta no tiene sala de control."
+
+#: scripts/room.gd
+msgid "Operator desks"
+msgstr "Puestos de operador"
+
+#: scripts/room.gd
+msgid "Camera screens on the wall"
+msgstr "Pantallas de las cámaras en la pared"
+
+#: scripts/room.gd
+msgid "Unit of each desk and its monitors"
+msgstr "Unidad de cada puesto y sus monitores"
+
+#: scripts/room.gd
+msgid "Builds the control room again with this arrangement and keeps it in the flowsheet."
+msgstr "Vuelve a construir la sala de control con esta disposición y la guarda en el diagrama de flujo."
+
+#: scripts/room.gd
+msgid "Monitors on the desk"
+msgstr "Monitores en la mesa"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
