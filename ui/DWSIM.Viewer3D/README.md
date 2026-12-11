@@ -692,6 +692,17 @@ it in "access" (decks, ladders, stairs and the points worked by hand, mm, Z up):
 - **Stairway or ladder:** a valve that throttles (a globe or an angle valve) is worked often and gets
   a stairway at 42 degrees (ISO 14122-3); the others get a ladder, caged when it climbs higher than 3 m.
 
+- **The user's access:** the platforms, ladders and stairways that the user draws, accepts, or that DWSIM
+  recognises in an imported model or a point cloud are saved with the flowsheet in "Plant3DAccess"
+  (AccessLayout.cs: a platform is an outline in plan at a height, with its handrail, knee rail and toe
+  board), with the ids of DWSIM's rings, ladders and valve decks the user took away. A platform of the
+  user's reaches the valves as DWSIM's do, and a ladder of the user's lands on the platforms its line
+  passes. The window draws them (scripts/access_draw.gd), or only their outline when they stand for the
+  steel of an imported model. If the flowsheet has an imported model or access of the user's, the
+  generator doesn't add decks: it proposes one for each group of handwheels that no access reaches
+  ("proposals" in the scene). The rings of an item that an imported model stands for are left out,
+  since the model draws its own platforms.
+
 In the walking mode (scripts/field_access.gd), E at the foot of a ladder or at one of its platforms
 takes it: W climbs at 0.45 m/s, S climbs down, the climb stops at each platform it passes, and E
 steps off there or at the foot. People walk up and down a stairway, walk round a ring and across a
