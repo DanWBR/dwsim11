@@ -1174,6 +1174,7 @@ func _load_scene(scene: Dictionary) -> void:
 	plant_model.set_info(scene.get("model"))
 	point_cloud.set_info(scene.get("clouds"))
 	field_info = scene.get("field") if scene.get("field") is Dictionary else {}
+	field_mode.access.set_access(scene.get("access"))
 	warnings = scene.get("warnings", [])
 	terrain.rebuild_all()
 	_after_change()
@@ -1189,6 +1190,8 @@ func _load_scene(scene: Dictionary) -> void:
 func _apply_delta(m: Dictionary) -> void:
 	if m.has("room"):
 		room.set_layout(m["room"])
+	if m.has("access"):
+		field_mode.access.set_access(m["access"])
 	var removed: Array = m.get("remove", [])
 	var fresh := []
 	for it in m.get("upsert", []):

@@ -41,6 +41,8 @@ func _ready() -> void:
 		_run_fieldroom()
 	elif item_id == "budget":
 		_run_budget()
+	elif item_id == "climb":
+		_run_climb()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4211,6 +4213,109 @@ func _run_screens() -> void:
 		if shot != null:
 			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
 	_save_json("selftest_screens.json", res)
+	get_tree().quit()
+
+
+## The platforms and ladders of the plant ("--selftest-item=climb", with a scene that has a tall column
+## and a deck with a stairway): the operator takes the ladder of the column, climbs to its first
+## ring, steps off, walks round the ring against its handrail, climbs down and steps off at the foot;
+## then walks up the stairway to its deck and tries to walk off the deck. The checks go to
+## selftest_climb.json, with pictures.
+func _run_climb() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var fm = main.field_mode
+	var acc = fm.access
+	var res := {"decks": acc.decks.size(), "ladders": acc.ladders.size(), "stairs": acc.stairs.size()}
+	_key(KEY_F2)
+	await _wait(1.5)
+	if fm.ppe.is_open():
+		fm.ppe.go()
+	await _wait(0.5)
+	# the ladder of the first column with rings
+	var l: Dictionary = {}
+	for x in acc.ladders:
+		if (x["landings"] as Array).size() > 1:
+			l = x
+			break
+	if not l.is_empty():
+		var foot: Vector3 = l["foot"]
+		var out: Vector3 = l["out"]
+		fm.body.global_position = foot + out * 0.7
+		fm.yaw = atan2(out.x, out.z)
+		await _wait(1.0)
+		await _grab("climb_1_foot")
+		res["near_ladder"] = not acc.ladder_near(fm.position_now(), fm.feet_y).is_empty()
+		_key(KEY_E)
+		await _wait(0.3)
+		res["climbing"] = not fm.climbing.is_empty()
+		var first := float(l["landings"][0])
+		_key_hold(KEY_W, true)
+		await _wait(first / acc.CLIMB + 1.5)
+		_key_hold(KEY_W, false)
+		res["stopped_at_landing"] = snappedf(fm.climb_y, 0.01)
+		res["first_landing"] = snappedf(first, 0.01)
+		await _grab("climb_2_ladder")
+		_key(KEY_E)
+		await _wait(0.4)
+		res["off_on_ring"] = fm.climbing.is_empty() and absf(fm.feet_y - first) < 0.02
+		# round the ring: D sidesteps along it for a while, the feet stay on the ring
+		_key_hold(KEY_D, true)
+		await _wait(3.0)
+		_key_hold(KEY_D, false)
+		res["still_on_ring"] = absf(fm.feet_y - first) < 0.02
+		# out over the handrail: W walks away from the vessel; the handrail holds the person
+		var deck: Dictionary = acc.deck_under(fm.position_now(), fm.feet_y)
+		res["on_deck"] = str(deck.get("id", ""))
+		_key_hold(KEY_W, true)
+		await _wait(2.0)
+		_key_hold(KEY_W, false)
+		res["held_by_rail"] = absf(fm.feet_y - first) < 0.02
+		await _grab("climb_3_ring")
+		# back to the ladder and down
+		fm.body.global_position = acc.climber_at(l, first)
+		fm.feet_y = first
+		await _wait(0.3)
+		_key(KEY_E)
+		await _wait(0.3)
+		_key_hold(KEY_S, true)
+		await _wait(first / acc.CLIMB + 1.5)
+		_key_hold(KEY_S, false)
+		_key(KEY_E)
+		await _wait(0.4)
+		res["back_on_ground"] = fm.climbing.is_empty() and absf(fm.feet_y - (l["foot"] as Vector3).y) < 0.05
+		res["climbed_m"] = snappedf(fm.climbed_m, 0.1)
+	# the stairway: from its foot up to its deck, and not off the deck
+	if not acc.stairs.is_empty():
+		var st: Dictionary = acc.stairs[0]
+		var sfoot: Vector3 = st["foot"]
+		var dir: Vector3 = st["dir"]
+		fm.body.global_position = sfoot + dir * 0.4
+		fm.feet_y = sfoot.y
+		fm.yaw = atan2(dir.x, dir.z)
+		await _wait(0.5)
+		_key_hold(KEY_W, true)
+		var trace := []
+		for k in int((float(st["run"]) / 1.4 + 2.5) / 0.3):
+			await _wait(0.3)
+			var pp: Vector3 = fm.position_now()
+			trace.append([snappedf(pp.x, 0.01), snappedf(pp.z, 0.01), snappedf(fm.feet_y, 0.01), acc.stair_at(st, pp)])
+		_key_hold(KEY_W, false)
+		res["stair_trace"] = trace
+		res["stair_top"] = snappedf(fm.feet_y, 0.01)
+		res["deck_top"] = snappedf((st["head"] as Vector3).y, 0.01)
+		await _grab("climb_4_stair")
+		# the decks from outside, from the walking person's side
+		fm.leave()
+		await _wait(0.5)
+		main.rig.glide_to((st["head"] as Vector3), 14.0, 0.3)
+		await _wait(1.5)
+		await _grab("climb_5_decks")
+	_save_json("selftest_climb.json", res)
 	get_tree().quit()
 
 

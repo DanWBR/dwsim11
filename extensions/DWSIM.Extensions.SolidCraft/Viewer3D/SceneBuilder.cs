@@ -127,6 +127,14 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 ["rack"] = null,
                 ["warnings"] = new JArray(model.Warnings)
             };
+            // the platforms, ladders and stairways people climb in the walking mode
+            if (model.Access != null)
+            {
+                scene["access"] = model.Access.ToJson();
+                var decks = new HashSet<string>(model.Access.Decks.Where(d => d.Kind == "rect").Select(d => d.Item));
+                foreach (var it in items.OfType<JObject>())
+                    if (decks.Contains((string)it["id"])) it["access"] = true;
+            }
             if (fs != null)
             {
                 // the file of the simulation, for the title of the window

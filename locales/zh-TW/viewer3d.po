@@ -1423,6 +1423,14 @@ msgid "Connecting..."
 msgstr "正在連接..."
 
 #: scripts/field_mode.gd
+msgid "W: climb up, S: climb down; E: step off at a platform or at the foot of the ladder"
+msgstr "W：向上爬，S：向下爬；E：在平台或梯子底部離開梯子"
+
+#: scripts/field_mode.gd
+msgid "E: take the ladder"
+msgstr "E：上梯子"
+
+#: scripts/field_mode.gd
 msgid "W A S D walk, Shift runs, E: valve or dial, T: radio, P: PPE at the door, right mouse looks, wheel zooms, Esc leaves"
 msgstr "W A S D 行走，Shift 奔跑，E：閥門或錶盤，T：對講，P：門口防護裝備，滑鼠右鍵環視，滾輪縮放，Esc 退出"
 

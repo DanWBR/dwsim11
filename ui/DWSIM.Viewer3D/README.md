@@ -570,7 +570,7 @@ to the simulation, as MP4 (H.264, about 6 Mbit/s) when ffmpeg is on the PATH, el
 
 The equipment keeps the sizes and colours the simulation gives it, with surface detail on top
 (scratched paint, bare metal grain, ribbed cladding on insulation; off at Low quality), concrete
-foundations under it and caged ladders up tall columns and vessels. Around the plant stand a
+foundations under it and the platforms and caged ladders of tall columns and vessels (see below). Around the plant stand a
 chain-link fence with a gate and an access road, parked vehicles and a fire truck, a front loader,
 a storage corner, fire hydrants round the pad, extinguishers by pumps and compressors, lamp posts,
 and woods on the grass outside. O shows or hides the site. `--capture-zoom=<k>` takes k times more
@@ -674,6 +674,34 @@ with lamp posts and rows of trees along the road, safety showers and a windsock 
 the woods kept clear of the buildings. When DWSIM sends the adopted site back, the window saves
 IsoSE.png in the folder, writes bake.txt (ok, or what went wrong) and quits. A flowsheet whose site
 was already adopted keeps it.
+
+## Platforms, ladders and stairways
+
+The plant model (PlantAccess.cs in SolidCraft) gives the access people climb to, and the scene carries
+it in "access" (decks, ladders, stairs and the points worked by hand, mm, Z up):
+
+- **Rings:** a tall vertical vessel has a ring platform every 6 m and near its top, with a handrail,
+  and a ladder from grade with rungs every 300 mm and a cage from 2.2 m up when it climbs higher than
+  3 m (ISO 14122-4).
+- **Decks at valves:** a manual valve whose handwheel stands higher than 1.83 m above grade (ABS
+  Guide for Ergonomic Notations 4/10) and that no deck reaches gets a deck of 1.5 x 1.5 m beside its
+  line, on the side its solids clash least, at the height that puts the handwheel in ABS category 1
+  (1 m above the deck, or 1.35 m for a handwheel on a horizontal stem). Handwheels within a deck's
+  width and half a metre of height share a deck. The deck has toe boards and a handrail with a knee
+  rail, open where its way up arrives.
+- **Stairway or ladder:** a valve that throttles (a globe or an angle valve) is worked often and gets
+  a stairway at 42 degrees (ISO 14122-3); the others get a ladder, caged when it climbs higher than 3 m.
+
+In the walking mode (scripts/field_access.gd), E at the foot of a ladder or at one of its platforms
+takes it: W climbs at 0.45 m/s, S climbs down, the climb stops at each platform it passes, and E
+steps off there or at the foot. People walk up and down a stairway, walk round a ring and across a
+deck, and the handrail keeps them on it except where a stairway leaves it. A vessel with rings stands
+in the way by its shell only, and people walk under a deck. A valve or a dial is within reach from
+0.6 m below the feet to 2.4 m above them, so a handwheel overhead takes the deck under it.
+
+`--selftest-item=climb` (with `--dwsim-scene=`) takes the ladder of the first column with rings,
+climbs to its first ring and steps off, walks round the ring and against its handrail, climbs down,
+and then walks up the first stairway to its deck; the checks go to selftest_climb.json.
 
 ## The control room and the rounds
 
