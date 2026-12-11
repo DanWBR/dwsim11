@@ -778,6 +778,9 @@ func _build_panel() -> void:
 	_panel.name = "room_layout"
 	_panel.add_theme_stylebox_override("panel", main._panel_style())
 	main._glass(_panel)
+	# on the screen, beside the Control room menu, while the menu shows it
+	_panel.visible = false
+	main.hud.add_child(_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
 	_panel.add_child(vb)

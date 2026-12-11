@@ -2776,8 +2776,11 @@ func _shot_redrawn(name: String) -> void:
 ## of the run (--lang): "plant" on a flowsheet from DWSIM (the window in edit mode with a compressor
 ## selected, the Equipment and Site menus, the user's objects, the search, the hidden labels and the
 ## help of the keys), "twin" on the offline twin (the work order framed on its exchanger) and "field"
-## on a scene with field information (the walk out of the control room, then the field test). It
-## writes selftest_docs_<name>.png and selftest_docs.json.
+## on a scene with field information (the walk out of the control room, then the field test), and
+## "room" with DWSIM running a training session, two consoles and a field station (the building, the
+## main room with the trainees and the supervisor, a desk, a faceplate, the arrangement, the camera
+## screens, the Consoles row and the field operator in the plant). It writes
+## selftest_docs_<name>.png and selftest_docs.json.
 func _run_docs(which: String) -> void:
 	OS.low_processor_usage_mode = false
 	for i in 600:
@@ -2800,6 +2803,8 @@ func _run_docs(which: String) -> void:
 			main.rig.view_size = 22.0
 		await _wait(1.5)
 		await _shot("docs_twin_maint", false)
+	elif which == "room":
+		await _docs_room(info)
 	elif which == "field":
 		_key(KEY_F2)
 		await _wait(1.5)
@@ -2817,6 +2822,135 @@ func _run_docs(which: String) -> void:
 		return
 	_save_json("selftest_docs.json", info)
 	get_tree().quit()
+
+
+func _docs_room(info: Dictionary) -> void:
+	var r = main.room
+	var sc = r.screens
+	var fm = main.field_mode
+	for i in 600:
+		if r.occupants.size() >= 2 and r.field.person != null:
+			break
+		await _wait(0.1)
+	info["occupants"] = r.occupants.duplicate()
+	var b: Node3D = r.buildings()[0]
+	var inf: Dictionary = b.get_meta("room")
+	var box: AABB = inf["rooms"]["main"]
+	# the building from outside
+	main.rig.glide_to(b.global_transform * box.get_center(), 30.0, 0.3)
+	# the pointer over the title, so that the window doesn't label what is under it
+	_mouse_move(Vector2(200, 28), 0)
+	await _wait(2.0)
+	await _grab("docs_room_building")
+	# the main room from its back wall: the trainees at their desks, the supervisor walking
+	r.go_inside(false)
+	if fm.ppe.is_open():
+		fm.ppe.go()
+	fm.body.global_position = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.end.z - 0.8)
+	var to_back: Vector3 = b.global_transform.basis * Vector3(0, 0, -1)
+	fm.yaw = atan2(-to_back.x, -to_back.z)
+	await _wait(4.0)
+	await _grab("docs_room_main")
+	# a desk: the monitors of the training session, the beacon and the radio
+	r.go_inside(true)
+	for i in 300:
+		if not r.field.messages.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(3.0)
+	await _grab("docs_room_desk")
+	# a faceplate over the home screen
+	var mesh: MeshInstance3D = sc.monitors["b0.d%d.m2" % r.own_seat]["mesh"]
+	var at: Vector2 = fm.cam.unproject_position(mesh.global_position)
+	_mouse_move(at, 0)
+	_mouse_button(at, true)
+	await get_tree().process_frame
+	_mouse_button(at, false)
+	await _wait(2.5)
+	var size: Vector2 = main.get_viewport().get_visible_rect().size
+	var found := false
+	for gy in range(10, 90, 6):
+		for gx in range(6, 96, 6):
+			if found:
+				break
+			var p := Vector2(size.x * gx / 100.0, size.y * gy / 100.0)
+			_mouse_move(p, 0)
+			_mouse_button(p, true)
+			await get_tree().process_frame
+			_mouse_button(p, false)
+			await _wait(0.35)
+			if sc.faceplate_panel.visible:
+				for row in sc.last_faceplate.get("rows", []):
+					if str(row.get("kind", "")) == "Button":
+						found = true
+				if not found:
+					sc.close_faceplate()
+					await _wait(0.2)
+	info["faceplate"] = str(sc.last_faceplate.get("title", ""))
+	_mouse_move(Vector2(200, 28), 0)
+	# the clicks on the screen selected a valve; the window labels a selection, which the pictures leave out
+	main._set_selection([], true)
+	await _wait(1.0)
+	await _grab("docs_room_faceplate")
+	if sc.faceplate_panel.visible:
+		_key(KEY_ESCAPE)
+		await _wait(0.3)
+	_key(KEY_ESCAPE)
+	await _wait(0.5)
+	r.stand_up()
+	await _wait(0.5)
+	# the camera screens of the front wall, one of them following the field operator
+	fm.body.global_position = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.position.z + 5.5)
+	var to_front: Vector3 = b.global_transform.basis * Vector3(0, 0, 1)
+	fm.yaw = atan2(-to_front.x, -to_front.z)
+	_mouse_move(Vector2(200, 28), 0)
+	await _wait(4.0)
+	info["follow_cam"] = r.cctv.follow_cam
+	await _grab("docs_room_cameras")
+	# the arrangement of the room, from the Control room menu
+	main.dock.open_row("controlroom", "Arrangement of the control room")
+	await _wait(1.0)
+	info["arrangement_shown"] = r._panel != null and r._panel.is_visible_in_tree()
+	await _grab("docs_room_arrangement")
+	main.dock.close()
+	await _wait(0.5)
+	fm.leave()
+	await _wait(0.5)
+	# the Consoles row of the Settings panel, with an example address in place of this computer's
+	for f in main._folds:
+		if str(f["title"]) == "Settings":
+			main._set_fold(f, true)
+	await _wait(1.0)
+	# a list of addresses ("a:p, b:p, c:p") becomes one example address with its port
+	var ip := RegEx.create_from_string("\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}(:\\d+)?(, \\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}(:\\d+)?)*")
+	var fs = main.field_station
+	for l in [fs._status, fs._view_status, fs._con_status]:
+		var t: String = (l as Label).text
+		for m in ip.search_all(t):
+			t = t.replace(m.get_string(), "192.168.0.10" + m.get_string(1))
+		(l as Label).text = t
+	await _wait(0.3)
+	await _grab("docs_room_consoles")
+	# the rows of the stations alone, cut out of the Settings panel
+	var rows: Control = main.field_station._label.get_parent()
+	var top: float = main.field_station._label.get_global_rect().position.y - 6.0
+	var bottom: float = main.field_station._con_list.get_global_rect().end.y + 6.0
+	var left: float = rows.get_global_rect().position.x - 6.0
+	var right: float = rows.get_global_rect().end.x + 6.0
+	await RenderingServer.frame_post_draw
+	var img := main.get_viewport().get_texture().get_image()
+	var cut := img.get_region(Rect2i(int(left), int(top), int(right - left), int(bottom - top)))
+	cut.save_png(out_dir.path_join("selftest_docs_room_stations.png"))
+	for f in main._folds:
+		if str(f["title"]) == "Settings":
+			main._set_fold(f, false)
+	# the field operator in the plant, seen by the window of the room
+	if r.field.person != null:
+		await _wait(1.5)
+		main.rig.glide_to(r.field.person.global_position, 12.0, 0.3)
+		_mouse_move(Vector2(200, 28), 0)
+		await _wait(2.0)
+		await _grab("docs_room_field")
 
 
 func _docs_plant(info: Dictionary) -> void:
