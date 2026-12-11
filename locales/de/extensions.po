@@ -45,6 +45,59 @@ msgstr "Einstellungen des DWSIM-Assistenten"
 msgid "The flowsheet bridge is listening at http://localhost:5002/."
 msgstr "Die Fließbild-Brücke lauscht auf http://localhost:5002/."
 
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must add a deck, a ladder or a stairway"
+msgstr "die Bearbeitung muss eine Bühne, eine Leiter oder eine Treppe hinzufügen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+#, csharp-format
+msgid "there is no platform, ladder or stairway '{0}' of the user's"
+msgstr "es gibt keine vom Benutzer angelegte Bühne, Leiter oder Treppe '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must name what it takes away"
+msgstr "die Bearbeitung muss angeben, was sie entfernt"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the proposal must have the centre and the size of its deck"
+msgstr "der Vorschlag muss die Mitte und die Größe seiner Bühne enthalten"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must name the proposal it discards"
+msgstr "die Bearbeitung muss den Vorschlag angeben, den sie verwirft"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit of the access must be add, set, remove, accept or discard"
+msgstr "die Bearbeitung des Zugangs muss add, set, remove, accept oder discard sein"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a platform needs an outline of three corners or more"
+msgstr "eine Bühne braucht einen Umriss aus drei oder mehr Ecken"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the height of a platform must be from 0.2 to 150 m"
+msgstr "die Höhe einer Bühne muss zwischen 0,2 und 150 m liegen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder needs the place of its foot"
+msgstr "eine Leiter braucht die Position ihres Fußes"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder must climb at least 0.3 m"
+msgstr "eine Leiter muss mindestens 0,3 m Höhe überwinden"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder needs the side its climber stands on"
+msgstr "eine Leiter braucht die Seite, auf der die steigende Person steht"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a stairway needs its foot and its head, the head at least 0.2 m higher"
+msgstr "eine Treppe braucht ihren Fuß und ihren Kopf, wobei der Kopf mindestens 0,2 m höher liegt"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the width of a stairway must be from 0.4 to 3 m"
+msgstr "die Breite einer Treppe muss zwischen 0,4 und 3 m liegen"
+
 #: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs
 #, csharp-format
 msgid "{0} was not found: download and install it from {1}, or choose its folder in a CAD Tools dialog."

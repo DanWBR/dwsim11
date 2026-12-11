@@ -2670,6 +2670,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                         return null;
                     }
                 case SceneProtocol.SiteRemove: return SiteRemove(m);
+                case SceneProtocol.AccessEdit: return AccessEdit(m);
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
                 case SceneProtocol.Terrain: return SetTerrain(m);
                 case SceneProtocol.SiteMascot: return SetMascot(m);
@@ -2849,6 +2850,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             public string Terrain;
             public string Model;
             public string Clouds;
+            public string Access;
             public System.Xml.Linq.XDocument Flowsheet;
         }
 
@@ -2863,7 +2865,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         Step Capture(bool flowsheet)
         {
-            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs) };
+            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs) };
             if (flowsheet)
                 try { step.Flowsheet = fs.GetSnapshot(SnapshotType.ObjectAddedOrRemoved); }
                 catch (Exception) { step.Flowsheet = null; }
@@ -2894,6 +2896,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             SiteLayout.SetTerrainText(fs, step.Terrain);
             ModelImport.ModelStore.SetText(fs, step.Model);
             PointCloud.CloudStore.SetText(fs, step.Clouds);
+            AccessLayout.SetText(fs, step.Access);
             return null;
         }
 
@@ -3331,6 +3334,19 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             Remember();
             site.Items.RemoveAll(b => gone.Contains(b));
             SiteLayout.SaveSite(fs, site);
+            return answer;
+        }
+
+        JObject AccessEdit(JObject m)
+        {
+            var a = AccessLayout.Load(fs);
+            string id;
+            var wrong = a.Apply(m, out id);
+            if (wrong != null) return Error(wrong, SceneProtocol.AccessEdit);
+            Remember();
+            AccessLayout.Save(fs, a);
+            var answer = SceneProtocol.Message(SceneProtocol.Ack);
+            answer["id"] = id;
             return answer;
         }
 

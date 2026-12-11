@@ -96,6 +96,8 @@ var builder := SceneBuilder.new()
 var editor: LayoutEditor
 var tools: BuildTools
 var site_builder: SiteBuilder
+## The tools that draw and edit the platforms, ladders and stairways (category Access of the Site menu).
+var access_tools: AccessTools
 ## The look and sound of building and demolishing (effects.gd).
 var effects: SiteEffects
 ## Whether the site is made of objects the user can change (DWSIM's scene says it).
@@ -384,6 +386,8 @@ func _ready() -> void:
 	hud.add_child(tools.hint_panel)
 	site_builder = SiteBuilder.new(self)
 	add_child(site_builder)
+	access_tools = AccessTools.new(self)
+	add_child(access_tools)
 	effects = SiteEffects.new(self)
 	add_child(effects)
 	var site_bar := site_builder.build_bar(_panel_style())
@@ -1182,6 +1186,8 @@ func _load_scene(scene: Dictionary) -> void:
 	field_info = scene.get("field") if scene.get("field") is Dictionary else {}
 	field_mode.access.set_access(scene.get("access"))
 	access_draw.set_access(scene.get("access"))
+	if access_tools != null:
+		access_tools.refresh()
 	warnings = scene.get("warnings", [])
 	terrain.rebuild_all()
 	_after_change()
@@ -1200,6 +1206,8 @@ func _apply_delta(m: Dictionary) -> void:
 	if m.has("access"):
 		field_mode.access.set_access(m["access"])
 		access_draw.set_access(m["access"])
+		if access_tools != null:
+			access_tools.refresh()
 	var removed: Array = m.get("remove", [])
 	var fresh := []
 	for it in m.get("upsert", []):

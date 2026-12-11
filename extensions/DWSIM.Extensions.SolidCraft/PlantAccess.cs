@@ -38,6 +38,8 @@ namespace DWSIM.Extensions.SolidCraft
         public string Source = PlantAccess.Generator;
         /// <summary>The window draws it; else it is only data over the steel of an imported model (its outline shows when the user edits).</summary>
         public bool Drawn = true;
+        /// <summary>It comes from what the user saved (<see cref="AccessLayout"/>): the window draws it, not the parts of an item.</summary>
+        public bool Saved;
         /// <summary>The centre of the deck at its top, world mm (Z up).</summary>
         public Vec3 Center;
         public double Inner, Outer, SizeX, SizeY;
@@ -63,6 +65,7 @@ namespace DWSIM.Extensions.SolidCraft
         public List<string> Decks = new List<string>();
         public string Source = PlantAccess.Generator;
         public bool Drawn = true;
+        public bool Saved;
     }
 
     /// <summary>A stairway from its foot on grade to its head at a deck.</summary>
@@ -74,6 +77,7 @@ namespace DWSIM.Extensions.SolidCraft
         public double Width;
         public string Source = PlantAccess.Generator;
         public bool Drawn = true;
+        public bool Saved;
     }
 
     /// <summary>A deck the generator proposes for handwheels that no access reaches, with its way up; the user accepts it or not.</summary>
@@ -207,7 +211,7 @@ namespace DWSIM.Extensions.SolidCraft
                 Decks.Add(new AccessDeck
                 {
                     Id = s.Id, Item = s.Id, Kind = "poly", Outline = outline, Center = new Vec3(cx, cy, s.Top),
-                    Tag = string.IsNullOrWhiteSpace(s.Tag) ? s.Id : s.Tag, Source = s.Source ?? User, Drawn = s.Drawn,
+                    Tag = string.IsNullOrWhiteSpace(s.Tag) ? s.Id : s.Tag, Source = s.Source ?? User, Drawn = s.Drawn, Saved = true,
                     Handrail = s.Handrail, KneeRail = s.KneeRail, ToeBoard = s.ToeBoard,
                     SizeX = outline.Max(q => q.X) - outline.Min(q => q.X), SizeY = outline.Max(q => q.Y) - outline.Min(q => q.Y)
                 });
@@ -218,7 +222,7 @@ namespace DWSIM.Extensions.SolidCraft
                 Stairs.Add(new AccessStair
                 {
                     Id = s.Id, Deck = s.Deck, Foot = new Vec3(s.Foot[0], s.Foot[1], s.Foot[2]), Head = new Vec3(s.Head[0], s.Head[1], s.Head[2]),
-                    Width = s.Width > 0 ? s.Width : StairWidthMm, Source = s.Source ?? User, Drawn = s.Drawn
+                    Width = s.Width > 0 ? s.Width : StairWidthMm, Source = s.Source ?? User, Drawn = s.Drawn, Saved = true
                 });
             }
             foreach (var s in saved.Ladders)
@@ -228,7 +232,7 @@ namespace DWSIM.Extensions.SolidCraft
                 var outv = s.Out != null && s.Out.Length >= 2 ? new Vec3(s.Out[0], s.Out[1], 0).Normalized() : new Vec3(0, -1, 0);
                 var l = new AccessLadder
                 {
-                    Id = s.Id, Foot = foot, Top = s.Top, Out = outv, Cage = s.Cage, Source = s.Source ?? User, Drawn = s.Drawn
+                    Id = s.Id, Foot = foot, Top = s.Top, Out = outv, Cage = s.Cage, Source = s.Source ?? User, Drawn = s.Drawn, Saved = true
                 };
                 foreach (var d in Decks.Where(d => d.Top > foot.Z + 300 && d.Top <= s.Top + 50 && Outside(d, foot) <= 400).OrderBy(d => d.Top))
                     l.Decks.Add(d.Id);
@@ -695,23 +699,28 @@ namespace DWSIM.Extensions.SolidCraft
                     ["id"] = d.Id, ["item"] = d.Item, ["kind"] = d.Kind, ["c"] = V(d.Center),
                     ["inner"] = Math.Round(d.Inner), ["outer"] = Math.Round(d.Outer), ["sx"] = Math.Round(d.SizeX), ["sy"] = Math.Round(d.SizeY),
                     ["poly"] = d.Outline == null ? null : new JArray(d.Outline.Select(q => new JArray(Math.Round(q.X), Math.Round(q.Y)))),
-                    ["tag"] = d.Tag, ["source"] = d.Source, ["drawn"] = d.Drawn,
+                    ["tag"] = d.Tag, ["source"] = d.Source, ["drawn"] = d.Drawn, ["saved"] = d.Saved,
                     ["guard"] = new JArray(d.Handrail, d.KneeRail, d.ToeBoard)
                 })),
                 ["ladders"] = new JArray(Ladders.Select(l => new JObject
                 {
                     ["id"] = l.Id, ["foot"] = V(l.Foot), ["top"] = Math.Round(l.Top), ["out"] = new JArray(Math.Round(l.Out.X, 3), Math.Round(l.Out.Y, 3)),
-                    ["cage"] = l.Cage, ["decks"] = new JArray(l.Decks), ["source"] = l.Source, ["drawn"] = l.Drawn
+                    ["cage"] = l.Cage, ["decks"] = new JArray(l.Decks), ["source"] = l.Source, ["drawn"] = l.Drawn, ["saved"] = l.Saved
                 })),
                 ["stairs"] = new JArray(Stairs.Select(s => new JObject
                 {
                     ["id"] = s.Id, ["deck"] = s.Deck, ["foot"] = V(s.Foot), ["head"] = V(s.Head), ["width"] = Math.Round(s.Width),
-                    ["source"] = s.Source, ["drawn"] = s.Drawn
+                    ["source"] = s.Source, ["drawn"] = s.Drawn, ["saved"] = s.Saved
                 })),
                 ["proposals"] = new JArray(Proposals.Select(p => new JObject
                 {
-                    ["deck"] = p.Deck.Id, ["c"] = V(p.Deck.Center), ["sx"] = Math.Round(p.Deck.SizeX), ["sy"] = Math.Round(p.Deck.SizeY),
-                    ["stair"] = p.Stair != null, ["valves"] = new JArray(p.Points.Select(q => q.Name))
+                    ["deck"] = p.Deck.Id, ["tag"] = p.Deck.Tag, ["c"] = V(p.Deck.Center), ["sx"] = Math.Round(p.Deck.SizeX), ["sy"] = Math.Round(p.Deck.SizeY),
+                    ["stairway"] = p.Stair == null ? null : new JObject { ["foot"] = V(p.Stair.Foot), ["head"] = V(p.Stair.Head), ["width"] = Math.Round(p.Stair.Width) },
+                    ["ladder"] = p.Ladder == null ? null : new JObject
+                    {
+                        ["foot"] = V(p.Ladder.Foot), ["top"] = Math.Round(p.Ladder.Top), ["out"] = new JArray(Math.Round(p.Ladder.Out.X, 3), Math.Round(p.Ladder.Out.Y, 3)), ["cage"] = p.Ladder.Cage
+                    },
+                    ["valves"] = new JArray(p.Points.Select(q => q.Name))
                 })),
                 ["points"] = new JArray(Points.Where(p => p.At.Z > PlantAccess.OverheadMm || p.Deck != null).Select(p => new JObject
                 {

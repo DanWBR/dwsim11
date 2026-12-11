@@ -43,6 +43,59 @@ msgstr ""
 msgid "The flowsheet bridge is listening at http://localhost:5002/."
 msgstr ""
 
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must add a deck, a ladder or a stairway"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+#, csharp-format
+msgid "there is no platform, ladder or stairway '{0}' of the user's"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must name what it takes away"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the proposal must have the centre and the size of its deck"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must name the proposal it discards"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit of the access must be add, set, remove, accept or discard"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a platform needs an outline of three corners or more"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the height of a platform must be from 0.2 to 150 m"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder needs the place of its foot"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder must climb at least 0.3 m"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder needs the side its climber stands on"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a stairway needs its foot and its head, the head at least 0.2 m higher"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the width of a stairway must be from 0.4 to 3 m"
+msgstr ""
+
 #: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs
 #, csharp-format
 msgid "{0} was not found: download and install it from {1}, or choose its folder in a CAD Tools dialog."

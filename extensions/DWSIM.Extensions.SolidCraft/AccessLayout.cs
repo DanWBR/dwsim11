@@ -20,7 +20,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using DWSIM.Interfaces;
+using DWSIM.Localization;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace DWSIM.Extensions.SolidCraft
 {
@@ -100,6 +102,212 @@ namespace DWSIM.Extensions.SolidCraft
             }
         }
 
+        /// <summary>
+        /// Applies an edit of the window ("access.edit"): {op: "add", deck | ladder | stair}, {op: "set", id, and the
+        /// fields to change}, {op: "remove", id}, {op: "accept", proposal} or {op: "discard", deck}. Lengths in mm, Z up.
+        /// Returns what is wrong with it, or null; <paramref name="id"/> is the item added or changed.
+        /// </summary>
+        public string Apply(JObject m, out string id)
+        {
+            id = null;
+            var op = (string)m["op"] ?? "";
+            switch (op)
+            {
+                case "add":
+                    if (m["deck"] is JObject dk)
+                    {
+                        var d = new Deck { Id = NewId("deck") };
+                        var wrong = ReadDeck(dk, d, true);
+                        if (wrong != null) return wrong;
+                        Decks.Add(d);
+                        id = d.Id;
+                        return null;
+                    }
+                    if (m["ladder"] is JObject ld)
+                    {
+                        var l = new Ladder { Id = NewId("ladder") };
+                        var wrong = ReadLadder(ld, l);
+                        if (wrong != null) return wrong;
+                        Ladders.Add(l);
+                        id = l.Id;
+                        return null;
+                    }
+                    if (m["stair"] is JObject sd)
+                    {
+                        var s = new Stair { Id = NewId("stair") };
+                        var wrong = ReadStair(sd, s);
+                        if (wrong != null) return wrong;
+                        Stairs.Add(s);
+                        id = s.Id;
+                        return null;
+                    }
+                    return L10n.T("the edit must add a deck, a ladder or a stairway");
+                case "set":
+                    {
+                        var key = (string)m["id"];
+                        id = key;
+                        var d = Decks.FirstOrDefault(x => x.Id == key);
+                        if (d != null) return ReadDeck(m, d, false);
+                        var l = Ladders.FirstOrDefault(x => x.Id == key);
+                        if (l != null) return ReadLadder(m, l);
+                        var s = Stairs.FirstOrDefault(x => x.Id == key);
+                        if (s != null) return ReadStair(m, s);
+                        return L10n.T("there is no platform, ladder or stairway '{0}' of the user's", key ?? "");
+                    }
+                case "remove":
+                    {
+                        var key = (string)m["id"];
+                        id = key;
+                        if (string.IsNullOrEmpty(key)) return L10n.T("the edit must name what it takes away");
+                        var mine = Decks.RemoveAll(x => x.Id == key) + Ladders.RemoveAll(x => x.Id == key) + Stairs.RemoveAll(x => x.Id == key);
+                        if (mine > 0)
+                        {
+                            // the ways up to a platform that is gone go with it
+                            Stairs.RemoveAll(x => x.Deck == key);
+                            return null;
+                        }
+                        if (key.StartsWith("user-", StringComparison.Ordinal)) return L10n.T("there is no platform, ladder or stairway '{0}' of the user's", key);
+                        // DWSIM's own access: it stays away when the model is built again
+                        if (!Removed.Contains(key)) Removed.Add(key);
+                        return null;
+                    }
+                case "accept":
+                    {
+                        var p = m["proposal"] as JObject;
+                        var c = p?["c"] as JArray;
+                        double sx, sy;
+                        if (p == null || c == null || c.Count < 3 || !Num(p["sx"], out sx) || !Num(p["sy"], out sy))
+                            return L10n.T("the proposal must have the centre and the size of its deck");
+                        double cx = (double)c[0], cy = (double)c[1], top = (double)c[2];
+                        var d = new Deck
+                        {
+                            Id = NewId("deck"), Source = PlantAccess.Generator, Drawn = true, Top = top, Tag = (string)p["tag"],
+                            Poly = new List<double[]> { new[] { cx - sx / 2, cy - sy / 2 }, new[] { cx + sx / 2, cy - sy / 2 }, new[] { cx + sx / 2, cy + sy / 2 }, new[] { cx - sx / 2, cy + sy / 2 } }
+                        };
+                        Decks.Add(d);
+                        if (p["stairway"] is JObject st)
+                        {
+                            var s = new Stair { Id = NewId("stair"), Source = PlantAccess.Generator, Deck = d.Id };
+                            var wrong = ReadStair(st, s);
+                            if (wrong == null) Stairs.Add(s);
+                        }
+                        if (p["ladder"] is JObject lt)
+                        {
+                            var l = new Ladder { Id = NewId("ladder"), Source = PlantAccess.Generator };
+                            var wrong = ReadLadder(lt, l);
+                            if (wrong == null) Ladders.Add(l);
+                        }
+                        id = d.Id;
+                        // the proposal is not made again
+                        var was = (string)p["deck"];
+                        if (!string.IsNullOrEmpty(was) && !Removed.Contains(was)) Removed.Add(was);
+                        return null;
+                    }
+                case "discard":
+                    {
+                        id = (string)m["deck"];
+                        if (string.IsNullOrEmpty(id)) return L10n.T("the edit must name the proposal it discards");
+                        if (!Removed.Contains(id)) Removed.Add(id);
+                        return null;
+                    }
+            }
+            return L10n.T("the edit of the access must be add, set, remove, accept or discard");
+        }
+
+        static bool Num(JToken t, out double v)
+        {
+            v = 0;
+            if (t == null || (t.Type != JTokenType.Float && t.Type != JTokenType.Integer)) return false;
+            v = (double)t;
+            return !double.IsNaN(v) && !double.IsInfinity(v);
+        }
+
+        static double[] Point(JToken t, int n)
+        {
+            var a = t as JArray;
+            if (a == null || a.Count < n) return null;
+            var p = new double[n];
+            for (var i = 0; i < n; i++)
+                if (!Num(a[i], out p[i])) return null;
+            return p;
+        }
+
+        static void Flag(JObject m, string key, ref bool field)
+        {
+            if (m[key] != null && m[key].Type == JTokenType.Boolean) field = (bool)m[key];
+        }
+
+        static string ReadDeck(JObject m, Deck d, bool full)
+        {
+            if (m["poly"] != null || full)
+            {
+                var poly = (m["poly"] as JArray)?.Select(q => Point(q, 2)).ToList();
+                if (poly == null || poly.Count < 3 || poly.Any(q => q == null)) return L10n.T("a platform needs an outline of three corners or more");
+                d.Poly = poly;
+            }
+            double top;
+            if (m["top"] != null || full)
+            {
+                if (!Num(m["top"], out top) || top < 200 || top > 150000) return L10n.T("the height of a platform must be from 0.2 to 150 m");
+                d.Top = top;
+            }
+            if (m["tag"] != null) d.Tag = ((string)m["tag"] ?? "").Trim();
+            Flag(m, "drawn", ref d.Drawn);
+            Flag(m, "handrail", ref d.Handrail);
+            Flag(m, "knee", ref d.KneeRail);
+            Flag(m, "toe", ref d.ToeBoard);
+            if (m["source"] != null) d.Source = (string)m["source"];
+            return null;
+        }
+
+        static string ReadLadder(JObject m, Ladder l)
+        {
+            if (m["foot"] != null || l.Foot == null)
+            {
+                var foot = Point(m["foot"], 3);
+                if (foot == null) return L10n.T("a ladder needs the place of its foot");
+                l.Foot = foot;
+            }
+            double top;
+            if (m["top"] != null || l.Top == 0)
+            {
+                if (!Num(m["top"], out top) || top < l.Foot[2] + 300) return L10n.T("a ladder must climb at least 0.3 m");
+                l.Top = top;
+            }
+            if (m["out"] != null || l.Out == null)
+            {
+                var o = Point(m["out"], 2);
+                if (o == null || Math.Abs(o[0]) + Math.Abs(o[1]) < 1e-6) return L10n.T("a ladder needs the side its climber stands on");
+                l.Out = o;
+            }
+            Flag(m, "cage", ref l.Cage);
+            Flag(m, "drawn", ref l.Drawn);
+            if (m["source"] != null) l.Source = (string)m["source"];
+            return null;
+        }
+
+        static string ReadStair(JObject m, Stair s)
+        {
+            if (m["foot"] != null || s.Foot == null)
+            {
+                var foot = Point(m["foot"], 3);
+                var head = Point(m["head"], 3);
+                if (foot == null || head == null || head[2] - foot[2] < 200) return L10n.T("a stairway needs its foot and its head, the head at least 0.2 m higher");
+                s.Foot = foot;
+                s.Head = head;
+            }
+            double w;
+            if (m["width"] != null)
+            {
+                if (!Num(m["width"], out w) || w < 400 || w > 3000) return L10n.T("the width of a stairway must be from 0.4 to 3 m");
+                s.Width = w;
+            }
+            if (m["deck"] != null) s.Deck = (string)m["deck"];
+            Flag(m, "drawn", ref s.Drawn);
+            if (m["source"] != null) s.Source = (string)m["source"];
+            return null;
+        }
+
         static IDictionary<string, object> Props(IFlowsheet fs) => fs?.ExtraProperties as IDictionary<string, object>;
 
         /// <summary>The access the user saved with the flowsheet; an empty one when it has none or its text does not read.</summary>
@@ -121,6 +329,22 @@ namespace DWSIM.Extensions.SolidCraft
                 return a;
             }
             catch (Exception) { return new AccessLayout(); }
+        }
+
+        /// <summary>The text the flowsheet keeps (for the undo of the window), or null.</summary>
+        public static string Text(IFlowsheet fs)
+        {
+            var props = Props(fs);
+            object value;
+            return props != null && props.TryGetValue(Key, out value) && value != null ? value.ToString() : null;
+        }
+
+        public static void SetText(IFlowsheet fs, string text)
+        {
+            var props = Props(fs);
+            if (props == null) return;
+            if (text == null) props.Remove(Key);
+            else props[Key] = text;
         }
 
         /// <summary>Saves the access with the flowsheet; an empty one takes the key away.</summary>

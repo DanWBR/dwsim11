@@ -12,6 +12,8 @@ const BAR := 0.045
 const CAGE_FROM := 2.2
 
 var _key := ""
+## The access of the scene as DWSIM sent it (for the access tools).
+var data := {}
 var _steel: StandardMaterial3D
 var _grating: StandardMaterial3D
 var _outline: StandardMaterial3D
@@ -44,6 +46,7 @@ func set_access(a) -> void:
 	if key == _key:
 		return
 	_key = key
+	data = a if a is Dictionary else {}
 	for c in get_children():
 		c.queue_free()
 	if not (a is Dictionary):
@@ -59,7 +62,7 @@ func set_access(a) -> void:
 			arr.append(_v(l.get("foot", [0, 0, 0])))
 			openings[str(id)] = arr
 	for d in a.get("decks", []):
-		if str(d.get("source", "generator")) == "generator" or str(d.get("kind", "")) != "poly":
+		if not bool(d.get("saved", false)) or str(d.get("kind", "")) != "poly":
 			continue
 		var top := float((d.get("c", [0, 0, 0]) as Array)[2]) / 1000.0
 		var poly := PackedVector2Array()
@@ -73,7 +76,7 @@ func set_access(a) -> void:
 		else:
 			_loop(poly, top)
 	for l in a.get("ladders", []):
-		if str(l.get("source", "generator")) == "generator":
+		if not bool(l.get("saved", false)):
 			continue
 		var foot := _v(l.get("foot", [0, 0, 0]))
 		var top := float(l.get("top", 0)) / 1000.0
@@ -84,7 +87,7 @@ func set_access(a) -> void:
 		else:
 			_line(foot, Vector3(foot.x, top, foot.z))
 	for s in a.get("stairs", []):
-		if str(s.get("source", "generator")) == "generator":
+		if not bool(s.get("saved", false)):
 			continue
 		var foot := _v(s.get("foot", [0, 0, 0]))
 		var head := _v(s.get("head", [0, 0, 0]))

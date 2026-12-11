@@ -703,6 +703,27 @@ it in "access" (decks, ladders, stairs and the points worked by hand, mm, Z up):
   ("proposals" in the scene). The rings of an item that an imported model stands for are left out,
   since the model draws its own platforms.
 
+The category Access of the Site menu (scripts/access_tools.gd) draws and edits them, and every change goes
+to DWSIM in "access.edit"; Ctrl+Z takes it back like the other changes of the layout:
+
+- **Platform:** click the corners of its outline at the height in hand and finish with a double click or
+  Enter (Backspace takes a corner back, Shift holds a run to the axes). PgUp and PgDn change the height by
+  0.1 m, or 1 m with Shift; Ctrl+click takes the height of the surface under the mouse, and Alt+click near
+  a handwheel puts the deck 1 m under it (ABS category 1). On a plant with an imported model a new platform
+  is only data; D switches it.
+- **Ladder** and **Stairway:** click on the edge of a platform. A ladder goes down to the floor below and
+  has a cage when it climbs higher than 3 m; a stairway goes down and away from the edge at the slope in
+  hand ([ and ] change it from 30 to 45 degrees).
+- **Edit:** click a platform, a ladder or a stairway for its panel: drawn or only data, handrail, knee
+  rail, toe board, name and height of a platform, cage of a ladder, and Take it away (or Delete). DWSIM's
+  rings belong to their vessels; a valve deck of DWSIM's may be taken away, and it stays away.
+- **Proposals:** the decks DWSIM proposes at the valves no access reaches, shown in orange, with Show,
+  Accept and Discard. An accepted deck becomes the user's, with its stairway or ladder.
+
+`--selftest-item=accesstools` (with `--dwsim-scene=` of a plant with a platform "user-deck-1") draws a
+platform, puts a ladder and a stairway on the edge of the user's platform, opens its panel, changes its
+guard and accepts a proposal, and checks what the window sends (selftest_accesstools.json).
+
 In the walking mode (scripts/field_access.gd), E at the foot of a ladder or at one of its platforms
 takes it: W climbs at 0.45 m/s, S climbs down, the climb stops at each platform it passes, and E
 steps off there or at the foot. People walk up and down a stairway, walk round a ring and across a

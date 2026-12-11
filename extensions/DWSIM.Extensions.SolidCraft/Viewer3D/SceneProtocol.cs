@@ -343,6 +343,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string SiteRemove = "site.remove";
 
         /// <summary>
+        /// {op, ...}: the user's platforms, ladders and stairways changed in the window (see <see cref="AccessLayout.Apply"/>):
+        /// add, set, remove, accept a proposal of the generator or discard it. DWSIM keeps them with the flowsheet and the
+        /// scene carries them back in "access"; the answer gives the "id" added or changed.
+        /// </summary>
+        public const string AccessEdit = "access.edit";
+
+        /// <summary>
         /// {items: [as in site.add]}: the site the window drew by itself round the plant becomes
         /// objects of the site, once; from then on the window draws the site from its objects.
         /// </summary>
