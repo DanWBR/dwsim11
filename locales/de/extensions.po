@@ -2647,6 +2647,19 @@ msgid "the DWSIM Assistant can't be reached from this window"
 msgstr "der DWSIM-Assistent ist von diesem Fenster aus nicht erreichbar"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "only the 3D window of DWSIM's computer runs the consoles"
+msgstr "nur das 3D-Fenster auf dem Computer von DWSIM steuert die Konsolen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "only a console of the control room sits at a desk"
+msgstr "nur eine Konsole der Leitwarte setzt sich an ein Pult"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "a console of the control room works the monitors and the buttons of its desk; it cannot {0}"
+msgstr "eine Konsole der Leitwarte bedient die Monitore und Tasten ihres Pults; sie kann nicht {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
 msgid "a screen of the control room looks, selects and shows trends; it cannot {0}"
 msgstr "ein Bildschirm des Leitstands kann ansehen, auswählen und Trends anzeigen; er kann nicht {0}"
@@ -2939,6 +2952,33 @@ msgstr "das Passwort der Bildschirme muss mindestens 4 Zeichen haben"
 #, csharp-format
 msgid "the screens could not start: {0}"
 msgstr "die Bildschirme konnten nicht starten: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the port of the consoles must be a whole number from 1024 to 65535"
+msgstr "der Port der Konsolen muss eine ganze Zahl von 1024 bis 65535 sein"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the password of the consoles must have at least 4 characters"
+msgstr "das Passwort der Konsolen muss mindestens 4 Zeichen haben"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "the consoles could not start: {0}"
+msgstr "die Konsolen konnten nicht starten: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "there isn't a console called '{0}'"
+msgstr "es gibt keine Konsole namens '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "the console '{0}' can't go to that desk: the desk is taken or doesn't exist"
+msgstr "die Konsole '{0}' kann nicht an dieses Pult: das Pult ist belegt oder existiert nicht"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the desk is taken, or every desk of the room is"
+msgstr "das Pult ist belegt, oder alle Pulte der Warte sind es"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format

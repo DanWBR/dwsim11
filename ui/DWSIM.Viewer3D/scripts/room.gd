@@ -13,8 +13,11 @@ const SIT_REACH := 1.1
 const DOOR_REACH := 2.4
 ## How far outside the door the inside still shows, m.
 const SHOW_REACH := 9.0
-## The desk kept free for the operator of this window.
-const OWN_SEAT := 0
+## The desk kept free for the operator of this window: the first desk a console doesn't take, or, in
+## the window of a console, the desk DWSIM gave it.
+var own_seat := 0
+## The desks the consoles of the room sit at: desk -> the trainee's name (room.occupants).
+var occupants := {}
 
 var main: Node
 
@@ -58,6 +61,43 @@ func on_values(m: Dictionary) -> void:
 	var t = m.get("t", null)
 	if t is Dictionary and float(t.get("sim", 0.0)) > 0.0:
 		sim_time = float(t["sim"])
+
+
+## Where the consoles of the room sit: their trainees take the place of the operators at those desks.
+func set_occupants(m: Dictionary) -> void:
+	var now := {}
+	for d in m.get("desks", []):
+		now[int(d.get("desk", -1))] = str(d.get("name", ""))
+	if now == occupants:
+		return
+	occupants = now
+	if main.link != null and not main.link.is_console() and not seated():
+		# the window of this computer keeps the first desk no console takes
+		var free := 0
+		while occupants.has(free):
+			free += 1
+		own_seat = free
+	_reset_people()
+
+
+## The desk DWSIM gave the console of this window: it sits there (-1: it stands).
+func on_console_desk(m: Dictionary) -> void:
+	var desk := int(m.get("desk", -1))
+	if desk < 0:
+		stand_up()
+		return
+	own_seat = desk
+	_reset_people()
+	go_inside(true)
+
+
+## The people of the room are made again (the desks the consoles sit at changed).
+func _reset_people() -> void:
+	for key in _people.keys():
+		var crowd = _people[key]
+		if is_instance_valid(crowd):
+			crowd.queue_free()
+	_people.clear()
 
 
 ## The state of the room from DWSIM (a training session): the alarms with their desks, the clock.
@@ -301,10 +341,13 @@ func _ensure_people(b: Node3D) -> void:
 	rng.seed = 4242
 	var models := ["character-male-a", "character-female-a", "character-male-b", "character-female-b", "character-male-c", "character-female-c"]
 	var inf := info(b)
+	var console: bool = main.link != null and main.link.is_console()
 	for seat in inf.get("seats", []):
-		if int(seat["index"]) == OWN_SEAT:
+		var index := int(seat["index"])
+		# the desk of this window stays free, unless a trainee of another computer sits there
+		if index == own_seat and (console or not occupants.has(index)):
 			continue
-		var p := PlantPeople.make(models[int(seat["index"]) % models.size()], rng, "engineer", true)
+		var p := PlantPeople.make(models[index % models.size()], rng, "engineer", true)
 		if p == null:
 			continue
 		crowd.add_child(p)
@@ -313,6 +356,21 @@ func _ensure_people(b: Node3D) -> void:
 		p.position = (seat["chair"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0) + seat_offset(p, face)
 		_inside_only(p)
 		PlantPeople.play(p, "sit")
+		if occupants.has(index):
+			# a trainee at a console: the name over the head
+			var tag := Label3D.new()
+			tag.name = "occupant_tag"
+			tag.text = str(occupants[index])
+			tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			tag.font_size = 40
+			tag.pixel_size = 0.004
+			tag.outline_size = 10
+			tag.modulate = Color(1, 1, 1)
+			tag.outline_modulate = Color(0.05, 0.1, 0.2)
+			tag.position = p.position + Vector3(0, 1.55, 0)
+			tag.layers = ControlRoomModel.INTERIOR_LAYER
+			tag.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			crowd.add_child(tag)
 	if inf.has("coffee"):
 		var p := PlantPeople.make("character-female-b", rng, "engineer", true)
 		if p != null:
@@ -411,7 +469,7 @@ func _free_seat(here: Vector3) -> Dictionary:
 	if b == null:
 		return {}
 	for seat in info(b).get("seats", []):
-		if int(seat["index"]) != OWN_SEAT:
+		if int(seat["index"]) != own_seat:
 			continue
 		var stand: Vector3 = b.global_transform * (seat["stand"] as Vector3)
 		var chair: Vector3 = b.global_transform * (seat["chair"] as Vector3)
@@ -601,7 +659,7 @@ func go_inside(and_sit := false) -> void:
 		fm.person.rotation.y = atan2(back.x, back.z)
 	if and_sit:
 		for seat in inf.get("seats", []):
-			if int(seat["index"]) == OWN_SEAT:
+			if int(seat["index"]) == own_seat:
 				sit({"building": b, "seat": seat})
 				break
 

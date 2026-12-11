@@ -765,6 +765,27 @@ monitors fill, a click brings the first one up close, the wheel zooms it, a clic
 under the middle, Esc twice stands up, the monitors of the other desks fill, and the camera screens
 draw; the checks and the frame times go to selftest_screens.json.
 
+Trainees on other computers sit at the desks as consoles of the room. The window of DWSIM's
+computer starts them under Consoles, in the environment panel (port 4853 by default, a password,
+TLS when wanted), like the field station and the screens; DWSIM serves them with ConsoleHost, one
+link with the role "console" for each, up to ten. A trainee starts the window with `--console`
+(and `--connect=host:port --password=... --station-name=...`, or the connect panel), and
+`--desk=n` to ask for a desk; without it the console takes the first free desk (`console.claim`, and
+DWSIM answers `console.desk`). Two consoles never share a desk, and the instructor can send a console
+away from the Consoles row. A console works only the monitors, the faceplates and the buttons of its
+own desk, and the journal names it as the desk with the trainee's name ("Console 1 (Ana)"); it can't
+edit the flowsheet or the room, select in DWSIM or open its editors. Every window hears where the
+consoles sit (`room.occupants`): the trainees take the place of the operators at those desks, with
+their names over their heads, and the window of DWSIM's computer keeps the first desk none of them
+takes. A screen two windows see at the same size and view is drawn once: the frames of the flowsheet
+and of the training session's screens go through SharedFrames, and each window only gets the tiles
+that changed for it.
+
+`--selftest-item=console` runs in a console (it waits for its desk, sits, checks the monitors of its
+desk, presses the acknowledge button and looks at the room) and in the window of DWSIM's computer (it
+waits for two consoles and checks the Consoles row and the names over their heads); the checks go to
+selftest_console.json.
+
 `--selftest-item=ots` needs DWSIM with a training session on the other side: the operator sits at
 the free desk, the beacon and the horn show the alarm of its area, clicks over the home screen open
 faceplates until one has a button, which is pressed, Esc closes the faceplate and leaves the monitor,

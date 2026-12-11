@@ -273,6 +273,36 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// </summary>
         public const string ViewStatus = "view.status";
 
+        /// <summary>
+        /// {port, password, tls, max}: the window of this computer starts the consoles of the control room, where
+        /// trainees on other computers connect with a 3D window each and sit at a desk of the room.
+        /// </summary>
+        public const string ConsoleStart = "console.start";
+
+        /// <summary>The window of this computer stops the consoles; every trainee connected leaves.</summary>
+        public const string ConsoleStop = "console.stop";
+
+        /// <summary>
+        /// {running, port, addresses, tls, fingerprint, max, consoles: [{name, desk, desk_name, kbps}]}: the
+        /// state of the consoles, for the window of this computer.
+        /// </summary>
+        public const string ConsoleStatus = "console.status";
+
+        /// <summary>{desk}: a console asks for a desk (-1: the first free one); DWSIM answers console.desk or an error.</summary>
+        public const string ConsoleClaim = "console.claim";
+
+        /// <summary>DWSIM → console: {desk, desk_name}: the desk the console sits at now (-1: none, it stands).</summary>
+        public const string ConsoleDesk = "console.desk";
+
+        /// <summary>{name}: the window of this computer sends a console away.</summary>
+        public const string ConsoleKick = "console.kick";
+
+        /// <summary>{name, desk}: the window of this computer moves a console to another desk.</summary>
+        public const string ConsoleMove = "console.move";
+
+        /// <summary>DWSIM → every window: {desks: [{desk, name}]}: the desks the consoles sit at.</summary>
+        public const string RoomOccupants = "room.occupants";
+
         /// <summary>{path}: the window on another computer asks for a file the scene names (the plant model, a prop); DWSIM answers {path, size, sha}.</summary>
         public const string FileInfo = "file.info";
 

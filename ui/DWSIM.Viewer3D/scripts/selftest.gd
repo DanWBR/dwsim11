@@ -35,6 +35,8 @@ func _ready() -> void:
 		_run_screens()
 	elif item_id == "ots":
 		_run_ots()
+	elif item_id == "console":
+		_run_console()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -3870,7 +3872,7 @@ func _run_room() -> void:
 	# into the main room, to the free desk
 	var seat: Dictionary = {}
 	for s in inf["seats"]:
-		if int(s["index"]) == r.OWN_SEAT:
+		if int(s["index"]) == r.own_seat:
 			seat = s
 	var stand: Vector3 = b.global_transform * ((seat["stand"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0))
 	var main_box: AABB = inf["rooms"]["main"]
@@ -4071,6 +4073,86 @@ func _run_screens() -> void:
 		if shot != null:
 			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
 	_save_json("selftest_screens.json", res)
+	get_tree().quit()
+
+
+## The consoles of the control room ("--selftest-item=console"), in a console's window or in the
+## window of DWSIM's computer. A console waits for its desk, sits there, checks that the monitors of
+## its desk fill, presses the acknowledge button of the desk, and then stands in the room to see the
+## others at their desks. The window of DWSIM's computer waits until two consoles sit, checks the
+## Consoles row and the names over their heads, and takes a picture of the room. The checks go to
+## selftest_console.json.
+func _run_console() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var r = main.room
+	var sc = r.screens
+	var fm = main.field_mode
+	var res := {"role": main.link.role}
+	if main.link.is_console():
+		for i in 300:
+			if r.seated():
+				break
+			await _wait(0.1)
+		res["desk"] = r.own_seat
+		res["seated"] = r.seated()
+		await _wait(6.0)
+		var own := 0
+		for x in sc.subscribed:
+			if str(x["id"]).contains(".d%d." % r.own_seat):
+				own += 1
+		res["own_monitors"] = own
+		res["frames"] = sc.frames_applied
+		res["occupants"] = r.occupants.duplicate()
+		await _grab("console_1_seated")
+		var seat: Dictionary = r._seat_now().get("seat", {})
+		if seat.has("ack"):
+			var p: Vector2 = fm.cam.unproject_position((seat["ack"] as Node3D).global_position)
+			_mouse_move(p, 0)
+			_mouse_button(p, true)
+			await get_tree().process_frame
+			_mouse_button(p, false)
+			await _wait(1.5)
+		res["desk_sent"] = r.desk_sent.map(func(x): return str(x.get("action", "")) + ":" + str(x.get("desk", "")))
+		res["reply"] = r.last_reply.duplicate()
+		# wait for the other console, then stand in the room to see it
+		for i in 300:
+			if r.occupants.size() >= 2:
+				break
+			await _wait(0.1)
+		res["occupants_after"] = r.occupants.duplicate()
+	else:
+		for i in 900:
+			if (main.field_station.console_status.get("consoles", []) as Array).size() >= 2 and r.occupants.size() >= 2:
+				break
+			await _wait(0.1)
+		res["consoles"] = (main.field_station.console_status.get("consoles", []) as Array).map(func(c): return str(c.get("name", "")) + "@" + str(c.get("desk_name", "")) + ":" + str(c.get("kbps", 0)))
+		res["occupants"] = r.occupants.duplicate()
+		res["own_seat"] = r.own_seat
+		r.go_inside(false)
+		await _wait(2.0)
+	r.stand_up()
+	await _wait(0.5)
+	var b: Node3D = r.buildings()[0]
+	var tags := []
+	for n in b.find_children("*", "Label3D", true, false):
+		if r.occupants.values().has((n as Label3D).text):
+			tags.append((n as Label3D).text)
+	res["name_tags"] = tags
+	var box: AABB = b.get_meta("room")["rooms"]["main"]
+	fm.body.global_position = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.end.z - 1.0)
+	var to_back: Vector3 = b.global_transform.basis * Vector3(0, 0, -1)
+	fm.yaw = atan2(-to_back.x, -to_back.z)
+	await _wait(3.0)
+	await _grab("console_2_room")
+	_save_json("selftest_console.json", res)
+	# a console stays a moment, so that the other one sees it sitting
+	if main.link.is_console():
+		await _wait(8.0)
 	get_tree().quit()
 
 

@@ -416,7 +416,7 @@ func _ready() -> void:
 	set_edit_mode(false)
 	SiteObjects.resolve = _resolve_prop
 	# a field station: the panel to connect to DWSIM's computer, when the command line does not do it
-	if OS.get_cmdline_user_args().has("--field") or OS.get_cmdline_user_args().has("--view") or link.port > 0 and link.token == "" or link.host != "127.0.0.1" and link.token == "":
+	if OS.get_cmdline_user_args().has("--field") or OS.get_cmdline_user_args().has("--view") or OS.get_cmdline_user_args().has("--console") or link.port > 0 and link.token == "" or link.host != "127.0.0.1" and link.token == "":
 		field_connect = _FieldConnect.new()
 		field_connect.build(self, _panel_style())
 		hud.add_child(field_connect)
@@ -703,18 +703,26 @@ func _on_message(m: Dictionary) -> void:
 		"welcome":
 			link.role = str(m.get("role", "window"))
 			field_station.set_role(link.role)
-			if field_connect != null and (link.is_field() or link.is_view()):
+			if field_connect != null and link.is_remote():
 				field_connect.visible = false
-			if link.is_field() or link.is_view():
+			if link.is_remote():
 				# the field operator walks; building and editing are the board's
 				if edit_panel != null:
 					edit_panel.visible = false
 				set_edit_mode(false)
 				_field_on_scene = true
 			if link.role == "window":
-				# the station and the screens may be running already (DWSIM keeps them when the window closes)
+				# the station, the screens and the consoles may be running already (DWSIM keeps them when the window closes)
 				link.send({"type": "station.status"})
 				link.send({"type": "view.status"})
+				link.send({"type": "console.status"})
+			if link.is_console():
+				# a trainee: the desk named on the command line ("--desk=3"), or the first free one
+				var want := -1
+				for arg in OS.get_cmdline_user_args():
+					if arg.begins_with("--desk="):
+						want = int(arg.substr(7)) - 1
+				link.send({"type": "console.claim", "desk": want})
 			assistant_available = bool(m.get("assistant", false)) and link.role == "window"
 			assistant_chat.available = bool(m.get("assistant_chat", false)) and link.role == "window"
 			_update_ask_button()
@@ -734,7 +742,8 @@ func _on_message(m: Dictionary) -> void:
 					fly_to(fid, 0.05)
 			if _field_on_scene:
 				_field_on_scene = false
-				field_mode.call_deferred("enter")
+				# a console goes to its desk, not to the field: the protective equipment stays at the door
+				field_mode.call_deferred("enter", not link.is_console())
 		"scene.delta":
 			_apply_delta(m)
 			_retint_highlight()
@@ -811,6 +820,12 @@ func _on_message(m: Dictionary) -> void:
 			files.on_part(m)
 		"station.status":
 			field_station.on_status(m)
+		"console.status":
+			field_station.on_console_status(m)
+		"console.desk":
+			room.on_console_desk(m)
+		"room.occupants":
+			room.set_occupants(m)
 		"view.status":
 			field_station.on_view_status(m)
 		"field.readings":
@@ -2443,8 +2458,8 @@ func toggle_panels() -> void:
 ## site and hides the palette and the Place panel. A field station and a screen of the control
 ## room stay in simulation mode.
 func set_edit_mode(on: bool) -> void:
-	if on and link != null and (link.is_field() or link.is_view()):
-		_show_toast("A field station or a screen of the control room does not edit the plant.")
+	if on and link != null and link.is_remote():
+		_show_toast("A field station, a screen or a console of the control room does not edit the plant.")
 		on = false
 	edit_mode = on
 	if on and toast != null and toast.text.begins_with("Simulation mode"):
@@ -2648,6 +2663,8 @@ func _update_title() -> void:
 		title_label.text = tr("Field station: %s  (%s)") % [link.station_name, title_label.text]
 	elif link != null and link.is_view():
 		title_label.text = tr("Control room: %s  (%s)%s") % [link.station_name, title_label.text, ("  -  " + link.tls_text()) if link.use_tls else ""]
+	elif link != null and link.is_console():
+		title_label.text = tr("Console: %s  (%s)%s") % [link.station_name, title_label.text, ("  -  " + link.tls_text()) if link.use_tls else ""]
 	var n_items := 0
 	var n_lines := 0
 	for e in entries.values():

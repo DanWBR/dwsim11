@@ -1375,12 +1375,16 @@ msgid "Password"
 msgstr "Contraseña"
 
 #: scripts/field_connect.gd
-msgid "Control room screen"
-msgstr "Pantalla de la sala de control"
+msgid "Control room console"
+msgstr "Consola de la sala de control"
 
 #: scripts/field_connect.gd scripts/field_station.gd
 msgid "Field station"
 msgstr "Estación de campo"
+
+#: scripts/field_connect.gd
+msgid "Connect to the simulation the instructor runs in DWSIM, to sit at a desk of the control room. The instructor's 3D window shows the address and the password under Consoles."
+msgstr "Conéctese a la simulación que el instructor ejecuta en DWSIM, para sentarse en una mesa de la sala de control. La ventana 3D del instructor muestra la dirección y la contraseña en Consolas."
 
 #: scripts/field_connect.gd
 msgid "Connect to the simulation DWSIM runs on another computer, to watch it. Its 3D window shows the address and the password under Screens."
@@ -1421,6 +1425,10 @@ msgstr "Conectando..."
 #: scripts/field_mode.gd
 msgid "W A S D walk, Shift runs, E: valve or dial, T: radio, P: PPE at the door, right mouse looks, wheel zooms, Esc leaves"
 msgstr "W A S D camina, Shift corre, E: válvula o indicador, T: radio, P: EPP en la puerta, botón derecho mira, rueda hace zoom, Esc sale"
+
+#: scripts/field_mode.gd
+msgid "W A S D walk, Shift runs, E: sit at your desk, right mouse looks, wheel zooms, Esc leaves"
+msgstr "W A S D camina, Mayús corre, E: sentarse en su mesa, botón derecho mira, la rueda acerca, Esc sale"
 
 #: scripts/field_ops.gd
 msgid "%s bypass"
@@ -1575,16 +1583,28 @@ msgid "Copy."
 msgstr "Recibido."
 
 #: scripts/field_station.gd
+msgid "Consoles connect at %s; %d of %d connected."
+msgstr "Las consolas se conectan en %s; %d de %d conectadas."
+
+#: scripts/field_station.gd
+msgid "TLS certificate %s, fingerprint %s."
+msgstr "Certificado TLS %s, huella digital %s."
+
+#: scripts/field_station.gd
+msgid "%s, standing, %s kB/s"
+msgstr "%s, de pie, %s kB/s"
+
+#: scripts/field_station.gd
+msgid "%s at %s, %s kB/s"
+msgstr "%s en %s, %s kB/s"
+
+#: scripts/field_station.gd
 msgid "Screens connect at %s: %s watching."
 msgstr "Las pantallas se conectan en %s: %s observando."
 
 #: scripts/field_station.gd
 msgid "Screens connect at %s; none yet."
 msgstr "Las pantallas se conectan en %s; todavía no hay ninguna conectada."
-
-#: scripts/field_station.gd
-msgid "TLS certificate %s, fingerprint %s."
-msgstr "Certificado TLS %s, huella digital %s."
 
 #: scripts/field_station.gd
 msgid "%s is in the field (connect at %s)."
@@ -1597,6 +1617,10 @@ msgstr "El operador de campo"
 #: scripts/field_station.gd
 msgid "Waiting for the field operator at %s."
 msgstr "Esperando al operador de campo en %s."
+
+#: scripts/field_station.gd
+msgid "Open the 3D window from DWSIM to start the consoles."
+msgstr "Abra la ventana 3D desde DWSIM para iniciar las consolas."
 
 #: scripts/field_station.gd
 msgid "Open the 3D window from DWSIM to start the screens."
@@ -1649,6 +1673,30 @@ msgstr "Cifra la conexión con las pantallas con el certificado propio de DWSIM.
 #: scripts/field_station.gd
 msgid "Lets read-only 3D windows on other computers (the screens of a control room) watch this simulation."
 msgstr "Permite que ventanas 3D de solo lectura en otras computadoras (las pantallas de una sala de control) observen esta simulación."
+
+#: scripts/field_station.gd
+msgid "Consoles"
+msgstr "Consolas"
+
+#: scripts/field_station.gd
+msgid "The port the consoles of the control room connect to."
+msgstr "El puerto al que se conectan las consolas de la sala de control."
+
+#: scripts/field_station.gd
+msgid "The password the trainees type (4 characters or more)."
+msgstr "La contraseña que escriben los alumnos (4 caracteres o más)."
+
+#: scripts/field_station.gd
+msgid "Encrypts the link to the consoles with DWSIM's own certificate."
+msgstr "Cifra el enlace con las consolas con el propio certificado de DWSIM."
+
+#: scripts/field_station.gd
+msgid "Lets trainees on other computers sit at the desks of the control room, each with a 3D window, and work the monitors and the buttons of their desks."
+msgstr "Permite que alumnos en otros ordenadores se sienten en las mesas de la sala de control, cada uno con una ventana 3D, y operen los monitores y los botones de sus mesas."
+
+#: scripts/field_station.gd
+msgid "Send away"
+msgstr "Expulsar"
 
 #: scripts/flyby.gd
 msgid "Unit %d of %d, in process order"
@@ -1859,6 +1907,10 @@ msgid "Control room: %s  (%s)%s"
 msgstr "Sala de control: %s  (%s)%s"
 
 #: scripts/main.gd
+msgid "Console: %s  (%s)%s"
+msgstr "Consola: %s  (%s)%s"
+
+#: scripts/main.gd
 msgid "%d items, %d lines"
 msgstr "%d elementos, %d líneas"
 
@@ -1911,8 +1963,8 @@ msgid "This line belongs to its item; open the item's editor."
 msgstr "Esta línea pertenece a su elemento; abra el editor del elemento."
 
 #: scripts/main.gd
-msgid "A field station or a screen of the control room does not edit the plant."
-msgstr "Una estación de campo o una pantalla de la sala de control no edita la planta."
+msgid "A field station, a screen or a console of the control room does not edit the plant."
+msgstr "Un puesto de campo, una pantalla o una consola de la sala de control no edita la planta."
 
 #: scripts/main.gd
 msgid "The connection to DWSIM closed. Check the computer, the port and the password, and that the field station runs there."
@@ -4108,6 +4160,12 @@ msgstr "cerrada"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Ancho"
+
+#~ msgid "Control room screen"
+#~ msgstr "Pantalla de la sala de control"
+
+#~ msgid "A field station or a screen of the control room does not edit the plant."
+#~ msgstr "Una estación de campo o una pantalla de la sala de control no edita la planta."
 
 #~ msgid "E or Esc: stand up; right mouse: look around"
 #~ msgstr "E o Esc: levantarse; botón derecho del ratón: mirar alrededor"

@@ -1375,12 +1375,16 @@ msgid "Password"
 msgstr "密碼"
 
 #: scripts/field_connect.gd
-msgid "Control room screen"
-msgstr "控制室螢幕"
+msgid "Control room console"
+msgstr "控制室操作台"
 
 #: scripts/field_connect.gd scripts/field_station.gd
 msgid "Field station"
 msgstr "現場站"
+
+#: scripts/field_connect.gd
+msgid "Connect to the simulation the instructor runs in DWSIM, to sit at a desk of the control room. The instructor's 3D window shows the address and the password under Consoles."
+msgstr "連線到講師在 DWSIM 中執行的模擬，坐到控制室的一個操作台前。講師的 3D 視窗在「操作台」下顯示位址和密碼。"
 
 #: scripts/field_connect.gd
 msgid "Connect to the simulation DWSIM runs on another computer, to watch it. Its 3D window shows the address and the password under Screens."
@@ -1421,6 +1425,10 @@ msgstr "正在連接..."
 #: scripts/field_mode.gd
 msgid "W A S D walk, Shift runs, E: valve or dial, T: radio, P: PPE at the door, right mouse looks, wheel zooms, Esc leaves"
 msgstr "W A S D 行走，Shift 奔跑，E：閥門或錶盤，T：對講，P：門口防護裝備，滑鼠右鍵環視，滾輪縮放，Esc 退出"
+
+#: scripts/field_mode.gd
+msgid "W A S D walk, Shift runs, E: sit at your desk, right mouse looks, wheel zooms, Esc leaves"
+msgstr "W A S D 行走，Shift 奔跑，E：坐到你的操作台，滑鼠右鍵環顧，滾輪縮放，Esc 離開"
 
 #: scripts/field_ops.gd
 msgid "%s bypass"
@@ -1575,16 +1583,28 @@ msgid "Copy."
 msgstr "收到。"
 
 #: scripts/field_station.gd
+msgid "Consoles connect at %s; %d of %d connected."
+msgstr "操作台連線位址 %s；已連線 %d/%d。"
+
+#: scripts/field_station.gd
+msgid "TLS certificate %s, fingerprint %s."
+msgstr "TLS 證書 %s，指紋 %s。"
+
+#: scripts/field_station.gd
+msgid "%s, standing, %s kB/s"
+msgstr "%s，站立，%s kB/s"
+
+#: scripts/field_station.gd
+msgid "%s at %s, %s kB/s"
+msgstr "%s 在 %s，%s kB/s"
+
+#: scripts/field_station.gd
 msgid "Screens connect at %s: %s watching."
 msgstr "螢幕在 %s 連接：%s 正在觀看。"
 
 #: scripts/field_station.gd
 msgid "Screens connect at %s; none yet."
 msgstr "螢幕在 %s 連接；暫無已連接的螢幕。"
-
-#: scripts/field_station.gd
-msgid "TLS certificate %s, fingerprint %s."
-msgstr "TLS 證書 %s，指紋 %s。"
 
 #: scripts/field_station.gd
 msgid "%s is in the field (connect at %s)."
@@ -1597,6 +1617,10 @@ msgstr "現場操作員"
 #: scripts/field_station.gd
 msgid "Waiting for the field operator at %s."
 msgstr "正在 %s 等待現場操作員。"
+
+#: scripts/field_station.gd
+msgid "Open the 3D window from DWSIM to start the consoles."
+msgstr "請從 DWSIM 開啟 3D 視窗以啟動操作台。"
 
 #: scripts/field_station.gd
 msgid "Open the 3D window from DWSIM to start the screens."
@@ -1649,6 +1673,30 @@ msgstr "使用 DWSIM 自帶的證書加密與螢幕的連接。"
 #: scripts/field_station.gd
 msgid "Lets read-only 3D windows on other computers (the screens of a control room) watch this simulation."
 msgstr "允許其他計算機上的只讀 3D 視窗（控制室的螢幕）觀看此模擬。"
+
+#: scripts/field_station.gd
+msgid "Consoles"
+msgstr "操作台"
+
+#: scripts/field_station.gd
+msgid "The port the consoles of the control room connect to."
+msgstr "控制室操作台連線的連接埠。"
+
+#: scripts/field_station.gd
+msgid "The password the trainees type (4 characters or more)."
+msgstr "學員輸入的密碼（4 個字元或以上）。"
+
+#: scripts/field_station.gd
+msgid "Encrypts the link to the consoles with DWSIM's own certificate."
+msgstr "使用 DWSIM 自己的憑證加密與操作台的連線。"
+
+#: scripts/field_station.gd
+msgid "Lets trainees on other computers sit at the desks of the control room, each with a 3D window, and work the monitors and the buttons of their desks."
+msgstr "讓其他電腦上的學員各用一個 3D 視窗坐到控制室的操作台前，操作本台的顯示器和按鈕。"
+
+#: scripts/field_station.gd
+msgid "Send away"
+msgstr "移出"
 
 #: scripts/flyby.gd
 msgid "Unit %d of %d, in process order"
@@ -1859,6 +1907,10 @@ msgid "Control room: %s  (%s)%s"
 msgstr "控制室：%s  (%s)%s"
 
 #: scripts/main.gd
+msgid "Console: %s  (%s)%s"
+msgstr "操作台：%s  (%s)%s"
+
+#: scripts/main.gd
 msgid "%d items, %d lines"
 msgstr "%d 個項目，%d 條線路"
 
@@ -1911,8 +1963,8 @@ msgid "This line belongs to its item; open the item's editor."
 msgstr "此線路屬於它所在的項目，請開啟該項目的編輯器。"
 
 #: scripts/main.gd
-msgid "A field station or a screen of the control room does not edit the plant."
-msgstr "現場站或控制室的螢幕不會編輯裝置。"
+msgid "A field station, a screen or a console of the control room does not edit the plant."
+msgstr "現場站、控制室螢幕或操作台不會編輯裝置。"
 
 #: scripts/main.gd
 msgid "The connection to DWSIM closed. Check the computer, the port and the password, and that the field station runs there."
@@ -4108,6 +4160,12 @@ msgstr "已關閉"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "寬度"
+
+#~ msgid "Control room screen"
+#~ msgstr "控制室螢幕"
+
+#~ msgid "A field station or a screen of the control room does not edit the plant."
+#~ msgstr "現場站或控制室的螢幕不會編輯裝置。"
 
 #~ msgid "E or Esc: stand up; right mouse: look around"
 #~ msgstr "E 或 Esc：起身；滑鼠右鍵：環顧四周"

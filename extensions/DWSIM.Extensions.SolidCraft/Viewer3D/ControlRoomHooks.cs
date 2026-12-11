@@ -63,6 +63,24 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             return string.IsNullOrEmpty(unit) ? L10n.T("Console {0}", desk + 1) : unit;
         }
 
+        /// <summary>
+        /// Who acts at a desk, as the journal names it: the name of the desk, and the trainee's name after
+        /// it in brackets when a console on another computer sits there ("Console 2 (Ana)").
+        /// </summary>
+        public static string WhoAt(IFlowsheet fs, int desk, string person)
+        {
+            var name = DeskName(fs, desk);
+            return string.IsNullOrEmpty(person) ? name : name + " (" + person + ")";
+        }
+
+        /// <summary>The name of the desk in a <see cref="WhoAt"/> text: what comes before the trainee's name in brackets.</summary>
+        public static string DeskPart(string who)
+        {
+            if (string.IsNullOrEmpty(who) || !who.EndsWith(")")) return who;
+            var i = who.LastIndexOf(" (", StringComparison.Ordinal);
+            return i > 0 ? who.Substring(0, i) : who;
+        }
+
         /// <summary>The desk of a monitor, from its id ("b0.d3.m1" is desk 3); -1 when the id says nothing.</summary>
         public static int DeskOf(string screenId)
         {

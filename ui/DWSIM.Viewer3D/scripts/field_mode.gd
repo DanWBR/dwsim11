@@ -114,6 +114,9 @@ func enter(kit := true) -> void:
 	if active:
 		return
 	active = true
+	if _hint != null and main.link != null and main.link.is_console():
+		# a trainee at a console walks the room; the valves, the radio and the protective equipment are the field's
+		_hint.text = "W A S D walk, Shift runs, E: sit at your desk, right mouse looks, wheel zooms, Esc leaves"
 	build_colliders()
 	ops.rebuild()
 	ppe.rebuild()
@@ -567,8 +570,14 @@ func _report_touches(delta: float) -> void:
 			continue
 		_touched[id] = _clock + TOUCH_AGAIN
 		touches.append(id)
-		if main.link != null:
+		if _tells_dwsim():
 			main.link.send({"type": "field.touch", "id": id})
+
+
+## Whether DWSIM hears where the operator walks and what it touches: not from a console or a screen
+## of the control room, which aren't in the field.
+func _tells_dwsim() -> bool:
+	return main.link != null and not main.link.is_console() and not main.link.is_view()
 
 
 ## Tells DWSIM where the operator stands, once a second when the operator has moved half a metre
@@ -583,7 +592,7 @@ func _tell_position(delta: float) -> void:
 		return
 	_last_sent_at = p
 	positions_sent += 1
-	if main.link != null:
+	if _tells_dwsim():
 		main.link.send({"type": "field.position", "x": roundf(p.x * 1000.0), "y": roundf(-p.z * 1000.0), "z": roundf(p.y * 1000.0)})
 
 

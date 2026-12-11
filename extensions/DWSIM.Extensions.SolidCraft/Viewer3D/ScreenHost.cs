@@ -49,6 +49,50 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
     }
 
     /// <summary>
+    /// A screen that looks the same to every window that shows it at a size: its key says what it shows
+    /// (the area, the view, the selection), so that the monitors of several consoles cost one drawing.
+    /// </summary>
+    public interface ISharedScreen
+    {
+        /// <summary>What the screen shows at w x h (on the interface thread, before it draws); null when it is the window's own.</summary>
+        string ShareKey(int w, int h);
+    }
+
+    /// <summary>
+    /// The frames drawn lately, by flowsheet, key and size: a host that needs a screen another host drew a
+    /// moment ago takes its pixels instead of drawing it again.
+    /// </summary>
+    public static class SharedFrames
+    {
+        sealed class Entry { public byte[] Pixels; public DateTime At; }
+        static readonly Dictionary<string, Entry> Frames = new Dictionary<string, Entry>();
+
+        /// <summary>The screens drawn since the start (each one rasterized), for the checks.</summary>
+        public static long Draws;
+
+        static string Key(IFlowsheet fs, string key, int w, int h) =>
+            System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(fs).ToString(CultureInfo.InvariantCulture) + "|" + w + "x" + h + "|" + key;
+
+        public static byte[] Get(IFlowsheet fs, string key, int w, int h, double maxAgeSeconds)
+        {
+            lock (Frames)
+                return Frames.TryGetValue(Key(fs, key, w, h), out var e) && (DateTime.UtcNow - e.At).TotalSeconds <= maxAgeSeconds ? e.Pixels : null;
+        }
+
+        public static void Put(IFlowsheet fs, string key, int w, int h, byte[] pixels)
+        {
+            var now = DateTime.UtcNow;
+            lock (Frames)
+            {
+                Frames[Key(fs, key, w, h)] = new Entry { Pixels = pixels, At = now };
+                if (Frames.Count > 64)
+                    foreach (var old in Frames.Where(kv => (now - kv.Value.At).TotalSeconds > 10).Select(kv => kv.Key).ToList())
+                        Frames.Remove(old);
+            }
+        }
+    }
+
+    /// <summary>
     /// The monitors of the control room for one window. The window subscribes the monitors it sees
     /// (<see cref="SceneProtocol.ScreenSubscribe"/>: id, source, size in pixels, frames per second);
     /// the host draws each one on the interface thread into a picture (a list of drawing commands,
@@ -85,6 +129,14 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// monitor of that desk (its name, as <see cref="ControlRoomHooks.DeskName"/> gives it); null otherwise.
         /// </summary>
         [ThreadStatic] public static string Who;
+
+        /// <summary>
+        /// For a console on another computer: the only desk whose monitors it may work (its own; -1 for the
+        /// window of this computer, which works any; -2 for a console that stands, which works none), and the
+        /// trainee's name that goes into <see cref="Who"/>.
+        /// </summary>
+        public int OnlyDesk = -1;
+        public string Person;
 
         sealed class Faceplate
         {
@@ -183,6 +235,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             Screen s;
             lock (gate)
                 if (!screens.TryGetValue((string)m["id"] ?? "", out s)) return;
+            // a console works the monitors of its own desk only
+            if (OnlyDesk != -1 && ControlRoomHooks.DeskOf(s.Id) != OnlyDesk) return;
             var kind = (string)m["kind"] ?? "";
             onUi(() => As(s.Id, () =>
             {
@@ -200,7 +254,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         {
             var desk = ControlRoomHooks.DeskOf(screenId);
             var before = Who;
-            Who = desk >= 0 ? ControlRoomHooks.DeskName(fs, desk) : null;
+            Who = desk >= 0 ? ControlRoomHooks.WhoAt(fs, desk, Person) : null;
             try { act(); }
             finally { Who = before; }
         }
@@ -254,36 +308,53 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             }
         }
 
+        sealed class Job
+        {
+            public Screen Screen;
+            public int W, H;
+            public string Key;
+            public SKPicture Picture;
+            public byte[] Pixels;
+        }
+
         void Render(List<Screen> due)
         {
-            var pictures = new List<Tuple<Screen, SKPicture, int, int>>();
+            var jobs = new List<Job>();
             onUi(() =>
             {
                 foreach (var s in due)
                 {
                     var src = SourceOf(s);
-                    int w = s.W, h = s.H;
-                    using (var rec = new SKPictureRecorder())
-                    {
-                        var c = rec.BeginRecording(new SKRect(0, 0, w, h));
-                        try { src.Draw(c, w, h); } catch (Exception) { }
-                        pictures.Add(Tuple.Create(s, rec.EndRecording(), w, h));
-                    }
+                    var job = new Job { Screen = s, W = s.W, H = s.H };
+                    // a screen another window drew at this size a moment ago is taken as it is
+                    try { job.Key = (src as ISharedScreen)?.ShareKey(job.W, job.H); } catch (Exception) { job.Key = null; }
+                    if (job.Key != null) job.Pixels = SharedFrames.Get(fs, job.Key, job.W, job.H, 0.9 / Math.Max(0.1, s.Fps));
+                    if (job.Pixels == null)
+                        using (var rec = new SKPictureRecorder())
+                        {
+                            var c = rec.BeginRecording(new SKRect(0, 0, job.W, job.H));
+                            try { src.Draw(c, job.W, job.H); } catch (Exception) { }
+                            job.Picture = rec.EndRecording();
+                        }
+                    jobs.Add(job);
                 }
             });
-            Parallel.ForEach(pictures, p =>
+            Parallel.ForEach(jobs, j =>
             {
-                using (p.Item2)
-                {
-                    var msg = Frame(p.Item1, p.Item2, p.Item3, p.Item4);
-                    if (msg != null) send(msg);
-                }
+                if (j.Pixels == null)
+                    using (j.Picture)
+                    {
+                        j.Pixels = Rasterize(j.Picture, j.W, j.H);
+                        if (j.Key != null) SharedFrames.Put(fs, j.Key, j.W, j.H, j.Pixels);
+                    }
+                var msg = Frame(j.Screen, j.Pixels, j.W, j.H);
+                if (msg != null) send(msg);
             });
         }
 
-        /// <summary>The message of a frame: the whole PNG, the tiles that changed, or null when nothing did.</summary>
-        JObject Frame(Screen s, SKPicture pic, int w, int h)
+        static byte[] Rasterize(SKPicture pic, int w, int h)
         {
+            Interlocked.Increment(ref SharedFrames.Draws);
             var info = new SKImageInfo(w, h, SKColorType.Rgba8888, SKAlphaType.Premul);
             using (var surf = SKSurface.Create(info))
             {
@@ -295,6 +366,18 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     var handle = System.Runtime.InteropServices.GCHandle.Alloc(pixels, System.Runtime.InteropServices.GCHandleType.Pinned);
                     try { img.ReadPixels(info, handle.AddrOfPinnedObject(), w * 4, 0, 0); }
                     finally { handle.Free(); }
+                    return pixels;
+                }
+            }
+        }
+
+        /// <summary>The message of a frame: the whole PNG, the tiles that changed, or null when nothing did.</summary>
+        JObject Frame(Screen s, byte[] pixels, int w, int h)
+        {
+            var info = new SKImageInfo(w, h, SKColorType.Rgba8888, SKAlphaType.Premul);
+            {
+                using (var img = SKImage.FromPixelCopy(info, pixels))
+                {
                     byte[] last;
                     lock (gate) last = s.W == w && s.H == h ? s.Last : null;
                     var changed = new List<SKRectI>();
@@ -434,7 +517,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
     /// a desk. A click selects the object under the pointer, a double click opens its editor, a drag
     /// pans, the wheel zooms about the pointer, Home frames it again.
     /// </summary>
-    public sealed class FlowsheetScreen : IScreenSource
+    public sealed class FlowsheetScreen : IScreenSource, ISharedScreen
     {
         readonly IFlowsheet fs;
         readonly ControlRoomArea area;
@@ -486,18 +569,30 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             fitH = h;
         }
 
+        void Size(int w, int h)
+        {
+            if (fitW == w && fitH == h) return;
+            if (fitW == 0) Fit(w, h);
+            else
+            {
+                // a new size keeps what the screen shows, scaled
+                var k = Math.Min(w / (float)fitW, h / (float)fitH);
+                zoom *= k; tx *= k; ty *= k; fitW = w; fitH = h;
+            }
+        }
+
+        /// <summary>The area, the view and the selection: two windows with the same key see the same picture.</summary>
+        public string ShareKey(int w, int h)
+        {
+            Size(w, h);
+            var sel = FlowsheetLink.Selection.Get(fs).FirstOrDefault() ?? "";
+            var where = area == null ? "all" : string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3}", area.X, area.Y, area.W, area.H);
+            return string.Format(CultureInfo.InvariantCulture, "flowsheet|{0}|{1}|{2:F5}|{3:F1}|{4:F1}|{5}", where, title, zoom, tx, ty, sel);
+        }
+
         public void Draw(SKCanvas c, int w, int h)
         {
-            if (fitW != w || fitH != h)
-            {
-                if (fitW == 0) Fit(w, h);
-                else
-                {
-                    // a new size keeps what the screen shows, scaled
-                    var k = Math.Min(w / (float)fitW, h / (float)fitH);
-                    zoom *= k; tx *= k; ty *= k; fitW = w; fitH = h;
-                }
-            }
+            Size(w, h);
             var sel = FlowsheetLink.Selection.Get(fs).FirstOrDefault();
             surface.SelectedObject = sel != null && fs.GraphicObjects.ContainsKey(sel) ? (GraphicObject)fs.GraphicObjects[sel] : null;
             c.Save();
