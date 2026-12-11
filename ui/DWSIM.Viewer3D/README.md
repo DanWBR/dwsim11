@@ -936,11 +936,18 @@ For the normal file, use the remeshed character of about 10 000 triangles. The o
 million triangles goes through `tools/simplify.gd` first (see the `-hi` files below).
 
 The realistic vehicles come from Meshy with 2 to 4 million triangles. `tools/simplify.gd` brings a
-model down to about 20 000 triangles with the LOD generator of Godot, and `tools/pack_model.py`
-turns it to face +z, puts it on the ground and scales it to its real length, width and height:
+model down with the LOD generator of Godot, which halves the triangles at each level, and
+`tools/pack_model.py` turns it to face +z, puts it on the ground and scales it to its real length,
+width and height. The `-hi` file is the level of about 100 000 triangles, and the normal file the
+next one, about 50 000 (40 000 for the pickup). The levels below it tear the panels and the wheels
+of a vehicle, because the generator moves the vertices along the seams of the texture. The normal
+file keeps the textures of its folder, whose brand marks were painted out, since every level has the
+UVs of the original:
 
-    godot --headless --path . -s tools/simplify.gd -- model.glb model.bin 20000
-    python -I tools/pack_model.py model.glb model.bin assets/models/realistic/vehicles/<name>.glb --front -x --length 9 --width 2.9 --height 3.5
+    godot --headless --path . -s tools/simplify.gd -- model.glb model.bin 50000
+    python -I tools/pack_model.py model.glb model.bin <scratch folder>/<name>.glb --front=-x --length 9 --width 2.9 --height 3.5
+
+and only the new `<name>.glb` goes into assets/models/realistic/vehicles.
 
 `--selftest-item=vehicles` saves a picture close to each kind of vehicle of the site, one of the
 whole site from high up and one of the edge of the woods.
