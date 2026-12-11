@@ -4,5 +4,5 @@
 
 **Versão 11.0.1**
 
-Novembro de 2026
+Dezembro de 2026
 
