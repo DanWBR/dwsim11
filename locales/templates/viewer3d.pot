@@ -2612,7 +2612,11 @@ msgid "Deviation"
 msgstr ""
 
 #: scripts/room.gd
-msgid "E or Esc: stand up; right mouse: look around"
+msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
+msgstr ""
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around"
 msgstr ""
 
 #: scripts/room.gd
@@ -2641,6 +2645,14 @@ msgstr ""
 
 #: scripts/room.gd
 msgid "Monitors on the desk"
+msgstr ""
+
+#: scripts/room_cctv.gd
+msgid "Area %d"
+msgstr ""
+
+#: scripts/room_cctv.gd
+msgid "%d cameras"
 msgstr ""
 
 #: scripts/site_builder.gd
@@ -3638,6 +3650,10 @@ msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
 msgid "Windsock"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
+msgid "Security Camera"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs

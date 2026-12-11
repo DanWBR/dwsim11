@@ -101,6 +101,56 @@ namespace DWSIM.FluentAPI.Tests
             Assert.That(((IDictionary<string, object>)fs.Inner.ExtraProperties).ContainsKey(ControlRoomLayout.Key), Is.False);
         }
 
+        static Flowsheet Train(int pumps)
+        {
+            var fs = Flowsheet.Create("train").WithCompound("Water").WithPropertyPackage(PropertyPackages.SteamTables);
+            var s = fs.AddMaterialStream("S0").At(300.Kelvin(), 101325.0.Pascal()).WithMassFlow(10.KgPerSecond());
+            for (var i = 1; i <= pumps; i++)
+            {
+                var next = fs.AddMaterialStream("S" + i);
+                fs.AddPump("P-" + i).ConnectFeed(s, 0).ConnectProduct(next, 0);
+                s = next;
+            }
+            fs.AutoLayout();
+            return fs;
+        }
+
+        [Test]
+        public void TheUnitsAreSharedAmongTheDesksInTheOrderOfTheProcess()
+        {
+            var fs = Train(7);
+            var layout = ControlRoomLayout.Default();
+            layout.Positions.RemoveRange(3, layout.Positions.Count - 3);
+            layout.Positions[0].Unit = "U-100";
+            var areas = ControlRoomAreas.Of(fs.Inner, layout);
+            Assert.That(areas.Count, Is.EqualTo(3));
+            string Tag(string id) => fs.Inner.SimulationObjects[id].GraphicObject.Tag;
+            Assert.That(areas.Select(a => a.Ids.Count), Is.EqualTo(new[] { 3, 2, 2 }), "seven units over three desks, the first one takes the extra unit");
+            Assert.That(areas.SelectMany(a => a.Ids).Select(Tag), Is.EqualTo(Enumerable.Range(1, 7).Select(i => "P-" + i)), "the order of the process");
+            Assert.That(areas[0].Name, Is.EqualTo("U-100"));
+            foreach (var a in areas)
+                foreach (var id in a.Ids)
+                {
+                    var g = fs.Inner.SimulationObjects[id].GraphicObject;
+                    Assert.That(g.X >= a.X && g.Y >= a.Y && g.X + g.Width <= a.X + a.W && g.Y + g.Height <= a.Y + a.H, Is.True, Tag(id) + " lies in its area");
+                }
+        }
+
+        [Test]
+        public void DesksBeyondTheUnitsWatchTheWholeFlowsheet()
+        {
+            var fs = Train(2);
+            var areas = ControlRoomAreas.Of(fs.Inner, ControlRoomLayout.Default());
+            Assert.That(areas.Count, Is.EqualTo(ControlRoomLayout.DefaultPositions));
+            Assert.That(areas.Take(2).All(a => a.Ids.Count == 1), Is.True);
+            Assert.That(areas.Skip(2).All(a => a.Ids.Count == 0), Is.True);
+            var all = areas[5];
+            Assert.That(all.W, Is.GreaterThanOrEqualTo(areas[0].W + areas[1].W - 2 * ControlRoomAreas.Margin), "the whole drawing");
+            var link = new FlowsheetLink(fs.Inner);
+            link.Sync();
+            Assert.That(((JArray)link.Scene["room"]["areas"]).Count, Is.EqualTo(ControlRoomLayout.DefaultPositions), "the scene carries the areas");
+        }
+
         [Test]
         public void ATextThatDoesNotReadGivesTheDefault()
         {

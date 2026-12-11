@@ -3579,6 +3579,24 @@ msgstr "去往 {0} 的能流"
 msgid "Energy stream"
 msgstr "能流"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+#, csharp-format
+msgid "Area {0}"
+msgstr "区域 {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+#, csharp-format
+msgid "Trends: {0}"
+msgstr "趋势：{0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+msgid "whole plant"
+msgstr "整个工厂"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+msgid "The trends start when the plant sends its values."
+msgstr "工厂发送数值后开始显示趋势。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "3D Designer/Viewer"
 msgstr "3D 设计器/查看器"

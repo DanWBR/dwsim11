@@ -2615,8 +2615,12 @@ msgid "Deviation"
 msgstr "Abweichung"
 
 #: scripts/room.gd
-msgid "E or Esc: stand up; right mouse: look around"
-msgstr "E oder Esc: aufstehen; rechte Maustaste: umsehen"
+msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
+msgstr "Klick wählt aus, Doppelklick öffnet den Editor, Ziehen verschiebt, Mausrad zoomt, Pos1 passt ein; Esc: zurück zum Arbeitsplatz"
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around"
+msgstr "Auf einen Monitor klicken, um ihn aus der Nähe zu sehen; E oder Esc: aufstehen; rechte Maustaste: umsehen"
 
 #: scripts/room.gd
 msgid "E: sit at %s"
@@ -2645,6 +2649,14 @@ msgstr "Baut die Leitwarte mit dieser Anordnung neu auf und speichert die Anordn
 #: scripts/room.gd
 msgid "Monitors on the desk"
 msgstr "Monitore auf dem Tisch"
+
+#: scripts/room_cctv.gd
+msgid "Area %d"
+msgstr "Bereich %d"
+
+#: scripts/room_cctv.gd
+msgid "%d cameras"
+msgstr "%d Kameras"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
@@ -3646,6 +3658,10 @@ msgid "Windsock"
 msgstr "Windsack"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
+msgid "Security Camera"
+msgstr "Überwachungskamera"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
 msgid "Traffic Cone"
 msgstr "Leitkegel"
 
@@ -4080,3 +4096,6 @@ msgstr "geschlossen"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Breite"
+
+#~ msgid "E or Esc: stand up; right mouse: look around"
+#~ msgstr "E oder Esc: aufstehen; rechte Maustaste: umsehen"

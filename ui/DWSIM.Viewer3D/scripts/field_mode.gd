@@ -428,6 +428,9 @@ func _signature() -> String:
 func handle(event: InputEvent) -> bool:
 	if not active:
 		return false
+	# a desk of the control room first: a monitor looked at closely takes the keys and the mouse
+	if main.room != null and main.room.handle(event):
+		return true
 	if event is InputEventKey:
 		var k := event as InputEventKey
 		if k.keycode == KEY_ESCAPE and k.pressed:
@@ -459,8 +462,6 @@ func handle(event: InputEvent) -> bool:
 			return true
 		# the keys the mode keeps for itself
 		return k.keycode == KEY_Q
-	if main.room != null and main.room.handle(event):
-		return true
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		match mb.button_index:

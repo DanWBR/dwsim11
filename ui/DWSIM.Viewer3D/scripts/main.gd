@@ -750,7 +750,10 @@ func _on_message(m: Dictionary) -> void:
 			_set_selection(m.get("ids", []), false)
 		"flyby.plan":
 			_start_flyby(m.get("ids", []))
+		"screen.frame":
+			room.screens.receive(m)
 		"values":
+			room.on_values(m)
 			_apply_values(m)
 			if live != null:
 				live.apply(m)

@@ -2616,8 +2616,12 @@ msgid "Deviation"
 msgstr "Desvio"
 
 #: scripts/room.gd
-msgid "E or Esc: stand up; right mouse: look around"
-msgstr "E ou Esc: levantar; botão direito do mouse: olhar em volta"
+msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
+msgstr "Clique seleciona, clique duplo abre o editor, arrastar move, a roda aproxima, Home enquadra; Esc: voltar à mesa"
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around"
+msgstr "Clique num monitor para vê-lo de perto; E ou Esc: levantar; botão direito do mouse: olhar em volta"
 
 #: scripts/room.gd
 msgid "E: sit at %s"
@@ -2646,6 +2650,14 @@ msgstr "Constrói a sala de controle de novo com este arranjo e guarda o arranjo
 #: scripts/room.gd
 msgid "Monitors on the desk"
 msgstr "Monitores na mesa"
+
+#: scripts/room_cctv.gd
+msgid "Area %d"
+msgstr "Área %d"
+
+#: scripts/room_cctv.gd
+msgid "%d cameras"
+msgstr "%d câmeras"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
@@ -3647,6 +3659,10 @@ msgid "Windsock"
 msgstr "Biruta"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
+msgid "Security Camera"
+msgstr "Câmera de segurança"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
 msgid "Traffic Cone"
 msgstr "Cone de sinalização"
 
@@ -4081,3 +4097,6 @@ msgstr "fechada"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Largura"
+
+#~ msgid "E or Esc: stand up; right mouse: look around"
+#~ msgstr "E ou Esc: levantar; botão direito do mouse: olhar em volta"

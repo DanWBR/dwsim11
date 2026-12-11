@@ -3631,6 +3631,24 @@ msgstr "Энергетический поток к {0}"
 msgid "Energy stream"
 msgstr "Энергетический поток"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+#, csharp-format
+msgid "Area {0}"
+msgstr "Участок {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+#, csharp-format
+msgid "Trends: {0}"
+msgstr "Тренды: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+msgid "whole plant"
+msgstr "вся установка"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+msgid "The trends start when the plant sends its values."
+msgstr "Тренды начнутся, когда установка пришлёт свои значения."
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "3D Designer/Viewer"
 msgstr "3D-конструктор/просмотр"

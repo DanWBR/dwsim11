@@ -3605,6 +3605,24 @@ msgstr "Corriente de energía hacia {0}"
 msgid "Energy stream"
 msgstr "Corriente de energía"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+#, csharp-format
+msgid "Area {0}"
+msgstr "Área {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+#, csharp-format
+msgid "Trends: {0}"
+msgstr "Tendencias: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+msgid "whole plant"
+msgstr "toda la planta"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ScreenHost.cs
+msgid "The trends start when the plant sends its values."
+msgstr "Las tendencias empiezan cuando la planta envía sus valores."
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "3D Designer/Viewer"
 msgstr "Diseñador/Visor 3D"

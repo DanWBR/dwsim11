@@ -2615,8 +2615,12 @@ msgid "Deviation"
 msgstr "偏差"
 
 #: scripts/room.gd
-msgid "E or Esc: stand up; right mouse: look around"
-msgstr "E 或 Esc：起身；鼠标右键：环顾四周"
+msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
+msgstr "单击选择，双击打开编辑器，拖动平移，滚轮缩放，Home 适配；Esc：返回操作台"
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around"
+msgstr "单击显示器近看；E 或 Esc：起身；鼠标右键：环顾四周"
 
 #: scripts/room.gd
 msgid "E: sit at %s"
@@ -2645,6 +2649,14 @@ msgstr "按此布置重建控制室，并将布置保存到流程图中。"
 #: scripts/room.gd
 msgid "Monitors on the desk"
 msgstr "操作台上的显示器"
+
+#: scripts/room_cctv.gd
+msgid "Area %d"
+msgstr "区域 %d"
+
+#: scripts/room_cctv.gd
+msgid "%d cameras"
+msgstr "%d 个摄像头"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
@@ -3646,6 +3658,10 @@ msgid "Windsock"
 msgstr "风向袋"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
+msgid "Security Camera"
+msgstr "安防摄像头"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
 msgid "Traffic Cone"
 msgstr "交通锥"
 
@@ -4080,3 +4096,6 @@ msgstr "已关闭"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "宽度"
+
+#~ msgid "E or Esc: stand up; right mouse: look around"
+#~ msgstr "E 或 Esc：起身；鼠标右键：环顾四周"

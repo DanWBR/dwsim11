@@ -175,6 +175,16 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string RoomEdit = "room.edit";
 
         /// <summary>
+        /// {screens: [{id, src, w, h, fps, fresh}]}: the monitors of the control room the window sees now, with
+        /// what each shows ("flowsheet", "area:n" for the area of desk n, "trend:n" for its trends), its
+        /// size in pixels and how many frames a second it wants; "fresh" asks for a whole frame (see <see cref="ScreenHost"/>).
+        /// </summary>
+        public const string ScreenSubscribe = "screen.subscribe";
+
+        /// <summary>{id, kind, x, y, button, delta, key}: the mouse or a key on a monitor the window looks at closely.</summary>
+        public const string ScreenInput = "screen.input";
+
+        /// <summary>
         /// {doors: [[x, y, z], ...]}: the doors of the control rooms of the window's site (its own
         /// or the surroundings it makes), mm in the plant's frame. DWSIM keeps them for the
         /// estimates of the walking times (a HAZOP's manual isolation, for example).
@@ -364,6 +374,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string CaptureResult = "capture.result";
 
         // DWSIM to the window, and both ways
+
+        /// <summary>{id, seq, w, h, full | tiles: [{x, y, w, h, png}]}: a new frame of a monitor, whole or the tiles that changed (PNG in base64).</summary>
+        public const string ScreenFrame = "screen.frame";
 
         /// <summary>{version, name, palette, site}: the window was let in; "site" is the catalog of <see cref="SiteCatalog"/>.</summary>
         public const string Welcome = "welcome";

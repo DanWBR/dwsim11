@@ -717,8 +717,35 @@ entrance and takes the style of the window again on the way out. At the free des
 field operator down and the view becomes the operator's eyes on the monitors; the right mouse
 button turns the head, and E or Esc stands up. The menu also has "Go into the control room" and
 "Sit at your desk". The air conditioning hums in the main room and the servers whirr in the
-equipment room, with the sound of the window. The monitors and the camera screens stay dark until
-they get pictures from DWSIM.
+equipment room, with the sound of the window.
+
+Each desk answers for an area of the plant: DWSIM cuts the unit operations, in the order the
+material goes through them, into as many runs as there are desks, and the scene carries them in
+"room"."areas" (name, ids and the rectangle of the flowsheet drawing they take); desks beyond the
+units watch the whole flowsheet. The monitors show what DWSIM draws for them (scripts/room_screens.gd
+and ScreenHost on DWSIM's side): on a desk of four, the area of the desk twice (each with its own
+pan and zoom), the whole flowsheet and the trends of the area; on a desk of two, the area and its
+trends. The window subscribes the monitors the camera sees (`screen.subscribe`), at the width each
+one takes on the screen (192 to 3840 px), at one frame a second; DWSIM sends the 64 px tiles that
+changed as PNG (`screen.frame`), the PNGs are read on a worker thread and at most one frame goes on
+the monitors each frame of the window. Sitting at a desk, a click on a monitor brings it up close
+and asks for it at the width of the window and ten frames a second: then a click selects the object
+under the pointer (in DWSIM and in the window), a double click opens its editor in DWSIM, a drag
+pans, the wheel zooms, Home frames it again, and Esc goes back to the desk (`screen.input`). The
+clock over the door shows the time of the simulation while DWSIM sends it.
+
+The screens on the front wall show the security cameras of the plant (scripts/room_cctv.gd): the
+Security Camera objects of the site (a camera on a 6 m pole), or, when the site has none, one on a
+pole beside each area, looking at it. Each camera draws the plant into a picture of 512 x 288 px,
+one camera every 1/20 s in turn, while someone in the main room can see the wall; the labels of the
+window and the inside of the buildings stay out of the pictures. When there are more cameras than
+screens, the last screen shows four of them at once. The name of each camera and the time go over
+its picture.
+
+`--selftest-item=screens` needs DWSIM on the other side: the operator sits at the free desk, the
+monitors fill, a click brings the first one up close, the wheel zooms it, a click selects what is
+under the middle, Esc twice stands up, the monitors of the other desks fill, and the camera screens
+draw; the checks and the frame times go to selftest_screens.json.
 
 `--selftest-item=room` (with `--dwsim-scene=`) takes pictures of the building from outside (and of
 the side with the windows, by day and at night), walks

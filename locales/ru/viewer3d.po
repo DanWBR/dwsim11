@@ -2615,8 +2615,12 @@ msgid "Deviation"
 msgstr "Отклонение"
 
 #: scripts/room.gd
-msgid "E or Esc: stand up; right mouse: look around"
-msgstr "E или Esc: встать; правая кнопка мыши: осмотреться"
+msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
+msgstr "Щелчок выделяет, двойной щелчок открывает редактор, перетаскивание сдвигает, колесо масштабирует, Home вписывает; Esc: назад к рабочему месту"
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around"
+msgstr "Щёлкните по монитору, чтобы рассмотреть его вблизи; E или Esc: встать; правая кнопка мыши: осмотреться"
 
 #: scripts/room.gd
 msgid "E: sit at %s"
@@ -2645,6 +2649,14 @@ msgstr "Заново строит операторную с этой расст�
 #: scripts/room.gd
 msgid "Monitors on the desk"
 msgstr "Мониторы на столе"
+
+#: scripts/room_cctv.gd
+msgid "Area %d"
+msgstr "Участок %d"
+
+#: scripts/room_cctv.gd
+msgid "%d cameras"
+msgstr "Камер: %d"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
@@ -3646,6 +3658,10 @@ msgid "Windsock"
 msgstr "Ветроуказатель"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
+msgid "Security Camera"
+msgstr "Камера видеонаблюдения"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
 msgid "Traffic Cone"
 msgstr "Дорожный конус"
 
@@ -4080,3 +4096,6 @@ msgstr "закрыто"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Ширина"
+
+#~ msgid "E or Esc: stand up; right mouse: look around"
+#~ msgstr "E или Esc: встать; правая кнопка мыши: осмотреться"

@@ -122,6 +122,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             P("shower", "Safety Shower", Safety, 1.2, 1.2, 2.4, 4000),
             P("assembly", "Assembly Point", Safety, 1, 0.2, 2.5, 800),
             P("windsock", "Windsock", Safety, 1, 1, 8, 2500),
+            P("cctv", "Security Camera", Safety, 0.5, 0.5, 6, 4000),
             P("cone", "Traffic Cone", Safety, 0.4, 0.4, 0.7, 30),
 
             P("lamp", "Lamp Post", Utilities, 0.4, 0.4, 9, 4500),

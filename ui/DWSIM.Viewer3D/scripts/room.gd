@@ -35,10 +35,29 @@ var _clock := 0.0
 var _people := {}
 var _hums := {}
 var _layout_key := ""
+## The monitors (room_screens.gd).
+var screens: Node
+## The security cameras and their screens (room_cctv.gd).
+var cctv: Node
+## The time of the simulation in the last values from DWSIM, s; negative when there is none.
+var sim_time := -1.0
 
 
 func _init(owner_main: Node) -> void:
 	main = owner_main
+	screens = preload("res://scripts/room_screens.gd").new(owner_main, self)
+	screens.name = "room_screens"
+	add_child(screens)
+	cctv = preload("res://scripts/room_cctv.gd").new(owner_main, self)
+	cctv.name = "room_cctv"
+	add_child(cctv)
+
+
+## The values DWSIM sent: the clock of the room shows the time of the simulation when it runs.
+func on_values(m: Dictionary) -> void:
+	var t = m.get("t", null)
+	if t is Dictionary and float(t.get("sim", 0.0)) > 0.0:
+		sim_time = float(t["sim"])
 
 
 func build_hint(parent: Node) -> void:
@@ -151,6 +170,9 @@ func _process(delta: float) -> void:
 	if _clock <= 0.0:
 		_clock = 1.0
 		var t := Time.get_time_string_from_system().substr(0, 5)
+		if sim_time >= 0.0:
+			var s := int(sim_time)
+			t = "%02d:%02d:%02d" % [s / 3600, (s / 60) % 60, s % 60]
 		for b in buildings():
 			var c = info(b).get("clock")
 			if c is Label3D and is_instance_valid(c):
@@ -388,11 +410,36 @@ func use() -> bool:
 	return true
 
 
+## The building and the seat the operator sits on now: the building is drawn again when the scene or
+## the arrangement changes, so the seat is found again by its index in the building nearest to where
+## the old one stood. Empty when the operator does not sit any more.
+func _seat_now() -> Dictionary:
+	if sitting.is_empty():
+		return {}
+	var old = sitting["building"]
+	if is_instance_valid(old) and (old as Node3D).is_inside_tree():
+		return sitting
+	var where: Vector3 = sitting.get("where", Vector3.ZERO)
+	var best: Node3D = null
+	for b in buildings():
+		if best == null or (b as Node3D).global_position.distance_to(where) < best.global_position.distance_to(where):
+			best = b
+	if best == null:
+		sitting = {}
+		return {}
+	for seat in info(best).get("seats", []):
+		if int(seat["index"]) == int(sitting["seat"]["index"]):
+			sitting = {"building": best, "seat": seat, "where": best.global_position}
+			return sitting
+	sitting = {}
+	return {}
+
+
 func sit(spot: Dictionary) -> void:
 	var fm = main.field_mode
 	var b: Node3D = spot["building"]
 	var seat: Dictionary = spot["seat"]
-	sitting = spot
+	sitting = {"building": b, "seat": seat, "where": b.global_position}
 	look_yaw = 0.0
 	look_pitch = -0.08
 	fm.body.global_position = b.global_transform * ((seat["chair"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0))
@@ -408,10 +455,18 @@ func stand_up() -> void:
 	if not seated():
 		return
 	var fm = main.field_mode
-	var b: Node3D = sitting["building"]
-	var seat: Dictionary = sitting["seat"]
+	var now := _seat_now()
 	sitting = {}
+	if now.is_empty():
+		screens.unfocus()
+		if fm != null and fm.person != null:
+			fm.person.position = Vector3.ZERO
+			fm.person.visible = true
+		return
+	var b: Node3D = now["building"]
+	var seat: Dictionary = now["seat"]
 	_looking = false
+	screens.unfocus()
 	if fm != null and fm.body != null and is_instance_valid(b):
 		fm.body.global_position = b.global_transform * ((seat["stand"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0))
 		var face: Vector3 = b.global_transform.basis * (seat["face"] as Vector3)
@@ -425,24 +480,34 @@ func stand_up() -> void:
 ## The camera at the eyes of the operator sitting, looking at the monitors; the right mouse button
 ## turns the head.
 func place_camera(cam: Camera3D) -> void:
-	var b: Node3D = sitting["building"]
-	var seat: Dictionary = sitting["seat"]
-	if not is_instance_valid(b):
-		sitting = {}
+	var now := _seat_now()
+	if now.is_empty():
 		return
+	var b: Node3D = now["building"]
+	var seat: Dictionary = now["seat"]
 	var eyes: Vector3 = b.global_transform * ((seat["eyes"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0))
 	var face: Vector3 = b.global_transform.basis * (seat["face"] as Vector3)
 	var yaw0 := atan2(-face.x, -face.z)
 	cam.global_position = eyes
 	cam.global_rotation = Vector3(look_pitch, yaw0 + look_yaw, 0.0)
+	# a monitor looked at closely: the camera goes up to it from the eyes
+	screens.place_camera(cam, cam.global_transform)
 
 
 ## The mouse of someone sitting: the right button turns the head. True when the event was used.
 func handle(event: InputEvent) -> bool:
 	if not seated():
 		return false
+	if screens.handle(event):
+		return true
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
+			# a click on a monitor brings it up close
+			var hit: Array = screens.monitor_at(mb.position)
+			if not hit.is_empty():
+				screens.focus(str(hit[0]))
+			return true
 		if mb.button_index == MOUSE_BUTTON_RIGHT:
 			_looking = mb.pressed
 			return true
@@ -460,8 +525,10 @@ func _show_hint(walking: bool, here: Vector3) -> void:
 		return
 	var text := ""
 	if walking:
-		if seated():
-			text = TranslationServer.translate("E or Esc: stand up; right mouse: look around")
+		if seated() and screens.focused != "":
+			text = TranslationServer.translate("Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk")
+		elif seated():
+			text = TranslationServer.translate("Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around")
 		else:
 			var spot := _free_seat(here)
 			if not spot.is_empty():

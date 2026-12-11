@@ -2615,8 +2615,12 @@ msgid "Deviation"
 msgstr "Deviasi"
 
 #: scripts/room.gd
-msgid "E or Esc: stand up; right mouse: look around"
-msgstr "E atau Esc: berdiri; tombol kanan mouse: melihat sekeliling"
+msgid "Click selects, double click opens the editor, drag pans, wheel zooms, Home fits; Esc: back to the desk"
+msgstr "Klik memilih, klik ganda membuka editor, seret menggeser, roda memperbesar, Home menyesuaikan; Esc: kembali ke meja"
+
+#: scripts/room.gd
+msgid "Click a monitor to look at it closely; E or Esc: stand up; right mouse: look around"
+msgstr "Klik monitor untuk melihatnya dari dekat; E atau Esc: berdiri; tombol kanan mouse: melihat sekeliling"
 
 #: scripts/room.gd
 msgid "E: sit at %s"
@@ -2645,6 +2649,14 @@ msgstr "Membangun ulang ruang kendali dengan tata letak ini dan menyimpannya di 
 #: scripts/room.gd
 msgid "Monitors on the desk"
 msgstr "Monitor di meja"
+
+#: scripts/room_cctv.gd
+msgid "Area %d"
+msgstr "Area %d"
+
+#: scripts/room_cctv.gd
+msgid "%d cameras"
+msgstr "%d kamera"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
@@ -3646,6 +3658,10 @@ msgid "Windsock"
 msgstr "Kantong Angin"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
+msgid "Security Camera"
+msgstr "Kamera Keamanan"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SiteCatalog.cs
 msgid "Traffic Cone"
 msgstr "Kerucut Lalu Lintas"
 
@@ -4080,3 +4096,6 @@ msgstr "ditutup"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Lebar"
+
+#~ msgid "E or Esc: stand up; right mouse: look around"
+#~ msgstr "E atau Esc: berdiri; tombol kanan mouse: melihat sekeliling"

@@ -800,6 +800,9 @@ static func _cameras(b: Batch, interior: Node3D, lay: Dictionary, mr: Vector2, m
 			tag.layers = INTERIOR_LAYER
 			interior.add_child(tag)
 			info["cameras"].append(screen)
+			if not info.has("camera_tags"):
+				info["camera_tags"] = []
+			info["camera_tags"].append(tag)
 	# the clock over the door
 	var door_x := (float(main_door[0]) + float(main_door[1])) / 2.0
 	var clock_at := Transform3D(Basis(Vector3.UP, PI), Vector3(door_x, FLOOR + 2.55, mr.y - 0.03))

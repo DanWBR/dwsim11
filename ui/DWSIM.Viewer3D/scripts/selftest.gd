@@ -31,6 +31,8 @@ func _ready() -> void:
 		_run_field()
 	elif item_id == "room":
 		_run_room()
+	elif item_id == "screens":
+		_run_screens()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -3955,6 +3957,118 @@ func _run_room() -> void:
 	await _wait(0.5)
 	res["left"] = not fm.active
 	_save_json("selftest_room.json", res)
+	get_tree().quit()
+
+
+## The monitors of the control room ("--selftest-item=screens", with DWSIM on the other side): the
+## operator sits at the free desk and its monitors fill with what DWSIM draws; a click brings the
+## first monitor up close, the wheel zooms it, a click selects what is under the middle, Esc goes back
+## to the desk and Esc stands up; from the middle of the room the other desks' monitors fill too.
+## The checks and the frames go to selftest_screens.json, with pictures.
+func _run_screens() -> void:
+	OS.low_processor_usage_mode = false
+	RenderingServer.viewport_set_measure_render_time(main.get_viewport().get_viewport_rid(), true)
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var r = main.room
+	var sc = r.screens
+	var fm = main.field_mode
+	var res := {}
+	r.go_inside(true)
+	if fm.ppe.is_open():
+		fm.ppe.go()
+	await _wait(5.0)
+	res["seated"] = r.seated()
+	res["subscribed_seated"] = sc.subscribed.size()
+	res["frames_seated"] = sc.frames_applied
+	var own := []
+	for sub in sc.subscribed:
+		if str(sub["id"]).begins_with("b0.d0."):
+			own.append([sub["id"], sub["src"], sub["w"]])
+	res["own_desk"] = own
+	await _grab("screens_1_seated")
+	res["seated_ms"] = await _frames(3.0)
+
+	var id := "b0.d0.m0"
+	var mesh: MeshInstance3D = sc.monitors[id]["mesh"]
+	var at: Vector2 = fm.cam.unproject_position(mesh.global_position)
+	_mouse_move(at, 0)
+	_mouse_button(at, true)
+	await get_tree().process_frame
+	_mouse_button(at, false)
+	await _wait(2.5)
+	res["focused"] = sc.focused
+	for sub in sc.subscribed:
+		if str(sub["id"]) == sc.focused:
+			res["focus_size"] = [sub["w"], sub["h"], sub["fps"]]
+	await _grab("screens_2_focus")
+	var middle: Vector2 = main.get_viewport().get_visible_rect().size / 2.0
+	var before: int = sc.frames_applied
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	wheel.position = middle
+	wheel.global_position = middle
+	Input.parse_input_event(wheel)
+	await _wait(1.5)
+	res["wheel_sent"] = str(sc.last_input.get("kind", ""))
+	res["frames_after_wheel"] = sc.frames_applied - before
+	await _grab("screens_3_zoomed")
+	for mid_ in [sc.focused, "b0.d0.m3", "b0.d0.m2"]:
+		var img_ = sc.monitors.get(mid_, {}).get("img", null)
+		if img_ is Image:
+			(img_ as Image).save_png(out_dir.path_join("screens_monitor_%s.png" % mid_))
+	_mouse_move(middle, 0)
+	_mouse_button(middle, true)
+	await get_tree().process_frame
+	_mouse_button(middle, false)
+	await _wait(1.5)
+	res["click_sent"] = str(sc.last_input.get("kind", ""))
+	res["selected_after_click"] = main.selected.duplicate()
+	_key(KEY_ESCAPE)
+	await _wait(0.6)
+	res["unfocused"] = sc.focused == ""
+	_key(KEY_ESCAPE)
+	await _wait(0.6)
+	res["stood_up"] = not r.seated()
+
+	# the room from its middle, facing the back wall: the monitors of the other desks fill
+	var list: Array = r.buildings()
+	var b: Node3D = list[0]
+	var inf: Dictionary = b.get_meta("room")
+	var box: AABB = inf["rooms"]["main"]
+	var mid: Vector3 = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.end.z - 1.0)
+	fm.body.global_position = mid
+	var to_back: Vector3 = b.global_transform.basis * Vector3(0, 0, -1)
+	fm.yaw = atan2(-to_back.x, -to_back.z)
+	fm.distance = 1.5
+	before = sc.frames_applied
+	await _wait(6.0)
+	res["subscribed_room"] = sc.subscribed.size()
+	res["frames_room"] = sc.frames_applied - before
+	res["room_ms"] = await _frames(3.0)
+	await _grab("screens_4_room")
+	# the security cameras on the front wall, from the back of the room
+	var cc = r.cctv
+	var back_spot: Vector3 = b.global_transform * Vector3(box.get_center().x, ControlRoomModel.FLOOR, box.position.z + 2.5)
+	fm.body.global_position = back_spot
+	var to_front: Vector3 = b.global_transform.basis * Vector3(0, 0, 1)
+	fm.yaw = atan2(-to_front.x, -to_front.z)
+	var renders0: int = cc.renders
+	await _wait(3.0)
+	res["cctv_cameras"] = cc.cams.size()
+	res["cctv_live"] = cc.live
+	res["cctv_renders"] = cc.renders - renders0
+	res["cctv_ms"] = await _frames(3.0)
+	await _grab("screens_5_cctv")
+	if not cc.cams.is_empty():
+		var shot: Image = (cc.cams[0]["vp"] as SubViewport).get_texture().get_image()
+		if shot != null:
+			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
+	_save_json("selftest_screens.json", res)
 	get_tree().quit()
 
 

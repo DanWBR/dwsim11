@@ -187,6 +187,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             DropClient();
             Task.Run(() => CloseClouds());
             wake.Set();
+            monitors?.Dispose();
             lock (captures)
             {
                 foreach (var tcs in captures.Values) tcs.TrySetCanceled();
@@ -195,6 +196,25 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         }
 
         public void Dispose() => Stop();
+
+        ScreenHost monitors;
+
+        /// <summary>The monitors of the control room this window subscribed (null before it did; for the checks).</summary>
+        public ScreenHost Monitors => monitors;
+
+        ScreenHost MonitorHost()
+        {
+            if (monitors != null) return monitors;
+            var host = new ScreenHost(fs, Send, OnUi, trends);
+            host.Selected = id =>
+            {
+                Selection.Set(fs, id == null ? new List<string>() : new List<string> { id });
+                wake.Set();
+            };
+            host.Edit = id => EditHandler != null && EditHandler(id);
+            monitors = host;
+            return host;
+        }
 
         #region Connection
 
@@ -2312,6 +2332,18 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     return answer;
                 }
                 ConnectAssistant();
+                return null;
+            }
+            if (type == SceneProtocol.ScreenSubscribe)
+            {
+                // every role watches the monitors; the screens answer on their own thread
+                MonitorHost().Subscribe(message["screens"] as JArray);
+                return null;
+            }
+            if (type == SceneProtocol.ScreenInput)
+            {
+                if (Role != RoleWindow) return null;
+                MonitorHost().Input(message);
                 return null;
             }
             if (type.StartsWith(SceneProtocol.TwinPrefix, StringComparison.Ordinal))
