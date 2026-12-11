@@ -71,7 +71,8 @@ namespace DWSIM.FluentAPI.Tests
             var ladder = a.Ladders.Single();
             Assert.That(ladder.Cage, Is.True, "4 m up: a cage");
             Assert.That(a.Points.Single().Deck, Is.EqualTo(deck.Id));
-            Assert.That(System.Math.Abs(deck.Center.Y), Is.GreaterThan(500), "the deck stands beside the line (along Y), not on it (the line runs along X)");
+            Assert.That(System.Math.Abs(deck.Center.Y), Is.EqualTo(PlantAccess.DeckMm / 2 - PlantAccess.InsideMm).Within(1), "the deck stands on the side of the line (along Y), the line runs along X");
+            Assert.That(PlantAccess.Outside(deck, new Vec3(0, 0, 5000)), Is.EqualTo(0), "the handwheel is inside the deck, within the handrail");
             var item = model.Equipment.Single(e => e.Name == deck.Id);
             Assert.That(item.Parts.Any(p => p.Name == "platform deck"));
             Assert.That(item.Parts.Count(p => p.Name == "handrail") >= 8, "top and knee rails round the deck");

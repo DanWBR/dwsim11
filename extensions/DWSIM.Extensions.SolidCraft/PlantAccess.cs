@@ -33,6 +33,10 @@ namespace DWSIM.Extensions.SolidCraft
         public Vec3 Center;
         public double Inner, Outer, SizeX, SizeY;
         public double Top => Center.Z;
+        /// <summary>The tag of the item the deck belongs to (the vessel of a ring, "PF-n" of a valve platform).</summary>
+        public string Tag;
+        /// <summary>The guard of the deck's edges: a handrail at 1.1 m, a knee rail and a toe board (ISO 14122-3).</summary>
+        public bool Handrail = true, KneeRail = true, ToeBoard = true;
     }
 
     /// <summary>A vertical ladder from its foot to its top, with the side the climber's back is on.</summary>
@@ -96,6 +100,10 @@ namespace DWSIM.Extensions.SolidCraft
         public const double DeckMm = 1500, RailMm = 1100;
         /// <summary>The stairway: its width, the rise of a step and its slope.</summary>
         public const double StairWidthMm = 800, RiseMm = 200;
+        /// <summary>How far inside the far edge of a valve deck its handwheels stand, mm.</summary>
+        public const double InsideMm = 300;
+        /// <summary>Half the opening of a handrail where a line crosses it, mm.</summary>
+        public const double LineGapMm = 250;
         public static readonly double StairSlope = 42 * Math.PI / 180;
 
         public List<AccessDeck> Decks = new List<AccessDeck>();
@@ -149,8 +157,13 @@ namespace DWSIM.Extensions.SolidCraft
                     Kind = "ring",
                     Center = new Vec3(c.X, c.Y, c.Z + p.Height),
                     Outer = p.Diameter / 2,
-                    Inner = Math.Max(0, p.Diameter / 2 - 1000)
+                    Inner = Math.Max(0, p.Diameter / 2 - 1000),
+                    Tag = item.Tag ?? item.Name
                 };
+                var k = p.Name.Substring("platform ".Length);
+                d.Handrail = item.Parts.Any(x => x.Name == "handrail " + k);
+                d.KneeRail = item.Parts.Any(x => x.Name == "knee rail " + k);
+                d.ToeBoard = item.Parts.Any(x => x.Name == "toe board " + k);
                 rings.Add(d);
             }
             Decks.AddRange(rings);
@@ -260,8 +273,10 @@ namespace DWSIM.Extensions.SolidCraft
         }
 
         /// <summary>
-        /// A deck under a group of handwheels, beside them on the side that clashes least, at the height that
-        /// puts the handwheels in ABS category 1, with its handrail open where its stairway or ladder arrives.
+        /// A deck at a group of handwheels, on the side of the line that clashes least, at the height that puts the
+        /// handwheels in ABS category 1. The handwheels stand 300 mm inside its far edge, so the operator works them
+        /// inside the handrail (ABS 4/10.5.6); the handrail is open where the line crosses it and where its stairway
+        /// or ladder arrives.
         /// </summary>
         void AddValveDeck(PlantModel model, List<AccessPoint> group, int n)
         {
@@ -281,11 +296,14 @@ namespace DWSIM.Extensions.SolidCraft
                 var clash = Clash(model, c, DeckMm, DeckMm, top - 300, top + 2000);
                 if (clash < bestClash) { bestClash = clash; bestSide = s; }
             }
+            // the deck reaches under the handwheels, 300 mm past them
+            offset = 0.5 * DeckMm - InsideMm;
             var deck = new AccessDeck
             {
                 Id = "access-" + n.ToString(Inv),
                 Item = "access-" + n.ToString(Inv),
                 Kind = "rect",
+                Tag = "PF-" + n.ToString(Inv),
                 Center = new Vec3(cx, cy, top) + bestSide * offset,
                 SizeX = DeckMm,
                 SizeY = DeckMm
@@ -339,7 +357,15 @@ namespace DWSIM.Extensions.SolidCraft
                 Ladders.Add(ladder);
                 AddLadderParts(item, ladder.Foot - item.Origin, away, top + RailMm, ladder.Cage);
             }
-            AddDeckParts(item, top, openSide);
+            // the line crosses the two edges along the side the deck stands on
+            var gaps = new List<Tuple<Vec3, double>>();
+            foreach (var p in group)
+            {
+                var local = new Vec3(p.At.X - deck.Center.X, p.At.Y - deck.Center.Y, 0);
+                foreach (var nrm in new[] { new Vec3(-bestSide.Y, bestSide.X, 0), new Vec3(bestSide.Y, -bestSide.X, 0) })
+                    gaps.Add(Tuple.Create(nrm, Vec3.Dot(local, new Vec3(-nrm.Y, nrm.X, 0))));
+            }
+            AddDeckParts(item, top, openSide, gaps);
             item.FootprintX = DeckMm / 2;
             item.FootprintY = DeckMm / 2;
             model.Equipment.Add(item);
@@ -427,8 +453,11 @@ namespace DWSIM.Extensions.SolidCraft
             return b;
         }
 
-        /// <summary>The grating, its toe boards and its handrail (top and knee rails on posts), open on one side.</summary>
-        static void AddDeckParts(EquipmentItem item, double top, Vec3 open)
+        /// <summary>
+        /// The grating, its toe boards and its handrail (top and knee rails on posts), open on one side for the way up
+        /// and at the points (an edge's normal and the place along it) where lines cross an edge.
+        /// </summary>
+        static void AddDeckParts(EquipmentItem item, double top, Vec3 open, List<Tuple<Vec3, double>> gaps)
         {
             var h = DeckMm / 2;
             item.Parts.Add(Plate("platform deck", new Vec3(0, 0, top - 25), DeckMm, DeckMm, 50, EquipmentTemplates.Grating));
@@ -444,7 +473,18 @@ namespace DWSIM.Extensions.SolidCraft
                 var edge = s * h;
                 var isOpen = Vec3.Dot(s, open) > 0.9;
                 // an open side keeps its rail on both ends of the opening for the hands
-                var spans = isOpen ? new[] { Tuple.Create(-h, -StairWidthMm / 2), Tuple.Create(StairWidthMm / 2, h) } : new[] { Tuple.Create(-h, h) };
+                var cuts = new List<Tuple<double, double>>();
+                if (isOpen) cuts.Add(Tuple.Create(-StairWidthMm / 2, StairWidthMm / 2));
+                foreach (var g in gaps ?? new List<Tuple<Vec3, double>>())
+                    if (Vec3.Dot(s, g.Item1) > 0.9) cuts.Add(Tuple.Create(g.Item2 - LineGapMm, g.Item2 + LineGapMm));
+                var spans = new List<Tuple<double, double>>();
+                var from = -h;
+                foreach (var c in cuts.OrderBy(q => q.Item1))
+                {
+                    if (c.Item1 > from + 50) spans.Add(Tuple.Create(from, Math.Min(h, c.Item1)));
+                    from = Math.Max(from, c.Item2);
+                }
+                if (h > from + 50) spans.Add(Tuple.Create(from, h));
                 foreach (var span in spans)
                 {
                     var a = edge + along * span.Item1;
