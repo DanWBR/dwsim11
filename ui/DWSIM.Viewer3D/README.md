@@ -752,6 +752,29 @@ in the way by its shell only, and people walk under a deck. A valve or a dial is
 climbs to its first ring and steps off, walks round the ring and against its handrail, climbs down,
 and then walks up the first stairway to its deck; the checks go to selftest_climb.json.
 
+## The relief system
+
+ReliefBasis.cs (SolidCraft) screens the relief of the plant by API 520 and API 521: a relief valve on each
+vessel, drum, column and pressurized tank, set at its design pressure (the larger of the operating
+pressure plus 10 % and plus 1.7 bar, gauge, unless the user types one), sized for the larger of the
+fire (the wetted area up to 7.6 m above grade, 43 200 F A^0.82 W over the heat of vaporization at the
+bubble point, at least 115 kJ/kg) and the blocked vapour outlet, with its API 526 orifice, its line at
+Mach 0.5 and the header at Mach 0.3. A flammable or toxic fluid goes to the flare; water, nitrogen,
+oxygen, argon, carbon dioxide, helium and air go to the atmosphere. The flare type follows the bands
+of the settings ("Plant3DRelief": an enclosed ground flare up to 50 t/h, an elevated flare up to 500
+t/h, and one with a larger knock-out drum and a seal drum above).
+
+Once the user generates it (Plant3D.Relief.Generate), ReliefLayout.cs draws it in the plant model:
+each valve on an inlet riser on top of its equipment, its outlet above the header, with its lifting
+lever (the access of the plant reaches it); laterals that fall 1 in 100 to the header and drop into it;
+the header on top of the pipe rack, falling 1 in 500 to the knock-out drum 15 m before the flare; the
+flare on the side of the plant away from the control room, at the distance that keeps 1.58 kW/m² on
+the nearest equipment (at least 30 m for an elevated flare and 45 m for a ground flare), or where the
+user moved it; and a vent 3 m above the highest platform within 15 m for a fluid that goes to the
+atmosphere. The items are named "relief-..." and the scene marks them "relief": "line" or "body", so
+they stand without foundations and people walk under the lines. `--selftest-item=relief` takes
+pictures of a scene with the relief generated.
+
 ## The control room and the rounds
 
 The palette has a Site group with a Control Room. When you place one, it becomes a building of the

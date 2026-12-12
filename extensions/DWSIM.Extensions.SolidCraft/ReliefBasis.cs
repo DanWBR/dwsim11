@@ -60,6 +60,8 @@ namespace DWSIM.Extensions.SolidCraft
         /// <summary>The place of the flare the user dragged it to (x, y mm), or null for DWSIM's.</summary>
         [JsonProperty("flare", NullValueHandling = NullValueHandling.Ignore)] public double[] FlareAt;
         [JsonProperty("items")] public List<ReliefItem> Items = new List<ReliefItem>();
+        /// <summary>The user generated the relief system: the plant model draws it (see <see cref="ReliefLayout"/>).</summary>
+        [JsonProperty("generated", DefaultValueHandling = DefaultValueHandling.Ignore)] public bool Generated;
 
         static IDictionary<string, object> Props(IFlowsheet fs) => fs?.ExtraProperties as IDictionary<string, object>;
 

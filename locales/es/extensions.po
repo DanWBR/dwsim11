@@ -1031,6 +1031,41 @@ msgstr "Su fluido no se vaporiza (flash) a la presión de alivio, así que el or
 msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
 msgstr "Un alivio bifásico: el orificio suma las áreas del vapor y del líquido, lo que es una evaluación preliminar; verifíquelo con el método omega del Anexo C de la API 520."
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Atmospheric vent of the relief valve of {0}"
+msgstr "Venteo a la atmósfera de la válvula de alivio de {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Pressure relief valve of {0}: orifice {1}, {2} x {3} in, set at {4} barg"
+msgstr "Válvula de alivio de presión de {0}: orificio {1}, {2} x {3} pulg, calibrada a {4} barg"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare knock-out drum"
+msgstr "Tambor separador (knock-out) de la antorcha"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Enclosed ground flare"
+msgstr "Antorcha de suelo cerrada"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Elevated flare"
+msgstr "Antorcha elevada"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Line from the knock-out drum to the flare"
+msgstr "Línea del tambor separador a la antorcha"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Relief line from the valve of {0} to the flare header"
+msgstr "Línea de alivio de la válvula de {0} al cabezal de la antorcha"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare header"
+msgstr "Cabezal de la antorcha"
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: construyendo el diseño y el archivo STEP"

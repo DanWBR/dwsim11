@@ -1028,6 +1028,41 @@ msgstr "其流体在泄放压力下不发生闪蒸，因此孔口只是根据其
 msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
 msgstr "两相泄放：孔口将其蒸汽和液体所需的面积相加，这只是初步筛选；请按 API 520 附录 C 的 omega 法核算。"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Atmospheric vent of the relief valve of {0}"
+msgstr "{0} 安全阀的放空管"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Pressure relief valve of {0}: orifice {1}, {2} x {3} in, set at {4} barg"
+msgstr "{0} 的安全阀：喷嘴 {1}，{2} x {3} 英寸，设定压力 {4} barg"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare knock-out drum"
+msgstr "火炬分液罐"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Enclosed ground flare"
+msgstr "封闭式地面火炬"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Elevated flare"
+msgstr "高架火炬"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Line from the knock-out drum to the flare"
+msgstr "分液罐至火炬的管线"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Relief line from the valve of {0} to the flare header"
+msgstr "{0} 的安全阀至火炬总管的泄放管线"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare header"
+msgstr "火炬总管"
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft：正在构建设计和 STEP 文件"

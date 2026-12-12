@@ -1028,6 +1028,41 @@ msgstr "Fluidanya tidak mengalami flash pada tekanan pelepasan, sehingga orifis 
 msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
 msgstr "Pelepasan dua fase: orifis menjumlahkan luas untuk uap dan cairannya, sebagai penapisan awal; periksa dengan metode omega API 520 Lampiran C."
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Atmospheric vent of the relief valve of {0}"
+msgstr "Ventilasi ke atmosfer dari katup pelepas tekanan {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Pressure relief valve of {0}: orifice {1}, {2} x {3} in, set at {4} barg"
+msgstr "Katup pelepas tekanan {0}: orifis {1}, {2} x {3} in, disetel pada {4} barg"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare knock-out drum"
+msgstr "Drum knock-out flare"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Enclosed ground flare"
+msgstr "Flare darat tertutup"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Elevated flare"
+msgstr "Flare elevasi"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Line from the knock-out drum to the flare"
+msgstr "Jalur dari drum knock-out ke flare"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Relief line from the valve of {0} to the flare header"
+msgstr "Jalur pelepasan dari katup {0} ke header flare"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare header"
+msgstr "Header flare"
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: membangun desain dan berkas STEP"

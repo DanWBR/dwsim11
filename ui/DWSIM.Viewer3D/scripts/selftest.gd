@@ -45,6 +45,8 @@ func _ready() -> void:
 		_run_climb()
 	elif item_id == "accesstools":
 		_run_accesstools()
+	elif item_id == "relief":
+		_run_relief()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4438,6 +4440,51 @@ func _run_accesstools() -> void:
 	at.stop()
 	res["hint_after_stop"] = main.site_builder._hint.text
 	_save_json("selftest_accesstools.json", res)
+	get_tree().quit()
+
+
+## The relief system of a plant ("--selftest-item=relief", with --dwsim-scene= of a plant whose relief the user
+## generated): the relief items the scene carries, and pictures of the plant with its valves and lines, of the
+## knock-out drum and the flare, and of the whole site. The checks go to selftest_relief.json.
+func _run_relief() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var res := {}
+	var lines := []
+	var bodies := []
+	var flare = null
+	var psv = null
+	for id in main.entries.keys():
+		var d: Dictionary = main.entries[id]["data"]
+		if not d.has("relief"):
+			continue
+		if str(d["relief"]) == "line":
+			lines.append(str(id))
+		else:
+			bodies.append(str(id))
+		if str(id) == "relief-flare":
+			flare = main._node_bounds(main.entries[id]["node"])
+		if str(id).begins_with("relief-psv-") and psv == null:
+			psv = main._node_bounds(main.entries[id]["node"])
+	res["lines"] = lines
+	res["bodies"] = bodies
+	if psv != null:
+		main.rig.glide_to((psv as AABB).get_center(), 14.0, 0.3)
+		await _wait(1.5)
+		await _grab("relief_1_valve")
+	if flare != null:
+		main.rig.glide_to((flare as AABB).get_center(), 40.0, 0.3)
+		await _wait(1.5)
+		await _grab("relief_2_flare")
+		res["flare_height"] = snappedf((flare as AABB).size.y, 0.1)
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.5)
+	await _grab("relief_3_site")
+	_save_json("selftest_relief.json", res)
 	get_tree().quit()
 
 

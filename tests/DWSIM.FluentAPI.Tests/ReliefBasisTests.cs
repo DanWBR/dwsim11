@@ -76,6 +76,59 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         [Test]
+        public void TheReliefSystemInThePlantModel()
+        {
+            var fs = Plant();
+            var relief = Plant3D.Of(fs.Inner).Relief;
+            Assert.That(PlantModelBuilder.Build(fs.Inner, "relief").Relief, Is.Null, "nothing until the user generates it");
+            relief.Generate();
+            var model = PlantModelBuilder.Build(fs.Inner, "relief");
+            var r = model.Relief;
+            Assert.That(r, Is.Not.Null);
+            var names = model.Equipment.Select(e => e.Name).Where(n => n.StartsWith(ReliefLayout.Prefix)).ToList();
+            TestContext.WriteLine(string.Join(", ", names));
+            Assert.That(names.Count(n => n.StartsWith("relief-psv-")), Is.EqualTo(2), "the separator and the water drum");
+            Assert.That(names, Does.Contain("relief-header").And.Contain("relief-knockout").And.Contain("relief-flare").And.Contain("relief-flare-line"));
+            Assert.That(names.Count(n => n.StartsWith("relief-vent-")), Is.EqualTo(1), "the water drum vents to the atmosphere");
+            Assert.That(names.Count(n => n.StartsWith("relief-lateral-")), Is.EqualTo(1));
+            // the lateral falls all the way to the header, and the header to the knock-out drum
+            foreach (var n in new[] { names.Single(x => x.StartsWith("relief-lateral-")), "relief-header" })
+            {
+                var line = model.Equipment.Single(e => e.Name == n);
+                var zs = line.Parts.Where(p => p.Name == "pipe").Select(p => line.Origin.Z + p.Point.Z).ToList();
+                for (var i = 1; i < zs.Count; i++) Assert.That(zs[i], Is.LessThanOrEqualTo(zs[i - 1] + 1), n + " falls toward the flare");
+            }
+            // the flare stands clear of the plant: 45 m from the nearest equipment for an enclosed ground flare
+            var plant = model.Equipment.Where(e => e.Visible && !e.Name.StartsWith(ReliefLayout.Prefix) && !e.Name.StartsWith("access-")).ToList();
+            var nearest = plant.Min(e => System.Math.Sqrt(System.Math.Pow(e.Origin.X - r.Flare.X, 2) + System.Math.Pow(e.Origin.Y - r.Flare.Y, 2)));
+            Assert.That(nearest, Is.GreaterThanOrEqualTo(40000));
+            Assert.That(r.Basis.FlareType, Is.EqualTo("ground"));
+            // the vent of the water drum rises 3 m above the top of its valve
+            var vent = model.Equipment.Single(e => e.Name.StartsWith("relief-vent-"));
+            Assert.That(vent.Parts.Max(p => vent.Origin.Z + p.Point.Z + (p.AxisVector?.Z ?? 0) * p.Height), Is.GreaterThan(vent.Origin.Z + 2900));
+            // the user drags the flare
+            relief.MoveFlare(new[] { -80.0, 0.0 });
+            var moved = PlantModelBuilder.Build(fs.Inner, "relief").Relief;
+            Assert.That(moved.Dragged);
+            Assert.That(moved.Flare.X, Is.EqualTo(-80000).Within(1));
+            // the scene for the window
+            var scene = DWSIM.Extensions.SolidCraft.Viewer3D.SceneBuilder.FromModel(model, fs.Inner);
+            Assert.That(scene["items"].Count(i => (string)i["relief"] == "line"), Is.EqualTo(4));
+            var dump = System.Environment.GetEnvironmentVariable("RELIEF_SCENE_OUT");
+            if (!string.IsNullOrEmpty(dump)) System.IO.File.WriteAllText(dump, scene.ToString());
+            // an elevated flare when the ground flare's band ends lower
+            relief.MoveFlare(null);
+            var st = relief.Settings();
+            st.GroundMaxKgh = 1;
+            relief.Save(st);
+            var high = PlantModelBuilder.Build(fs.Inner, "relief");
+            Assert.That(high.Relief.Basis.FlareType, Is.EqualTo("elevated"));
+            Assert.That(high.Relief.StackMm, Is.GreaterThanOrEqualTo(15000));
+            Assert.That(high.Equipment.Single(e => e.Name == "relief-flare").Style, Is.EqualTo("flare"), "the window lights its flame");
+            if (!string.IsNullOrEmpty(dump)) System.IO.File.WriteAllText(dump + ".elevated.json", DWSIM.Extensions.SolidCraft.Viewer3D.SceneBuilder.FromModel(high, fs.Inner).ToString());
+        }
+
+        [Test]
         public void WhatTheUserChanges()
         {
             var fs = Plant();

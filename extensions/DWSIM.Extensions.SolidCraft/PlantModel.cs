@@ -483,6 +483,8 @@ namespace DWSIM.Extensions.SolidCraft
 
         /// <summary>The platforms, ladders and stairways that reach what the operators work by hand above grade (null without platforms).</summary>
         public PlantAccess Access;
+        /// <summary>The relief system the user generated (valves, lines, knock-out drum, flare, vents), or null.</summary>
+        public ReliefLayout.Result Relief;
 
         /// <summary>
         /// The access lanes through a compact plant, kept clear of equipment: (true, x0, x1) for a lane

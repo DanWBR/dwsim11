@@ -135,6 +135,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 foreach (var it in items.OfType<JObject>())
                     if (decks.Contains((string)it["id"])) it["access"] = true;
             }
+            // the relief system: its lines ("line") and its other pieces ("body") stand without foundations
+            var reliefLines = new HashSet<string>(model.Equipment.Where(e => e != null && e.Routed && (e.Name ?? "").StartsWith(ReliefLayout.Prefix)).Select(e => e.Name));
+            foreach (var it in items.OfType<JObject>())
+            {
+                var id = (string)it["id"];
+                if (id != null && id.StartsWith(ReliefLayout.Prefix)) it["relief"] = reliefLines.Contains(id) ? "line" : "body";
+            }
             if (fs != null)
             {
                 // the file of the simulation, for the title of the window

@@ -1031,6 +1031,41 @@ msgstr "Sein Fluid verdampft beim Abblasedruck nicht, deshalb ist die Blende ein
 msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
 msgstr "Ein zweiphasiges Abblasen: Die Blende addiert die Flächen für den Dampf und die Flüssigkeit, was nur eine Abschätzung ist; prüfen Sie sie mit der Omega-Methode nach API 520 Anhang C."
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Atmospheric vent of the relief valve of {0}"
+msgstr "Atmosphärische Abblaseleitung des Sicherheitsventils von {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Pressure relief valve of {0}: orifice {1}, {2} x {3} in, set at {4} barg"
+msgstr "Sicherheitsventil von {0}: Düse {1}, {2} x {3} Zoll, eingestellt auf {4} barg"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare knock-out drum"
+msgstr "Fackel-Abscheidebehälter"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Enclosed ground flare"
+msgstr "Geschlossene Bodenfackel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Elevated flare"
+msgstr "Hochfackel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Line from the knock-out drum to the flare"
+msgstr "Leitung vom Abscheidebehälter zur Fackel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Relief line from the valve of {0} to the flare header"
+msgstr "Abblaseleitung vom Ventil von {0} zum Fackelsammler"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare header"
+msgstr "Fackelsammelleitung"
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: Entwurf und STEP-Datei werden erstellt"
