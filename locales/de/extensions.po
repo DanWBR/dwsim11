@@ -491,6 +491,91 @@ msgstr "Vom Benutzer ausgelassen."
 msgid "It drains a fluid that burns or poisons to an open funnel."
 msgstr "Es entleert ein brennbares oder giftiges Fluid in einen offenen Trichter."
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Closed drain header to the closed drain drum"
+msgstr "Sammler der geschlossenen Entwässerung zum geschlossenen Entwässerungsbehälter"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Closed drain branch"
+msgstr "Abzweig der geschlossenen Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Oily water sewer to the oil-water separator"
+msgstr "Ölhaltiges Abwassernetz zum Öl-Wasser-Abscheider"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Oily water drain branch"
+msgstr "Abzweig der ölhaltigen Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Line from the closed drain pump to the slop tank"
+msgstr "Leitung von der Pumpe der geschlossenen Entwässerung zum Sloptank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Oil from the oil-water separator to the slop tank"
+msgstr "Öl vom Öl-Wasser-Abscheider zum Sloptank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Water from the oil-water separator to the effluent treatment"
+msgstr "Wasser vom Öl-Wasser-Abscheider zur Abwasserbehandlung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Treated water to the outfall"
+msgstr "Behandeltes Wasser zur Einleitstelle"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Outfall of the treated water"
+msgstr "Einleitstelle des behandelten Wassers"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Manhole of the oily water sewer"
+msgstr "Schacht des ölhaltigen Abwassernetzes"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Drain of {0} to the closed drain"
+msgstr "Entleerung von {0} zur geschlossenen Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Drain of {0} to the oily water drain"
+msgstr "Entleerung von {0} zur ölhaltigen Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Curb of the paved process area"
+msgstr "Bordstein der befestigten Prozessfläche"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Catch basin of the process area"
+msgstr "Straßenablauf der Prozessfläche"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Pit of the closed drain drum"
+msgstr "Grube des geschlossenen Entwässerungsbehälters"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Closed drain drum: {0} m³"
+msgstr "Geschlossener Entwässerungsbehälter: {0} m³"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Closed drain pump: {0} m³/h to the slop tank"
+msgstr "Pumpe der geschlossenen Entwässerung: {0} m³/h zum Sloptank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Slop tank"
+msgstr "Sloptank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Oil-water separator (API 421): {0} m³/h"
+msgstr "Öl-Wasser-Abscheider (API 421): {0} m³/h"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Effluent treatment"
+msgstr "Abwasserbehandlung"
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."

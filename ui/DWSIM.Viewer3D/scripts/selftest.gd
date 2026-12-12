@@ -49,6 +49,8 @@ func _ready() -> void:
 		_run_relief()
 	elif item_id == "reliefpanel":
 		_run_reliefpanel()
+	elif item_id == "drainage":
+		_run_drainage()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4442,6 +4444,51 @@ func _run_accesstools() -> void:
 	at.stop()
 	res["hint_after_stop"] = main.site_builder._hint.text
 	_save_json("selftest_accesstools.json", res)
+	get_tree().quit()
+
+
+## The drainage of a plant ("--selftest-item=drainage", with --dwsim-scene= of a plant whose drainage the user generated):
+## the drainage items the scene carries, and pictures of a drain valve with its funnel, of the drum pit, the slop tank and the
+## separator, and of the whole plant. The checks go to selftest_drainage.json.
+func _run_drainage() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var res := {}
+	var lines := []
+	var bodies := []
+	var valve = null
+	var pit = null
+	var sep = null
+	for id in main.entries.keys():
+		var d: Dictionary = main.entries[id]["data"]
+		if not d.has("drainage"):
+			continue
+		(lines if str(d["drainage"]) == "line" else bodies).append(str(id))
+		var bb: AABB = main._node_bounds(main.entries[id]["node"])
+		if str(id).begins_with("drainage-valve-") and valve == null:
+			valve = bb
+		elif str(id) == "drainage-pit":
+			pit = bb
+		elif str(id) == "drainage-separator":
+			sep = bb
+	res["lines"] = lines.size()
+	res["bodies"] = bodies
+	if valve != null:
+		main.rig.glide_to((valve as AABB).get_center(), 5.0, 0.3)
+		await _wait(1.5)
+		await _grab("drainage_1_valve")
+	if pit != null and sep != null:
+		main.rig.glide_to(((pit as AABB).get_center() + (sep as AABB).get_center()) * 0.5, 30.0, 0.3)
+		await _wait(1.5)
+		await _grab("drainage_2_facilities")
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.5)
+	await _grab("drainage_3_site")
+	_save_json("selftest_drainage.json", res)
 	get_tree().quit()
 
 

@@ -80,6 +80,46 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         [Test]
+        public void TheDrainageInThePlantModel()
+        {
+            var fs = Plant();
+            var drainage = Plant3D.Of(fs.Inner).Drainage;
+            Assert.That(PlantModelBuilder.Build(fs.Inner, "drainage").Drainage, Is.Null, "nothing until the user generates it");
+            drainage.Generate();
+            var model = PlantModelBuilder.Build(fs.Inner, "drainage");
+            var r = model.Drainage;
+            Assert.That(r, Is.Not.Null);
+            var items = model.Equipment.Where(e => (e.Name ?? "").StartsWith(DrainageLayout.Prefix)).ToList();
+            TestContext.WriteLine(string.Join(", ", items.Select(e => e.Name)));
+            var valves = items.Where(e => e.Name.StartsWith(DrainageLayout.Prefix + "valve-")).ToList();
+            Assert.That(valves.Count, Is.EqualTo(4), "V-100, P-100, V-200 and TK-1");
+            // a double block on the separator and the pump: two handwheels; one on the water drum and the tank
+            Assert.That(valves.Sum(v => v.Parts.Count(p => (p.Name ?? "").EndsWith(" handwheel"))), Is.EqualTo(6));
+            var water = valves.Single(v => v.Tag == "DR-V-200");
+            Assert.That(water.Parts.Any(p => p.Name == "drain funnel"), "the water drum drains to a funnel");
+            Assert.That(valves.Where(v => v.Tag != "DR-V-200").All(v => v.Parts.Any(p => p.Name == "closed drain hub")));
+            Assert.That(water.InternalPipes.Single().Pressure, Is.EqualTo(800000).Within(20000), "the ergonomics reads the pressure for the torque");
+            foreach (var n in new[] { "curb", "pit", "drum", "pump", "slop", "separator", "treatment", "outfall", "closed-header", "oily-sewer", "slop-line", "oil-line", "water-line", "outfall-line" })
+                Assert.That(items.Any(e => e.Name == DrainageLayout.Prefix + n), n);
+            Assert.That(items.Count(e => e.Name.StartsWith(DrainageLayout.Prefix + "basin-")), Is.EqualTo(r.Basis.CatchBasins));
+            // the closed drain header ends in the drum, the sewer in the separator; both stay below grade
+            Assert.That(r.ClosedHeader.Last().Z, Is.LessThan(0));
+            Assert.That(System.Math.Abs(r.ClosedHeader.Last().Y - r.Drum.Y), Is.LessThan(1));
+            Assert.That(r.Sewer.All(p => p.Z < 0));
+            Assert.That(System.Math.Abs(r.Sewer.Last().X - r.Separator.X), Is.LessThan(1));
+            // the drum sits in its pit below grade, beside the plant
+            Assert.That(r.Drum.Z + r.Basis.DrumDiameterMm / 2, Is.LessThan(0));
+            Assert.That(r.Drum.X, Is.GreaterThan(r.Basis.AreaX1).Or.LessThan(r.Basis.AreaX0));
+            // the drain valves are found by the access of the plant, low enough that they don't need a platform
+            Assert.That(model.Access?.Proposals?.Count ?? 0, Is.EqualTo(0));
+
+            var scene = DWSIM.Extensions.SolidCraft.Viewer3D.SceneBuilder.FromModel(model, fs.Inner);
+            Assert.That(scene["items"].Count(i => (string)i["drainage"] == "body"), Is.EqualTo(6));
+            var dump = System.Environment.GetEnvironmentVariable("DRAINAGE_SCENE_OUT");
+            if (!string.IsNullOrEmpty(dump)) System.IO.File.WriteAllText(dump, scene.ToString());
+        }
+
+        [Test]
         public void WhatTheUserChanges()
         {
             var fs = Plant();

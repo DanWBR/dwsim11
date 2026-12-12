@@ -142,6 +142,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 var id = (string)it["id"];
                 if (id != null && id.StartsWith(ReliefLayout.Prefix)) it["relief"] = reliefLines.Contains(id) ? "line" : "body";
             }
+            // the drainage: lines, valves and the flat pieces (curb, basins, manholes) don't stop people walking
+            var drainBodies = new HashSet<string> { DrainageLayout.Prefix + "pit", DrainageLayout.Prefix + "slop", DrainageLayout.Prefix + "separator", DrainageLayout.Prefix + "treatment", DrainageLayout.Prefix + "drum", DrainageLayout.Prefix + "pump" };
+            foreach (var it in items.OfType<JObject>())
+            {
+                var id = (string)it["id"];
+                if (id != null && id.StartsWith(DrainageLayout.Prefix)) it["drainage"] = drainBodies.Contains(id) ? "body" : "line";
+            }
             if (fs != null)
             {
                 // the file of the simulation, for the title of the window

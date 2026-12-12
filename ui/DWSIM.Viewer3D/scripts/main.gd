@@ -673,6 +673,11 @@ func _bounds() -> AABB:
 	for root in _drawn_roots():
 		for mi in root.find_children("*", "MeshInstance3D", true, false):
 			var b: AABB = mi.global_transform * mi.get_aabb()
+			if b.position.y < 0.0 and _below_grade(mi, root):
+				# only what stands above grade counts
+				if b.end.y <= 0.0:
+					continue
+				b = AABB(Vector3(b.position.x, 0.0, b.position.z), Vector3(b.size.x, b.end.y, b.size.z))
 			if first:
 				box = b
 				first = false
@@ -688,6 +693,16 @@ func _bounds() -> AABB:
 	if first:
 		box = AABB(Vector3(-10, 0, -10), Vector3(20, 5, 20))
 	return box
+
+
+## Whether a mesh belongs to an item that goes underground on purpose (the drainage).
+func _below_grade(n: Node, root: Node) -> bool:
+	var p := n
+	while p != null and p != root:
+		if p.has_meta("below_grade"):
+			return true
+		p = p.get_parent()
+	return false
 
 
 ## The box that cuts the point clouds on the ground: round the selected items with 2 m to spare,
@@ -1385,6 +1400,9 @@ func _after_change() -> void:
 func _add_item(it: Dictionary) -> void:
 	var id := str(it.get("id", ""))
 	var node := builder.item(it)
+	# the drainage goes underground: the ground of the site stays at grade over its buried lines and pits
+	if it.has("drainage"):
+		node.set_meta("below_grade", true)
 	var on_site := it.has("site")
 	(site_root if on_site else items_root).add_child(node)
 	if on_site and str(it.get("cat", "")) != "Buildings":

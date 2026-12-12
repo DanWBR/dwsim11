@@ -98,10 +98,10 @@ namespace DWSIM.Extensions.SolidCraft
         }
 
         /// <summary>The outside diameter of a pipe of a nominal size, mm (the inside one with its wall, for the drawing).</summary>
-        static double Od(double nps) => nps <= 0 ? 60 : Id(nps) + 2 * Math.Max(4, 0.03 * nps * 25.4);
+        internal static double Od(double nps) => nps <= 0 ? 60 : Id(nps) + 2 * Math.Max(4, 0.03 * nps * 25.4);
 
         /// <summary>A straight piece of pipe between two points of an item (its own frame), mm.</summary>
-        static void Pipe(EquipmentItem item, string name, Vec3 a, Vec3 b, double od, string color = EquipmentTemplates.Steel)
+        internal static void Pipe(EquipmentItem item, string name, Vec3 a, Vec3 b, double od, string color = EquipmentTemplates.Steel)
         {
             var d = b - a;
             var len = Math.Sqrt(d.X * d.X + d.Y * d.Y + d.Z * d.Z);
@@ -110,15 +110,15 @@ namespace DWSIM.Extensions.SolidCraft
         }
 
         /// <summary>A line along points of the plant (world mm) as a routed item, with a ball at each bend.</summary>
-        static EquipmentItem Line(string name, string tag, IList<Vec3> pts, double od, string description)
+        internal static EquipmentItem Line(string name, string tag, IList<Vec3> pts, double od, string description, string style = "relief", string color = EquipmentTemplates.Steel)
         {
             var origin = pts[0];
             // a style of its own: the window lights a flame on what its description calls a flare
-            var item = new EquipmentItem { Name = name, Tag = tag, Description = description, Origin = origin, Envelope = new Envelope(), Routed = true, Style = "relief" };
+            var item = new EquipmentItem { Name = name, Tag = tag, Description = description, Origin = origin, Envelope = new Envelope(), Routed = true, Style = style };
             for (var i = 1; i < pts.Count; i++)
             {
-                Pipe(item, "pipe", pts[i - 1] - origin, pts[i] - origin, od);
-                if (i < pts.Count - 1) item.Parts.Add(Primitive.Sphere("bend", pts[i] - origin, od, EquipmentTemplates.Steel, true));
+                Pipe(item, "pipe", pts[i - 1] - origin, pts[i] - origin, od, color);
+                if (i < pts.Count - 1) item.Parts.Add(Primitive.Sphere("bend", pts[i] - origin, od, color, color == EquipmentTemplates.Steel));
             }
             return item;
         }
@@ -204,7 +204,7 @@ namespace DWSIM.Extensions.SolidCraft
             return res;
         }
 
-        static string Safe(string s) => new string((s ?? "").Select(ch => char.IsLetterOrDigit(ch) ? ch : '-').ToArray());
+        internal static string Safe(string s) => new string((s ?? "").Select(ch => char.IsLetterOrDigit(ch) ? ch : '-').ToArray());
 
         /// <summary>The place of the control room of the site, mm, or null.</summary>
         static Vec3? ControlRoom(IFlowsheet fs)

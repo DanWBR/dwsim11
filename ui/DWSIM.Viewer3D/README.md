@@ -794,6 +794,24 @@ as pipes between the tie-ins and on to the knock-out drum, the drum, the seal dr
 flares, the line to the flare, the stack and the tip. Every valve relieves its governing load at once.
 The flowsheet keeps one such network: the user deletes it to build it again.
 
+## The drainage
+
+DrainageBasis.cs (SolidCraft) puts a manual drain valve at the bottom of each vessel, column and tank, on the
+casing of each pump and at the low points of the liquid lines. A fluid that burns or poisons goes to the
+closed drain, and water or an inert fluid to a funnel of the oily water drain; a hazardous drain above
+10 barg gets two valves in series. It sizes the closed drain drum (the largest hold-up with 20 % more, 5 m³
+at least) and its pump (an hour to empty it), the storm water of the paved process area (Q = C i A, 120 mm/h
+and C 0.9 by default), its catch basins (one for every 400 m²), the pipe to the separator (Manning, full)
+and the oil-water separator (API 421, droplets of 150 µm). The settings are saved under "Plant3DDrainage".
+
+Once the user generates it (Plant3D.Drainage.Generate), DrainageLayout.cs draws it: the drain valves with
+their handwheels (the access and the ergonomics find them), the funnels and the hubs, the buried closed
+drain header and oily water sewer with their manholes, the curb and the catch basins, and beside the plant
+the closed drain drum in its covered pit with its pump, the slop tank in its bund, the separator, the
+effluent treatment and the line to the outfall. The items are named "drainage-..." and the scene marks
+them "drainage": "line" or "body". The window keeps the ground at grade over what goes underground (the
+items marked "drainage" don't lower the box of the plant). `--selftest-item=drainage` takes pictures.
+
 ## The control room and the rounds
 
 The palette has a Site group with a Control Room. When you place one, it becomes a building of the

@@ -485,6 +485,8 @@ namespace DWSIM.Extensions.SolidCraft
         public PlantAccess Access;
         /// <summary>The relief system the user generated (valves, lines, knock-out drum, flare, vents), or null.</summary>
         public ReliefLayout.Result Relief;
+        /// <summary>The drainage the user generated (drain valves, buried drains, curb, basins, drum, separator, treatment), or null.</summary>
+        public DrainageLayout.Result Drainage;
 
         /// <summary>
         /// The access lanes through a compact plant, kept clear of equipment: (true, x0, x1) for a lane
