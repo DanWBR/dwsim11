@@ -380,6 +380,19 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string ReliefNetwork = "relief.network";
 
         /// <summary>
+        /// (): the window asks for the drainage of the plant (see <see cref="DrainageCalc"/>); the answer is "drainage.info"
+        /// {generated, rain (mm/h), runoff, doubleBlock (barg), points: [{id, object, tag, kind, off, reason, hazardous,
+        /// temperature (°C), pressure (barg), route, typed, doubleBlock, valve (NPS), liquid (m³), warnings}], drum (m³), drumDiameter
+        /// and drumLength (mm), pump (m³/h), area (m²), storm (m³/h), basins, stormPipe (DN), separator (m³/h), separatorWidth and
+        /// separatorLength (mm), movedSeparator, movedSlop, warnings}.
+        /// </summary>
+        public const string DrainageBasis = "drainage.basis";
+        public const string DrainageInfo = "drainage.info";
+
+        /// <summary>{op, ...}: the user changed the drainage in the window (see <see cref="DrainageSettings.Apply"/>).</summary>
+        public const string DrainageEdit = "drainage.edit";
+
+        /// <summary>
         /// {items: [as in site.add]}: the site the window drew by itself round the plant becomes
         /// objects of the site, once; from then on the window draws the site from its objects.
         /// </summary>

@@ -2675,6 +2675,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.ReliefBasis: return ReliefInfo();
                 case SceneProtocol.ReliefEdit: return ReliefEdit(m);
                 case SceneProtocol.ReliefNetwork: return ReliefNetworkBuild();
+                case SceneProtocol.DrainageBasis: return DrainageInfo();
+                case SceneProtocol.DrainageEdit: return DrainageEdit(m);
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
                 case SceneProtocol.Terrain: return SetTerrain(m);
                 case SceneProtocol.SiteMascot: return SetMascot(m);
@@ -2856,6 +2858,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             public string Clouds;
             public string Access;
             public string Relief;
+            public string Drainage;
             public System.Xml.Linq.XDocument Flowsheet;
         }
 
@@ -2870,7 +2873,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         Step Capture(bool flowsheet)
         {
-            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs) };
+            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs) };
             if (flowsheet)
                 try { step.Flowsheet = fs.GetSnapshot(SnapshotType.ObjectAddedOrRemoved); }
                 catch (Exception) { step.Flowsheet = null; }
@@ -2903,6 +2906,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             PointCloud.CloudStore.SetText(fs, step.Clouds);
             AccessLayout.SetText(fs, step.Access);
             ReliefSettings.SetText(fs, step.Relief);
+            DrainageSettings.SetText(fs, step.Drainage);
             return null;
         }
 
@@ -3364,6 +3368,54 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             Remember();
             ReliefSettings.Save(fs, s);
             return SceneProtocol.Message(SceneProtocol.Ack);
+        }
+
+        JObject DrainageEdit(JObject m)
+        {
+            var s = DrainageSettings.Load(fs);
+            var wrong = s.Apply(m);
+            if (wrong != null) return Error(wrong, SceneProtocol.DrainageEdit);
+            Remember();
+            DrainageSettings.Save(fs, s);
+            return SceneProtocol.Message(SceneProtocol.Ack);
+        }
+
+        /// <summary>The drainage of the plant for the window's panel: the basis of the model the window shows.</summary>
+        JObject DrainageInfo()
+        {
+            var s = DrainageSettings.Load(fs);
+            var drawn = model?.Drainage;
+            var b = drawn?.Basis ?? DrainageCalc.Compute(fs, model, s);
+            var points = new JArray();
+            foreach (var p in b.Points)
+                points.Add(new JObject
+                {
+                    ["id"] = p.Id, ["object"] = p.Object, ["tag"] = p.Tag, ["kind"] = p.Kind, ["off"] = p.Off, ["reason"] = p.Reason,
+                    ["hazardous"] = p.Hazardous, ["temperature"] = Math.Round(p.TemperatureC, 1), ["pressure"] = Math.Round(p.PressureBarg, 2),
+                    ["route"] = p.Route, ["typed"] = p.TypedRoute, ["doubleBlock"] = p.DoubleBlock, ["valve"] = p.ValveNps,
+                    ["liquid"] = Math.Round(p.LiquidM3, 3), ["warnings"] = new JArray(p.Warnings), ["userOff"] = s.ItemOf(p.Id, false)?.Off ?? false
+                });
+            var answer = SceneProtocol.Message(SceneProtocol.DrainageInfo);
+            answer["generated"] = s.Generated;
+            answer["rain"] = s.RainMmH;
+            answer["runoff"] = s.Runoff;
+            answer["doubleBlock"] = s.DoubleBlockBarg;
+            answer["points"] = points;
+            answer["drum"] = Math.Round(b.DrumM3, 2);
+            answer["drumDiameter"] = b.DrumDiameterMm;
+            answer["drumLength"] = b.DrumLengthMm;
+            answer["pump"] = b.PumpM3h;
+            answer["area"] = Math.Round(b.AreaM2);
+            answer["storm"] = Math.Round(b.StormM3h, 1);
+            answer["basins"] = b.CatchBasins;
+            answer["stormPipe"] = b.StormPipeDn;
+            answer["separator"] = Math.Round(b.SeparatorM3h, 1);
+            answer["separatorWidth"] = b.SeparatorWidthMm;
+            answer["separatorLength"] = b.SeparatorLengthMm;
+            answer["movedSeparator"] = s.SeparatorAt != null;
+            answer["movedSlop"] = s.SlopAt != null;
+            answer["warnings"] = new JArray(b.Warnings);
+            return answer;
         }
 
         JObject ReliefNetworkBuild()

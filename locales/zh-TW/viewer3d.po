@@ -1048,7 +1048,7 @@ msgstr "點選球罐或封頭以檢視直徑。"
 msgid "Separator vessel"
 msgstr "分離罐"
 
-#: scripts/cloud_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/cloud_tools.gd scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Tank"
 msgstr "儲罐"
 
@@ -1391,6 +1391,162 @@ msgstr "僅限編輯模式：按 F3（或底部的鎖）可解鎖佈局。"
 #: scripts/dock.gd
 msgid "Search equipment (name or function)"
 msgstr "搜尋設備（名稱或功能）"
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the oil-water separator goes. Esc puts the tool down."
+msgstr "在地面上點擊油水分離器要放的位置。按 Esc 放下工具。"
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the slop tank goes. Esc puts the tool down."
+msgstr "在地面上點擊污油槽要放的位置。按 Esc 放下工具。"
+
+#: scripts/drainage_tools.gd
+msgid "Column"
+msgstr "塔"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Pump"
+msgstr "泵"
+
+#: scripts/drainage_tools.gd
+msgid "Low point of a line"
+msgstr "管線低點"
+
+#: scripts/drainage_tools.gd
+msgid "Vessel"
+msgstr "容器"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drainage"
+msgstr "排液系統"
+
+#: scripts/drainage_tools.gd
+msgid "Asking DWSIM for the drainage of the plant..."
+msgstr "正在向 DWSIM 請求裝置的排液系統..."
+
+#: scripts/drainage_tools.gd
+msgid "Draw the drainage in the plant"
+msgstr "在裝置中繪製排液系統"
+
+#: scripts/drainage_tools.gd
+msgid "The closed drain drum holds %s m³ (%s x %s m), and its pump sends %s m³/h to the slop tank."
+msgstr "密閉排液槽容積 %s m³（%s x %s m），其泵以 %s m³/h 送往污油槽。"
+
+#: scripts/drainage_tools.gd
+msgid "The paved process area of %s m² gives %s m³/h of rain to %s catch basins and a pipe of DN %s."
+msgstr "%s m² 的鋪砌工藝區產生 %s m³/h 雨水，流入 %s 個雨水口和一根 DN %s 的管道。"
+
+#: scripts/drainage_tools.gd
+msgid "The oil-water separator takes %s m³/h in a basin of %s x %s m (API 421)."
+msgstr "油水分離器在 %s m³/h 下工作，池子尺寸 %s x %s m（API 421）。"
+
+#: scripts/drainage_tools.gd
+msgid "Rain, mm/h"
+msgstr "降雨，mm/h"
+
+#: scripts/drainage_tools.gd
+msgid "Runoff"
+msgstr "逕流系數"
+
+#: scripts/drainage_tools.gd
+msgid "Double block above, barg"
+msgstr "雙閥隔斷高于，barg"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drain"
+msgstr "排水"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
+msgid "Kind"
+msgstr "類型"
+
+#: scripts/drainage_tools.gd
+msgid "Fluid"
+msgstr "流体"
+
+#: scripts/drainage_tools.gd
+msgid "barg"
+msgstr "barg"
+
+#: scripts/drainage_tools.gd
+msgid "Drains to"
+msgstr "排往"
+
+#: scripts/drainage_tools.gd
+msgid "Valves"
+msgstr "閥門"
+
+#: scripts/drainage_tools.gd
+msgid "%s doesn't get a drain valve. %s"
+msgstr "%s 不設排液閥。%s"
+
+#: scripts/drainage_tools.gd
+msgid "Some drains have a warning: hover over their name to read it."
+msgstr "部分排液點有警告：將鼠標懸停在名稱上即可查看。"
+
+#: scripts/drainage_tools.gd
+msgid "Move the separator"
+msgstr "移動分離器"
+
+#: scripts/drainage_tools.gd
+msgid "Move the slop tank"
+msgstr "移動污油槽"
+
+#: scripts/drainage_tools.gd
+msgid "Put them back in DWSIM's places"
+msgstr "放回 DWSIM 的位置"
+
+#: scripts/drainage_tools.gd
+msgid "This is a screening: the rational method for the rain, API 421 for the separator, and a closed drain drum that holds the largest hold-up drained to it."
+msgstr "這是初步篩選：降雨採用推理公式法，分離器採用 API 421，密閉排液槽容納排入其中的最大存液量。"
+
+#: scripts/drainage_tools.gd scripts/relief_tools.gd
+msgid "Left out"
+msgstr "已排除"
+
+#: scripts/drainage_tools.gd
+msgid "Burns or poisons"
+msgstr "可燃或有毒"
+
+#: scripts/drainage_tools.gd
+msgid "Water or inert"
+msgstr "水或惰性"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: closed drain"
+msgstr "按流体：密閉排液"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: oily water drain"
+msgstr "按流体：含油污水排液"
+
+#: scripts/drainage_tools.gd
+msgid "Closed drain"
+msgstr "密閉排液"
+
+#: scripts/drainage_tools.gd
+msgid "Oily water drain"
+msgstr "含油污水排液"
+
+#: scripts/drainage_tools.gd
+msgid "2 x %s in"
+msgstr "2 x %s 英寸"
+
+#: scripts/drainage_tools.gd
+msgid "1 x %s in"
+msgstr "1 x %s 英寸"
+
+#: scripts/drainage_tools.gd
+msgid "The drain points of the plant with the drain they go to, the storm water of the process area, the oil-water separator, and the switch that draws them in the plant"
+msgstr "裝置的排液點及其去向、工藝區雨水、油水分離器，以及在裝置中繪製它們的開關"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the oil-water separator where you click on the ground"
+msgstr "把油水分離器放到您在地面上點擊的位置"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the slop tank where you click on the ground"
+msgstr "把污油槽放到您在地面上點擊的位置"
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -2983,10 +3139,6 @@ msgid "Not needed"
 msgstr "不需要"
 
 #: scripts/relief_tools.gd
-msgid "Left out"
-msgstr "已排除"
-
-#: scripts/relief_tools.gd
 msgid "Typed by the user"
 msgstr "使用者輸入"
 
@@ -3369,10 +3521,6 @@ msgstr "池塘"
 #: scripts/site_builder.gd
 msgid "Digs a bowl and fills it with water up to the height where you press"
 msgstr "挖出一個盆地，並注水至您按下位置的高度"
-
-#: scripts/site_builder.gd
-msgid "Drain"
-msgstr "排水"
 
 #: scripts/site_builder.gd
 msgid "Takes the water away"
@@ -3808,10 +3956,6 @@ msgstr "使用者模型"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Other"
 msgstr "其他"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Pump"
-msgstr "泵"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Compressor"
@@ -4508,10 +4652,6 @@ msgstr "兩相"
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Measures"
 msgstr "測量變數"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
-msgid "Kind"
-msgstr "類型"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Moves"

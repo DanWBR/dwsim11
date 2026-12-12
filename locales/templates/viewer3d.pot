@@ -1047,7 +1047,7 @@ msgstr ""
 msgid "Separator vessel"
 msgstr ""
 
-#: scripts/cloud_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/cloud_tools.gd scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Tank"
 msgstr ""
 
@@ -1389,6 +1389,162 @@ msgstr ""
 
 #: scripts/dock.gd
 msgid "Search equipment (name or function)"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the oil-water separator goes. Esc puts the tool down."
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the slop tank goes. Esc puts the tool down."
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Column"
+msgstr ""
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Pump"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Low point of a line"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Vessel"
+msgstr ""
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drainage"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Asking DWSIM for the drainage of the plant..."
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Draw the drainage in the plant"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "The closed drain drum holds %s m³ (%s x %s m), and its pump sends %s m³/h to the slop tank."
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "The paved process area of %s m² gives %s m³/h of rain to %s catch basins and a pipe of DN %s."
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "The oil-water separator takes %s m³/h in a basin of %s x %s m (API 421)."
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Rain, mm/h"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Runoff"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Double block above, barg"
+msgstr ""
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drain"
+msgstr ""
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
+msgid "Kind"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Fluid"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "barg"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Drains to"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Valves"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "%s doesn't get a drain valve. %s"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Some drains have a warning: hover over their name to read it."
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Move the separator"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Move the slop tank"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Put them back in DWSIM's places"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "This is a screening: the rational method for the rain, API 421 for the separator, and a closed drain drum that holds the largest hold-up drained to it."
+msgstr ""
+
+#: scripts/drainage_tools.gd scripts/relief_tools.gd
+msgid "Left out"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Burns or poisons"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Water or inert"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: closed drain"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: oily water drain"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Closed drain"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Oily water drain"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "2 x %s in"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "1 x %s in"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "The drain points of the plant with the drain they go to, the storm water of the process area, the oil-water separator, and the switch that draws them in the plant"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Puts the oil-water separator where you click on the ground"
+msgstr ""
+
+#: scripts/drainage_tools.gd
+msgid "Puts the slop tank where you click on the ground"
 msgstr ""
 
 #: scripts/environment.gd
@@ -2980,10 +3136,6 @@ msgid "Not needed"
 msgstr ""
 
 #: scripts/relief_tools.gd
-msgid "Left out"
-msgstr ""
-
-#: scripts/relief_tools.gd
 msgid "Typed by the user"
 msgstr ""
 
@@ -3363,10 +3515,6 @@ msgstr ""
 
 #: scripts/site_builder.gd
 msgid "Digs a bowl and fills it with water up to the height where you press"
-msgstr ""
-
-#: scripts/site_builder.gd
-msgid "Drain"
 msgstr ""
 
 #: scripts/site_builder.gd
@@ -3802,10 +3950,6 @@ msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Other"
-msgstr ""
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Pump"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
@@ -4502,10 +4646,6 @@ msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Measures"
-msgstr ""
-
-#: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
-msgid "Kind"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs

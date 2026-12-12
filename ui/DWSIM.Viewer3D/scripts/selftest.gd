@@ -51,6 +51,8 @@ func _ready() -> void:
 		_run_reliefpanel()
 	elif item_id == "drainage":
 		_run_drainage()
+	elif item_id == "drainagepanel":
+		_run_drainagepanel()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4444,6 +4446,92 @@ func _run_accesstools() -> void:
 	at.stop()
 	res["hint_after_stop"] = main.site_builder._hint.text
 	_save_json("selftest_accesstools.json", res)
+	get_tree().quit()
+
+
+## The panel of the drainage ("--selftest-item=drainagepanel", with --dwsim-scene= and --drainage-info= the file of a
+## "drainage.info" answer): the tiles, the panel filled from the answer, the edits it sends, and the centres of the controls
+## of each row at 100 % and 200 %. The checks go to selftest_drainagepanel.json, with pictures.
+func _run_drainagepanel() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var dt = main.drainage_tools
+	var res := {}
+	var data := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--drainage-info="):
+			data = JSON.parse_string(FileAccess.get_file_as_string(a.substr(16)))
+	main.dock.open("site")
+	main.site_builder.show_category("Drainage")
+	await _wait(0.5)
+	res["tiles"] = main.site_builder._grid.get_children().map(func(c): return str(c.name))
+	main.dock.close()
+	dt.start("drainage")
+	res["asked"] = str(main.link.last_sent.get("type", ""))
+	dt.on_info(data)
+	for scale in [1.0, 2.0]:
+		get_window().content_scale_factor = scale
+		dt._show()
+		await _wait(0.8)
+		var gaps := []
+		var grid: GridContainer = dt.panel.find_child("drainage_points", true, false)
+		var cells := grid.get_children()
+		for r in range(1, cells.size() / grid.columns):
+			var ys := []
+			for k in grid.columns:
+				var c: Control = cells[r * grid.columns + k]
+				if c is Label and (c as Label).text == "":
+					continue
+				ys.append(c.get_global_rect().get_center().y)
+			gaps.append(snappedf(ys.max() - ys.min(), 0.1))
+		var values: Control = dt.panel.find_child("drainage_values", true, false)
+		var ys2 := []
+		for c in values.get_children():
+			ys2.append((c as Control).get_global_rect().get_center().y)
+		gaps.append(snappedf(ys2.max() - ys2.min(), 0.1))
+		res["gaps_%d" % int(scale * 100)] = gaps
+		var pr: Rect2 = dt.panel.get_global_rect()
+		var vr: Rect2 = dt.panel.get_viewport_rect()
+		res["inside_%d" % int(scale * 100)] = pr.position.x >= 0.0 and pr.end.x <= vr.size.x + 0.5 and pr.end.y <= vr.size.y + 0.5
+		await _grab("drainagepanel_%d" % int(scale * 100))
+	get_window().content_scale_factor = 1.0
+	dt._show()
+	await _wait(0.3)
+	var first := ""
+	for p in data.get("points", []):
+		if not bool(p.get("off", false)):
+			first = str(p.get("id", ""))
+			break
+	var gen: CheckBox = dt.panel.find_child("drainage_generate", true, false)
+	gen.button_pressed = not gen.button_pressed
+	res["generate"] = main.link.last_sent.duplicate()
+	var route: OptionButton = dt.panel.find_child("drainage_route_" + first, true, false)
+	route.select(2)
+	route.item_selected.emit(2)
+	res["route"] = main.link.last_sent.duplicate()
+	(dt.panel.find_child("drainage_rain", true, false) as SpinBox).value = 135.0
+	res["rain"] = main.link.last_sent.duplicate()
+	(dt.panel.find_child("drainage_on_" + first, true, false) as CheckBox).button_pressed = false
+	res["off"] = main.link.last_sent.duplicate()
+	(dt.panel.find_child("drainage_move_separator", true, false) as Button).pressed.emit()
+	res["tool"] = dt.tool
+	var screen := get_viewport().get_visible_rect().size * 0.5
+	var mv := InputEventMouseMotion.new()
+	mv.position = screen
+	dt.handle(mv)
+	res["ghost"] = dt._ghost.visible
+	var click := InputEventMouseButton.new()
+	click.position = screen
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	dt.handle(click)
+	res["separator"] = main.link.last_sent.duplicate()
+	res["tool_after"] = dt.tool
+	_save_json("selftest_drainagepanel.json", res)
 	get_tree().quit()
 
 

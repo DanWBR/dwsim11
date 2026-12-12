@@ -1048,7 +1048,7 @@ msgstr "Klicken Sie auf einen Kugeltank oder einen Boden, um den Durchmesser zu 
 msgid "Separator vessel"
 msgstr "Abscheider"
 
-#: scripts/cloud_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/cloud_tools.gd scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Tank"
 msgstr "Tank"
 
@@ -1391,6 +1391,162 @@ msgstr "Nur im Bearbeitungsmodus: F3 (oder das Schloss unten) entsperrt das Layo
 #: scripts/dock.gd
 msgid "Search equipment (name or function)"
 msgstr "Apparate suchen (Name oder Funktion)"
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the oil-water separator goes. Esc puts the tool down."
+msgstr "Klicken Sie auf den Boden, wo der Öl-Wasser-Abscheider stehen soll. Esc legt das Werkzeug ab."
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the slop tank goes. Esc puts the tool down."
+msgstr "Klicken Sie auf den Boden, wo der Sloptank stehen soll. Esc legt das Werkzeug ab."
+
+#: scripts/drainage_tools.gd
+msgid "Column"
+msgstr "Kolonne"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Pump"
+msgstr "Pumpe"
+
+#: scripts/drainage_tools.gd
+msgid "Low point of a line"
+msgstr "Tiefpunkt einer Leitung"
+
+#: scripts/drainage_tools.gd
+msgid "Vessel"
+msgstr "Behälter"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drainage"
+msgstr "Entwässerung"
+
+#: scripts/drainage_tools.gd
+msgid "Asking DWSIM for the drainage of the plant..."
+msgstr "DWSIM wird nach der Entwässerung der Anlage gefragt..."
+
+#: scripts/drainage_tools.gd
+msgid "Draw the drainage in the plant"
+msgstr "Die Entwässerung in der Anlage zeichnen"
+
+#: scripts/drainage_tools.gd
+msgid "The closed drain drum holds %s m³ (%s x %s m), and its pump sends %s m³/h to the slop tank."
+msgstr "Der geschlossene Entwässerungsbehälter fasst %s m³ (%s x %s m), und seine Pumpe fördert %s m³/h zum Sloptank."
+
+#: scripts/drainage_tools.gd
+msgid "The paved process area of %s m² gives %s m³/h of rain to %s catch basins and a pipe of DN %s."
+msgstr "Die befestigte Prozessfläche von %s m² liefert %s m³/h Regen an %s Straßenabläufe und ein Rohr DN %s."
+
+#: scripts/drainage_tools.gd
+msgid "The oil-water separator takes %s m³/h in a basin of %s x %s m (API 421)."
+msgstr "Der Öl-Wasser-Abscheider nimmt %s m³/h in einem Becken von %s x %s m auf (API 421)."
+
+#: scripts/drainage_tools.gd
+msgid "Rain, mm/h"
+msgstr "Regen, mm/h"
+
+#: scripts/drainage_tools.gd
+msgid "Runoff"
+msgstr "Abfluss"
+
+#: scripts/drainage_tools.gd
+msgid "Double block above, barg"
+msgstr "Doppelabsperrung über, barg"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drain"
+msgstr "Entwässern"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
+msgid "Kind"
+msgstr "Art"
+
+#: scripts/drainage_tools.gd
+msgid "Fluid"
+msgstr "Fluid"
+
+#: scripts/drainage_tools.gd
+msgid "barg"
+msgstr "barg"
+
+#: scripts/drainage_tools.gd
+msgid "Drains to"
+msgstr "Entwässert zu"
+
+#: scripts/drainage_tools.gd
+msgid "Valves"
+msgstr "Ventile"
+
+#: scripts/drainage_tools.gd
+msgid "%s doesn't get a drain valve. %s"
+msgstr "%s erhält kein Entleerungsventil. %s"
+
+#: scripts/drainage_tools.gd
+msgid "Some drains have a warning: hover over their name to read it."
+msgstr "Einige Entleerungen haben eine Warnung: Fahren Sie mit der Maus über den Namen, um sie zu lesen."
+
+#: scripts/drainage_tools.gd
+msgid "Move the separator"
+msgstr "Abscheider versetzen"
+
+#: scripts/drainage_tools.gd
+msgid "Move the slop tank"
+msgstr "Sloptank versetzen"
+
+#: scripts/drainage_tools.gd
+msgid "Put them back in DWSIM's places"
+msgstr "An die Orte von DWSIM zurücksetzen"
+
+#: scripts/drainage_tools.gd
+msgid "This is a screening: the rational method for the rain, API 421 for the separator, and a closed drain drum that holds the largest hold-up drained to it."
+msgstr "Dies ist eine Abschätzung: die rationale Methode für den Regen, API 421 für den Abscheider und ein geschlossener Entwässerungsbehälter, der den größten dorthin entleerten Inhalt fasst."
+
+#: scripts/drainage_tools.gd scripts/relief_tools.gd
+msgid "Left out"
+msgstr "Herausgenommen"
+
+#: scripts/drainage_tools.gd
+msgid "Burns or poisons"
+msgstr "Brennbar oder giftig"
+
+#: scripts/drainage_tools.gd
+msgid "Water or inert"
+msgstr "Wasser oder inert"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: closed drain"
+msgstr "Nach dem Fluid: geschlossene Entwässerung"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: oily water drain"
+msgstr "Nach dem Fluid: ölhaltige Entwässerung"
+
+#: scripts/drainage_tools.gd
+msgid "Closed drain"
+msgstr "Geschlossene Entwässerung"
+
+#: scripts/drainage_tools.gd
+msgid "Oily water drain"
+msgstr "Ölhaltige Entwässerung"
+
+#: scripts/drainage_tools.gd
+msgid "2 x %s in"
+msgstr "2 x %s Zoll"
+
+#: scripts/drainage_tools.gd
+msgid "1 x %s in"
+msgstr "1 x %s Zoll"
+
+#: scripts/drainage_tools.gd
+msgid "The drain points of the plant with the drain they go to, the storm water of the process area, the oil-water separator, and the switch that draws them in the plant"
+msgstr "Die Entleerungspunkte der Anlage mit ihrem Ziel, das Regenwasser der Prozessfläche, der Öl-Wasser-Abscheider und der Schalter, der sie in der Anlage zeichnet"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the oil-water separator where you click on the ground"
+msgstr "Setzt den Öl-Wasser-Abscheider dorthin, wo Sie auf den Boden klicken"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the slop tank where you click on the ground"
+msgstr "Setzt den Sloptank dorthin, wo Sie auf den Boden klicken"
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -2983,10 +3139,6 @@ msgid "Not needed"
 msgstr "Nicht nötig"
 
 #: scripts/relief_tools.gd
-msgid "Left out"
-msgstr "Herausgenommen"
-
-#: scripts/relief_tools.gd
 msgid "Typed by the user"
 msgstr "Vom Benutzer eingegeben"
 
@@ -3369,10 +3521,6 @@ msgstr "Teich"
 #: scripts/site_builder.gd
 msgid "Digs a bowl and fills it with water up to the height where you press"
 msgstr "Gräbt eine Mulde und füllt sie mit Wasser bis zur Höhe der Stelle, an der Sie drücken"
-
-#: scripts/site_builder.gd
-msgid "Drain"
-msgstr "Entwässern"
 
 #: scripts/site_builder.gd
 msgid "Takes the water away"
@@ -3808,10 +3956,6 @@ msgstr "Benutzermodelle"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Other"
 msgstr "Sonstige"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Pump"
-msgstr "Pumpe"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Compressor"
@@ -4508,10 +4652,6 @@ msgstr "Zweiphasig"
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Measures"
 msgstr "Misst"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
-msgid "Kind"
-msgstr "Art"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Moves"

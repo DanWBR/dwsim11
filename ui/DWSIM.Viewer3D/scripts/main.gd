@@ -99,6 +99,7 @@ var site_builder: SiteBuilder
 ## The tools that draw and edit the platforms, ladders and stairways (category Access of the Site menu).
 var access_tools: AccessTools
 var relief_tools: ReliefTools
+var drainage_tools: DrainageTools
 ## The look and sound of building and demolishing (effects.gd).
 var effects: SiteEffects
 ## Whether the site is made of objects the user can change (DWSIM's scene says it).
@@ -391,6 +392,8 @@ func _ready() -> void:
 	add_child(access_tools)
 	relief_tools = ReliefTools.new(self)
 	add_child(relief_tools)
+	drainage_tools = DrainageTools.new(self)
+	add_child(drainage_tools)
 	effects = SiteEffects.new(self)
 	add_child(effects)
 	var site_bar := site_builder.build_bar(_panel_style())
@@ -799,6 +802,9 @@ func _on_message(m: Dictionary) -> void:
 		"relief.info":
 			if relief_tools != null:
 				relief_tools.on_info(m)
+		"drainage.info":
+			if drainage_tools != null:
+				drainage_tools.on_info(m)
 		"room.reply":
 			room.last_reply = m
 		"values":
@@ -1214,6 +1220,8 @@ func _load_scene(scene: Dictionary) -> void:
 		access_tools.refresh()
 	if relief_tools != null:
 		relief_tools.refresh()
+	if drainage_tools != null:
+		drainage_tools.refresh()
 	warnings = scene.get("warnings", [])
 	terrain.rebuild_all()
 	_after_change()

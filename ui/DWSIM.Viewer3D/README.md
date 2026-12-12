@@ -812,6 +812,17 @@ effluent treatment and the line to the outfall. The items are named "drainage-..
 them "drainage": "line" or "body". The window keeps the ground at grade over what goes underground (the
 items marked "drainage" don't lower the box of the plant). `--selftest-item=drainage` takes pictures.
 
+The Drainage category of the Site menu (drainage_tools.gd) has the panel of the drainage: the switch that
+draws it ("drainage.edit" generate), three sentences with the closed drain drum and its pump, the storm water
+of the process area and the separator, the rain, the runoff and the pressure of the double block, and a row
+for each drain point with its kind, its fluid, its temperature and pressure, the drain it goes to (DWSIM's
+choice by the fluid, or the closed or the oily water drain) and its valves; a point can be left out. Two
+tools move the separator and the slop tank where the user clicks, and the panel puts them back in DWSIM's
+places. The panel asks "drainage.basis" when it opens and each time the scene comes back; DWSIM answers
+"drainage.info". The edits go into the undo of the window. `--selftest-item=drainagepanel` (with
+--drainage-info= the file of an answer) checks the tiles, the edits and the centres of the rows at 100 %
+and 200 %.
+
 ## The control room and the rounds
 
 The palette has a Site group with a Control Room. When you place one, it becomes a building of the

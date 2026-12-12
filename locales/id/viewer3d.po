@@ -1048,7 +1048,7 @@ msgstr "Klik tangki bola atau head untuk melihat diameternya."
 msgid "Separator vessel"
 msgstr "Bejana pemisah"
 
-#: scripts/cloud_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/cloud_tools.gd scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Tank"
 msgstr "Tangki"
 
@@ -1391,6 +1391,162 @@ msgstr "Hanya mode edit: F3 (atau gembok di bawah) membuka kunci tata letak."
 #: scripts/dock.gd
 msgid "Search equipment (name or function)"
 msgstr "Cari peralatan (nama atau fungsi)"
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the oil-water separator goes. Esc puts the tool down."
+msgstr "Klik di tanah tempat separator minyak-air akan berdiri. Esc meletakkan alat."
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the slop tank goes. Esc puts the tool down."
+msgstr "Klik di tanah tempat tangki slop akan berdiri. Esc meletakkan alat."
+
+#: scripts/drainage_tools.gd
+msgid "Column"
+msgstr "Kolom"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Pump"
+msgstr "Pompa"
+
+#: scripts/drainage_tools.gd
+msgid "Low point of a line"
+msgstr "Titik rendah jalur"
+
+#: scripts/drainage_tools.gd
+msgid "Vessel"
+msgstr "Bejana"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drainage"
+msgstr "Drainase"
+
+#: scripts/drainage_tools.gd
+msgid "Asking DWSIM for the drainage of the plant..."
+msgstr "Meminta drainase pabrik kepada DWSIM..."
+
+#: scripts/drainage_tools.gd
+msgid "Draw the drainage in the plant"
+msgstr "Gambar drainase di pabrik"
+
+#: scripts/drainage_tools.gd
+msgid "The closed drain drum holds %s m³ (%s x %s m), and its pump sends %s m³/h to the slop tank."
+msgstr "Drum drain tertutup menampung %s m³ (%s x %s m), dan pompanya mengirim %s m³/jam ke tangki slop."
+
+#: scripts/drainage_tools.gd
+msgid "The paved process area of %s m² gives %s m³/h of rain to %s catch basins and a pipe of DN %s."
+msgstr "Area proses yang diperkeras seluas %s m² memberikan %s m³/jam hujan ke %s bak penampung dan pipa DN %s."
+
+#: scripts/drainage_tools.gd
+msgid "The oil-water separator takes %s m³/h in a basin of %s x %s m (API 421)."
+msgstr "Separator minyak-air menerima %s m³/jam dalam bak %s x %s m (API 421)."
+
+#: scripts/drainage_tools.gd
+msgid "Rain, mm/h"
+msgstr "Hujan, mm/jam"
+
+#: scripts/drainage_tools.gd
+msgid "Runoff"
+msgstr "Limpasan"
+
+#: scripts/drainage_tools.gd
+msgid "Double block above, barg"
+msgstr "Blok ganda di atas, barg"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drain"
+msgstr "Keringkan"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
+msgid "Kind"
+msgstr "Jenis"
+
+#: scripts/drainage_tools.gd
+msgid "Fluid"
+msgstr "Fluida"
+
+#: scripts/drainage_tools.gd
+msgid "barg"
+msgstr "barg"
+
+#: scripts/drainage_tools.gd
+msgid "Drains to"
+msgstr "Mengalir ke"
+
+#: scripts/drainage_tools.gd
+msgid "Valves"
+msgstr "Katup"
+
+#: scripts/drainage_tools.gd
+msgid "%s doesn't get a drain valve. %s"
+msgstr "%s tidak mendapat katup drain. %s"
+
+#: scripts/drainage_tools.gd
+msgid "Some drains have a warning: hover over their name to read it."
+msgstr "Beberapa drain memiliki peringatan: arahkan kursor ke namanya untuk membacanya."
+
+#: scripts/drainage_tools.gd
+msgid "Move the separator"
+msgstr "Pindahkan separator"
+
+#: scripts/drainage_tools.gd
+msgid "Move the slop tank"
+msgstr "Pindahkan tangki slop"
+
+#: scripts/drainage_tools.gd
+msgid "Put them back in DWSIM's places"
+msgstr "Kembalikan ke tempat DWSIM"
+
+#: scripts/drainage_tools.gd
+msgid "This is a screening: the rational method for the rain, API 421 for the separator, and a closed drain drum that holds the largest hold-up drained to it."
+msgstr "Ini adalah penyaringan: metode rasional untuk hujan, API 421 untuk separator, dan drum drain tertutup yang menampung volume terbesar yang dikuras ke sana."
+
+#: scripts/drainage_tools.gd scripts/relief_tools.gd
+msgid "Left out"
+msgstr "Dikeluarkan"
+
+#: scripts/drainage_tools.gd
+msgid "Burns or poisons"
+msgstr "Mudah terbakar atau beracun"
+
+#: scripts/drainage_tools.gd
+msgid "Water or inert"
+msgstr "Air atau inert"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: closed drain"
+msgstr "Menurut fluida: drain tertutup"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: oily water drain"
+msgstr "Menurut fluida: drain air berminyak"
+
+#: scripts/drainage_tools.gd
+msgid "Closed drain"
+msgstr "Drain tertutup"
+
+#: scripts/drainage_tools.gd
+msgid "Oily water drain"
+msgstr "Drain air berminyak"
+
+#: scripts/drainage_tools.gd
+msgid "2 x %s in"
+msgstr "2 x %s in"
+
+#: scripts/drainage_tools.gd
+msgid "1 x %s in"
+msgstr "1 x %s in"
+
+#: scripts/drainage_tools.gd
+msgid "The drain points of the plant with the drain they go to, the storm water of the process area, the oil-water separator, and the switch that draws them in the plant"
+msgstr "Titik drain pabrik dengan tujuan drainnya, air hujan area proses, separator minyak-air, dan sakelar yang menggambarnya di pabrik"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the oil-water separator where you click on the ground"
+msgstr "Menempatkan separator minyak-air di tempat Anda mengklik tanah"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the slop tank where you click on the ground"
+msgstr "Menempatkan tangki slop di tempat Anda mengklik tanah"
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -2983,10 +3139,6 @@ msgid "Not needed"
 msgstr "Tidak perlu"
 
 #: scripts/relief_tools.gd
-msgid "Left out"
-msgstr "Dikeluarkan"
-
-#: scripts/relief_tools.gd
 msgid "Typed by the user"
 msgstr "Diketik oleh pengguna"
 
@@ -3369,10 +3521,6 @@ msgstr "Kolam"
 #: scripts/site_builder.gd
 msgid "Digs a bowl and fills it with water up to the height where you press"
 msgstr "Menggali cekungan dan mengisinya dengan air hingga ketinggian titik yang Anda tekan"
-
-#: scripts/site_builder.gd
-msgid "Drain"
-msgstr "Keringkan"
 
 #: scripts/site_builder.gd
 msgid "Takes the water away"
@@ -3808,10 +3956,6 @@ msgstr "Model pengguna"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Other"
 msgstr "Lainnya"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Pump"
-msgstr "Pompa"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Compressor"
@@ -4508,10 +4652,6 @@ msgstr "Dua fasa"
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Measures"
 msgstr "Mengukur"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
-msgid "Kind"
-msgstr "Jenis"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Moves"

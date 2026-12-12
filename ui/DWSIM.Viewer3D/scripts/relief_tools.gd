@@ -95,6 +95,8 @@ func start(k: String) -> void:
 	main.site_builder.stop()
 	if main.access_tools != null:
 		main.access_tools.stop()
+	if main.drainage_tools != null:
+		main.drainage_tools.stop()
 	stop()
 	tool = k
 	if k == "relief":

@@ -1048,7 +1048,7 @@ msgstr "Щелкните шаровой резервуар или днище, ч
 msgid "Separator vessel"
 msgstr "Сепаратор"
 
-#: scripts/cloud_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/cloud_tools.gd scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Tank"
 msgstr "Резервуар"
 
@@ -1391,6 +1391,162 @@ msgstr "Только в режиме редактирования: F3 (или з
 #: scripts/dock.gd
 msgid "Search equipment (name or function)"
 msgstr "Поиск оборудования (название или назначение)"
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the oil-water separator goes. Esc puts the tool down."
+msgstr "Щёлкните по земле там, где будет нефтеловушка. Esc откладывает инструмент."
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the slop tank goes. Esc puts the tool down."
+msgstr "Щёлкните по земле там, где будет ёмкость некондиции. Esc откладывает инструмент."
+
+#: scripts/drainage_tools.gd
+msgid "Column"
+msgstr "Колонна"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Pump"
+msgstr "Насос"
+
+#: scripts/drainage_tools.gd
+msgid "Low point of a line"
+msgstr "Нижняя точка трубопровода"
+
+#: scripts/drainage_tools.gd
+msgid "Vessel"
+msgstr "Аппарат"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drainage"
+msgstr "Дренаж"
+
+#: scripts/drainage_tools.gd
+msgid "Asking DWSIM for the drainage of the plant..."
+msgstr "Запрос дренажа установки у DWSIM..."
+
+#: scripts/drainage_tools.gd
+msgid "Draw the drainage in the plant"
+msgstr "Рисовать дренаж на установке"
+
+#: scripts/drainage_tools.gd
+msgid "The closed drain drum holds %s m³ (%s x %s m), and its pump sends %s m³/h to the slop tank."
+msgstr "Ёмкость закрытого дренажа вмещает %s м³ (%s x %s м), а её насос подаёт %s м³/ч в ёмкость некондиции."
+
+#: scripts/drainage_tools.gd
+msgid "The paved process area of %s m² gives %s m³/h of rain to %s catch basins and a pipe of DN %s."
+msgstr "Мощёная технологическая площадка %s м² даёт %s м³/ч дождя на %s дождеприёмника и трубу DN %s."
+
+#: scripts/drainage_tools.gd
+msgid "The oil-water separator takes %s m³/h in a basin of %s x %s m (API 421)."
+msgstr "Нефтеловушка принимает %s м³/ч в бассейне %s x %s м (API 421)."
+
+#: scripts/drainage_tools.gd
+msgid "Rain, mm/h"
+msgstr "Дождь, мм/ч"
+
+#: scripts/drainage_tools.gd
+msgid "Runoff"
+msgstr "Сток"
+
+#: scripts/drainage_tools.gd
+msgid "Double block above, barg"
+msgstr "Двойное отсечение выше, бар изб."
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drain"
+msgstr "Осушить"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
+msgid "Kind"
+msgstr "Вид"
+
+#: scripts/drainage_tools.gd
+msgid "Fluid"
+msgstr "Среда"
+
+#: scripts/drainage_tools.gd
+msgid "barg"
+msgstr "бар изб."
+
+#: scripts/drainage_tools.gd
+msgid "Drains to"
+msgstr "Дренаж в"
+
+#: scripts/drainage_tools.gd
+msgid "Valves"
+msgstr "Клапаны"
+
+#: scripts/drainage_tools.gd
+msgid "%s doesn't get a drain valve. %s"
+msgstr "%s не получает дренажного клапана. %s"
+
+#: scripts/drainage_tools.gd
+msgid "Some drains have a warning: hover over their name to read it."
+msgstr "У некоторых дренажей есть предупреждение: наведите курсор на имя, чтобы прочитать его."
+
+#: scripts/drainage_tools.gd
+msgid "Move the separator"
+msgstr "Переместить нефтеловушку"
+
+#: scripts/drainage_tools.gd
+msgid "Move the slop tank"
+msgstr "Переместить ёмкость некондиции"
+
+#: scripts/drainage_tools.gd
+msgid "Put them back in DWSIM's places"
+msgstr "Вернуть на места DWSIM"
+
+#: scripts/drainage_tools.gd
+msgid "This is a screening: the rational method for the rain, API 421 for the separator, and a closed drain drum that holds the largest hold-up drained to it."
+msgstr "Это предварительная оценка: рациональный метод для дождя, API 421 для нефтеловушки и ёмкость закрытого дренажа, вмещающая наибольший сливаемый в неё объём."
+
+#: scripts/drainage_tools.gd scripts/relief_tools.gd
+msgid "Left out"
+msgstr "Исключён"
+
+#: scripts/drainage_tools.gd
+msgid "Burns or poisons"
+msgstr "Горючая или токсичная"
+
+#: scripts/drainage_tools.gd
+msgid "Water or inert"
+msgstr "Вода или инертная"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: closed drain"
+msgstr "По среде: закрытый дренаж"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: oily water drain"
+msgstr "По среде: дренаж замазученных стоков"
+
+#: scripts/drainage_tools.gd
+msgid "Closed drain"
+msgstr "Закрытый дренаж"
+
+#: scripts/drainage_tools.gd
+msgid "Oily water drain"
+msgstr "Дренаж замазученных стоков"
+
+#: scripts/drainage_tools.gd
+msgid "2 x %s in"
+msgstr "2 x %s дюйма"
+
+#: scripts/drainage_tools.gd
+msgid "1 x %s in"
+msgstr "1 x %s дюйма"
+
+#: scripts/drainage_tools.gd
+msgid "The drain points of the plant with the drain they go to, the storm water of the process area, the oil-water separator, and the switch that draws them in the plant"
+msgstr "Точки дренажа установки с направлением стока, дождевая вода технологической площадки, нефтеловушка и переключатель, который рисует их на установке"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the oil-water separator where you click on the ground"
+msgstr "Ставит нефтеловушку туда, где вы щёлкнете по земле"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the slop tank where you click on the ground"
+msgstr "Ставит ёмкость некондиции туда, где вы щёлкнете по земле"
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -2983,10 +3139,6 @@ msgid "Not needed"
 msgstr "Не нужен"
 
 #: scripts/relief_tools.gd
-msgid "Left out"
-msgstr "Исключён"
-
-#: scripts/relief_tools.gd
 msgid "Typed by the user"
 msgstr "Введено пользователем"
 
@@ -3369,10 +3521,6 @@ msgstr "Пруд"
 #: scripts/site_builder.gd
 msgid "Digs a bowl and fills it with water up to the height where you press"
 msgstr "Выкапывает чашу и заполняет ее водой до высоты точки нажатия"
-
-#: scripts/site_builder.gd
-msgid "Drain"
-msgstr "Осушить"
 
 #: scripts/site_builder.gd
 msgid "Takes the water away"
@@ -3808,10 +3956,6 @@ msgstr "Пользовательские модели"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Other"
 msgstr "Прочее"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Pump"
-msgstr "Насос"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Compressor"
@@ -4508,10 +4652,6 @@ msgstr "Двухфазный"
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Measures"
 msgstr "Измеряет"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
-msgid "Kind"
-msgstr "Вид"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Moves"

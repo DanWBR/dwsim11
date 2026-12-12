@@ -2,6 +2,8 @@ using System.Linq;
 using DWSIM.Automation.FluentAPI;
 using DWSIM.Extensions.SolidCraft;
 using DWSIM.Extensions.SolidCraft.Viewer3D.Fluent;
+using DWSIM.Extensions.SolidCraft.Viewer3D;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 namespace DWSIM.FluentAPI.Tests
@@ -117,6 +119,71 @@ namespace DWSIM.FluentAPI.Tests
             Assert.That(scene["items"].Count(i => (string)i["drainage"] == "body"), Is.EqualTo(6));
             var dump = System.Environment.GetEnvironmentVariable("DRAINAGE_SCENE_OUT");
             if (!string.IsNullOrEmpty(dump)) System.IO.File.WriteAllText(dump, scene.ToString());
+        }
+
+        static JObject Ok(JObject answer)
+        {
+            Assert.That((string)answer["type"], Is.Not.EqualTo(SceneProtocol.Error), (string)answer["message"]);
+            return answer;
+        }
+
+        static JObject Edit(JObject m)
+        {
+            m["type"] = SceneProtocol.DrainageEdit;
+            return m;
+        }
+
+        [Test]
+        public void ThePanelOfTheWindow()
+        {
+            var fs = Plant();
+            var link = new FlowsheetLink(fs.Inner);
+            link.Sync();
+            var info = Ok(link.Handle(new JObject { ["type"] = SceneProtocol.DrainageBasis }));
+            Assert.That((string)info["type"], Is.EqualTo(SceneProtocol.DrainageInfo));
+            Assert.That((bool)info["generated"], Is.False);
+            Assert.That((double)info["rain"], Is.EqualTo(120));
+            var v100 = info["points"].Single(p => (string)p["tag"] == "V-100");
+            Assert.That((string)v100["route"], Is.EqualTo("closed"));
+            Assert.That((bool)v100["doubleBlock"]);
+            var id = (string)v100["id"];
+
+            Ok(link.Handle(Edit(new JObject { ["op"] = "generate", ["on"] = true })));
+            link.Sync();
+            Assert.That(link.Scene["items"].Count(i => ((string)i["id"] ?? "").StartsWith(DrainageLayout.Prefix)), Is.GreaterThan(10));
+            Ok(link.Handle(Edit(new JObject { ["op"] = "route", ["id"] = id, ["route"] = "open" })));
+            Ok(link.Handle(Edit(new JObject { ["op"] = "rain", ["mmh"] = 150 })));
+            Ok(link.Handle(Edit(new JObject { ["op"] = "doubleBlock", ["barg"] = 50 })));
+            Ok(link.Handle(Edit(new JObject { ["op"] = "separator", ["at"] = new JArray(80000, 5000) })));
+            link.Sync();
+            info = Ok(link.Handle(new JObject { ["type"] = SceneProtocol.DrainageBasis }));
+            v100 = info["points"].Single(p => (string)p["tag"] == "V-100");
+            Assert.That((string)v100["route"] == "open" && (bool)v100["typed"]);
+            Assert.That((bool)v100["doubleBlock"], Is.False, "29 barg is under the 50 barg typed");
+            Assert.That((double)info["storm"], Is.EqualTo(0.9 * 0.150 * (double)info["area"]).Within(0.6));
+            Assert.That((bool)info["movedSeparator"]);
+            var sep = link.Scene["items"].Single(i => (string)i["id"] == DrainageLayout.Prefix + "separator");
+            TestContext.WriteLine(sep["o"]?.ToString() ?? sep.ToString().Substring(0, 300));
+
+            Ok(link.Handle(Edit(new JObject { ["op"] = "off", ["id"] = id, ["off"] = true })));
+            link.Handle(new JObject { ["type"] = SceneProtocol.Undo });
+            Assert.That(DrainageSettings.Load(fs.Inner).ItemOf(id, false).Off, Is.False, "the undo brings the drain back");
+
+            foreach (var bad in new[]
+            {
+                new JObject { ["op"] = "route", ["id"] = id, ["route"] = "river" },
+                new JObject { ["op"] = "rain", ["mmh"] = -1 },
+                new JObject { ["op"] = "runoff", ["c"] = 2 },
+                new JObject { ["op"] = "slop", ["at"] = new JArray(1) },
+                new JObject { ["op"] = "paint" }
+            })
+                Assert.That((string)link.Handle(Edit(bad))["type"], Is.EqualTo(SceneProtocol.Error), bad.ToString());
+            var dump = System.Environment.GetEnvironmentVariable("DRAINAGE_INFO_OUT");
+            if (!string.IsNullOrEmpty(dump))
+            {
+                System.IO.File.WriteAllText(dump, info.ToString());
+                System.IO.File.WriteAllText(dump + ".scene.json", link.Scene.ToString());
+            }
         }
 
         [Test]
