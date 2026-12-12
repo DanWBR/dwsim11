@@ -315,6 +315,101 @@ Ambas opciones están desactivadas de forma predeterminada, y solo están dispon
 
 
 
+#### Plataformas, escaleras marineras y escaleras
+
+DWSIM dibuja el acceso que los operadores usan para llegar a los equipos de la planta. Un recipiente vertical de más de 8 m de altura recibe un anillo de plataforma cada 6 m, con pasamanos, barandilla intermedia y rodapié, y una escalera marinera con jaula desde el nivel del suelo. Cuando el volante de una válvula manual está a más de 1.83 m sobre el nivel del suelo y ninguna plataforma lo alcanza, DWSIM agrega una plataforma debajo del volante, con el volante a 300 mm dentro de su borde. El acceso es una escalera cuando la válvula regula el flujo (una válvula de globo o una válvula angular), porque se maniobra con frecuencia, y una escalera marinera para las demás válvulas, con jaula a partir de 3 m (ISO 14122).
+
+
+
+
+![El operador del modo de caminata subiendo la escalera marinera con jaula de una columna, con los anillos de plataforma encima.](images/screens_3d/access_climb.jpg)
+
+*El operador del modo de caminata subiendo la escalera marinera con jaula de una columna, con los anillos de plataforma encima.*
+
+
+
+**Ascenso:** en el modo de caminata, E al pie de una escalera marinera o sobre una plataforma toma la escalera. W sube a 0.45 m/s y S baja, el ascenso se detiene en cada plataforma, y E permite bajarse allí o al pie. El operador sube y baja por las escaleras y camina sobre los anillos y las plataformas, y la barandilla lo detiene excepto donde llega una escalera marinera o una escalera. Una válvula o un manómetro está al alcance entre 0.6 m por debajo de los pies y 2.4 m por encima de ellos.
+
+**Dibujo de su propio acceso:** cuando importa un modelo de planta o construye uno, la categoría Acceso (*Access*) del menú Área de la planta (*Site*) tiene las herramientas para sus plataformas. Plataforma (*Platform*) dibuja una plataforma como un contorno: haga clic en sus esquinas y termine con un doble clic o con Enter. PgUp y PgDn cambian su altura, un clic sobre el modelo toma la altura del punto en que hace clic, y un clic sobre un volante coloca la plataforma a la altura que lo alcanza. Escalera marinera (*Ladder*) coloca una escalera marinera en el borde de una plataforma, hasta el piso que está debajo, con jaula a partir de 3 m. Escalera (*Stairway*) coloca una escalera en un borde, y \[ y \] cambian su pendiente de 30 a 45 grados. Editar (*Edit*) cambia la protección, el nombre, la altura o la jaula de un elemento, o lo elimina. En un modelo importado, las plataformas son solo datos sobre su estructura de acero: dan el piso, el ascenso y el estudio, y un contorno las muestra mientras usted edita.
+
+
+
+
+![Una plataforma dibujada como un contorno con la herramienta Plataforma de la categoría Acceso.](images/screens_3d/access_platform.jpg)
+
+*Una plataforma dibujada como un contorno con la herramienta Plataforma de la categoría Acceso.*
+
+
+
+**Propuestas y reconocimiento:** cuando el diagrama de flujo tiene un modelo importado o un acceso del usuario, DWSIM no agrega plataformas por sí mismo. Propuestas (*Proposals*) enumera las válvulas que un acceso todavía no alcanza, con una plataforma para cada una, y usted acepta o descarta cada propuesta. Buscar en el modelo (*Find in the model*) lee el modelo importado y los planos de las nubes de puntos y encuentra las plataformas (placas planas a más de 0.5 m de altura con más de 1 m²), las escaleras marineras (pares de rieles con peldaños, y sus jaulas) y las escaleras (largueros con escalones). Usted conserva o descarta lo que encuentra. Las clases de un archivo IFC y los nombres de un árbol E3D ayudan cuando la forma sola no decide.
+
+
+
+
+![Las plataformas que DWSIM propone en las válvulas que un acceso no alcanza.](images/screens_3d/access_proposals.jpg)
+
+*Las plataformas que DWSIM propone en las válvulas que un acceso no alcanza.*
+
+
+
+**Guardado con el diagrama de flujo:** el acceso del usuario se guarda en el diagrama de flujo con el origen de cada elemento: dibujado por el usuario, aceptado de una propuesta, encontrado en el modelo importado o encontrado en una nube de puntos. El estudio de trabajo en altura del PrHA lee todo esto, junto con el acceso que DWSIM dibuja.
+
+#### El sistema de alivio
+
+La categoría Alivio (*Relief*) del menú Área de la planta dibuja el sistema de alivio que necesita la planta, a partir de un tamizado según API 520 y API 521. Cada recipiente, tambor, columna y tanque presurizado recibe una válvula de alivio de presión calibrada a su presión de diseño, que es la mayor entre la presión de operación más 10 % y más 1.7 bar (manométrica), a menos que usted escriba una. Su carga es la mayor entre el fuego, a partir del área mojada hasta 7.6 m sobre el nivel del suelo, y la salida bloqueada del vapor, y su orificio es la letra API 526 que pide API 520. Un fluido que arde o envenena va a la antorcha, y el agua, el nitrógeno, el oxígeno, el argón, el dióxido de carbono, el helio y el aire van a la atmósfera. Un tanque atmosférico respira a través de válvulas de presión y vacío (API 2000), por lo que no recibe una válvula de alivio.
+
+**El panel:** Sistema de alivio (*Relief system*) abre el panel. Tiene el interruptor que dibuja el sistema en la planta, una oración con la antorcha, los rangos del tipo de antorcha, y una fila para cada válvula con su equipo, su presión de calibración (escriba la suya allí), su carga, el caso que gobierna, su orificio y adónde alivia. Una válvula se puede dejar fuera.
+
+
+
+
+![El panel del sistema de alivio, con las válvulas de la planta y la antorcha que necesitan.](images/screens_3d/relief_panel.png)
+
+*El panel del sistema de alivio, con las válvulas de la planta y la antorcha que necesitan.*
+
+
+
+**En la planta:** cada válvula se apoya en un tubo ascendente sobre su equipo, con su palanca de levantamiento, para que el acceso de la planta la alcance. Los ramales descienden 1 en 100 hacia el colector, y el colector corre sobre el puente de tuberías y desciende 1 en 500 hacia el tambor separador, 15 m antes de la antorcha. Una antorcha de piso cerrada recibe hasta 50 t/h, una antorcha elevada hasta 500 t/h, y por encima de eso una antorcha elevada con un tambor separador mayor y un tambor de sello. Puede cambiar estos rangos en el panel. DWSIM coloca la antorcha en el lado de la planta opuesto a la sala de control, a la distancia que mantiene 1.58 kW/m² sobre el equipo más cercano, y Mover la antorcha (*Move the flare*) la coloca donde usted hace clic. Una válvula que alivia a la atmósfera recibe un venteo que termina 3 m por encima de las plataformas situadas a menos de 15 m de ella.
+
+
+
+
+![Las válvulas de alivio en los separadores, el colector hacia el tambor separador y la antorcha elevada.](images/screens_3d/relief_plant.jpg)
+
+*Las válvulas de alivio en los separadores, el colector hacia el tambor separador y la antorcha elevada.*
+
+
+
+**La red de antorcha:** con la Red de tuberías (*Pipe Network*) de DWSIM Premium+, Construir la red de antorcha en el diagrama de flujo (*Build the flare network in the flowsheet*) convierte el sistema en una red que el diagrama de flujo calcula (RELIEF-NET). La red tiene un dispositivo de alivio para cada válvula, los ramales y el colector con las longitudes y los desniveles de sus recorridos en la planta, el tambor separador, la línea hacia la antorcha, la chimenea y la punta. Cada válvula alivia su carga gobernante al mismo tiempo, por lo que la red verifica de forma conservadora las contrapresiones del colector, y sus Escenarios de alivio (*Relief Scenarios*) dividen las cargas por contingencia. Para construirla de nuevo, elimine primero la red. Sin Premium+, el panel muestra solo el tamizado.
+
+#### El drenaje
+
+La categoría Drenaje (*Drainage*) del menú Área de la planta dibuja el drenaje de la planta. Una válvula de drenaje manual se coloca en el fondo de cada recipiente, columna y tanque, en la carcasa de cada bomba y en los puntos bajos de las líneas de líquido. Cuando un drenaje recibe un fluido que arde o envenena, va al drenaje cerrado: un colector enterrado hasta el tambor del drenaje cerrado, cuya bomba envía el líquido al tanque de slop. Cuando recibe agua o un fluido inerte, va a un embudo del drenaje de agua aceitosa, que corre hasta el separador de agua y aceite. Un drenaje peligroso de más de 10 barg recibe dos válvulas en serie.
+
+**Aguas pluviales:** el área de proceso pavimentada, 3 m alrededor de los equipos, tiene un borde, y su lluvia corre a través de una caja colectora por cada 400 m² hasta el separador. El caudal sigue el método racional, Q = C i A, con 120 mm/h y C = 0.9 a menos que usted los cambie, y la tubería hacia el separador se dimensiona con Manning, a sección llena. El separador sigue API 421: las gotas de aceite de 150 µm suben a 1.8 mm/s, su área horizontal es 1.6 Q / Vt, y su longitud es cinco veces su ancho. Envía su aceite al tanque de slop y su agua al tratamiento de efluentes, que descarga en el punto de vertido.
+
+
+
+
+![El drenaje junto a la planta: el tambor del drenaje cerrado en su foso con su bomba, el separador de agua y aceite, el tanque de slop en su dique y el tratamiento de efluentes.](images/screens_3d/drainage_plant.jpg)
+
+*El drenaje junto a la planta: el tambor del drenaje cerrado en su foso con su bomba, el separador de agua y aceite, el tanque de slop en su dique y el tratamiento de efluentes.*
+
+
+
+**El panel:** Drenaje (*Drainage*) abre el panel. Tiene el interruptor, tres oraciones con el tambor y su bomba, las aguas pluviales y el separador, los campos de la lluvia, el escurrimiento y la presión del doble bloqueo, y una fila para cada punto de drenaje con su tipo, su fluido, su temperatura y presión, el drenaje al que va y sus válvulas. Usted puede enviar un drenaje al otro drenaje o dejarlo fuera, y dos herramientas mueven el separador y el tanque de slop. Las líneas enterradas permanecen bajo tierra, y la ventana mantiene el terreno a nivel del suelo sobre ellas.
+
+
+
+
+![El panel del drenaje, con los puntos de drenaje de la planta.](images/screens_3d/drainage_panel.png)
+
+*El panel del drenaje, con los puntos de drenaje de la planta.*
+
+
+
+**En el estudio:** las válvulas de drenaje son válvulas manuales de la planta, por lo que el acceso y la ergonomía del PrHA las encuentran. El PrHA también verifica qué recibe cada drenaje, adónde va y a través de cuántas válvulas.
+
 #### Importación de un modelo 3D de la planta
 
 Cuando la planta ya tiene un modelo 3D, como el modelo de un programa de diseño de plantas, un archivo IFC o STEP de los proyectistas o un escaneo de una planta en operación, la ventana 3D puede mostrar ese modelo en lugar de los equipos que dibuja DWSIM. La ventana divide el modelo en equipos, tuberías, estructura y obras civiles, propone el objeto del diagrama de flujo que representa cada equipo, y le permite verificar y corregir las propuestas en una revisión. El archivo del modelo permanece donde está: la simulación guarda su ruta, tal como es y relativa al archivo de la simulación, y DWSIM guarda una copia preparada del modelo en su carpeta de datos de usuario.
