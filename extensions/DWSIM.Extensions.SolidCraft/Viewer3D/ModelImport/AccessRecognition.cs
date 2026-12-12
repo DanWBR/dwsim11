@@ -103,6 +103,67 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
             return found;
         }
 
+        /// <summary>
+        /// The platforms of a point cloud whose plant was looked for (<see cref="PointCloud.CloudExtract"/>): its level
+        /// planes higher than 0.5 m above its ground, put in the plant by the cloud's placement; level planes at one height
+        /// that touch make one platform. A cloud doesn't show the guard of a platform, nor its ladders and stairways: the
+        /// user ticks the guard and draws the ways up. The ids follow the cloud and the plane ("cloud-deck-id-n").
+        /// </summary>
+        public static AccessLayout FromCloud(PointCloud.CloudExtraction x, PointCloud.CloudReference cloud)
+        {
+            var found = new AccessLayout();
+            if (x?.Planes == null || cloud == null) return found;
+            var place = x.Placement(cloud.Place);
+            Func<double[], double[]> plant = q => PointCloud.CloudScene.ToPlant(place, q[0], q[1], q[2]);
+            var ground = x.Ground?.Point != null ? plant(x.Ground.Point)[2] : 0;
+            var a = place.Rotation * Math.PI / 180;
+            double ca = Math.Cos(a), sa = Math.Sin(a);
+            var rects = new List<Tuple<int, double, List<double[]>, double[], double[]>>();
+            for (var i = 0; i < x.Planes.Count; i++)
+            {
+                var pl = x.Planes[i];
+                if (pl?.Kind != "platform" || pl.Point == null || pl.U == null || pl.Half == null) continue;
+                var c = plant(pl.Point);
+                if (c[2] - ground < MinDeckHeight) continue;
+                // the long side turned with the cloud, and the short one across it
+                double ux = ca * pl.U[0] - sa * pl.U[1], uy = sa * pl.U[0] + ca * pl.U[1];
+                var n = Math.Sqrt(ux * ux + uy * uy);
+                if (n < 1e-9) continue;
+                ux /= n;
+                uy /= n;
+                double hl = pl.Half[0] * place.Scale, hw = pl.Half[1] * place.Scale;
+                var poly = new List<double[]>();
+                foreach (var k in new[] { new[] { -1, -1 }, new[] { 1, -1 }, new[] { 1, 1 }, new[] { -1, 1 } })
+                    poly.Add(new[] { c[0] + k[0] * hl * ux - k[1] * hw * uy, c[1] + k[0] * hl * uy + k[1] * hw * ux });
+                rects.Add(Tuple.Create(i, c[2], poly, new[] { poly.Min(q => q[0]), poly.Min(q => q[1]) }, new[] { poly.Max(q => q[0]), poly.Max(q => q[1]) }));
+            }
+            var parent = Enumerable.Range(0, rects.Count).ToArray();
+            Func<int, int> root = null;
+            root = k => parent[k] == k ? k : (parent[k] = root(parent[k]));
+            for (var i = 0; i < rects.Count; i++)
+                for (var j = i + 1; j < rects.Count; j++)
+                {
+                    var r1 = rects[i];
+                    var r2 = rects[j];
+                    if (Math.Abs(r1.Item2 - r2.Item2) > 0.08) continue;
+                    var gx = Math.Max(r1.Item4[0], r2.Item4[0]) - Math.Min(r1.Item5[0], r2.Item5[0]);
+                    var gy = Math.Max(r1.Item4[1], r2.Item4[1]) - Math.Min(r1.Item5[1], r2.Item5[1]);
+                    if (gx <= 0.2 && gy <= 0.2) parent[root(i)] = root(j);
+                }
+            foreach (var g in Enumerable.Range(0, rects.Count).GroupBy(root))
+            {
+                var members = g.Select(k => rects[k]).OrderBy(r => r.Item1).ToList();
+                found.Decks.Add(new AccessLayout.Deck
+                {
+                    Id = "cloud-deck-" + cloud.Id + "-" + members[0].Item1.ToString(CultureInfo.InvariantCulture), Source = PlantAccess.Cloud, Drawn = false,
+                    Top = Math.Round(members.Max(r => r.Item2) * 1000), Poly = Mm(members[0].Item3),
+                    More = members.Count > 1 ? members.Skip(1).Select(r => Mm(r.Item3)).ToList() : null,
+                    Handrail = false, KneeRail = false, ToeBoard = false
+                });
+            }
+            return found;
+        }
+
         // --- platforms -----------------------------------------------------------------------------------
 
         sealed class Deck

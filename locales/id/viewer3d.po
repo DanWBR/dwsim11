@@ -41,8 +41,8 @@ msgid "Find in the model: keep or discard what DWSIM found in the imported model
 msgstr "Cari di model: pertahankan atau buang apa yang ditemukan DWSIM di model yang diimpor. Esc menghentikan."
 
 #: scripts/access_tools.gd
-msgid "The plant doesn't have an imported model: import one in the environment panel first."
-msgstr "Pabrik tidak memiliki model yang diimpor: impor model terlebih dahulu di panel lingkungan."
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
+msgstr "Pabrik tidak memiliki model yang diimpor maupun awan titik: impor salah satunya terlebih dahulu di panel lingkungan."
 
 #: scripts/access_tools.gd
 msgid "Drawn by the user"
@@ -157,6 +157,10 @@ msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data ove
 msgstr "Platform: %d. Tangga vertikal: %d. Tangga: %d. Apa yang Anda pertahankan hanya berupa data di atas baja model."
 
 #: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr "Awan titik tidak menunjukkan pagar pengaman platform: centang di Sunting setelah Anda menyimpan platform tersebut."
+
+#: scripts/access_tools.gd
 msgid "Keep all"
 msgstr "Pertahankan semua"
 
@@ -209,8 +213,8 @@ msgid "Find in the model"
 msgstr "Cari di model"
 
 #: scripts/access_tools.gd
-msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
-msgstr "Platform, tangga vertikal, dan tangga yang ditemukan DWSIM di model pabrik yang diimpor"
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
+msgstr "Platform, tangga vertikal, dan tangga yang ditemukan DWSIM di model pabrik yang diimpor, serta platform dari awan titik"
 
 #: scripts/assistant_chat.gd
 msgid "The assistant can't be reached: %s. \"Open in DWSIM\" asks it in the DWSIM window."
@@ -4412,6 +4416,12 @@ msgstr "ditutup"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Lebar"
+
+#~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
+#~ msgstr "Pabrik tidak memiliki model yang diimpor: impor model terlebih dahulu di panel lingkungan."
+
+#~ msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+#~ msgstr "Platform, tangga vertikal, dan tangga yang ditemukan DWSIM di model pabrik yang diimpor"
 
 #~ msgid "Control room screen"
 #~ msgstr "Layar ruang kendali"

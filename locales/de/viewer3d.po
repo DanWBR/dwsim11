@@ -41,8 +41,8 @@ msgid "Find in the model: keep or discard what DWSIM found in the imported model
 msgstr "Im Modell suchen: Behalten oder verwerfen Sie, was DWSIM im importierten Modell gefunden hat. Esc beendet."
 
 #: scripts/access_tools.gd
-msgid "The plant doesn't have an imported model: import one in the environment panel first."
-msgstr "Die Anlage hat kein importiertes Modell: Importieren Sie zuerst eines im Umgebungsbereich."
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
+msgstr "Die Anlage hat weder ein importiertes Modell noch eine Punktwolke: Importieren Sie zuerst eines davon im Umgebungsbereich."
 
 #: scripts/access_tools.gd
 msgid "Drawn by the user"
@@ -157,6 +157,10 @@ msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data ove
 msgstr "Bühnen: %d. Leitern: %d. Treppen: %d. Was Sie behalten, sind nur Daten über dem Stahl des Modells."
 
 #: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr "Eine Punktwolke zeigt das Geländer einer Bühne nicht: Haken Sie es unter Bearbeiten an, nachdem Sie die Bühne behalten haben."
+
+#: scripts/access_tools.gd
 msgid "Keep all"
 msgstr "Alle behalten"
 
@@ -209,8 +213,8 @@ msgid "Find in the model"
 msgstr "Im Modell suchen"
 
 #: scripts/access_tools.gd
-msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
-msgstr "Die Bühnen, Leitern und Treppen, die DWSIM im importierten Anlagenmodell findet"
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
+msgstr "Die Bühnen, Leitern und Treppen, die DWSIM im importierten Anlagenmodell findet, und die Bühnen einer Punktwolke"
 
 #: scripts/assistant_chat.gd
 msgid "The assistant can't be reached: %s. \"Open in DWSIM\" asks it in the DWSIM window."
@@ -4412,6 +4416,12 @@ msgstr "geschlossen"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Breite"
+
+#~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
+#~ msgstr "Die Anlage hat kein importiertes Modell: Importieren Sie zuerst eines im Umgebungsbereich."
+
+#~ msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+#~ msgstr "Die Bühnen, Leitern und Treppen, die DWSIM im importierten Anlagenmodell findet"
 
 #~ msgid "Control room screen"
 #~ msgstr "Bildschirm der Leitwarte"

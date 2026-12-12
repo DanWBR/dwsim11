@@ -3353,11 +3353,29 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         JObject AccessRecognize()
         {
+            // the imported model, and the clouds whose plant was looked for
+            var found = new AccessLayout();
             var store = ModelImport.ModelStore.Load(fs);
-            if (store?.Model == null) return Error(L10n.T("the flowsheet does not have an imported plant model"), SceneProtocol.AccessRecognize);
-            var index = ModelImport.ModelImporter.Cached(store.Model);
-            if (index == null) return Error(L10n.T("the plant model is not read yet: open it in the window first"), SceneProtocol.AccessRecognize);
-            var found = ModelImport.AccessRecognition.Recognize(index, store.Groups, 0, ModelImport.AccessRecognition.FromCache(store.Model));
+            var index = store?.Model != null ? ModelImport.ModelImporter.Cached(store.Model) : null;
+            if (index != null)
+                found = ModelImport.AccessRecognition.Recognize(index, store.Groups, 0, ModelImport.AccessRecognition.FromCache(store.Model));
+            var clouds = 0;
+            foreach (var cloud in PointCloud.CloudStore.Load(fs).Clouds)
+            {
+                PointCloud.CloudExtraction x = null;
+                try
+                {
+                    var file = Path.Combine(PointCloud.CloudStore.CacheFolder(cloud), PointCloud.CloudExtraction.FileName);
+                    if (File.Exists(file)) x = PointCloud.CloudExtraction.Load(file);
+                }
+                catch (Exception) { x = null; }
+                if (x == null) continue;
+                clouds++;
+                found.Decks.AddRange(ModelImport.AccessRecognition.FromCloud(x, cloud).Decks);
+            }
+            if (index == null && clouds == 0)
+                return Error(store?.Model != null ? L10n.T("the plant model is not read yet: open it in the window first")
+                    : L10n.T("the flowsheet does not have an imported plant model, nor a point cloud whose plant was looked for"), SceneProtocol.AccessRecognize);
             var saved = AccessLayout.Load(fs);
             var known = new HashSet<string>(saved.Decks.Select(d => d.Id).Concat(saved.Ladders.Select(l => l.Id)).Concat(saved.Stairs.Select(s => s.Id)).Concat(saved.Removed));
             found.Decks.RemoveAll(d => known.Contains(d.Id));

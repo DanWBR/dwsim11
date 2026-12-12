@@ -732,6 +732,10 @@ to DWSIM in "access.edit"; Ctrl+Z takes it back like the other changes of the la
   CAGE, GCORPO, GUARDA, HANDRAIL, RODAPE, TOE) help where the shapes alone don't, and the groups of the
   roles equipment and piping are left out. On real plant models from a plant design program the
   recognition takes from 15 ms to 3 s.
+  A point cloud whose plant was looked for (Look for the plant) gives its level planes higher than 0.5 m
+  above its ground as platforms, put in the plant by the cloud's placement; a cloud doesn't show the
+  guard of a platform, nor its ladders and stairways, so the user ticks the guard in Edit and draws
+  the ways up.
 
 `--selftest-item=accesstools` (with `--dwsim-scene=` of a plant with a platform "user-deck-1") draws a
 platform, puts a ladder and a stairway on the edge of the user's platform, opens its panel, changes its

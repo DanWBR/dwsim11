@@ -41,8 +41,8 @@ msgid "Find in the model: keep or discard what DWSIM found in the imported model
 msgstr "在模型中查找：保留或放弃 DWSIM 在导入的模型中找到的内容。按 Esc 停止。"
 
 #: scripts/access_tools.gd
-msgid "The plant doesn't have an imported model: import one in the environment panel first."
-msgstr "装置没有导入的模型：请先在环境面板中导入一个模型。"
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
+msgstr "装置既没有导入的模型，也没有点云：请先在环境面板中导入其中之一。"
 
 #: scripts/access_tools.gd
 msgid "Drawn by the user"
@@ -157,6 +157,10 @@ msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data ove
 msgstr "平台：%d。直梯：%d。斜梯：%d。您保留的内容只是模型钢结构上的数据。"
 
 #: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr "点云不显示平台的护栏：保留平台后，请在“编辑”中勾选护栏。"
+
+#: scripts/access_tools.gd
 msgid "Keep all"
 msgstr "全部保留"
 
@@ -209,8 +213,8 @@ msgid "Find in the model"
 msgstr "在模型中查找"
 
 #: scripts/access_tools.gd
-msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
-msgstr "DWSIM 在导入的装置模型中找到的平台、直梯和斜梯"
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
+msgstr "DWSIM 在导入的装置模型中找到的平台、直梯和斜梯，以及点云中的平台"
 
 #: scripts/assistant_chat.gd
 msgid "The assistant can't be reached: %s. \"Open in DWSIM\" asks it in the DWSIM window."
@@ -4412,6 +4416,12 @@ msgstr "已关闭"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "宽度"
+
+#~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
+#~ msgstr "装置没有导入的模型：请先在环境面板中导入一个模型。"
+
+#~ msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+#~ msgstr "DWSIM 在导入的装置模型中找到的平台、直梯和斜梯"
 
 #~ msgid "Control room screen"
 #~ msgstr "控制室屏幕"

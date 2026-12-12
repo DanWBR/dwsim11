@@ -2943,12 +2943,12 @@ msgid "there is no object of the site '{0}'"
 msgstr "objek lokasi '{0}' tidak ada"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-msgid "the flowsheet does not have an imported plant model"
-msgstr "diagram alir tidak memiliki model pabrik yang diimpor"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the plant model is not read yet: open it in the window first"
 msgstr "model pabrik belum dibaca: buka terlebih dahulu di jendela"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flowsheet does not have an imported plant model, nor a point cloud whose plant was looked for"
+msgstr "diagram alir tidak memiliki model pabrik yang diimpor maupun awan titik yang sudah dicari pabriknya"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the site is already made of objects"
@@ -3726,6 +3726,9 @@ msgstr "Rekam Video Terbang Lintas 3D (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D tertutup secara tak terduga dengan Vulkan atau Direct3D, yang terjadi pada beberapa driver grafis. DWSIM 3D dibuka lagi dengan OpenGL, dan DWSIM akan menggunakan OpenGL untuk DWSIM 3D mulai sekarang. Anda dapat mengubahnya di pengaturan."
+
+#~ msgid "the flowsheet does not have an imported plant model"
+#~ msgstr "diagram alir tidak memiliki model pabrik yang diimpor"
 
 #~ msgid "the edit of the access must be add, set, remove, accept or discard"
 #~ msgstr "suntingan akses harus berupa add, set, remove, accept, atau discard"

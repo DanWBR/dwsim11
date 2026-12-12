@@ -41,8 +41,8 @@ msgid "Find in the model: keep or discard what DWSIM found in the imported model
 msgstr "Найти в модели: оставьте или отклоните то, что DWSIM нашел в импортированной модели. Esc — остановить."
 
 #: scripts/access_tools.gd
-msgid "The plant doesn't have an imported model: import one in the environment panel first."
-msgstr "У установки нет импортированной модели: сначала импортируйте ее на панели окружения."
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
+msgstr "У установки нет ни импортированной модели, ни облака точек: сначала импортируйте одно из них на панели окружения."
 
 #: scripts/access_tools.gd
 msgid "Drawn by the user"
@@ -157,6 +157,10 @@ msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data ove
 msgstr "Площадки: %d. Вертикальные лестницы: %d. Маршевые лестницы: %d. То, что вы оставите, — только данные поверх металлоконструкций модели."
 
 #: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr "Облако точек не показывает ограждение площадки: отметьте его в «Правка» после того, как сохраните площадку."
+
+#: scripts/access_tools.gd
 msgid "Keep all"
 msgstr "Оставить все"
 
@@ -209,8 +213,8 @@ msgid "Find in the model"
 msgstr "Найти в модели"
 
 #: scripts/access_tools.gd
-msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
-msgstr "Площадки, вертикальные и маршевые лестницы, которые DWSIM находит в импортированной модели установки"
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
+msgstr "Площадки, вертикальные и маршевые лестницы, которые DWSIM находит в импортированной модели установки, и площадки облака точек"
 
 #: scripts/assistant_chat.gd
 msgid "The assistant can't be reached: %s. \"Open in DWSIM\" asks it in the DWSIM window."
@@ -4412,6 +4416,12 @@ msgstr "закрыто"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Ширина"
+
+#~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
+#~ msgstr "У установки нет импортированной модели: сначала импортируйте ее на панели окружения."
+
+#~ msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+#~ msgstr "Площадки, вертикальные и маршевые лестницы, которые DWSIM находит в импортированной модели установки"
 
 #~ msgid "Control room screen"
 #~ msgstr "Экран операторной"

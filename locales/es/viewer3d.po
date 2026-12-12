@@ -41,8 +41,8 @@ msgid "Find in the model: keep or discard what DWSIM found in the imported model
 msgstr "Buscar en el modelo: conserve o descarte lo que DWSIM encontró en el modelo importado. Esc lo detiene."
 
 #: scripts/access_tools.gd
-msgid "The plant doesn't have an imported model: import one in the environment panel first."
-msgstr "La planta no tiene un modelo importado: importe uno primero en el panel del entorno."
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
+msgstr "La planta no tiene un modelo importado ni una nube de puntos: importe uno de ellos primero en el panel del entorno."
 
 #: scripts/access_tools.gd
 msgid "Drawn by the user"
@@ -157,6 +157,10 @@ msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data ove
 msgstr "Plataformas: %d. Escaleras marineras: %d. Escaleras: %d. Lo que usted conserva son solo datos sobre el acero del modelo."
 
 #: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr "Una nube de puntos no muestra la baranda de una plataforma: márquela en Editar después de conservar la plataforma."
+
+#: scripts/access_tools.gd
 msgid "Keep all"
 msgstr "Conservar todo"
 
@@ -209,8 +213,8 @@ msgid "Find in the model"
 msgstr "Buscar en el modelo"
 
 #: scripts/access_tools.gd
-msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
-msgstr "Las plataformas, escaleras marineras y escaleras que DWSIM encuentra en el modelo de la planta importado"
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
+msgstr "Las plataformas, escaleras marineras y escaleras que DWSIM encuentra en el modelo de la planta importado, y las plataformas de una nube de puntos"
 
 #: scripts/assistant_chat.gd
 msgid "The assistant can't be reached: %s. \"Open in DWSIM\" asks it in the DWSIM window."
@@ -4412,6 +4416,12 @@ msgstr "cerrada"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Ancho"
+
+#~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
+#~ msgstr "La planta no tiene un modelo importado: importe uno primero en el panel del entorno."
+
+#~ msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+#~ msgstr "Las plataformas, escaleras marineras y escaleras que DWSIM encuentra en el modelo de la planta importado"
 
 #~ msgid "Control room screen"
 #~ msgstr "Pantalla de la sala de control"

@@ -2946,12 +2946,12 @@ msgid "there is no object of the site '{0}'"
 msgstr "es gibt kein Geländeobjekt „{0}“"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-msgid "the flowsheet does not have an imported plant model"
-msgstr "das Fließbild hat kein importiertes Anlagenmodell"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the plant model is not read yet: open it in the window first"
 msgstr "das Anlagenmodell ist noch nicht gelesen: öffnen Sie es zuerst im Fenster"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flowsheet does not have an imported plant model, nor a point cloud whose plant was looked for"
+msgstr "das Fließbild hat weder ein importiertes Anlagenmodell noch eine Punktwolke, in der die Anlage gesucht wurde"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the site is already made of objects"
@@ -3752,6 +3752,9 @@ msgstr "3D-Überflugvideo aufnehmen (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D wurde mit Vulkan oder Direct3D unerwartet geschlossen, was bei einigen Grafiktreibern vorkommt. Es wird mit OpenGL erneut geöffnet, und DWSIM verwendet ab jetzt OpenGL für DWSIM 3D. Sie können das in den Einstellungen ändern."
+
+#~ msgid "the flowsheet does not have an imported plant model"
+#~ msgstr "das Fließbild hat kein importiertes Anlagenmodell"
 
 #~ msgid "the edit of the access must be add, set, remove, accept or discard"
 #~ msgstr "die Bearbeitung des Zugangs muss add, set, remove, accept oder discard sein"

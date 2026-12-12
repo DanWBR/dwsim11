@@ -97,7 +97,7 @@ const TOOLS := [["platform", "Platform", "Draws a platform as an outline at a he
 	["stair", "Stairway", "Puts a stairway on the edge of a platform", "stairs"],
 	["edit", "Edit", "Changes or takes away a platform, a ladder or a stairway", "pencil"],
 	["proposals", "Proposals", "The decks DWSIM proposes at the valves no access reaches", "list-check"],
-	["found", "Find in the model", "The platforms, ladders and stairways DWSIM finds in the imported plant model", "scan"]]
+	["found", "Find in the model", "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud", "scan"]]
 
 
 ## The tiles of the Access category of the Site menu.
@@ -133,7 +133,7 @@ func start(k: String) -> void:
 	elif k == "found":
 		found = {}
 		_show_found()
-		if main.plant_model.info.is_empty():
+		if not _has_source():
 			_say()
 			return
 		main.link.send({"type": "access.recognize"})
@@ -170,8 +170,8 @@ func _say() -> void:
 		"proposals":
 			t = tr("Proposals: accept or discard the decks DWSIM proposes. Esc stops.")
 		"found":
-			t = tr("Find in the model: keep or discard what DWSIM found in the imported model. Esc stops.") if not main.plant_model.info.is_empty() \
-				else tr("The plant doesn't have an imported model: import one in the environment panel first.")
+			t = tr("Find in the model: keep or discard what DWSIM found in the imported model. Esc stops.") if _has_source() \
+				else tr("The plant doesn't have an imported model or a point cloud: import one in the environment panel first.")
 	main.site_builder.say(t)
 
 
@@ -724,6 +724,10 @@ func refresh() -> void:
 
 # --- what DWSIM found in the imported model ----------------------------------------------------------
 
+## Whether the plant has something to look in: an imported model or a point cloud.
+func _has_source() -> bool:
+	return not main.plant_model.info.is_empty() or (main.point_cloud != null and not main.point_cloud.clouds.is_empty())
+
 ## DWSIM's answer to access.recognize.
 func on_found(access) -> void:
 	found = access if access is Dictionary else {}
@@ -743,14 +747,16 @@ func _show_found() -> void:
 	var decks: Array = found.get("decks", [])
 	var ladders: Array = found.get("ladders", [])
 	var stairs: Array = found.get("stairs", [])
-	if main.plant_model.info.is_empty():
-		_note(tr("The plant doesn't have an imported model: import one in the environment panel first."))
+	if not _has_source():
+		_note(tr("The plant doesn't have an imported model or a point cloud: import one in the environment panel first."))
 	elif found.is_empty():
 		_note(tr("DWSIM is reading the structures of the model."))
 	elif decks.is_empty() and ladders.is_empty() and stairs.is_empty():
 		_note(tr("DWSIM didn't find any platform, ladder or stairway that you haven't kept or discarded."))
 	else:
 		_note(tr("Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data over the steel of the model.") % [decks.size(), ladders.size(), stairs.size()])
+		if decks.any(func(d): return str(d.get("source", "")) == "cloud"):
+			_note(tr("A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."))
 		var all := Button.new()
 		all.text = tr("Keep all")
 		all.focus_mode = Control.FOCUS_NONE

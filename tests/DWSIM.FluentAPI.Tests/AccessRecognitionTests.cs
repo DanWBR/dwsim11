@@ -178,6 +178,78 @@ namespace DWSIM.FluentAPI.Tests
             Assert.That(access.Ladders.Single().Decks, Is.EqualTo(new[] { deck.Id }));
         }
 
+        /// <summary>
+        /// An extraction of a point cloud: its ground, two level planes side by side at 4 m (2 x 1.5 m each), a wall and a
+        /// level plane at 0.3 m; the cloud turned a quarter and moved in the plant.
+        /// </summary>
+        static DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudExtraction Scan(out DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudReference cloud)
+        {
+            var x = new DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudExtraction { Origin = new[] { 100.0, 200.0, 0.0 } };
+            x.Ground = new DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.ExtractedPlane { Kind = "ground", Point = new[] { 0.0, 0, 0 }, Normal = new[] { 0.0, 0, 1 }, U = new[] { 1.0, 0, 0 }, Half = new[] { 20.0, 20 } };
+            foreach (var cx in new[] { 0.0, 2.0 })
+                x.Planes.Add(new DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.ExtractedPlane { Kind = "platform", Point = new[] { cx, 0, 4.0 }, Normal = new[] { 0.0, 0, 1 }, U = new[] { 1.0, 0, 0 }, Half = new[] { 1.0, 0.75 }, Area = 3 });
+            x.Planes.Add(new DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.ExtractedPlane { Kind = "wall", Point = new[] { 5.0, 0, 2.0 }, Normal = new[] { 1.0, 0, 0 }, U = new[] { 0.0, 1, 0 }, Half = new[] { 3.0, 2.0 }, Area = 24 });
+            x.Planes.Add(new DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.ExtractedPlane { Kind = "platform", Point = new[] { -5.0, 0, 0.3 }, Normal = new[] { 0.0, 0, 1 }, U = new[] { 1.0, 0, 0 }, Half = new[] { 1.0, 1.0 }, Area = 4 });
+            cloud = new DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudReference
+            {
+                Id = "c1", Fingerprint = "0123456789abcdef0123456789abcdef",
+                Place = new Placement3D { Up = UpAxis.Z, Scale = 1, Rotation = 90, Offset = new[] { 10.0, 0, 0 } }
+            };
+            return x;
+        }
+
+        [Test]
+        public void ThePlatformsOfACloud()
+        {
+            DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudReference cloud;
+            var x = Scan(out cloud);
+            var found = AccessRecognition.FromCloud(x, cloud);
+            var deck = found.Decks.Single();
+            Assert.That(deck.Id, Is.EqualTo("cloud-deck-c1-0"));
+            Assert.That(deck.Source, Is.EqualTo(PlantAccess.Cloud));
+            Assert.That(deck.Drawn, Is.False);
+            Assert.That(deck.Top, Is.EqualTo(4000).Within(1));
+            Assert.That(deck.More.Count, Is.EqualTo(1), "two planes side by side, one platform");
+            Assert.That(deck.Handrail || deck.KneeRail || deck.ToeBoard, Is.False, "a cloud doesn't show the guard");
+            // the first plane in the plant: its middle where the cloud's placement puts it, its long side turned a quarter
+            var place = x.Placement(cloud.Place);
+            var c = DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudScene.ToPlant(place, 0, 0, 4.0);
+            Assert.That(deck.Poly.Average(q => q[0]), Is.EqualTo(c[0] * 1000).Within(1));
+            Assert.That(deck.Poly.Average(q => q[1]), Is.EqualTo(c[1] * 1000).Within(1));
+            Assert.That(deck.Poly.Max(q => q[1]) - deck.Poly.Min(q => q[1]), Is.EqualTo(2000).Within(1));
+            Assert.That(deck.Poly.Max(q => q[0]) - deck.Poly.Min(q => q[0]), Is.EqualTo(1500).Within(1));
+        }
+
+        [Test]
+        public void TheWindowFindsTheCloudsPlatforms()
+        {
+            var root = DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudStore.CacheRoot;
+            DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudStore.CacheRoot = Path.Combine(_dir, "clouds");
+            try
+            {
+                DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudReference cloud;
+                var x = Scan(out cloud);
+                var folder = DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudStore.CacheFolder(cloud);
+                Directory.CreateDirectory(folder);
+                x.Save(Path.Combine(folder, DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudExtraction.FileName));
+                var fs = Flowsheet.Create("cloud access").WithCompound("Water").WithPropertyPackage(PropertyPackages.SteamTables);
+                var link = new FlowsheetLink(fs.Inner);
+                var refused = link.Handle(new JObject { ["type"] = SceneProtocol.AccessRecognize });
+                Assert.That((string)refused["type"], Is.EqualTo(SceneProtocol.Error), "neither a model nor a cloud yet");
+                var clouds = new DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.PlantClouds();
+                clouds.Clouds.Add(cloud);
+                DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudStore.Save(fs.Inner, clouds);
+                var answer = link.Handle(new JObject { ["type"] = SceneProtocol.AccessRecognize });
+                Assert.That((string)answer["type"], Is.EqualTo(SceneProtocol.AccessFound), (string)answer["message"]);
+                var deck = answer["access"]["decks"].Single();
+                Assert.That((string)deck["source"], Is.EqualTo("cloud"));
+                var keep = new JObject { ["type"] = SceneProtocol.AccessEdit, ["op"] = "adopt", ["decks"] = new JArray(deck) };
+                Assert.That((string)link.Handle(keep)["type"], Is.Not.EqualTo(SceneProtocol.Error));
+                Assert.That(AccessLayout.Load(fs.Inner).Decks.Single().Source, Is.EqualTo(PlantAccess.Cloud), "kept as found in the cloud");
+            }
+            finally { DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud.CloudStore.CacheRoot = root; }
+        }
+
         [Test]
         public void TheEquipmentOfTheModelIsLeftOut()
         {

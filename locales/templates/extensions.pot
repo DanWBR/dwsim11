@@ -2942,11 +2942,11 @@ msgid "there is no object of the site '{0}'"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-msgid "the flowsheet does not have an imported plant model"
+msgid "the plant model is not read yet: open it in the window first"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-msgid "the plant model is not read yet: open it in the window first"
+msgid "the flowsheet does not have an imported plant model, nor a point cloud whose plant was looked for"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs

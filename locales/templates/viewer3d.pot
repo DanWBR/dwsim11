@@ -40,7 +40,7 @@ msgid "Find in the model: keep or discard what DWSIM found in the imported model
 msgstr ""
 
 #: scripts/access_tools.gd
-msgid "The plant doesn't have an imported model: import one in the environment panel first."
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
 msgstr ""
 
 #: scripts/access_tools.gd
@@ -156,6 +156,10 @@ msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data ove
 msgstr ""
 
 #: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr ""
+
+#: scripts/access_tools.gd
 msgid "Keep all"
 msgstr ""
 
@@ -208,7 +212,7 @@ msgid "Find in the model"
 msgstr ""
 
 #: scripts/access_tools.gd
-msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
 msgstr ""
 
 #: scripts/assistant_chat.gd

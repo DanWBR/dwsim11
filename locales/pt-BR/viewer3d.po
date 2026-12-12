@@ -42,8 +42,8 @@ msgid "Find in the model: keep or discard what DWSIM found in the imported model
 msgstr "Procurar no modelo: mantenha ou descarte o que o DWSIM encontrou no modelo importado. Esc para."
 
 #: scripts/access_tools.gd
-msgid "The plant doesn't have an imported model: import one in the environment panel first."
-msgstr "A planta não tem um modelo importado: importe um primeiro no painel do ambiente."
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
+msgstr "A planta não tem um modelo importado nem uma nuvem de pontos: importe um deles primeiro no painel do ambiente."
 
 #: scripts/access_tools.gd
 msgid "Drawn by the user"
@@ -158,6 +158,10 @@ msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data ove
 msgstr "Plataformas: %d. Escadas de marinheiro: %d. Escadas: %d. O que você mantém é apenas dados sobre o aço do modelo."
 
 #: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr "Uma nuvem de pontos não mostra o guarda-corpo de uma plataforma: marque-o em Editar depois de guardar a plataforma."
+
+#: scripts/access_tools.gd
 msgid "Keep all"
 msgstr "Manter tudo"
 
@@ -210,8 +214,8 @@ msgid "Find in the model"
 msgstr "Procurar no modelo"
 
 #: scripts/access_tools.gd
-msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
-msgstr "As plataformas, escadas de marinheiro e escadas que o DWSIM encontra no modelo da planta importado"
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
+msgstr "As plataformas, escadas de marinheiro e escadas que o DWSIM encontra no modelo da planta importado, e as plataformas de uma nuvem de pontos"
 
 #: scripts/assistant_chat.gd
 msgid "The assistant can't be reached: %s. \"Open in DWSIM\" asks it in the DWSIM window."
@@ -4413,6 +4417,12 @@ msgstr "fechada"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Largura"
+
+#~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
+#~ msgstr "A planta não tem um modelo importado: importe um primeiro no painel do ambiente."
+
+#~ msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+#~ msgstr "As plataformas, escadas de marinheiro e escadas que o DWSIM encontra no modelo da planta importado"
 
 #~ msgid "Control room screen"
 #~ msgstr "Tela da sala de controle"
