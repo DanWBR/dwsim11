@@ -1458,6 +1458,36 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud
                     if (Math.Abs(up[2]) > 0.95 && low - ground < 0.25) posts.Add(line);
                 }
             }
+            // The rails of a ladder whose rungs and cage the scan saw: two thin upright runs side by side, 0.3 to 0.65 m
+            // apart (the scan may see them in pieces at other heights), that end at nothing or at a body (the cage),
+            // not at a vessel; and the
+            // pieces of a rail or a post the scan saw apart, on the same upright as one.
+            var bodyNames = new HashSet<string>(x.Equipment.Where(e => e.Kind == "body").Select(e => e.Name));
+            Func<string, bool> loose = end => end == null || bodyNames.Contains(end);
+            Func<ExtractedLine, ExtractedLine, double> railGap = (p, q) => Math.Sqrt((p.Path[0][0] - q.Path[0][0]) * (p.Path[0][0] - q.Path[0][0]) + (p.Path[0][1] - q.Path[0][1]) * (p.Path[0][1] - q.Path[0][1]));
+            var pieces = x.Lines.Where(l => !posts.Contains(l) && l.Runs == 1 && l.Tees.Count == 0 && !headers.Contains(l.Name)
+                && loose(l.From) && loose(l.To) && l.Radius <= 0.05 && Math.Abs(Unit(Sub(l.Path[1], l.Path[0]))[2]) > 0.95).ToList();
+            Func<ExtractedLine, double> lowOf = l => Math.Min(l.Path[0][2], l.Path[1][2]);
+            Func<ExtractedLine, double> highOf = l => Math.Max(l.Path[0][2], l.Path[1][2]);
+            foreach (var l in pieces.ToList())
+            {
+                var pair = pieces.FirstOrDefault(o => o != l && highOf(o) - lowOf(o) >= 1.0 && highOf(l) - lowOf(l) >= 1.0
+                    && railGap(o, l) >= 0.3 && railGap(o, l) <= 0.65);
+                if (pair != null && !posts.Contains(l)) posts.Add(l);
+            }
+            pieces.RemoveAll(posts.Contains);
+            var grown = true;
+            while (grown)
+            {
+                grown = false;
+                foreach (var l in pieces.ToList())
+                    if (posts.Any(p => Math.Abs(p.Path[0][0] - l.Path[0][0]) <= 0.06 && Math.Abs(p.Path[0][1] - l.Path[0][1]) <= 0.06))
+                    {
+                        posts.Add(l);
+                        pieces.Remove(l);
+                        grown = true;
+                    }
+            }
             foreach (var post in posts) x.Lines.Remove(post);
             x.Posts = posts.Count;
             // the lines that stay are numbered again, and the branches follow
