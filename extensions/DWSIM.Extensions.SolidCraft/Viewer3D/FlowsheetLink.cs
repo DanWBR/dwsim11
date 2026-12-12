@@ -2672,6 +2672,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.SiteRemove: return SiteRemove(m);
                 case SceneProtocol.AccessEdit: return AccessEdit(m);
                 case SceneProtocol.AccessRecognize: return AccessRecognize();
+                case SceneProtocol.ReliefBasis: return ReliefInfo();
+                case SceneProtocol.ReliefEdit: return ReliefEdit(m);
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
                 case SceneProtocol.Terrain: return SetTerrain(m);
                 case SceneProtocol.SiteMascot: return SetMascot(m);
@@ -2852,6 +2854,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             public string Model;
             public string Clouds;
             public string Access;
+            public string Relief;
             public System.Xml.Linq.XDocument Flowsheet;
         }
 
@@ -2866,7 +2869,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         Step Capture(bool flowsheet)
         {
-            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs) };
+            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs) };
             if (flowsheet)
                 try { step.Flowsheet = fs.GetSnapshot(SnapshotType.ObjectAddedOrRemoved); }
                 catch (Exception) { step.Flowsheet = null; }
@@ -2898,6 +2901,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             ModelImport.ModelStore.SetText(fs, step.Model);
             PointCloud.CloudStore.SetText(fs, step.Clouds);
             AccessLayout.SetText(fs, step.Access);
+            ReliefSettings.SetText(fs, step.Relief);
             return null;
         }
 
@@ -3348,6 +3352,47 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             AccessLayout.Save(fs, a);
             var answer = SceneProtocol.Message(SceneProtocol.Ack);
             answer["id"] = id;
+            return answer;
+        }
+
+        JObject ReliefEdit(JObject m)
+        {
+            var s = ReliefSettings.Load(fs);
+            var wrong = s.Apply(m, fs);
+            if (wrong != null) return Error(wrong, SceneProtocol.ReliefEdit);
+            Remember();
+            ReliefSettings.Save(fs, s);
+            return SceneProtocol.Message(SceneProtocol.Ack);
+        }
+
+        /// <summary>The relief of the plant for the window's panel: the basis of the model the window shows.</summary>
+        JObject ReliefInfo()
+        {
+            var s = ReliefSettings.Load(fs);
+            var drawn = model?.Relief;
+            var basis = drawn?.Basis ?? ReliefCalc.Compute(fs, model, s);
+            Func<double, double> barg = pa => Math.Round((pa - 101325) / 1e5, 2);
+            var cases = new JArray();
+            foreach (var c in basis.Cases)
+                cases.Add(new JObject
+                {
+                    ["object"] = c.Object, ["tag"] = c.Tag, ["kind"] = c.Kind, ["off"] = c.Off, ["reason"] = c.Reason,
+                    ["operating"] = barg(c.OperatingPa), ["design"] = barg(c.DesignPa), ["typed"] = c.TypedDesign,
+                    ["fire"] = Math.Round(c.FireKgh), ["blocked"] = Math.Round(c.BlockedKgh), ["rate"] = Math.Round(c.RateKgh),
+                    ["governing"] = c.Governing, ["phase"] = c.Phase, ["orifice"] = c.Orifice, ["inlet"] = c.InletNps, ["outlet"] = c.OutletNps,
+                    ["destination"] = c.Destination, ["lateral"] = c.LateralNps, ["warnings"] = new JArray(c.Warnings)
+                });
+            var answer = SceneProtocol.Message(SceneProtocol.ReliefInfo);
+            answer["generated"] = s.Generated;
+            answer["peak"] = Math.Round(basis.PeakKgh);
+            answer["flareType"] = basis.FlareType;
+            answer["header"] = basis.HeaderNps;
+            answer["ground"] = s.GroundMaxKgh;
+            answer["elevated"] = s.ElevatedMaxKgh;
+            answer["dragged"] = s.FlareAt != null;
+            if (drawn != null) answer["flare"] = new JArray(Math.Round(drawn.Flare.X), Math.Round(drawn.Flare.Y));
+            answer["cases"] = cases;
+            answer["warnings"] = new JArray(basis.Warnings);
             return answer;
         }
 

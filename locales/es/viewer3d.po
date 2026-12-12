@@ -1144,7 +1144,7 @@ msgstr "%s: %s, normal"
 msgid "Rounds and maintenance"
 msgstr "Rondas y mantenimiento"
 
-#: scripts/dock.gd
+#: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
 msgstr "Equipo"
 
@@ -2874,6 +2874,134 @@ msgstr "Clase"
 msgid "Deviation"
 msgstr "Desviación"
 
+#: scripts/relief_tools.gd
+msgid "Click on the ground where the flare goes. Esc puts the tool down."
+msgstr "Haga clic en el suelo donde va la antorcha. Esc suelta la herramienta."
+
+#: scripts/relief_tools.gd
+msgid "The valves don't relieve to the flare."
+msgstr "Las válvulas no alivian a la antorcha."
+
+#: scripts/relief_tools.gd
+msgid "An enclosed ground flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Una antorcha de suelo cerrada recibe el alivio pico de %s kg/h por un cabezal de %s pulg."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare with a larger knock-out drum and a seal drum takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Una antorcha elevada con un tambor separador mayor y un sello recibe el alivio pico de %s kg/h por un cabezal de %s pulg."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Una antorcha elevada recibe el alivio pico de %s kg/h por un cabezal de %s pulg."
+
+#: scripts/relief_tools.gd
+msgid "Relief system"
+msgstr "Sistema de alivio"
+
+#: scripts/relief_tools.gd
+msgid "Asking DWSIM for the relief of the plant..."
+msgstr "Pidiendo a DWSIM el alivio de la planta..."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant"
+msgstr "Dibujar el sistema de alivio en la planta"
+
+#: scripts/relief_tools.gd
+msgid "Ground flare up to, t/h"
+msgstr "Antorcha de suelo hasta, t/h"
+
+#: scripts/relief_tools.gd
+msgid "Elevated flare up to, t/h"
+msgstr "Antorcha elevada hasta, t/h"
+
+#: scripts/relief_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Valve"
+msgstr "Válvula"
+
+#: scripts/relief_tools.gd
+msgid "Set, barg"
+msgstr "Calibración, barg"
+
+#: scripts/relief_tools.gd
+msgid "Load, kg/h"
+msgstr "Carga, kg/h"
+
+#: scripts/relief_tools.gd
+msgid "Case"
+msgstr "Caso"
+
+#: scripts/relief_tools.gd
+msgid "Orifice"
+msgstr "Orificio"
+
+#: scripts/relief_tools.gd
+msgid "Relieves to"
+msgstr "Alivia a"
+
+#: scripts/relief_tools.gd
+msgid "%s doesn't get a relief valve. %s"
+msgstr "%s no lleva válvula de alivio. %s"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet doesn't have a vessel, a column or a pressurized tank."
+msgstr "El diagrama de flujo no tiene un recipiente, una columna ni un tanque presurizado."
+
+#: scripts/relief_tools.gd
+msgid "Move the flare"
+msgstr "Mover la antorcha"
+
+#: scripts/relief_tools.gd
+msgid "Put the flare back in DWSIM's place"
+msgstr "Devolver la antorcha al lugar de DWSIM"
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
+msgstr "Esta es una evaluación preliminar según API 520 y API 521. El Pipe Network de DWSIM Premium+ calcula la red de antorcha con sus contrapresiones."
+
+#: scripts/relief_tools.gd
+msgid "Not needed"
+msgstr "No hace falta"
+
+#: scripts/relief_tools.gd
+msgid "Left out"
+msgstr "Excluida"
+
+#: scripts/relief_tools.gd
+msgid "Typed by the user"
+msgstr "Escrita por el usuario"
+
+#: scripts/relief_tools.gd
+msgid "DWSIM's: the larger of the operating pressure plus 10 % and plus 1.7 bar"
+msgstr "De DWSIM: la mayor entre la presión de operación más 10 % y más 1,7 bar"
+
+#: scripts/relief_tools.gd
+msgid "Fire"
+msgstr "Fuego"
+
+#: scripts/relief_tools.gd
+msgid "Blocked outlet"
+msgstr "Salida bloqueada"
+
+#: scripts/relief_tools.gd
+msgid "%s (%s x %s in)"
+msgstr "%s (%s x %s pulg)"
+
+#: scripts/relief_tools.gd
+msgid "Flare"
+msgstr "Antorcha"
+
+#: scripts/relief_tools.gd
+msgid "Atmosphere"
+msgstr "Atmósfera"
+
+#: scripts/relief_tools.gd
+msgid "The relief valves of the plant with their loads and orifices, the flare, and the switch that draws them in the plant"
+msgstr "Las válvulas de alivio de la planta con sus cargas y orificios, la antorcha y el interruptor que los dibuja en la planta"
+
+#: scripts/relief_tools.gd
+msgid "Puts the flare and its knock-out drum where you click on the ground"
+msgstr "Pone la antorcha y su tambor separador donde haga clic en el suelo"
+
 #: scripts/room.gd
 msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
 msgstr "El clic abre un faceplate u otra pantalla, arrastrar desplaza, la rueda acerca; Esc: volver a la mesa"
@@ -3161,6 +3289,10 @@ msgstr "Terreno"
 #: scripts/site_builder.gd
 msgid "Access"
 msgstr "Acceso"
+
+#: scripts/site_builder.gd
+msgid "Relief"
+msgstr "Alivio"
 
 #: scripts/site_builder.gd
 msgid "Roads"
@@ -3668,10 +3800,6 @@ msgstr "Compresor"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Expander (Turbine)"
 msgstr "Expansor (turbina)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Valve"
-msgstr "Válvula"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Orifice Plate"

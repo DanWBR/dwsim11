@@ -1144,7 +1144,7 @@ msgstr "%s: %s, normal"
 msgid "Rounds and maintenance"
 msgstr "Patroli dan pemeliharaan"
 
-#: scripts/dock.gd
+#: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
 msgstr "Peralatan"
 
@@ -2874,6 +2874,134 @@ msgstr "Kelas"
 msgid "Deviation"
 msgstr "Deviasi"
 
+#: scripts/relief_tools.gd
+msgid "Click on the ground where the flare goes. Esc puts the tool down."
+msgstr "Klik di tanah tempat flare akan berdiri. Esc meletakkan alat."
+
+#: scripts/relief_tools.gd
+msgid "The valves don't relieve to the flare."
+msgstr "Katup-katup tidak melepas ke flare."
+
+#: scripts/relief_tools.gd
+msgid "An enclosed ground flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Flare darat tertutup menerima pelepasan puncak %s kg/jam melalui header %s in."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare with a larger knock-out drum and a seal drum takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Flare elevasi dengan drum knock-out yang lebih besar dan drum segel menerima pelepasan puncak %s kg/jam melalui header %s in."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Flare elevasi menerima pelepasan puncak %s kg/jam melalui header %s in."
+
+#: scripts/relief_tools.gd
+msgid "Relief system"
+msgstr "Sistem pelepasan"
+
+#: scripts/relief_tools.gd
+msgid "Asking DWSIM for the relief of the plant..."
+msgstr "Meminta pelepasan pabrik kepada DWSIM..."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant"
+msgstr "Gambar sistem pelepasan di pabrik"
+
+#: scripts/relief_tools.gd
+msgid "Ground flare up to, t/h"
+msgstr "Flare darat hingga, t/jam"
+
+#: scripts/relief_tools.gd
+msgid "Elevated flare up to, t/h"
+msgstr "Flare elevasi hingga, t/jam"
+
+#: scripts/relief_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Valve"
+msgstr "Katup"
+
+#: scripts/relief_tools.gd
+msgid "Set, barg"
+msgstr "Setelan, barg"
+
+#: scripts/relief_tools.gd
+msgid "Load, kg/h"
+msgstr "Beban, kg/jam"
+
+#: scripts/relief_tools.gd
+msgid "Case"
+msgstr "Kasus"
+
+#: scripts/relief_tools.gd
+msgid "Orifice"
+msgstr "Orifis"
+
+#: scripts/relief_tools.gd
+msgid "Relieves to"
+msgstr "Melepas ke"
+
+#: scripts/relief_tools.gd
+msgid "%s doesn't get a relief valve. %s"
+msgstr "%s tidak mendapat katup pelepas tekanan. %s"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet doesn't have a vessel, a column or a pressurized tank."
+msgstr "Flowsheet tidak memiliki bejana, kolom, atau tangki bertekanan."
+
+#: scripts/relief_tools.gd
+msgid "Move the flare"
+msgstr "Pindahkan flare"
+
+#: scripts/relief_tools.gd
+msgid "Put the flare back in DWSIM's place"
+msgstr "Kembalikan flare ke tempat DWSIM"
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
+msgstr "Ini adalah penyaringan menurut API 520 dan API 521. Pipe Network DWSIM Premium+ menghitung jaringan flare dengan tekanan baliknya."
+
+#: scripts/relief_tools.gd
+msgid "Not needed"
+msgstr "Tidak perlu"
+
+#: scripts/relief_tools.gd
+msgid "Left out"
+msgstr "Dikeluarkan"
+
+#: scripts/relief_tools.gd
+msgid "Typed by the user"
+msgstr "Diketik oleh pengguna"
+
+#: scripts/relief_tools.gd
+msgid "DWSIM's: the larger of the operating pressure plus 10 % and plus 1.7 bar"
+msgstr "Dari DWSIM: yang lebih besar antara tekanan operasi ditambah 10 % dan ditambah 1,7 bar"
+
+#: scripts/relief_tools.gd
+msgid "Fire"
+msgstr "Kebakaran"
+
+#: scripts/relief_tools.gd
+msgid "Blocked outlet"
+msgstr "Keluaran tersumbat"
+
+#: scripts/relief_tools.gd
+msgid "%s (%s x %s in)"
+msgstr "%s (%s x %s in)"
+
+#: scripts/relief_tools.gd
+msgid "Flare"
+msgstr "Flare"
+
+#: scripts/relief_tools.gd
+msgid "Atmosphere"
+msgstr "Atmosfer"
+
+#: scripts/relief_tools.gd
+msgid "The relief valves of the plant with their loads and orifices, the flare, and the switch that draws them in the plant"
+msgstr "Katup pelepas tekanan pabrik dengan beban dan orifisnya, flare, dan sakelar yang menggambarnya di pabrik"
+
+#: scripts/relief_tools.gd
+msgid "Puts the flare and its knock-out drum where you click on the ground"
+msgstr "Menempatkan flare dan drum knock-out-nya di tempat Anda mengklik tanah"
+
 #: scripts/room.gd
 msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
 msgstr "Klik membuka faceplate atau layar lain, seret menggeser, roda memperbesar; Esc: kembali ke meja"
@@ -3161,6 +3289,10 @@ msgstr "Medan"
 #: scripts/site_builder.gd
 msgid "Access"
 msgstr "Akses"
+
+#: scripts/site_builder.gd
+msgid "Relief"
+msgstr "Pelepasan"
 
 #: scripts/site_builder.gd
 msgid "Roads"
@@ -3668,10 +3800,6 @@ msgstr "Kompresor"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Expander (Turbine)"
 msgstr "Ekspander (Turbin)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Valve"
-msgstr "Katup"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Orifice Plate"

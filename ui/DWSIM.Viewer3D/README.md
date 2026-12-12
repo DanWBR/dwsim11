@@ -775,6 +775,15 @@ atmosphere. The items are named "relief-..." and the scene marks them "relief": 
 they stand without foundations and people walk under the lines. `--selftest-item=relief` takes
 pictures of a scene with the relief generated.
 
+The Relief category of the Site menu (relief_tools.gd) has the panel of the relief: the switch that draws
+the system ("relief.edit" generate), the sentence of the flare, the bands of the flare type, and a row for
+each valve with its equipment, its set pressure (typed there, or DWSIM's), its load, the case that governs,
+its orifice and where it relieves; a valve can be left out. "Move the flare" puts the flare where the user
+clicks on the ground, and the panel puts it back in DWSIM's place. The panel asks "relief.basis" when it
+opens and each time the scene comes back; DWSIM answers "relief.info". The edits go into the undo of the
+window. `--selftest-item=reliefpanel` (with --relief-info= the file of an answer) checks the tiles, the
+edits and the centres of each row of the panel at 100 % and 200 %.
+
 ## The control room and the rounds
 
 The palette has a Site group with a Control Room. When you place one, it becomes a building of the

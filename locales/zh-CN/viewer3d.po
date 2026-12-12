@@ -1144,7 +1144,7 @@ msgstr "%s：%s，正常"
 msgid "Rounds and maintenance"
 msgstr "巡检与维护"
 
-#: scripts/dock.gd
+#: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
 msgstr "设备"
 
@@ -2874,6 +2874,134 @@ msgstr "分类"
 msgid "Deviation"
 msgstr "偏差"
 
+#: scripts/relief_tools.gd
+msgid "Click on the ground where the flare goes. Esc puts the tool down."
+msgstr "在地面上点击火炬要放的位置。按 Esc 放下工具。"
+
+#: scripts/relief_tools.gd
+msgid "The valves don't relieve to the flare."
+msgstr "安全阀不向火炬泄放。"
+
+#: scripts/relief_tools.gd
+msgid "An enclosed ground flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "封闭式地面火炬接收 %s kg/h 的峰值泄放量，总管为 %s 英寸。"
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare with a larger knock-out drum and a seal drum takes the peak relief of %s kg/h through a header of %s in."
+msgstr "带较大分液罐和水封罐的高架火炬接收 %s kg/h 的峰值泄放量，总管为 %s 英寸。"
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "高架火炬接收 %s kg/h 的峰值泄放量，总管为 %s 英寸。"
+
+#: scripts/relief_tools.gd
+msgid "Relief system"
+msgstr "泄放系统"
+
+#: scripts/relief_tools.gd
+msgid "Asking DWSIM for the relief of the plant..."
+msgstr "正在向 DWSIM 请求装置的泄放..."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant"
+msgstr "在装置中绘制泄放系统"
+
+#: scripts/relief_tools.gd
+msgid "Ground flare up to, t/h"
+msgstr "地面火炬上限，t/h"
+
+#: scripts/relief_tools.gd
+msgid "Elevated flare up to, t/h"
+msgstr "高架火炬上限，t/h"
+
+#: scripts/relief_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Valve"
+msgstr "阀门"
+
+#: scripts/relief_tools.gd
+msgid "Set, barg"
+msgstr "整定压力，barg"
+
+#: scripts/relief_tools.gd
+msgid "Load, kg/h"
+msgstr "负荷，kg/h"
+
+#: scripts/relief_tools.gd
+msgid "Case"
+msgstr "工况"
+
+#: scripts/relief_tools.gd
+msgid "Orifice"
+msgstr "喷嘴"
+
+#: scripts/relief_tools.gd
+msgid "Relieves to"
+msgstr "泄放至"
+
+#: scripts/relief_tools.gd
+msgid "%s doesn't get a relief valve. %s"
+msgstr "%s 不设安全阀。%s"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet doesn't have a vessel, a column or a pressurized tank."
+msgstr "流程图中没有容器、塔或压力储罐。"
+
+#: scripts/relief_tools.gd
+msgid "Move the flare"
+msgstr "移动火炬"
+
+#: scripts/relief_tools.gd
+msgid "Put the flare back in DWSIM's place"
+msgstr "将火炬放回 DWSIM 的位置"
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
+msgstr "这是按 API 520 和 API 521 的初步筛选。DWSIM Premium+ 的 Pipe Network 会计算火炬管网及其背压。"
+
+#: scripts/relief_tools.gd
+msgid "Not needed"
+msgstr "不需要"
+
+#: scripts/relief_tools.gd
+msgid "Left out"
+msgstr "已排除"
+
+#: scripts/relief_tools.gd
+msgid "Typed by the user"
+msgstr "用户输入"
+
+#: scripts/relief_tools.gd
+msgid "DWSIM's: the larger of the operating pressure plus 10 % and plus 1.7 bar"
+msgstr "DWSIM 的值：操作压力加 10 % 与加 1.7 bar 中的较大者"
+
+#: scripts/relief_tools.gd
+msgid "Fire"
+msgstr "火灾"
+
+#: scripts/relief_tools.gd
+msgid "Blocked outlet"
+msgstr "出口堵塞"
+
+#: scripts/relief_tools.gd
+msgid "%s (%s x %s in)"
+msgstr "%s（%s x %s 英寸）"
+
+#: scripts/relief_tools.gd
+msgid "Flare"
+msgstr "火炬"
+
+#: scripts/relief_tools.gd
+msgid "Atmosphere"
+msgstr "大气"
+
+#: scripts/relief_tools.gd
+msgid "The relief valves of the plant with their loads and orifices, the flare, and the switch that draws them in the plant"
+msgstr "装置的安全阀及其负荷和喷嘴、火炬，以及在装置中绘制它们的开关"
+
+#: scripts/relief_tools.gd
+msgid "Puts the flare and its knock-out drum where you click on the ground"
+msgstr "把火炬及其分液罐放到您在地面上点击的位置"
+
 #: scripts/room.gd
 msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
 msgstr "单击打开面板或其他画面，拖动平移，滚轮缩放；Esc：回到操作台"
@@ -3161,6 +3289,10 @@ msgstr "地形"
 #: scripts/site_builder.gd
 msgid "Access"
 msgstr "登高设施"
+
+#: scripts/site_builder.gd
+msgid "Relief"
+msgstr "泄放"
 
 #: scripts/site_builder.gd
 msgid "Roads"
@@ -3668,10 +3800,6 @@ msgstr "压缩机"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Expander (Turbine)"
 msgstr "膨胀机（透平）"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Valve"
-msgstr "阀门"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Orifice Plate"

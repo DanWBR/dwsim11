@@ -98,6 +98,7 @@ var tools: BuildTools
 var site_builder: SiteBuilder
 ## The tools that draw and edit the platforms, ladders and stairways (category Access of the Site menu).
 var access_tools: AccessTools
+var relief_tools: ReliefTools
 ## The look and sound of building and demolishing (effects.gd).
 var effects: SiteEffects
 ## Whether the site is made of objects the user can change (DWSIM's scene says it).
@@ -388,6 +389,8 @@ func _ready() -> void:
 	add_child(site_builder)
 	access_tools = AccessTools.new(self)
 	add_child(access_tools)
+	relief_tools = ReliefTools.new(self)
+	add_child(relief_tools)
 	effects = SiteEffects.new(self)
 	add_child(effects)
 	var site_bar := site_builder.build_bar(_panel_style())
@@ -778,6 +781,9 @@ func _on_message(m: Dictionary) -> void:
 		"access.found":
 			if access_tools != null:
 				access_tools.on_found(m.get("access", {}))
+		"relief.info":
+			if relief_tools != null:
+				relief_tools.on_info(m)
 		"room.reply":
 			room.last_reply = m
 		"values":
@@ -1191,6 +1197,8 @@ func _load_scene(scene: Dictionary) -> void:
 	access_draw.set_access(scene.get("access"))
 	if access_tools != null:
 		access_tools.refresh()
+	if relief_tools != null:
+		relief_tools.refresh()
 	warnings = scene.get("warnings", [])
 	terrain.rebuild_all()
 	_after_change()

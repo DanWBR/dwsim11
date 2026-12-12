@@ -1143,7 +1143,7 @@ msgstr ""
 msgid "Rounds and maintenance"
 msgstr ""
 
-#: scripts/dock.gd
+#: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
 msgstr ""
 
@@ -2871,6 +2871,134 @@ msgstr ""
 msgid "Deviation"
 msgstr ""
 
+#: scripts/relief_tools.gd
+msgid "Click on the ground where the flare goes. Esc puts the tool down."
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "The valves don't relieve to the flare."
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "An enclosed ground flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare with a larger knock-out drum and a seal drum takes the peak relief of %s kg/h through a header of %s in."
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Relief system"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Asking DWSIM for the relief of the plant..."
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Ground flare up to, t/h"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Elevated flare up to, t/h"
+msgstr ""
+
+#: scripts/relief_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Valve"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Set, barg"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Load, kg/h"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Case"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Orifice"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Relieves to"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "%s doesn't get a relief valve. %s"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet doesn't have a vessel, a column or a pressurized tank."
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Move the flare"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Put the flare back in DWSIM's place"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Not needed"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Left out"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Typed by the user"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "DWSIM's: the larger of the operating pressure plus 10 % and plus 1.7 bar"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Fire"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Blocked outlet"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "%s (%s x %s in)"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Flare"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Atmosphere"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "The relief valves of the plant with their loads and orifices, the flare, and the switch that draws them in the plant"
+msgstr ""
+
+#: scripts/relief_tools.gd
+msgid "Puts the flare and its knock-out drum where you click on the ground"
+msgstr ""
+
 #: scripts/room.gd
 msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
 msgstr ""
@@ -3155,6 +3283,10 @@ msgstr ""
 
 #: scripts/site_builder.gd
 msgid "Access"
+msgstr ""
+
+#: scripts/site_builder.gd
+msgid "Relief"
 msgstr ""
 
 #: scripts/site_builder.gd
@@ -3662,10 +3794,6 @@ msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Expander (Turbine)"
-msgstr ""
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Valve"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs

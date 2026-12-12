@@ -358,6 +358,22 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string AccessFound = "access.found";
 
         /// <summary>
+        /// (): the window asks for the relief of the plant (see <see cref="ReliefCalc"/>); the answer is "relief.info"
+        /// {generated, peak (kg/h), flareType, header (NPS), ground and elevated (the bands, kg/h), flare ([x, y] mm, where
+        /// it stands), dragged, cases: [{object, tag, kind, off, reason, operating and design (barg), typed, fire, blocked
+        /// and rate (kg/h), governing, phase, orifice, inlet, outlet, destination, lateral, warnings}], warnings}.
+        /// </summary>
+        public const string ReliefBasis = "relief.basis";
+        public const string ReliefInfo = "relief.info";
+
+        /// <summary>
+        /// {op, ...}: the user changed the relief in the window (see <see cref="ReliefSettings.Apply"/>): generates it or
+        /// takes it away, a design pressure, a piece of equipment left out, the bands of the flare type, the place of the
+        /// flare. DWSIM keeps it with the flowsheet and sends the scene and "relief.info" again.
+        /// </summary>
+        public const string ReliefEdit = "relief.edit";
+
+        /// <summary>
         /// {items: [as in site.add]}: the site the window drew by itself round the plant becomes
         /// objects of the site, once; from then on the window draws the site from its objects.
         /// </summary>

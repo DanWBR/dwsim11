@@ -1144,7 +1144,7 @@ msgstr "%s: %s, normal"
 msgid "Rounds and maintenance"
 msgstr "Обходы и обслуживание"
 
-#: scripts/dock.gd
+#: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
 msgstr "Оборудование"
 
@@ -2874,6 +2874,134 @@ msgstr "Класс"
 msgid "Deviation"
 msgstr "Отклонение"
 
+#: scripts/relief_tools.gd
+msgid "Click on the ground where the flare goes. Esc puts the tool down."
+msgstr "Щёлкните по земле там, где будет факел. Esc откладывает инструмент."
+
+#: scripts/relief_tools.gd
+msgid "The valves don't relieve to the flare."
+msgstr "Клапаны не сбрасывают на факел."
+
+#: scripts/relief_tools.gd
+msgid "An enclosed ground flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Закрытый наземный факел принимает пиковый сброс %s кг/ч через коллектор %s дюйма."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare with a larger knock-out drum and a seal drum takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Высотный факел с увеличенным сепаратором и гидрозатвором принимает пиковый сброс %s кг/ч через коллектор %s дюйма."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Высотный факел принимает пиковый сброс %s кг/ч через коллектор %s дюйма."
+
+#: scripts/relief_tools.gd
+msgid "Relief system"
+msgstr "Система сброса"
+
+#: scripts/relief_tools.gd
+msgid "Asking DWSIM for the relief of the plant..."
+msgstr "Запрос сброса установки у DWSIM..."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant"
+msgstr "Рисовать систему сброса на установке"
+
+#: scripts/relief_tools.gd
+msgid "Ground flare up to, t/h"
+msgstr "Наземный факел до, т/ч"
+
+#: scripts/relief_tools.gd
+msgid "Elevated flare up to, t/h"
+msgstr "Высотный факел до, т/ч"
+
+#: scripts/relief_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Valve"
+msgstr "Клапан"
+
+#: scripts/relief_tools.gd
+msgid "Set, barg"
+msgstr "Настройка, бар изб."
+
+#: scripts/relief_tools.gd
+msgid "Load, kg/h"
+msgstr "Нагрузка, кг/ч"
+
+#: scripts/relief_tools.gd
+msgid "Case"
+msgstr "Случай"
+
+#: scripts/relief_tools.gd
+msgid "Orifice"
+msgstr "Сопло"
+
+#: scripts/relief_tools.gd
+msgid "Relieves to"
+msgstr "Сброс в"
+
+#: scripts/relief_tools.gd
+msgid "%s doesn't get a relief valve. %s"
+msgstr "%s не получает предохранительный клапан. %s"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet doesn't have a vessel, a column or a pressurized tank."
+msgstr "В схеме нет аппарата, колонны или резервуара под давлением."
+
+#: scripts/relief_tools.gd
+msgid "Move the flare"
+msgstr "Переместить факел"
+
+#: scripts/relief_tools.gd
+msgid "Put the flare back in DWSIM's place"
+msgstr "Вернуть факел на место DWSIM"
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
+msgstr "Это предварительная оценка по API 520 и API 521. Pipe Network в DWSIM Premium+ рассчитывает факельную сеть с её противодавлениями."
+
+#: scripts/relief_tools.gd
+msgid "Not needed"
+msgstr "Не нужен"
+
+#: scripts/relief_tools.gd
+msgid "Left out"
+msgstr "Исключён"
+
+#: scripts/relief_tools.gd
+msgid "Typed by the user"
+msgstr "Введено пользователем"
+
+#: scripts/relief_tools.gd
+msgid "DWSIM's: the larger of the operating pressure plus 10 % and plus 1.7 bar"
+msgstr "По DWSIM: большее из рабочего давления плюс 10 % и плюс 1,7 бар"
+
+#: scripts/relief_tools.gd
+msgid "Fire"
+msgstr "Пожар"
+
+#: scripts/relief_tools.gd
+msgid "Blocked outlet"
+msgstr "Перекрытый выход"
+
+#: scripts/relief_tools.gd
+msgid "%s (%s x %s in)"
+msgstr "%s (%s x %s дюйма)"
+
+#: scripts/relief_tools.gd
+msgid "Flare"
+msgstr "Факел"
+
+#: scripts/relief_tools.gd
+msgid "Atmosphere"
+msgstr "Атмосфера"
+
+#: scripts/relief_tools.gd
+msgid "The relief valves of the plant with their loads and orifices, the flare, and the switch that draws them in the plant"
+msgstr "Предохранительные клапаны установки с нагрузками и соплами, факел и переключатель, который рисует их на установке"
+
+#: scripts/relief_tools.gd
+msgid "Puts the flare and its knock-out drum where you click on the ground"
+msgstr "Ставит факел и его сепаратор туда, где вы щёлкнете по земле"
+
 #: scripts/room.gd
 msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
 msgstr "Щелчок открывает фейсплейт или другой экран, перетаскивание сдвигает, колесо масштабирует; Esc: назад к пульту"
@@ -3161,6 +3289,10 @@ msgstr "Рельеф"
 #: scripts/site_builder.gd
 msgid "Access"
 msgstr "Площадки и лестницы"
+
+#: scripts/site_builder.gd
+msgid "Relief"
+msgstr "Сброс"
 
 #: scripts/site_builder.gd
 msgid "Roads"
@@ -3668,10 +3800,6 @@ msgstr "Компрессор"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Expander (Turbine)"
 msgstr "Детандер (турбина)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Valve"
-msgstr "Клапан"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Orifice Plate"

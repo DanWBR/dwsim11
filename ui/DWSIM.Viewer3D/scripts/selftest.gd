@@ -47,6 +47,8 @@ func _ready() -> void:
 		_run_accesstools()
 	elif item_id == "relief":
 		_run_relief()
+	elif item_id == "reliefpanel":
+		_run_reliefpanel()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4440,6 +4442,94 @@ func _run_accesstools() -> void:
 	at.stop()
 	res["hint_after_stop"] = main.site_builder._hint.text
 	_save_json("selftest_accesstools.json", res)
+	get_tree().quit()
+
+
+## The panel of the relief system ("--selftest-item=reliefpanel", with --dwsim-scene= and --relief-info= the file
+## of a "relief.info" answer): the tiles of the Relief category, the panel filled from the answer, the edits it sends
+## (generate, a design pressure, a valve left out, the bands, the flare moved), and the centres of the controls of
+## each row of the panel at 100 % and 200 %. The checks go to selftest_reliefpanel.json, with pictures.
+func _run_reliefpanel() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var rt = main.relief_tools
+	var res := {}
+	var data := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--relief-info="):
+			data = JSON.parse_string(FileAccess.get_file_as_string(a.substr(14)))
+	main.dock.open("site")
+	main.site_builder.show_category("Relief")
+	await _wait(0.5)
+	res["tiles"] = main.site_builder._grid.get_children().map(func(c): return str(c.name))
+	main.dock.close()
+	rt.start("relief")
+	res["asked"] = str(main.link.last_sent.get("type", ""))
+	rt.on_info(data)
+	for scale in [1.0, 2.0]:
+		get_window().content_scale_factor = scale
+		rt._show()
+		await _wait(0.8)
+		var gaps := []
+		var grid: GridContainer = rt.panel.find_child("relief_valves", true, false)
+		var cells := grid.get_children()
+		for r in range(1, cells.size() / grid.columns):
+			var ys := []
+			for k in grid.columns:
+				var c: Control = cells[r * grid.columns + k]
+				if c is Label and (c as Label).text == "":
+					continue
+				ys.append(c.get_global_rect().get_center().y)
+			gaps.append(snappedf(ys.max() - ys.min(), 0.1))
+		var bands: Control = rt.panel.find_child("relief_ground", true, false).get_parent()
+		var ys2 := []
+		for c in bands.get_children():
+			ys2.append((c as Control).get_global_rect().get_center().y)
+		gaps.append(snappedf(ys2.max() - ys2.min(), 0.1))
+		res["gaps_%d" % int(scale * 100)] = gaps
+		var pr: Rect2 = rt.panel.get_global_rect()
+		var vr: Rect2 = rt.panel.get_viewport_rect()
+		res["inside_%d" % int(scale * 100)] = pr.position.x >= 0.0 and pr.end.x <= vr.size.x + 0.5 and pr.end.y <= vr.size.y + 0.5
+		res["rect_%d" % int(scale * 100)] = [snappedf(pr.position.x, 0.1), snappedf(pr.end.x, 0.1), snappedf(vr.size.x, 0.1), rt.panel.offset_left, rt.panel.offset_right, rt._scroll.custom_minimum_size.x, rt.panel.get_combined_minimum_size().x]
+		await _grab("reliefpanel_%d" % int(scale * 100))
+	get_window().content_scale_factor = 1.0
+	rt._show()
+	await _wait(0.3)
+	var first := ""
+	for c in data.get("cases", []):
+		if not bool(c.get("off", false)):
+			first = str(c.get("object", ""))
+			break
+	var gen: CheckBox = rt.panel.find_child("relief_generate", true, false)
+	gen.button_pressed = not gen.button_pressed
+	res["generate"] = main.link.last_sent.duplicate()
+	(rt.panel.find_child("relief_design_" + first, true, false) as SpinBox).value = 41.5
+	res["design"] = main.link.last_sent.duplicate()
+	(rt.panel.find_child("relief_on_" + first, true, false) as CheckBox).button_pressed = false
+	res["off"] = main.link.last_sent.duplicate()
+	(rt.panel.find_child("relief_elevated", true, false) as SpinBox).value = 300.0
+	res["bands"] = main.link.last_sent.duplicate()
+	(rt.panel.find_child("relief_move", true, false) as Button).pressed.emit()
+	res["tool"] = rt.tool
+	var screen := get_viewport().get_visible_rect().size * 0.5
+	var mv := InputEventMouseMotion.new()
+	mv.position = screen
+	rt.handle(mv)
+	res["ghost"] = rt._ghost.visible
+	await _wait(0.3)
+	await _grab("reliefpanel_flare")
+	var click := InputEventMouseButton.new()
+	click.position = screen
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	rt.handle(click)
+	res["flare"] = main.link.last_sent.duplicate()
+	res["tool_after"] = rt.tool
+	_save_json("selftest_reliefpanel.json", res)
 	get_tree().quit()
 
 

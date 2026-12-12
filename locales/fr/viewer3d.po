@@ -1144,7 +1144,7 @@ msgstr "%s: %s, normal"
 msgid "Rounds and maintenance"
 msgstr "Rondes et maintenance"
 
-#: scripts/dock.gd
+#: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
 msgstr "Équipement"
 
@@ -2874,6 +2874,134 @@ msgstr "Classe"
 msgid "Deviation"
 msgstr "Écart"
 
+#: scripts/relief_tools.gd
+msgid "Click on the ground where the flare goes. Esc puts the tool down."
+msgstr "Cliquez sur le sol à l'endroit de la torche. Échap pose l'outil."
+
+#: scripts/relief_tools.gd
+msgid "The valves don't relieve to the flare."
+msgstr "Les soupapes ne déchargent pas vers la torche."
+
+#: scripts/relief_tools.gd
+msgid "An enclosed ground flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Une torche au sol fermée reçoit la décharge de pointe de %s kg/h par un collecteur de %s po."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare with a larger knock-out drum and a seal drum takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Une torche élevée avec un ballon de garde plus grand et un pot de garde hydraulique reçoit la décharge de pointe de %s kg/h par un collecteur de %s po."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Une torche élevée reçoit la décharge de pointe de %s kg/h par un collecteur de %s po."
+
+#: scripts/relief_tools.gd
+msgid "Relief system"
+msgstr "Système de décharge"
+
+#: scripts/relief_tools.gd
+msgid "Asking DWSIM for the relief of the plant..."
+msgstr "Demande à DWSIM de la décharge de l'unité..."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant"
+msgstr "Dessiner le système de décharge dans l'unité"
+
+#: scripts/relief_tools.gd
+msgid "Ground flare up to, t/h"
+msgstr "Torche au sol jusqu’à, t/h"
+
+#: scripts/relief_tools.gd
+msgid "Elevated flare up to, t/h"
+msgstr "Torche élevée jusqu’à, t/h"
+
+#: scripts/relief_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Valve"
+msgstr "Soupape"
+
+#: scripts/relief_tools.gd
+msgid "Set, barg"
+msgstr "Tarage, barg"
+
+#: scripts/relief_tools.gd
+msgid "Load, kg/h"
+msgstr "Débit, kg/h"
+
+#: scripts/relief_tools.gd
+msgid "Case"
+msgstr "Cas"
+
+#: scripts/relief_tools.gd
+msgid "Orifice"
+msgstr "Orifice"
+
+#: scripts/relief_tools.gd
+msgid "Relieves to"
+msgstr "Décharge vers"
+
+#: scripts/relief_tools.gd
+msgid "%s doesn't get a relief valve. %s"
+msgstr "%s ne reçoit pas de soupape de sûreté. %s"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet doesn't have a vessel, a column or a pressurized tank."
+msgstr "Le schéma n'a pas de capacité, de colonne ni de réservoir sous pression."
+
+#: scripts/relief_tools.gd
+msgid "Move the flare"
+msgstr "Déplacer la torche"
+
+#: scripts/relief_tools.gd
+msgid "Put the flare back in DWSIM's place"
+msgstr "Remettre la torche à l'emplacement de DWSIM"
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
+msgstr "Ceci est une présélection selon l'API 520 et l'API 521. Le Pipe Network de DWSIM Premium+ calcule le réseau de torche avec ses contre-pressions."
+
+#: scripts/relief_tools.gd
+msgid "Not needed"
+msgstr "Pas nécessaire"
+
+#: scripts/relief_tools.gd
+msgid "Left out"
+msgstr "Exclue"
+
+#: scripts/relief_tools.gd
+msgid "Typed by the user"
+msgstr "Saisie par l'utilisateur"
+
+#: scripts/relief_tools.gd
+msgid "DWSIM's: the larger of the operating pressure plus 10 % and plus 1.7 bar"
+msgstr "De DWSIM : la plus grande entre la pression de service plus 10 % et plus 1,7 bar"
+
+#: scripts/relief_tools.gd
+msgid "Fire"
+msgstr "Feu"
+
+#: scripts/relief_tools.gd
+msgid "Blocked outlet"
+msgstr "Sortie bloquée"
+
+#: scripts/relief_tools.gd
+msgid "%s (%s x %s in)"
+msgstr "%s (%s x %s po)"
+
+#: scripts/relief_tools.gd
+msgid "Flare"
+msgstr "Torche"
+
+#: scripts/relief_tools.gd
+msgid "Atmosphere"
+msgstr "Atmosphère"
+
+#: scripts/relief_tools.gd
+msgid "The relief valves of the plant with their loads and orifices, the flare, and the switch that draws them in the plant"
+msgstr "Les soupapes de sûreté de l'unité avec leurs débits et orifices, la torche, et l'interrupteur qui les dessine dans l'unité"
+
+#: scripts/relief_tools.gd
+msgid "Puts the flare and its knock-out drum where you click on the ground"
+msgstr "Place la torche et son ballon de garde là où vous cliquez sur le sol"
+
 #: scripts/room.gd
 msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
 msgstr "Un clic ouvre une faceplate ou un autre écran, glisser déplace, la molette zoome ; Échap : retour au pupitre"
@@ -3161,6 +3289,10 @@ msgstr "Terrain"
 #: scripts/site_builder.gd
 msgid "Access"
 msgstr "Accès"
+
+#: scripts/site_builder.gd
+msgid "Relief"
+msgstr "Décharge"
 
 #: scripts/site_builder.gd
 msgid "Roads"
@@ -3668,10 +3800,6 @@ msgstr "Compresseur"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Expander (Turbine)"
 msgstr "Détendeur (turbine)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Valve"
-msgstr "Soupape"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Orifice Plate"

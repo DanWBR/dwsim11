@@ -981,6 +981,28 @@ msgstr "CADCraft: Legendenblatt wird gezeichnet"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format
+msgid "there is no object '{0}' in the flowsheet"
+msgstr "im Fließbild gibt es kein Objekt '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "the design pressure must be between 0 and 1000 barg"
+msgstr "der Auslegungsdruck muss zwischen 0 und 1000 barg liegen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "the band of the elevated flare must end above the band of the ground flare"
+msgstr "der Bereich der Hochfackel muss über dem Bereich der Bodenfackel enden"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "the place of the flare must be two numbers: x, y"
+msgstr "der Ort der Fackel muss aus zwei Zahlen bestehen: x, y"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "the relief doesn't have an edit '{0}'"
+msgstr "die Entlastung kennt keine Änderung '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
 msgid "The 3D plant model failed to build: {0}"
 msgstr "Das 3D-Anlagenmodell konnte nicht erstellt werden: {0}"
 
