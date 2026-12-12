@@ -183,6 +183,7 @@ namespace DWSIM.Extensions.SolidCraft
             var item = Item("valve-" + ReliefLayout.Safe(p.Id), "DR-" + p.Tag, o,
                 p.Route == "closed" ? L10n.T("Drain of {0} to the closed drain", p.Tag) : L10n.T("Drain of {0} to the oily water drain", p.Tag));
             item.Routed = true;
+            item.Properties["Drain point"] = p.Id;
             item.Properties["Drain to"] = p.Route;
             item.Properties["Double block"] = p.DoubleBlock ? "yes" : "no";
             item.Properties["Fluid temperature (°C)"] = p.TemperatureC.ToString("0", Inv);
