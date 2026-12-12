@@ -978,6 +978,58 @@ msgstr "CADCraft: desenhando o diagrama de fluxo de processo"
 msgid "CADCraft: drawing the legend sheet"
 msgstr "CADCraft: desenhando a folha de legenda"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The 3D plant model failed to build: {0}"
+msgstr "O modelo 3D da planta não foi construído: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The relief of it failed: {0}"
+msgstr "O cálculo de alívio deste equipamento falhou: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
+msgstr "O equipamento não tem uma corrente com pressão: resolva o fluxograma primeiro."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "An atmospheric tank breathes through pressure and vacuum valves (API 2000), not a relief valve."
+msgstr "Um tanque atmosférico respira por válvulas de pressão e vácuo (API 2000), e não por uma válvula de alívio."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Left out by the user."
+msgstr "Excluído pelo usuário."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The heat of vaporization of its liquid at the relieving pressure comes out below {0} kJ/kg (near its critical point, or not at all): the fire case takes {0} kJ/kg, as API 521 suggests."
+msgstr "O calor de vaporização do seu líquido na pressão de alívio fica abaixo de {0} kJ/kg (perto do seu ponto crítico, ou não pôde ser calculado): o caso de fogo usa {0} kJ/kg, como a API 521 sugere."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "The fire and a blocked outlet don't give it a load."
+msgstr "O fogo e a saída bloqueada não geram uma carga de alívio para este equipamento."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It needs more than a T orifice: split the relief over several valves."
+msgstr "O equipamento precisa de mais que um orifício T: divida o alívio entre várias válvulas."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The relieved vapour is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
+msgstr "O vapor aliviado está longe de um gás ideal (Z = {0}, Cp/Cv = {1}): verifique o orifício pela integração direta do Anexo B da API 520."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "The plant model doesn't give its shape: the fire case is left out."
+msgstr "O modelo da planta não fornece a forma do equipamento, por isso o caso de fogo foi deixado de fora."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Its fluid doesn't flash at the relieving pressure; the orifice is a rough estimate from its present state."
+msgstr "O fluido não sofre flash na pressão de alívio, por isso o orifício é uma estimativa aproximada a partir do seu estado atual."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
+msgstr "Um alívio bifásico: o orifício soma as áreas do vapor e do líquido, o que é uma triagem; verifique-o pelo método ômega do Anexo C da API 520."
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: construindo o projeto e o arquivo STEP"

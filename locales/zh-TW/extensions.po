@@ -976,6 +976,58 @@ msgstr "CADCraft：正在繪製工藝流程圖"
 msgid "CADCraft: drawing the legend sheet"
 msgstr "CADCraft：正在繪製圖例頁"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The 3D plant model failed to build: {0}"
+msgstr "3D 裝置模型建立失敗：{0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The relief of it failed: {0}"
+msgstr "此設備的洩放計算失敗：{0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
+msgstr "此設備沒有帶壓力的物流：請先求解流程圖。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "An atmospheric tank breathes through pressure and vacuum valves (API 2000), not a relief valve."
+msgstr "常壓儲槽透過呼吸閥（壓力和真空閥，API 2000）呼吸，而不是透過安全閥。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Left out by the user."
+msgstr "已由使用者排除。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The heat of vaporization of its liquid at the relieving pressure comes out below {0} kJ/kg (near its critical point, or not at all): the fire case takes {0} kJ/kg, as API 521 suggests."
+msgstr "其液體在洩放壓力下的汽化熱低於 {0} kJ/kg（接近其臨界點，或無法計算）：依照 API 521 的建議，火災工況取 {0} kJ/kg。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "The fire and a blocked outlet don't give it a load."
+msgstr "火災和出口堵塞都不會使此設備產生洩放負荷。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It needs more than a T orifice: split the relief over several valves."
+msgstr "此設備需要比 T 孔口更大的面積：請將洩放分配到多個閥門。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The relieved vapour is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
+msgstr "洩放的蒸氣遠離理想氣體（Z = {0}，Cp/Cv = {1}）：請依 API 520 附錄 B 的直接積分法核算孔口。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "The plant model doesn't give its shape: the fire case is left out."
+msgstr "裝置模型沒有提供此設備的形狀，因此未計算火災工況。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Its fluid doesn't flash at the relieving pressure; the orifice is a rough estimate from its present state."
+msgstr "其流體在洩放壓力下不會閃蒸，因此孔口只是根據其目前狀態得到的粗略估算。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
+msgstr "兩相洩放：孔口將其蒸氣和液體所需的面積相加，這只是初步篩選；請依 API 520 附錄 C 的 omega 法核算。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft：正在構建設計和 STEP 檔案"
