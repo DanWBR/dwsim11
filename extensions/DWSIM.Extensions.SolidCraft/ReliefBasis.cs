@@ -294,7 +294,7 @@ namespace DWSIM.Extensions.SolidCraft
 
         static string KindOf(string type) => type == "Tank" ? "tank" : type.Contains("Column") || type.Contains("Absorber") ? "column" : "vessel";
 
-        static IEnumerable<IMaterialStream> Streams(IFlowsheet fs, ISimulationObject obj, bool inlets)
+        internal static IEnumerable<IMaterialStream> Streams(IFlowsheet fs, ISimulationObject obj, bool inlets)
         {
             var go = obj.GraphicObject;
             if (go == null) yield break;
@@ -576,7 +576,7 @@ namespace DWSIM.Extensions.SolidCraft
         }
 
         /// <summary>A fluid burns or poisons unless it is all water, nitrogen, oxygen, argon, carbon dioxide, helium, neon or air (99 % or more of its moles).</summary>
-        static bool Flammable(IFlowsheet fs, IMaterialStream m)
+        internal static bool Flammable(IFlowsheet fs, IMaterialStream m)
         {
             double inert = 0;
             foreach (var kv in m.Phases[0].Compounds)

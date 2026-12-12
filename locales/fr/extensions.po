@@ -437,6 +437,60 @@ msgstr[1] "{0} fichiers d'un export précédent seront remplacés: {1}. Les modi
 msgid "CADCraft: data sheet {0} of {1}, {2}"
 msgstr "CADCraft: fiche technique {0} sur {1}, {2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the drain point needs an id"
+msgstr "le point de purge a besoin d'un id"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "a drain goes to the \"closed\" or to the \"open\" drain"
+msgstr "une purge va au drain \"closed\" (fermé) ou au \"open\" (ouvert)"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the design rain must be between 0 and 500 mm/h"
+msgstr "la pluie de projet doit être comprise entre 0 et 500 mm/h"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the runoff coefficient must be between 0 and 1"
+msgstr "le coefficient de ruissellement doit être compris entre 0 et 1"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the pressure of the double block must be between 0 and 1000 barg"
+msgstr "la pression du double sectionnement doit être comprise entre 0 et 1000 barg"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "a place must be two numbers: x, y"
+msgstr "un emplacement doit être deux nombres : x, y"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "the drainage doesn't have an edit '{0}'"
+msgstr "le drainage n'a pas de modification '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The 3D plant model failed to build: {0}"
+msgstr "La construction du modèle 3D de l'installation a échoué : {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "The flowsheet doesn't have a vessel, a column, a tank or a pump to drain."
+msgstr "Le schéma n'a pas de capacité, de colonne, de réservoir ni de pompe à purger."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "The 3D plant model doesn't place it, so its drain doesn't have a place."
+msgstr "Le modèle 3D de l'unité ne le place pas, donc sa purge n'a pas d'emplacement."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
+msgstr "L'équipement n'a pas de courant avec une pression : résolvez d'abord le schéma de procédé."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Left out by the user."
+msgstr "Exclu par l'utilisateur."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "It drains a fluid that burns or poisons to an open funnel."
+msgstr "Il purge un fluide inflammable ou toxique dans un entonnoir ouvert."
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
@@ -1003,25 +1057,12 @@ msgstr "la décharge n'a pas de modification '{0}'"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format
-msgid "The 3D plant model failed to build: {0}"
-msgstr "La construction du modèle 3D de l'installation a échoué : {0}"
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-#, csharp-format
 msgid "The relief of it failed: {0}"
 msgstr "Le calcul de décharge de cet équipement a échoué : {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
-msgstr "L'équipement n'a pas de courant avec une pression : résolvez d'abord le schéma de procédé."
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 msgid "An atmospheric tank breathes through pressure and vacuum valves (API 2000), not a relief valve."
 msgstr "Un réservoir atmosphérique respire par des soupapes de pression et de dépression (API 2000), et non par une soupape de sûreté."
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "Left out by the user."
-msgstr "Exclu par l'utilisateur."
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format

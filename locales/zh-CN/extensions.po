@@ -436,6 +436,60 @@ msgstr[0] "将替换上次导出的 {0} 个文件：{1}。除非保留旧文件�
 msgid "CADCraft: data sheet {0} of {1}, {2}"
 msgstr "CADCraft：数据表 {0}/{1}，{2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the drain point needs an id"
+msgstr "排液点需要一个 id"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "a drain goes to the \"closed\" or to the \"open\" drain"
+msgstr "排液进入 \"closed\"（密闭）或 \"open\"（开放）排液系统"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the design rain must be between 0 and 500 mm/h"
+msgstr "设计降雨强度必须在 0 到 500 mm/h 之间"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the runoff coefficient must be between 0 and 1"
+msgstr "径流系数必须在 0 到 1 之间"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the pressure of the double block must be between 0 and 1000 barg"
+msgstr "双阀隔断的压力必须在 0 到 1000 barg 之间"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "a place must be two numbers: x, y"
+msgstr "位置必须是两个数字：x, y"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "the drainage doesn't have an edit '{0}'"
+msgstr "排液系统没有编辑 '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The 3D plant model failed to build: {0}"
+msgstr "3D 装置模型构建失败：{0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "The flowsheet doesn't have a vessel, a column, a tank or a pump to drain."
+msgstr "流程图中没有可排液的容器、塔、储罐或泵。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "The 3D plant model doesn't place it, so its drain doesn't have a place."
+msgstr "装置 3D 模型没有放置它，因此其排液点没有位置。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
+msgstr "该设备没有带压力的物流：请先求解流程图。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Left out by the user."
+msgstr "已被用户排除。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "It drains a fluid that burns or poisons to an open funnel."
+msgstr "它把可燃或有毒流体排入开放式漏斗。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
@@ -1000,25 +1054,12 @@ msgstr "泄放没有编辑 '{0}'"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format
-msgid "The 3D plant model failed to build: {0}"
-msgstr "3D 装置模型构建失败：{0}"
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-#, csharp-format
 msgid "The relief of it failed: {0}"
 msgstr "该设备的泄放计算失败：{0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
-msgstr "该设备没有带压力的物流：请先求解流程图。"
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 msgid "An atmospheric tank breathes through pressure and vacuum valves (API 2000), not a relief valve."
 msgstr "常压储罐通过呼吸阀（压力和真空阀，API 2000）呼吸，而不是通过安全阀。"
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "Left out by the user."
-msgstr "已被用户排除。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format

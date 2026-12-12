@@ -438,6 +438,60 @@ msgstr[2] "{0} файлов предыдущего экспорта будут �
 msgid "CADCraft: data sheet {0} of {1}, {2}"
 msgstr "CADCraft: лист данных {0} из {1}, {2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the drain point needs an id"
+msgstr "точке дренажа нужен id"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "a drain goes to the \"closed\" or to the \"open\" drain"
+msgstr "дренаж идёт в \"closed\" (закрытую) или в \"open\" (открытую) канализацию"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the design rain must be between 0 and 500 mm/h"
+msgstr "расчётный дождь должен быть от 0 до 500 мм/ч"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the runoff coefficient must be between 0 and 1"
+msgstr "коэффициент стока должен быть от 0 до 1"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the pressure of the double block must be between 0 and 1000 barg"
+msgstr "давление двойного отсечения должно быть от 0 до 1000 бар изб."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "a place must be two numbers: x, y"
+msgstr "место должно задаваться двумя числами: x, y"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "the drainage doesn't have an edit '{0}'"
+msgstr "у дренажа нет изменения '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The 3D plant model failed to build: {0}"
+msgstr "Не удалось построить 3D-модель установки: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "The flowsheet doesn't have a vessel, a column, a tank or a pump to drain."
+msgstr "В схеме нет аппарата, колонны, резервуара или насоса для дренирования."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "The 3D plant model doesn't place it, so its drain doesn't have a place."
+msgstr "3D-модель установки его не размещает, поэтому у его дренажа нет места."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
+msgstr "У аппарата нет потока с заданным давлением: сначала рассчитайте схему."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Left out by the user."
+msgstr "Исключено пользователем."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "It drains a fluid that burns or poisons to an open funnel."
+msgstr "Он дренирует горючую или токсичную жидкость в открытую воронку."
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
@@ -1006,25 +1060,12 @@ msgstr "у сброса нет изменения '{0}'"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format
-msgid "The 3D plant model failed to build: {0}"
-msgstr "Не удалось построить 3D-модель установки: {0}"
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-#, csharp-format
 msgid "The relief of it failed: {0}"
 msgstr "Расчёт сброса для этого аппарата завершился ошибкой: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
-msgstr "У аппарата нет потока с заданным давлением: сначала рассчитайте схему."
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 msgid "An atmospheric tank breathes through pressure and vacuum valves (API 2000), not a relief valve."
 msgstr "Атмосферный резервуар дышит через дыхательные клапаны давления и вакуума (API 2000), а не через предохранительный клапан."
-
-#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "Left out by the user."
-msgstr "Исключено пользователем."
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format
