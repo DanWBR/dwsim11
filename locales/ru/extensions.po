@@ -1091,6 +1091,10 @@ msgstr "Сбросная линия от клапана {0} до факельн�
 msgid "Flare header"
 msgstr "Факельный коллектор"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefNetwork.cs
+msgid "The flare network that the flowsheet calculates comes with the Pipe Network of DWSIM Premium+."
+msgstr "Факельная сеть, которую рассчитывает схема, входит в Pipe Network в DWSIM Premium+."
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: построение проекта и файла STEP"
@@ -3056,6 +3060,14 @@ msgstr "прямоугольник задается четырьмя числа�
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "нет объекта площадки '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "draw the relief system in the plant first"
+msgstr "сначала нарисуйте систему сброса на установке"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flare network failed to build"
+msgstr "не удалось построить факельную сеть"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the plant model is not read yet: open it in the window first"

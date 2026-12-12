@@ -57,6 +57,33 @@ namespace DWSIM.Extensions.SolidCraft
             public bool Dragged;
             /// <summary>The top of each valve's outlet (the point it relieves from to the atmosphere), by tag, mm.</summary>
             public Dictionary<string, Vec3> Vents = new Dictionary<string, Vec3>();
+            /// <summary>The line from each valve that goes to the flare to the header, and where it ties in.</summary>
+            public List<Lateral> Laterals = new List<Lateral>();
+            /// <summary>The route of the header, from its far end to the knock-out drum's inlet, and of the line from the drum to the flare, mm.</summary>
+            public List<Vec3> Header = new List<Vec3>(), FlareLine = new List<Vec3>();
+            /// <summary>The knock-out drum (horizontal): diameter and length, mm.</summary>
+            public double KnockOutDiameterMm, KnockOutLengthMm;
+            /// <summary>The diameter of the stack of an elevated flare, or of the shell of a ground flare, and the height of that shell, mm.</summary>
+            public double FlareDiameterMm, ShellMm;
+            /// <summary>A seal drum stands at the foot of the stack (the largest loads).</summary>
+            public bool Seal;
+        }
+
+        /// <summary>The line from a valve to the header: its route (mm) and the distance along the header's route, from its start, where it ties in (mm).</summary>
+        public class Lateral
+        {
+            public ReliefCase Case;
+            public List<Vec3> Route = new List<Vec3>();
+            public double TieInMm;
+        }
+
+        /// <summary>The length of a route, mm.</summary>
+        public static double Length(IList<Vec3> pts)
+        {
+            double l = 0;
+            for (var i = 1; i < pts.Count; i++)
+                l += Math.Sqrt(Math.Pow(pts[i].X - pts[i - 1].X, 2) + Math.Pow(pts[i].Y - pts[i - 1].Y, 2) + Math.Pow(pts[i].Z - pts[i - 1].Z, 2));
+            return l;
         }
 
         static double Id(double nps)
@@ -231,6 +258,8 @@ namespace DWSIM.Extensions.SolidCraft
             ko.Description = L10n.T("Flare knock-out drum");
             ko.Style = "relief";
             ko.Origin = res.KnockOut;
+            res.KnockOutDiameterMm = d;
+            res.KnockOutLengthMm = 3 * d;
             ko.FootprintX = 2.5 * d;
             ko.FootprintY = d / 2;
             Turn(ko, dir);
@@ -253,6 +282,8 @@ namespace DWSIM.Extensions.SolidCraft
                 }
                 g.Parts.Add(Primitive.Cylinder("wind fence", new Vec3(0, 0, 0), "Z", gd + 4000, 400, EquipmentTemplates.Concrete));
                 g.FootprintX = g.FootprintY = gd / 2 + 2000;
+                res.FlareDiameterMm = gd;
+                res.ShellMm = 1.5 * gd;
                 model.Equipment.Add(g);
                 inlet = res.Flare - dir * (gd / 2 + 2000) + new Vec3(0, 0, 1000);
             }
@@ -274,13 +305,16 @@ namespace DWSIM.Extensions.SolidCraft
                     e.Parts.Add(Primitive.Cylinder("seal drum", new Vec3(-2 * sd - 1000, 0, 500), "Z", 2 * sd, 4 * sd, EquipmentTemplates.Steel, true));
                 }
                 e.FootprintX = e.FootprintY = 1.5 * sd + 500;
+                res.FlareDiameterMm = sd;
+                res.Seal = basis.FlareType == "elevated-large";
                 model.Equipment.Add(e);
                 inlet = res.Flare - dir * (1.5 * sd + 500) + new Vec3(0, 0, 1500);
             }
             // from the drum's outlet end to the flare's inlet, on sleepers
             var outEnd = res.KnockOut + dir * (1.5 * d) + new Vec3(0, 0, 600 + d);
             var lowRun = new Vec3(outEnd.X, outEnd.Y, 1000);
-            model.Equipment.Add(Line(Prefix + "flare-line", "FL-LINE", new[] { outEnd, lowRun, new Vec3(inlet.X, inlet.Y, 1000), inlet }, headerOd, L10n.T("Line from the knock-out drum to the flare")));
+            res.FlareLine = new List<Vec3> { outEnd, lowRun, new Vec3(inlet.X, inlet.Y, 1000), inlet };
+            model.Equipment.Add(Line(Prefix + "flare-line", "FL-LINE", res.FlareLine, headerOd, L10n.T("Line from the knock-out drum to the flare")));
         }
 
         /// <summary>Turns a horizontal item laid along X to lie along a direction in plan.</summary>
@@ -331,6 +365,7 @@ namespace DWSIM.Extensions.SolidCraft
                 lineY = alongX ? centre.Y : centre.X;
             }
             var taps = new List<Vec3>();
+            var laterals = new List<Lateral>();
             foreach (var c in toFlare)
             {
                 Vec3 o;
@@ -342,6 +377,7 @@ namespace DWSIM.Extensions.SolidCraft
                 var tap = new Vec3(across.X, across.Y, headerZ + headerOd / 2);
                 model.Equipment.Add(Line(Prefix + "lateral-" + Safe(c.Object), "RL-" + c.Tag, new[] { o, above, tap }, Od(c.LateralNps), L10n.T("Relief line from the valve of {0} to the flare header", c.Tag)));
                 taps.Add(tap);
+                laterals.Add(new Lateral { Case = c, Route = new List<Vec3> { o, above, tap } });
             }
             if (taps.Count == 0) return;
             // the header: from the far tap to the near end, falling 1 in 500, then to the drum
@@ -365,6 +401,14 @@ namespace DWSIM.Extensions.SolidCraft
             pts.Add(p3);
             pts.Add(koInlet);
             model.Equipment.Add(Line(Prefix + "header", "FL-HDR", pts, headerOd, L10n.T("Flare header")));
+            // each lateral ties into the header's first run, at its distance from the start
+            foreach (var l in laterals)
+            {
+                var t = l.Route[l.Route.Count - 1];
+                l.TieInMm = Math.Abs((alongX ? t.X : t.Y) - start);
+            }
+            res.Laterals = laterals.OrderBy(l => l.TieInMm).ToList();
+            res.Header = pts;
         }
     }
 }

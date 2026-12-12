@@ -1088,6 +1088,10 @@ msgstr "Línea de alivio de la válvula de {0} al cabezal de la antorcha"
 msgid "Flare header"
 msgstr "Cabezal de la antorcha"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefNetwork.cs
+msgid "The flare network that the flowsheet calculates comes with the Pipe Network of DWSIM Premium+."
+msgstr "La red de antorcha que calcula el diagrama de flujo viene con el Pipe Network de DWSIM Premium+."
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: construyendo el diseño y el archivo STEP"
@@ -3053,6 +3057,14 @@ msgstr "el rectángulo debe tener cuatro números: x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "no existe el objeto del sitio '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "draw the relief system in the plant first"
+msgstr "dibuje primero el sistema de alivio en la planta"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flare network failed to build"
+msgstr "la red de antorcha no se pudo construir"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the plant model is not read yet: open it in the window first"

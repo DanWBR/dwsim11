@@ -1085,6 +1085,10 @@ msgstr "Jalur pelepasan dari katup {0} ke header flare"
 msgid "Flare header"
 msgstr "Header flare"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefNetwork.cs
+msgid "The flare network that the flowsheet calculates comes with the Pipe Network of DWSIM Premium+."
+msgstr "Jaringan flare yang dihitung flowsheet tersedia bersama Pipe Network DWSIM Premium+."
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: membangun desain dan berkas STEP"
@@ -3050,6 +3054,14 @@ msgstr "persegi panjang harus berupa empat angka: x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "objek lokasi '{0}' tidak ada"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "draw the relief system in the plant first"
+msgstr "gambar dulu sistem pelepasan di pabrik"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flare network failed to build"
+msgstr "jaringan flare gagal dibangun"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the plant model is not read yet: open it in the window first"

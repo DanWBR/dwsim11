@@ -2955,6 +2955,26 @@ msgid "Put the flare back in DWSIM's place"
 msgstr "将火炬放回 DWSIM 的位置"
 
 #: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521."
+msgstr "这是按 API 520 和 API 521 的初步筛选。"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet has the flare network %s, and the Pipe Network calculates its back pressures."
+msgstr "流程图中已有火炬管网 %s，Pipe Network 会计算其背压。"
+
+#: scripts/relief_tools.gd
+msgid "Build the flare network in the flowsheet"
+msgstr "在流程图中构建火炬管网"
+
+#: scripts/relief_tools.gd
+msgid "The Pipe Network gets the valves, the laterals and the header with the lengths and rises of the plant, the knock-out drum and the flare, and calculates their back pressures."
+msgstr "Pipe Network 接收安全阀、支管和总管（带装置中的长度和高差）、分液罐和火炬，并计算它们的背压。"
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant to build its flare network in the flowsheet."
+msgstr "请在装置中绘制泄放系统，以便在流程图中构建其火炬管网。"
+
+#: scripts/relief_tools.gd
 msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
 msgstr "这是按 API 520 和 API 521 的初步筛选。DWSIM Premium+ 的 Pipe Network 会计算火炬管网及其背压。"
 

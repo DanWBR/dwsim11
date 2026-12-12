@@ -134,6 +134,11 @@ func _send(m: Dictionary) -> void:
 	main.link.send(m)
 
 
+## Asks DWSIM to build the relief system as a flare network of the Pipe Network (DWSIM Premium+).
+func build_network() -> void:
+	main.link.send({"type": "relief.network"})
+
+
 func generate(on: bool) -> void:
 	_send({"op": "generate", "on": on})
 
@@ -336,7 +341,24 @@ func _show() -> void:
 	_box.add_child(row)
 	for w in info.get("warnings", []):
 		_note(str(w))
-	_note(tr("This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."))
+	# the flare network the flowsheet calculates: the Pipe Network of DWSIM Premium+
+	var net: Dictionary = info.get("network", {}) if info.get("network") is Dictionary else {}
+	if bool(net.get("available", false)) and bool(net.get("licensed", false)):
+		_note(tr("This is a screening by API 520 and API 521."))
+		if net.get("network") != null:
+			_note(tr("The flowsheet has the flare network %s, and the Pipe Network calculates its back pressures.") % str(net["network"]))
+		elif bool(info.get("generated", false)):
+			var build := Button.new()
+			build.name = "relief_network"
+			build.text = tr("Build the flare network in the flowsheet")
+			build.tooltip_text = tr("The Pipe Network gets the valves, the laterals and the header with the lengths and rises of the plant, the knock-out drum and the flare, and calculates their back pressures.")
+			build.focus_mode = Control.FOCUS_NONE
+			build.pressed.connect(build_network)
+			_box.add_child(build)
+		else:
+			_note(tr("Draw the relief system in the plant to build its flare network in the flowsheet."))
+	else:
+		_note(tr("This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."))
 
 
 func _spin(value: float, lo: float, hi: float, step: float) -> SpinBox:

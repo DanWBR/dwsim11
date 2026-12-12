@@ -784,6 +784,16 @@ opens and each time the scene comes back; DWSIM answers "relief.info". The edits
 window. `--selftest-item=reliefpanel` (with --relief-info= the file of an answer) checks the tiles, the
 edits and the centres of each row of the panel at 100 % and 200 %.
 
+With the Pipe Network of DWSIM Premium+, the panel also builds the generated system as a flare network on
+the flowsheet ("relief.network"): ReliefNetwork.cs in SolidCraft finds the builder by name
+(DWSIM.UnitOperations.PipeNetwork.Relief.PlantReliefNetwork, with Status and Build) among the loaded
+assemblies, so DWSIM open doesn't depend on it. The network (tag RELIEF-NET) gets a relief device for
+each valve that goes to the flare (set pressure, governing load, relieving temperature, orifice and the
+vapour of its equipment), each lateral with the length and the rise of its route in the plant, the header
+as pipes between the tie-ins and on to the knock-out drum, the drum, the seal drum of the largest
+flares, the line to the flare, the stack and the tip. Every valve relieves its governing load at once.
+The flowsheet keeps one such network: the user deletes it to build it again.
+
 ## The control room and the rounds
 
 The palette has a Site group with a Control Room. When you place one, it becomes a building of the

@@ -2955,6 +2955,26 @@ msgid "Put the flare back in DWSIM's place"
 msgstr "Remettre la torche à l'emplacement de DWSIM"
 
 #: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521."
+msgstr "Ceci est une présélection selon l'API 520 et l'API 521."
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet has the flare network %s, and the Pipe Network calculates its back pressures."
+msgstr "Le schéma a le réseau de torche %s, et le Pipe Network calcule ses contre-pressions."
+
+#: scripts/relief_tools.gd
+msgid "Build the flare network in the flowsheet"
+msgstr "Construire le réseau de torche dans le schéma"
+
+#: scripts/relief_tools.gd
+msgid "The Pipe Network gets the valves, the laterals and the header with the lengths and rises of the plant, the knock-out drum and the flare, and calculates their back pressures."
+msgstr "Le Pipe Network reçoit les soupapes, les branches et le collecteur avec les longueurs et dénivelés de l'unité, le ballon de garde et la torche, et calcule leurs contre-pressions."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant to build its flare network in the flowsheet."
+msgstr "Dessinez le système de décharge dans l'unité pour construire son réseau de torche dans le schéma."
+
+#: scripts/relief_tools.gd
 msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
 msgstr "Ceci est une présélection selon l'API 520 et l'API 521. Le Pipe Network de DWSIM Premium+ calcule le réseau de torche avec ses contre-pressions."
 

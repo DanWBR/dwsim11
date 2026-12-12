@@ -2674,6 +2674,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.AccessRecognize: return AccessRecognize();
                 case SceneProtocol.ReliefBasis: return ReliefInfo();
                 case SceneProtocol.ReliefEdit: return ReliefEdit(m);
+                case SceneProtocol.ReliefNetwork: return ReliefNetworkBuild();
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
                 case SceneProtocol.Terrain: return SetTerrain(m);
                 case SceneProtocol.SiteMascot: return SetMascot(m);
@@ -3365,6 +3366,23 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             return SceneProtocol.Message(SceneProtocol.Ack);
         }
 
+        JObject ReliefNetworkBuild()
+        {
+            if (!ReliefSettings.Load(fs).Generated) return Error(L10n.T("draw the relief system in the plant first"), SceneProtocol.ReliefNetwork);
+            JObject built = null;
+            Remember(true);
+            OnUi(() => built = SolidCraft.ReliefNetwork.Build(fs));
+            if (built == null || !((bool?)built["success"] ?? false))
+            {
+                // nothing changed: the step of the undo goes
+                if (undo.Count > 0) undo.RemoveAt(undo.Count - 1);
+                return Error((string)built?["message"] ?? L10n.T("the flare network failed to build"), SceneProtocol.ReliefNetwork);
+            }
+            var answer = SceneProtocol.Message(SceneProtocol.Ack);
+            answer["tag"] = built["tag"];
+            return answer;
+        }
+
         /// <summary>The relief of the plant for the window's panel: the basis of the model the window shows.</summary>
         JObject ReliefInfo()
         {
@@ -3393,6 +3411,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (drawn != null) answer["flare"] = new JArray(Math.Round(drawn.Flare.X), Math.Round(drawn.Flare.Y));
             answer["cases"] = cases;
             answer["warnings"] = new JArray(basis.Warnings);
+            answer["network"] = SolidCraft.ReliefNetwork.Status(fs);
             return answer;
         }
 

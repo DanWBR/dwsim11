@@ -4513,6 +4513,19 @@ func _run_reliefpanel() -> void:
 	res["off"] = main.link.last_sent.duplicate()
 	(rt.panel.find_child("relief_elevated", true, false) as SpinBox).value = 300.0
 	res["bands"] = main.link.last_sent.duplicate()
+	# the network button, when the Pipe Network can build it
+	var licensed := data.duplicate(true)
+	licensed["network"] = {"available": true, "licensed": true, "network": null}
+	licensed["generated"] = true
+	rt.on_info(licensed)
+	var nb: Button = rt.panel.find_child("relief_network", true, false)
+	res["network_button"] = nb != null
+	if nb != null:
+		nb.pressed.emit()
+		res["network"] = str(main.link.last_sent.get("type", ""))
+	await _wait(0.3)
+	await _grab("reliefpanel_network")
+	rt.on_info(data)
 	(rt.panel.find_child("relief_move", true, false) as Button).pressed.emit()
 	res["tool"] = rt.tool
 	var screen := get_viewport().get_visible_rect().size * 0.5

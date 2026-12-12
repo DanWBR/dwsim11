@@ -1088,6 +1088,10 @@ msgstr "Abblaseleitung vom Ventil von {0} zum Fackelsammler"
 msgid "Flare header"
 msgstr "Fackelsammelleitung"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefNetwork.cs
+msgid "The flare network that the flowsheet calculates comes with the Pipe Network of DWSIM Premium+."
+msgstr "Das Fackelnetz, das das Fließbild berechnet, gehört zum Pipe Network von DWSIM Premium+."
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: Entwurf und STEP-Datei werden erstellt"
@@ -3053,6 +3057,14 @@ msgstr "das Rechteck muss aus vier Zahlen bestehen: x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "es gibt kein Geländeobjekt „{0}“"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "draw the relief system in the plant first"
+msgstr "zeichnen Sie zuerst das Entlastungssystem in der Anlage"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flare network failed to build"
+msgstr "das Fackelnetz konnte nicht aufgebaut werden"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the plant model is not read yet: open it in the window first"

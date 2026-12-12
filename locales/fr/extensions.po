@@ -1088,6 +1088,10 @@ msgstr "Ligne de décharge de la soupape de {0} au collecteur de torche"
 msgid "Flare header"
 msgstr "Collecteur de torche"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefNetwork.cs
+msgid "The flare network that the flowsheet calculates comes with the Pipe Network of DWSIM Premium+."
+msgstr "Le réseau de torche que le schéma calcule fait partie du Pipe Network de DWSIM Premium+."
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft: construction du projet et du fichier STEP"
@@ -3053,6 +3057,14 @@ msgstr "le rectangle doit être formé de quatre nombres: x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "il n'y a pas d'objet du site '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "draw the relief system in the plant first"
+msgstr "dessinez d'abord le système de décharge dans l'unité"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flare network failed to build"
+msgstr "le réseau de torche n'a pas pu être construit"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the plant model is not read yet: open it in the window first"

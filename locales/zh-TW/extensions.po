@@ -1085,6 +1085,10 @@ msgstr "{0} 的安全閥至火炬總管的洩放管線"
 msgid "Flare header"
 msgstr "火炬總管"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefNetwork.cs
+msgid "The flare network that the flowsheet calculates comes with the Pipe Network of DWSIM Premium+."
+msgstr "流程圖計算的火炬管網隨 DWSIM Premium+ 的 Pipe Network 提供。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
 msgstr "SolidCraft：正在構建設計和 STEP 檔案"
@@ -3050,6 +3054,14 @@ msgstr "矩形必須是四個數字：x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "不存在場地物件「{0}」"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "draw the relief system in the plant first"
+msgstr "請先在裝置中繪製洩放系統"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flare network failed to build"
+msgstr "火炬管網建構失敗"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the plant model is not read yet: open it in the window first"

@@ -2955,6 +2955,26 @@ msgid "Put the flare back in DWSIM's place"
 msgstr "Kembalikan flare ke tempat DWSIM"
 
 #: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521."
+msgstr "Ini adalah penyaringan menurut API 520 dan API 521."
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet has the flare network %s, and the Pipe Network calculates its back pressures."
+msgstr "Flowsheet memiliki jaringan flare %s, dan Pipe Network menghitung tekanan baliknya."
+
+#: scripts/relief_tools.gd
+msgid "Build the flare network in the flowsheet"
+msgstr "Bangun jaringan flare di flowsheet"
+
+#: scripts/relief_tools.gd
+msgid "The Pipe Network gets the valves, the laterals and the header with the lengths and rises of the plant, the knock-out drum and the flare, and calculates their back pressures."
+msgstr "Pipe Network menerima katup, lateral, dan header dengan panjang dan beda tinggi pabrik, drum knock-out, dan flare, lalu menghitung tekanan baliknya."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant to build its flare network in the flowsheet."
+msgstr "Gambar sistem pelepasan di pabrik untuk membangun jaringan flare-nya di flowsheet."
+
+#: scripts/relief_tools.gd
 msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
 msgstr "Ini adalah penyaringan menurut API 520 dan API 521. Pipe Network DWSIM Premium+ menghitung jaringan flare dengan tekanan baliknya."
 

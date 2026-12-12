@@ -374,6 +374,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string ReliefEdit = "relief.edit";
 
         /// <summary>
+        /// (): the window asks DWSIM to build the relief system the user generated as a flare network of the Pipe Network
+        /// (DWSIM Premium+, see <see cref="SolidCraft.ReliefNetwork"/>); the answer is an ack with its "tag", or an error.
+        /// </summary>
+        public const string ReliefNetwork = "relief.network";
+
+        /// <summary>
         /// {items: [as in site.add]}: the site the window drew by itself round the plant becomes
         /// objects of the site, once; from then on the window draws the site from its objects.
         /// </summary>

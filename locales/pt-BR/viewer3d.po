@@ -2956,6 +2956,26 @@ msgid "Put the flare back in DWSIM's place"
 msgstr "Devolver o flare ao lugar do DWSIM"
 
 #: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521."
+msgstr "Esta é uma triagem pelo API 520 e pelo API 521."
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet has the flare network %s, and the Pipe Network calculates its back pressures."
+msgstr "O fluxograma tem a rede de flare %s, e o Pipe Network calcula as contrapressões dela."
+
+#: scripts/relief_tools.gd
+msgid "Build the flare network in the flowsheet"
+msgstr "Montar a rede de flare no fluxograma"
+
+#: scripts/relief_tools.gd
+msgid "The Pipe Network gets the valves, the laterals and the header with the lengths and rises of the plant, the knock-out drum and the flare, and calculates their back pressures."
+msgstr "O Pipe Network recebe as válvulas, as laterais e o header com os comprimentos e desníveis da planta, o vaso de knock-out e o flare, e calcula as contrapressões."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant to build its flare network in the flowsheet."
+msgstr "Desenhe o sistema de alívio na planta para montar a rede de flare no fluxograma."
+
+#: scripts/relief_tools.gd
 msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
 msgstr "Esta é uma triagem pelo API 520 e pelo API 521. O Pipe Network do DWSIM Premium+ calcula a rede de flare com as contrapressões."
 
