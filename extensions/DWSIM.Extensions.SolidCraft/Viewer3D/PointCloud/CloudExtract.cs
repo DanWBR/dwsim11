@@ -1464,27 +1464,27 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud
             // pieces of a rail or a post the scan saw apart, on the same upright as one.
             var bodyNames = new HashSet<string>(x.Equipment.Where(e => e.Kind == "body").Select(e => e.Name));
             Func<string, bool> loose = end => end == null || bodyNames.Contains(end);
-            Func<ExtractedLine, ExtractedLine, double> railGap = (p, q) => Math.Sqrt((p.Path[0][0] - q.Path[0][0]) * (p.Path[0][0] - q.Path[0][0]) + (p.Path[0][1] - q.Path[0][1]) * (p.Path[0][1] - q.Path[0][1]));
-            var pieces = x.Lines.Where(l => !posts.Contains(l) && l.Runs == 1 && l.Tees.Count == 0 && !headers.Contains(l.Name)
-                && loose(l.From) && loose(l.To) && l.Radius <= 0.05 && Math.Abs(Unit(Sub(l.Path[1], l.Path[0]))[2]) > 0.95).ToList();
-            Func<ExtractedLine, double> lowOf = l => Math.Min(l.Path[0][2], l.Path[1][2]);
-            Func<ExtractedLine, double> highOf = l => Math.Max(l.Path[0][2], l.Path[1][2]);
-            foreach (var l in pieces.ToList())
+            Func<ExtractedLine, ExtractedLine, double> railGap = (r1, r2) => Math.Sqrt((r1.Path[0][0] - r2.Path[0][0]) * (r1.Path[0][0] - r2.Path[0][0]) + (r1.Path[0][1] - r2.Path[0][1]) * (r1.Path[0][1] - r2.Path[0][1]));
+            var pieces = x.Lines.Where(cand => !posts.Contains(cand) && cand.Runs == 1 && cand.Tees.Count == 0 && !headers.Contains(cand.Name)
+                && loose(cand.From) && loose(cand.To) && cand.Radius <= 0.05 && Math.Abs(Unit(Sub(cand.Path[1], cand.Path[0]))[2]) > 0.95).ToList();
+            Func<ExtractedLine, double> lowOf = ln => Math.Min(ln.Path[0][2], ln.Path[1][2]);
+            Func<ExtractedLine, double> highOf = ln => Math.Max(ln.Path[0][2], ln.Path[1][2]);
+            foreach (var rail in pieces.ToList())
             {
-                var pair = pieces.FirstOrDefault(o => o != l && highOf(o) - lowOf(o) >= 1.0 && highOf(l) - lowOf(l) >= 1.0
-                    && railGap(o, l) >= 0.3 && railGap(o, l) <= 0.65);
-                if (pair != null && !posts.Contains(l)) posts.Add(l);
+                var pair = pieces.FirstOrDefault(other => other != rail && highOf(other) - lowOf(other) >= 1.0 && highOf(rail) - lowOf(rail) >= 1.0
+                    && railGap(other, rail) >= 0.3 && railGap(other, rail) <= 0.65);
+                if (pair != null && !posts.Contains(rail)) posts.Add(rail);
             }
             pieces.RemoveAll(posts.Contains);
             var grown = true;
             while (grown)
             {
                 grown = false;
-                foreach (var l in pieces.ToList())
-                    if (posts.Any(p => Math.Abs(p.Path[0][0] - l.Path[0][0]) <= 0.06 && Math.Abs(p.Path[0][1] - l.Path[0][1]) <= 0.06))
+                foreach (var piece in pieces.ToList())
+                    if (posts.Any(pt => Math.Abs(pt.Path[0][0] - piece.Path[0][0]) <= 0.06 && Math.Abs(pt.Path[0][1] - piece.Path[0][1]) <= 0.06))
                     {
-                        posts.Add(l);
-                        pieces.Remove(l);
+                        posts.Add(piece);
+                        pieces.Remove(piece);
                         grown = true;
                     }
             }
