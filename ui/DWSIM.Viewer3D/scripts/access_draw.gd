@@ -65,16 +65,20 @@ func set_access(a) -> void:
 		if not bool(d.get("saved", false)) or str(d.get("kind", "")) != "poly":
 			continue
 		var top := float((d.get("c", [0, 0, 0]) as Array)[2]) / 1000.0
-		var poly := PackedVector2Array()
-		for q in d.get("poly", []):
-			poly.append(Vector2(float(q[0]) / 1000.0, -float(q[1]) / 1000.0))
-		if poly.size() < 3:
-			continue
-		if bool(d.get("drawn", true)):
-			var guard: Array = d.get("guard", [true, true, true])
-			_deck(poly, top, bool(guard[0]), bool(guard[1]), bool(guard[2]), openings.get(str(d.get("id", "")), []))
-		else:
-			_loop(poly, top)
+		var all := [d.get("poly", [])]
+		if d.get("more") is Array:
+			all.append_array(d["more"])
+		for raw in all:
+			var poly := PackedVector2Array()
+			for q in raw:
+				poly.append(Vector2(float(q[0]) / 1000.0, -float(q[1]) / 1000.0))
+			if poly.size() < 3:
+				continue
+			if bool(d.get("drawn", true)):
+				var guard: Array = d.get("guard", [true, true, true])
+				_deck(poly, top, bool(guard[0]), bool(guard[1]), bool(guard[2]), openings.get(str(d.get("id", "")), []))
+			else:
+				_loop(poly, top)
 	for l in a.get("ladders", []):
 		if not bool(l.get("saved", false)):
 			continue

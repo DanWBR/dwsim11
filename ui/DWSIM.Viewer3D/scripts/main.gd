@@ -775,6 +775,9 @@ func _on_message(m: Dictionary) -> void:
 			room.screens.on_faceplate(m)
 		"room.state":
 			room.on_room_state(m)
+		"access.found":
+			if access_tools != null:
+				access_tools.on_found(m.get("access", {}))
 		"room.reply":
 			room.last_reply = m
 		"values":

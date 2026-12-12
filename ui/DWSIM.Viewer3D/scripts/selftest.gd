@@ -4413,6 +4413,28 @@ func _run_accesstools() -> void:
 		at.accept(props[0])
 		sent = main.link.last_sent
 		res["accept"] = [str(sent.get("op", "")), str(sent.get("proposal", {}).get("deck", ""))]
+	# what DWSIM finds in an imported model (the answer of AccessRecognitionTests, 20 m east), kept and discarded
+	main.plant_model.info = {"file": "structure.obj"}
+	at.start("found")
+	res["recognize_sent"] = str(main.link.last_sent.get("type", ""))
+	var dx := 20000.0
+	at.on_found({"decks": [{"id": "model-deck-0", "source": "model", "drawn": false, "top": 4000.0,
+		"poly": [[dx, 0.0], [dx + 1500.0, 0.0], [dx + 1500.0, 1500.0], [dx, 1500.0]],
+		"more": [[[dx + 1500.0, 0.0], [dx + 3000.0, 0.0], [dx + 3000.0, 1500.0], [dx + 1500.0, 1500.0]]], "handrail": true, "knee": true, "toe": true}],
+		"ladders": [{"id": "model-ladder-12", "source": "model", "drawn": false, "foot": [dx - 150.0, 750.0, 0.0], "top": 4000.0, "out": [-1.0, 0.0], "cage": true}],
+		"stairs": [{"id": "model-stair-42", "source": "model", "drawn": false, "deck": "model-deck-0", "foot": [dx + 2200.0, -4442.0, 0.0], "head": [dx + 2200.0, 0.0, 4000.0], "width": 800.0}]})
+	main.rig.glide_to(Vector3(21.5, 2.0, 1.5), 16.0, 0.3)
+	await _wait(1.5)
+	res["found_ghosts"] = at._ghosts.get_child_count()
+	await _grab("accesstools_5_found")
+	at.keep_found({"decks": at.found["decks"]})
+	sent = main.link.last_sent
+	res["keep"] = [str(sent.get("op", "")), (sent.get("decks", []) as Array).size()]
+	at.discard_found("model-ladder-12")
+	sent = main.link.last_sent
+	res["discard"] = [str(sent.get("op", "")), str(sent.get("deck", ""))]
+	res["found_left"] = (at.found.get("stairs", []) as Array).size() + (at.found.get("ladders", []) as Array).size() + (at.found.get("decks", []) as Array).size()
+	main.plant_model.info = {}
 	at.stop()
 	res["hint_after_stop"] = main.site_builder._hint.text
 	_save_json("selftest_accesstools.json", res)

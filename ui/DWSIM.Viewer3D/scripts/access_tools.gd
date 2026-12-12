@@ -13,6 +13,9 @@
 ##  - Edit: click a platform, a ladder or a stairway to change its guard, cage, name or height, or to take it
 ##    away (Delete).
 ##  - Proposals: the decks DWSIM proposes, with Accept and Discard.
+##  - Find in the model: the platforms, ladders and stairways DWSIM finds in the imported plant model
+##    (access.recognize), shown in blue, with Keep, Keep all and Discard; what is kept is only data over the
+##    model's steel.
 class_name AccessTools
 extends Node
 
@@ -21,7 +24,7 @@ const PICK := 0.8
 const DARK := Color(0.16, 0.2, 0.26)
 
 var main: Node3D
-## The tool in hand: "", "platform", "ladder", "stair", "edit" or "proposals".
+## The tool in hand: "", "platform", "ladder", "stair", "edit", "proposals" or "found".
 var tool := ""
 var height := 2.0
 ## A new platform is drawn by DWSIM; else it is only data over the steel of an imported model.
@@ -38,6 +41,9 @@ var _line_mat: StandardMaterial3D
 var _ghosts: Node3D
 var _faces := {}
 var _last_click := 0
+## What DWSIM found in the imported model and the user didn't keep or discard yet: {decks, ladders, stairs}.
+var found := {}
+var _found_mat: StandardMaterial3D
 
 
 func _init(owner_main: Node3D) -> void:
@@ -54,6 +60,11 @@ func _ready() -> void:
 	_line_mat.render_priority = 2
 	_ghosts = Node3D.new()
 	main.add_child(_ghosts)
+	_found_mat = StandardMaterial3D.new()
+	_found_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_found_mat.albedo_color = Color(0.15, 0.55, 1.0)
+	_found_mat.no_depth_test = true
+	_found_mat.render_priority = 2
 	panel = PanelContainer.new()
 	panel.name = "access_panel"
 	panel.visible = false
@@ -85,7 +96,8 @@ const TOOLS := [["platform", "Platform", "Draws a platform as an outline at a he
 	["ladder", "Ladder", "Puts a ladder on the edge of a platform", "ladder"],
 	["stair", "Stairway", "Puts a stairway on the edge of a platform", "stairs"],
 	["edit", "Edit", "Changes or takes away a platform, a ladder or a stairway", "pencil"],
-	["proposals", "Proposals", "The decks DWSIM proposes at the valves no access reaches", "list-check"]]
+	["proposals", "Proposals", "The decks DWSIM proposes at the valves no access reaches", "list-check"],
+	["found", "Find in the model", "The platforms, ladders and stairways DWSIM finds in the imported plant model", "scan"]]
 
 
 ## The tiles of the Access category of the Site menu.
@@ -118,6 +130,13 @@ func start(k: String) -> void:
 	drawn = main.plant_model.info.is_empty()
 	if k == "proposals":
 		_show_proposals()
+	elif k == "found":
+		found = {}
+		_show_found()
+		if main.plant_model.info.is_empty():
+			_say()
+			return
+		main.link.send({"type": "access.recognize"})
 	_say()
 	_draw()
 
@@ -150,6 +169,9 @@ func _say() -> void:
 			t = tr("Edit: click a platform, a ladder or a stairway. Delete takes it away, Esc stops.")
 		"proposals":
 			t = tr("Proposals: accept or discard the decks DWSIM proposes. Esc stops.")
+		"found":
+			t = tr("Find in the model: keep or discard what DWSIM found in the imported model. Esc stops.") if not main.plant_model.info.is_empty() \
+				else tr("The plant doesn't have an imported model: import one in the environment panel first.")
 	main.site_builder.say(t)
 
 
@@ -383,23 +405,34 @@ func edge_at(screen: Vector2) -> Dictionary:
 		if h == null:
 			continue
 		var q := Vector2((h as Vector3).x, (h as Vector3).z)
-		var poly := _outline(d)
-		for i in poly.size():
-			var a: Vector2 = poly[i]
-			var b: Vector2 = poly[(i + 1) % poly.size()]
-			var c := Geometry2D.get_closest_point_to_segment(q, a, b)
-			var dist := c.distance_to(q)
-			if dist >= near:
-				continue
-			var n := (b - a).orthogonal().normalized()
-			if Geometry2D.is_point_in_polygon(c + n * 0.05, poly):
-				n = -n
-			near = dist
-			best = {"deck": str(d["id"]), "top": top, "at": Vector3(c.x, top, c.y), "out": Vector3(n.x, 0, n.y)}
+		var polys := _outlines(d)
+		for poly in polys:
+			for i in (poly as PackedVector2Array).size():
+				var a: Vector2 = poly[i]
+				var b: Vector2 = poly[(i + 1) % poly.size()]
+				var c := Geometry2D.get_closest_point_to_segment(q, a, b)
+				var dist := c.distance_to(q)
+				if dist >= near:
+					continue
+				var n := (b - a).orthogonal().normalized()
+				if Geometry2D.is_point_in_polygon(c + n * 0.05, poly):
+					n = -n
+				# an edge shared with another panel of the platform is not an edge of it
+				if polys.any(func(o): return Geometry2D.is_point_in_polygon(c + n * 0.05, o)):
+					continue
+				near = dist
+				best = {"deck": str(d["id"]), "top": top, "at": Vector3(c.x, top, c.y), "out": Vector3(n.x, 0, n.y)}
 	return best
 
 
-## The outline of a platform in plan (x, z).
+## The outlines of a platform in plan (x, z): one for a deck, one or more for a platform of panels.
+static func _outlines(d: Dictionary) -> Array:
+	if str(d["kind"]) == "poly":
+		return d.get("polys", [d["poly"]])
+	return [_outline(d)]
+
+
+## The outline of a platform in plan (x, z) (the first one of a platform of panels).
 static func _outline(d: Dictionary) -> PackedVector2Array:
 	if str(d["kind"]) == "poly":
 		return d["poly"]
@@ -681,10 +714,127 @@ func _show(p: Dictionary) -> void:
 func refresh() -> void:
 	if tool == "proposals":
 		_show_proposals()
+	elif tool == "found":
+		_show_found()
 	elif tool == "edit" and selected != "":
 		select(selected)
 	if main.site_builder != null and main.site_builder._category == "Access":
 		main.site_builder._fill("Access")
+
+
+# --- what DWSIM found in the imported model ----------------------------------------------------------
+
+## DWSIM's answer to access.recognize.
+func on_found(access) -> void:
+	found = access if access is Dictionary else {}
+	if tool == "found":
+		_show_found()
+
+
+static func _mm_v(a) -> Vector3:
+	return Vector3(float(a[0]) / 1000.0, float(a[2]) / 1000.0, -float(a[1]) / 1000.0)
+
+
+func _show_found() -> void:
+	_clear_box()
+	for c in _ghosts.get_children():
+		c.queue_free()
+	_title(tr("Found in the model"))
+	var decks: Array = found.get("decks", [])
+	var ladders: Array = found.get("ladders", [])
+	var stairs: Array = found.get("stairs", [])
+	if main.plant_model.info.is_empty():
+		_note(tr("The plant doesn't have an imported model: import one in the environment panel first."))
+	elif found.is_empty():
+		_note(tr("DWSIM is reading the structures of the model."))
+	elif decks.is_empty() and ladders.is_empty() and stairs.is_empty():
+		_note(tr("DWSIM didn't find any platform, ladder or stairway that you haven't kept or discarded."))
+	else:
+		_note(tr("Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data over the steel of the model.") % [decks.size(), ladders.size(), stairs.size()])
+		var all := Button.new()
+		all.text = tr("Keep all")
+		all.focus_mode = Control.FOCUS_NONE
+		all.pressed.connect(func(): keep_found({"decks": decks, "ladders": ladders, "stairs": stairs}))
+		_box.add_child(all)
+		for d in decks:
+			_found_row(tr("Platform at %.1f m") % (float(d.get("top", 0)) / 1000.0), {"decks": [d]}, str(d.get("id", "")), _mm_v([float((d.get("poly", [[0, 0]]) as Array)[0][0]), float((d.get("poly", [[0, 0]]) as Array)[0][1]), float(d.get("top", 0))]))
+		for l in ladders:
+			_found_row(tr("Ladder up to %.1f m") % (float(l.get("top", 0)) / 1000.0), {"ladders": [l]}, str(l.get("id", "")), _mm_v(l.get("foot", [0, 0, 0])))
+		for st in stairs:
+			_found_row(tr("Stairway up to %.1f m") % (float((st.get("head", [0, 0, 0]) as Array)[2]) / 1000.0), {"stairs": [st]}, str(st.get("id", "")), _mm_v(st.get("head", [0, 0, 0])))
+		_found_ghosts(decks, ladders, stairs)
+	panel.visible = true
+	panel.reset_size()
+
+
+func _found_row(text: String, what: Dictionary, id: String, at: Vector3) -> void:
+	_note(text)
+	var row := HBoxContainer.new()
+	for b in [[tr("Show"), func(): main.rig.glide_to(at, 12.0, 0.4)], [tr("Keep"), func(): keep_found(what)], [tr("Discard"), func(): discard_found(id)]]:
+		var btn := Button.new()
+		btn.text = b[0]
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.pressed.connect(b[1])
+		row.add_child(btn)
+	_box.add_child(row)
+
+
+## Keeps found access (one item or all of it) as only data over the model's steel.
+func keep_found(what: Dictionary) -> void:
+	var m := {"op": "adopt"}
+	for k in ["decks", "ladders", "stairs"]:
+		m[k] = what.get(k, [])
+	_send(m)
+	var kept := {}
+	for k in ["decks", "ladders", "stairs"]:
+		for it in what.get(k, []):
+			kept[str(it.get("id", ""))] = true
+	_forget(kept)
+
+
+func discard_found(id: String) -> void:
+	_send({"op": "discard", "deck": id})
+	_forget({id: true})
+
+
+func _forget(ids: Dictionary) -> void:
+	for k in ["decks", "ladders", "stairs"]:
+		found[k] = (found.get(k, []) as Array).filter(func(it): return not ids.has(str(it.get("id", ""))))
+	_show_found()
+
+
+## The found access in blue, as thin bars through what stands in front.
+func _found_ghosts(decks: Array, ladders: Array, stairs: Array) -> void:
+	var segs := []
+	for d in decks:
+		var top := float(d.get("top", 0)) / 1000.0
+		var all := [d.get("poly", [])]
+		if d.get("more") is Array:
+			all.append_array(d["more"])
+		for poly in all:
+			for i in (poly as Array).size():
+				var a: Array = poly[i]
+				var b: Array = poly[(i + 1) % poly.size()]
+				segs.append([_mm_v([a[0], a[1], top * 1000.0]), _mm_v([b[0], b[1], top * 1000.0])])
+	for l in ladders:
+		var foot := _mm_v(l.get("foot", [0, 0, 0]))
+		segs.append([foot, Vector3(foot.x, float(l.get("top", 0)) / 1000.0, foot.z)])
+	for st in stairs:
+		segs.append([_mm_v(st.get("foot", [0, 0, 0])), _mm_v(st.get("head", [0, 0, 0]))])
+	for s in segs:
+		var a: Vector3 = s[0]
+		var b: Vector3 = s[1]
+		var len := a.distance_to(b)
+		if len < 0.01:
+			continue
+		var m := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.08, 0.08, len)
+		m.mesh = box
+		m.material_override = _found_mat
+		_ghosts.add_child(m)
+		var up := Vector3.UP if absf((b - a).normalized().dot(Vector3.UP)) < 0.99 else Vector3.RIGHT
+		m.transform = Transform3D(Basis.looking_at(b - a, up), (a + b) / 2.0)
 
 
 # --- what the tool shows -----------------------------------------------------------------------------
@@ -726,12 +876,12 @@ func _draw() -> void:
 	elif tool == "edit" and selected != "":
 		for d in main.field_mode.access.decks:
 			if str(d["id"]) == selected and str(d["kind"]) != "ring":
-				var poly := _outline(d)
 				var top := float(d["top"]) + 0.05
-				for i in poly.size():
-					var a: Vector2 = poly[i]
-					var b: Vector2 = poly[(i + 1) % poly.size()]
-					segs.append([Vector3(a.x, top, a.y), Vector3(b.x, top, b.y)])
+				for poly in _outlines(d):
+					for i in (poly as PackedVector2Array).size():
+						var a: Vector2 = poly[i]
+						var b: Vector2 = poly[(i + 1) % poly.size()]
+						segs.append([Vector3(a.x, top, a.y), Vector3(b.x, top, b.y)])
 	# thin bars that show through what stands in front
 	for s in segs:
 		var a: Vector3 = s[0]

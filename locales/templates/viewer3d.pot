@@ -36,6 +36,14 @@ msgid "Proposals: accept or discard the decks DWSIM proposes. Esc stops."
 msgstr ""
 
 #: scripts/access_tools.gd
+msgid "Find in the model: keep or discard what DWSIM found in the imported model. Esc stops."
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "The plant doesn't have an imported model: import one in the environment panel first."
+msgstr ""
+
+#: scripts/access_tools.gd
 msgid "Drawn by the user"
 msgstr ""
 
@@ -129,6 +137,78 @@ msgstr ""
 
 #: scripts/access_tools.gd
 msgid "Discard"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Found in the model"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "DWSIM is reading the structures of the model."
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "DWSIM didn't find any platform, ladder or stairway that you haven't kept or discarded."
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data over the steel of the model."
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Keep all"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Platform at %.1f m"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Ladder up to %.1f m"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Stairway up to %.1f m"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Keep"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Draws a platform as an outline at a height"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Puts a ladder on the edge of a platform"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Puts a stairway on the edge of a platform"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Edit"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Changes or takes away a platform, a ladder or a stairway"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Proposals"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "The decks DWSIM proposes at the valves no access reaches"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "Find in the model"
+msgstr ""
+
+#: scripts/access_tools.gd
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
 msgstr ""
 
 #: scripts/assistant_chat.gd

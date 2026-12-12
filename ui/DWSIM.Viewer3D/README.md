@@ -720,6 +720,19 @@ to DWSIM in "access.edit"; Ctrl+Z takes it back like the other changes of the la
 - **Proposals:** the decks DWSIM proposes at the valves no access reaches, shown in orange, with Show,
   Accept and Discard. An accepted deck becomes the user's, with its stairway or ladder.
 
+- **Find in the model:** DWSIM reads the index of the imported plant model (ModelImport/AccessRecognition.cs,
+  "access.recognize") and shows in blue what it finds, with Keep, Keep all and Discard; what the user keeps
+  is only data over the model's steel, and what the user discards isn't found again. A platform is a set of
+  thin flat plates higher than 0.5 m that touch at one height, each outlined by the hull of its top face;
+  its guard comes from the bars along its edges at 0.9 to 1.25 m and 0.35 to 0.75 m and from the upright
+  plates at its edge. A ladder is two upright bars 0.3 to 0.65 m apart with rungs between them, caged when
+  pieces stand round the climber higher than 2 m. A stairway is two stringers at 20 to 50 degrees with
+  treads between them, rising 0.5 to 8 m. The classes of an IFC file (IfcStair, IfcStairFlight,
+  IfcRailing) and the names of a plant design program's tree (ESCADA, STAIR, MARINHEIRO, LADDER, GAIOLA,
+  CAGE, GCORPO, GUARDA, HANDRAIL, RODAPE, TOE) help where the shapes alone don't, and the groups of the
+  roles equipment and piping are left out. On real plant models from a plant design program the
+  recognition takes from 15 ms to 3 s.
+
 `--selftest-item=accesstools` (with `--dwsim-scene=` of a plant with a platform "user-deck-1") draws a
 platform, puts a ladder and a stairway on the edge of the user's platform, opens its panel, changes its
 guard and accepts a proposal, and checks what the window sends (selftest_accesstools.json).

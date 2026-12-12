@@ -53,6 +53,8 @@ namespace DWSIM.Extensions.SolidCraft
             [JsonProperty("drawn")] public bool Drawn = true;
             [JsonProperty("top")] public double Top;
             [JsonProperty("poly")] public List<double[]> Poly = new List<double[]>();
+            /// <summary>More outlines of the same platform at its height (the panels of grating beside the first one), or null.</summary>
+            [JsonProperty("more", NullValueHandling = NullValueHandling.Ignore)] public List<List<double[]>> More;
             [JsonProperty("handrail")] public bool Handrail = true;
             [JsonProperty("knee")] public bool KneeRail = true;
             [JsonProperty("toe")] public bool ToeBoard = true;
@@ -203,6 +205,45 @@ namespace DWSIM.Extensions.SolidCraft
                         if (!string.IsNullOrEmpty(was) && !Removed.Contains(was)) Removed.Add(was);
                         return null;
                     }
+                case "adopt":
+                    {
+                        // the access recognised in an imported model or a point cloud, with the ids it was found with
+                        var used = new HashSet<string>(Decks.Select(x => x.Id).Concat(Ladders.Select(x => x.Id)).Concat(Stairs.Select(x => x.Id)));
+                        var n = 0;
+                        foreach (var t in (m["decks"] as JArray ?? new JArray()).OfType<JObject>())
+                        {
+                            var d = new Deck { Id = (string)t["id"], Source = PlantAccess.Model, Drawn = false };
+                            if (!Foreign(d.Id) || used.Contains(d.Id) || Removed.Contains(d.Id)) continue;
+                            var wrong = ReadDeck(t, d, true);
+                            if (wrong != null) return wrong;
+                            Decks.Add(d);
+                            used.Add(d.Id);
+                            n++;
+                        }
+                        foreach (var t in (m["ladders"] as JArray ?? new JArray()).OfType<JObject>())
+                        {
+                            var l = new Ladder { Id = (string)t["id"], Source = PlantAccess.Model, Drawn = false };
+                            if (!Foreign(l.Id) || used.Contains(l.Id) || Removed.Contains(l.Id)) continue;
+                            var wrong = ReadLadder(t, l);
+                            if (wrong != null) return wrong;
+                            Ladders.Add(l);
+                            used.Add(l.Id);
+                            n++;
+                        }
+                        foreach (var t in (m["stairs"] as JArray ?? new JArray()).OfType<JObject>())
+                        {
+                            var s = new Stair { Id = (string)t["id"], Source = PlantAccess.Model, Drawn = false };
+                            if (!Foreign(s.Id) || used.Contains(s.Id) || Removed.Contains(s.Id)) continue;
+                            var wrong = ReadStair(t, s);
+                            if (wrong != null) return wrong;
+                            Stairs.Add(s);
+                            used.Add(s.Id);
+                            n++;
+                        }
+                        if (n == 0) return L10n.T("there is nothing new to keep of the access found");
+                        id = n.ToString(CultureInfo.InvariantCulture);
+                        return null;
+                    }
                 case "discard":
                     {
                         id = (string)m["deck"];
@@ -211,8 +252,11 @@ namespace DWSIM.Extensions.SolidCraft
                         return null;
                     }
             }
-            return L10n.T("the edit of the access must be add, set, remove, accept or discard");
+            return L10n.T("the edit of the access must be add, set, remove, accept, adopt or discard");
         }
+
+        /// <summary>An id of access found in an imported model or a point cloud.</summary>
+        static bool Foreign(string id) => id != null && (id.StartsWith("model-", StringComparison.Ordinal) || id.StartsWith("cloud-", StringComparison.Ordinal));
 
         static bool Num(JToken t, out double v)
         {
@@ -245,6 +289,18 @@ namespace DWSIM.Extensions.SolidCraft
                 if (poly == null || poly.Count < 3 || poly.Any(q => q == null)) return L10n.T("a platform needs an outline of three corners or more");
                 d.Poly = poly;
             }
+            if (m["more"] is JArray more)
+            {
+                var list = new List<List<double[]>>();
+                foreach (var part in more)
+                {
+                    var q = (part as JArray)?.Select(x => Point(x, 2)).ToList();
+                    if (q == null || q.Count < 3 || q.Any(x => x == null)) return L10n.T("a platform needs an outline of three corners or more");
+                    list.Add(q);
+                }
+                d.More = list.Count > 0 ? list : null;
+            }
+            if (m["group"] != null) d.Group = (string)m["group"];
             double top;
             if (m["top"] != null || full)
             {
@@ -282,6 +338,7 @@ namespace DWSIM.Extensions.SolidCraft
             }
             Flag(m, "cage", ref l.Cage);
             Flag(m, "drawn", ref l.Drawn);
+            if (m["group"] != null) l.Group = (string)m["group"];
             if (m["source"] != null) l.Source = (string)m["source"];
             return null;
         }
@@ -304,6 +361,7 @@ namespace DWSIM.Extensions.SolidCraft
             }
             if (m["deck"] != null) s.Deck = (string)m["deck"];
             Flag(m, "drawn", ref s.Drawn);
+            if (m["group"] != null) s.Group = (string)m["group"];
             if (m["source"] != null) s.Source = (string)m["source"];
             return null;
         }

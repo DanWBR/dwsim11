@@ -2671,6 +2671,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     }
                 case SceneProtocol.SiteRemove: return SiteRemove(m);
                 case SceneProtocol.AccessEdit: return AccessEdit(m);
+                case SceneProtocol.AccessRecognize: return AccessRecognize();
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
                 case SceneProtocol.Terrain: return SetTerrain(m);
                 case SceneProtocol.SiteMascot: return SetMascot(m);
@@ -3347,6 +3348,23 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             AccessLayout.Save(fs, a);
             var answer = SceneProtocol.Message(SceneProtocol.Ack);
             answer["id"] = id;
+            return answer;
+        }
+
+        JObject AccessRecognize()
+        {
+            var store = ModelImport.ModelStore.Load(fs);
+            if (store?.Model == null) return Error(L10n.T("the flowsheet does not have an imported plant model"), SceneProtocol.AccessRecognize);
+            var index = ModelImport.ModelImporter.Cached(store.Model);
+            if (index == null) return Error(L10n.T("the plant model is not read yet: open it in the window first"), SceneProtocol.AccessRecognize);
+            var found = ModelImport.AccessRecognition.Recognize(index, store.Groups, 0, ModelImport.AccessRecognition.FromCache(store.Model));
+            var saved = AccessLayout.Load(fs);
+            var known = new HashSet<string>(saved.Decks.Select(d => d.Id).Concat(saved.Ladders.Select(l => l.Id)).Concat(saved.Stairs.Select(s => s.Id)).Concat(saved.Removed));
+            found.Decks.RemoveAll(d => known.Contains(d.Id));
+            found.Ladders.RemoveAll(l => known.Contains(l.Id));
+            found.Stairs.RemoveAll(s => known.Contains(s.Id));
+            var answer = SceneProtocol.Message(SceneProtocol.AccessFound);
+            answer["access"] = JObject.Parse(Newtonsoft.Json.JsonConvert.SerializeObject(found));
             return answer;
         }
 

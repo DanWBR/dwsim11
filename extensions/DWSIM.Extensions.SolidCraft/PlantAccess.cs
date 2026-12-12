@@ -34,6 +34,10 @@ namespace DWSIM.Extensions.SolidCraft
         public string Kind;
         /// <summary>The corners of a "poly" deck in plan, world mm (Z unused), in order round it.</summary>
         public List<Vec3> Outline;
+        /// <summary>More outlines of a "poly" deck at its height (panels of grating side by side), or null.</summary>
+        public List<List<Vec3>> More;
+        /// <summary>The group of an imported model it was recognised in, or null.</summary>
+        public string Group;
         /// <summary>Where the deck comes from: <see cref="PlantAccess.Generator"/>, <see cref="PlantAccess.User"/>, <see cref="PlantAccess.Model"/> or <see cref="PlantAccess.Cloud"/>.</summary>
         public string Source = PlantAccess.Generator;
         /// <summary>The window draws it; else it is only data over the steel of an imported model (its outline shows when the user edits).</summary>
@@ -207,13 +211,15 @@ namespace DWSIM.Extensions.SolidCraft
             {
                 if (s?.Id == null || s.Poly == null || s.Poly.Count < 3) continue;
                 var outline = s.Poly.Select(q => new Vec3(q[0], q[1], 0)).ToList();
+                var more = s.More?.Where(p => p != null && p.Count >= 3).Select(p => p.Select(q => new Vec3(q[0], q[1], 0)).ToList()).ToList();
+                var all = outline.Concat(more?.SelectMany(p => p) ?? Enumerable.Empty<Vec3>()).ToList();
                 double cx = outline.Average(q => q.X), cy = outline.Average(q => q.Y);
                 Decks.Add(new AccessDeck
                 {
                     Id = s.Id, Item = s.Id, Kind = "poly", Outline = outline, Center = new Vec3(cx, cy, s.Top),
                     Tag = string.IsNullOrWhiteSpace(s.Tag) ? s.Id : s.Tag, Source = s.Source ?? User, Drawn = s.Drawn, Saved = true,
-                    Handrail = s.Handrail, KneeRail = s.KneeRail, ToeBoard = s.ToeBoard,
-                    SizeX = outline.Max(q => q.X) - outline.Min(q => q.X), SizeY = outline.Max(q => q.Y) - outline.Min(q => q.Y)
+                    Handrail = s.Handrail, KneeRail = s.KneeRail, ToeBoard = s.ToeBoard, More = more != null && more.Count > 0 ? more : null, Group = s.Group,
+                    SizeX = all.Max(q => q.X) - all.Min(q => q.X), SizeY = all.Max(q => q.Y) - all.Min(q => q.Y)
                 });
             }
             foreach (var s in saved.Stairs)
@@ -354,17 +360,21 @@ namespace DWSIM.Extensions.SolidCraft
             }
             if (d.Kind == "poly" && d.Outline != null && d.Outline.Count >= 3)
             {
-                if (Inside(d.Outline, at.X, at.Y)) return 0;
                 var best = double.MaxValue;
-                for (var i = 0; i < d.Outline.Count; i++)
+                foreach (var poly in new[] { d.Outline }.Concat(d.More ?? new List<List<Vec3>>()))
                 {
-                    var p = d.Outline[i];
-                    var q = d.Outline[(i + 1) % d.Outline.Count];
-                    double vx = q.X - p.X, vy = q.Y - p.Y;
-                    var l2 = vx * vx + vy * vy;
-                    var t = l2 > 0 ? Math.Max(0, Math.Min(1, ((at.X - p.X) * vx + (at.Y - p.Y) * vy) / l2)) : 0;
-                    double ex = p.X + t * vx - at.X, ey = p.Y + t * vy - at.Y;
-                    best = Math.Min(best, Math.Sqrt(ex * ex + ey * ey));
+                    if (poly == null || poly.Count < 3) continue;
+                    if (Inside(poly, at.X, at.Y)) return 0;
+                    for (var i = 0; i < poly.Count; i++)
+                    {
+                        var p = poly[i];
+                        var q = poly[(i + 1) % poly.Count];
+                        double vx = q.X - p.X, vy = q.Y - p.Y;
+                        var l2 = vx * vx + vy * vy;
+                        var t = l2 > 0 ? Math.Max(0, Math.Min(1, ((at.X - p.X) * vx + (at.Y - p.Y) * vy) / l2)) : 0;
+                        double ex = p.X + t * vx - at.X, ey = p.Y + t * vy - at.Y;
+                        best = Math.Min(best, Math.Sqrt(ex * ex + ey * ey));
+                    }
                 }
                 return best;
             }
@@ -699,6 +709,7 @@ namespace DWSIM.Extensions.SolidCraft
                     ["id"] = d.Id, ["item"] = d.Item, ["kind"] = d.Kind, ["c"] = V(d.Center),
                     ["inner"] = Math.Round(d.Inner), ["outer"] = Math.Round(d.Outer), ["sx"] = Math.Round(d.SizeX), ["sy"] = Math.Round(d.SizeY),
                     ["poly"] = d.Outline == null ? null : new JArray(d.Outline.Select(q => new JArray(Math.Round(q.X), Math.Round(q.Y)))),
+                    ["more"] = d.More == null ? null : new JArray(d.More.Select(p => new JArray(p.Select(q => new JArray(Math.Round(q.X), Math.Round(q.Y)))))),
                     ["tag"] = d.Tag, ["source"] = d.Source, ["drawn"] = d.Drawn, ["saved"] = d.Saved,
                     ["guard"] = new JArray(d.Handrail, d.KneeRail, d.ToeBoard)
                 })),

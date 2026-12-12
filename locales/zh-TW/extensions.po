@@ -63,12 +63,16 @@ msgid "the proposal must have the centre and the size of its deck"
 msgstr "建議必須包含其平臺的中心和尺寸"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "there is nothing new to keep of the access found"
+msgstr "找到的登高設施中沒有可保留的新項目"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
 msgid "the edit must name the proposal it discards"
 msgstr "編輯必須指明要捨棄的建議"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
-msgid "the edit of the access must be add, set, remove, accept or discard"
-msgstr "登高設施的編輯必須是 add、set、remove、accept 或 discard 其中之一"
+msgid "the edit of the access must be add, set, remove, accept, adopt or discard"
+msgstr "登高設施的編輯操作必須是 add、set、remove、accept、adopt 或 discard"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
 msgid "a platform needs an outline of three corners or more"
@@ -2939,6 +2943,14 @@ msgid "there is no object of the site '{0}'"
 msgstr "不存在場地物件「{0}」"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flowsheet does not have an imported plant model"
+msgstr "流程圖中沒有匯入的裝置模型"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the plant model is not read yet: open it in the window first"
+msgstr "裝置模型尚未讀取：請先在視窗中開啟它"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the site is already made of objects"
 msgstr "場地已由物件構成"
 
@@ -3714,6 +3726,9 @@ msgstr "錄製 3D 飛越影片 (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D 在使用 Vulkan 或 Direct3D 時意外關閉，某些顯示卡驅動程式會出現這種情況。它將使用 OpenGL 重新開啟，從現在起 DWSIM 將為 DWSIM 3D 使用 OpenGL。您可以在設定中變更此項。"
+
+#~ msgid "the edit of the access must be add, set, remove, accept or discard"
+#~ msgstr "登高設施的編輯必須是 add、set、remove、accept 或 discard 其中之一"
 
 #~ msgid "Draws the plot plan of the 3D plant model with the equipment coordinates, the pipe rack, the road and the battery limit, saved as DXF, DWG, PDF and PNG."
 #~ msgstr "繪製 3D 裝置模型的總平面佈置圖，包含設備座標、管廊、道路和界區，並儲存為 DXF、DWG、PDF 和 PNG。"

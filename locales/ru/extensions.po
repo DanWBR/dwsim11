@@ -63,12 +63,16 @@ msgid "the proposal must have the centre and the size of its deck"
 msgstr "предложение должно содержать центр и размер своей площадки"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "there is nothing new to keep of the access found"
+msgstr "среди найденных площадок и лестниц нет ничего нового, что можно оставить"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
 msgid "the edit must name the proposal it discards"
 msgstr "правка должна указывать, какое предложение отклоняется"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
-msgid "the edit of the access must be add, set, remove, accept or discard"
-msgstr "правка площадок и лестниц должна быть одной из операций: add, set, remove, accept или discard"
+msgid "the edit of the access must be add, set, remove, accept, adopt or discard"
+msgstr "правка площадок и лестниц должна быть одной из операций add, set, remove, accept, adopt или discard"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
 msgid "a platform needs an outline of three corners or more"
@@ -2945,6 +2949,14 @@ msgid "there is no object of the site '{0}'"
 msgstr "нет объекта площадки '{0}'"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flowsheet does not have an imported plant model"
+msgstr "в схеме нет импортированной модели установки"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the plant model is not read yet: open it in the window first"
+msgstr "модель установки еще не прочитана: сначала откройте ее в окне"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the site is already made of objects"
 msgstr "площадка уже состоит из объектов"
 
@@ -3766,6 +3778,9 @@ msgstr "Записать видео 3D-облета (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D неожиданно закрылся при работе с Vulkan или Direct3D, что случается с некоторыми графическими драйверами. Он снова открывается с OpenGL, и с этого момента DWSIM будет использовать OpenGL для DWSIM 3D. Это можно изменить в настройках."
+
+#~ msgid "the edit of the access must be add, set, remove, accept or discard"
+#~ msgstr "правка площадок и лестниц должна быть одной из операций: add, set, remove, accept или discard"
 
 #~ msgid "Draws the plot plan of the 3D plant model with the equipment coordinates, the pipe rack, the road and the battery limit, saved as DXF, DWG, PDF and PNG."
 #~ msgstr "Чертит план расположения 3D-модели установки с координатами оборудования, эстакадой трубопроводов, дорогой и границей установки и сохраняет его в форматах DXF, DWG, PDF и PNG."

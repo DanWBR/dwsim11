@@ -63,12 +63,16 @@ msgid "the proposal must have the centre and the size of its deck"
 msgstr "usulan harus memuat titik pusat dan ukuran platformnya"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "there is nothing new to keep of the access found"
+msgstr "tidak ada akses temuan baru yang dapat dipertahankan"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
 msgid "the edit must name the proposal it discards"
 msgstr "suntingan harus menyebutkan usulan yang dibuang"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
-msgid "the edit of the access must be add, set, remove, accept or discard"
-msgstr "suntingan akses harus berupa add, set, remove, accept, atau discard"
+msgid "the edit of the access must be add, set, remove, accept, adopt or discard"
+msgstr "suntingan akses harus berupa add, set, remove, accept, adopt, atau discard"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
 msgid "a platform needs an outline of three corners or more"
@@ -2939,6 +2943,14 @@ msgid "there is no object of the site '{0}'"
 msgstr "objek lokasi '{0}' tidak ada"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flowsheet does not have an imported plant model"
+msgstr "diagram alir tidak memiliki model pabrik yang diimpor"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the plant model is not read yet: open it in the window first"
+msgstr "model pabrik belum dibaca: buka terlebih dahulu di jendela"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the site is already made of objects"
 msgstr "lokasi sudah terdiri dari objek"
 
@@ -3714,6 +3726,9 @@ msgstr "Rekam Video Terbang Lintas 3D (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D tertutup secara tak terduga dengan Vulkan atau Direct3D, yang terjadi pada beberapa driver grafis. DWSIM 3D dibuka lagi dengan OpenGL, dan DWSIM akan menggunakan OpenGL untuk DWSIM 3D mulai sekarang. Anda dapat mengubahnya di pengaturan."
+
+#~ msgid "the edit of the access must be add, set, remove, accept or discard"
+#~ msgstr "suntingan akses harus berupa add, set, remove, accept, atau discard"
 
 #~ msgid "Draws the plot plan of the 3D plant model with the equipment coordinates, the pipe rack, the road and the battery limit, saved as DXF, DWG, PDF and PNG."
 #~ msgstr "Menggambar denah tata letak model 3D pabrik dengan koordinat peralatan, pipe rack, jalan, dan batas unit (battery limit), disimpan sebagai DXF, DWG, PDF, dan PNG."

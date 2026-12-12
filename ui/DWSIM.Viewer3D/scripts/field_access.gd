@@ -45,12 +45,20 @@ func set_access(a) -> void:
 			"inner": float(d.get("inner", 0)) / 1000.0, "outer": float(d.get("outer", 0)) / 1000.0,
 			"sx": float(d.get("sx", 0)) / 1000.0, "sz": float(d.get("sy", 0)) / 1000.0}
 		if deck["kind"] == "poly":
-			var poly := PackedVector2Array()
-			for q in d.get("poly", []):
-				poly.append(Vector2(float(q[0]) / 1000.0, -float(q[1]) / 1000.0))
-			if poly.size() < 3:
+			var polys := []
+			var all := [d.get("poly", [])]
+			if d.get("more") is Array:
+				all.append_array(d["more"])
+			for raw in all:
+				var poly := PackedVector2Array()
+				for q in raw:
+					poly.append(Vector2(float(q[0]) / 1000.0, -float(q[1]) / 1000.0))
+				if poly.size() >= 3:
+					polys.append(poly)
+			if polys.is_empty():
 				continue
-			deck["poly"] = poly
+			deck["poly"] = polys[0]
+			deck["polys"] = polys
 		decks.append(deck)
 		by_id[deck["id"]] = deck
 		if deck["kind"] == "ring":
@@ -86,15 +94,19 @@ func on_deck(d: Dictionary, p: Vector3, margin := 0.25) -> bool:
 		return r >= float(d["inner"]) + margin and r <= float(d["outer"]) - margin * 0.5
 	if d["kind"] == "poly":
 		var q := Vector2(p.x, p.z)
-		var poly: PackedVector2Array = d["poly"]
-		if not Geometry2D.is_point_in_polygon(q, poly):
-			return false
-		if margin <= 0.0:
-			return true
-		for i in poly.size():
-			if Geometry2D.get_closest_point_to_segment(q, poly[i], poly[(i + 1) % poly.size()]).distance_to(q) < margin * 0.5:
-				return false
-		return true
+		for poly in d.get("polys", [d["poly"]]):
+			if not Geometry2D.is_point_in_polygon(q, poly):
+				continue
+			if margin <= 0.0:
+				return true
+			var clear := true
+			for i in (poly as PackedVector2Array).size():
+				if Geometry2D.get_closest_point_to_segment(q, poly[i], poly[(i + 1) % poly.size()]).distance_to(q) < margin * 0.5:
+					clear = false
+					break
+			if clear:
+				return true
+		return false
 	return absf(p.x - c.x) <= float(d["sx"]) / 2.0 - margin * 0.5 and absf(p.z - c.z) <= float(d["sz"]) / 2.0 - margin * 0.5
 
 
