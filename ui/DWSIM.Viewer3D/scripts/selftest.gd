@@ -4052,6 +4052,7 @@ func _run_room() -> void:
 	await _wait(0.8)
 	res["camera_in"] = r.camera_in == b
 	res["plant_through_windows"] = (fm.cam.cull_mask & 1) != 0 and bool(inf.get("windows", false))
+	res["weather_outside"] = (fm.cam.cull_mask & PlantEnvironment.WEATHER_LAYER) == 0
 	res["own_light"] = fm.cam.environment != null
 	await _grab("room_3_main")
 	res["main_ms"] = await _frames(3.0)

@@ -275,14 +275,14 @@ func _door(b: Node3D, inf: Dictionary, here: Vector3, delta: float) -> void:
 
 
 ## Someone inside sees the inside in its own light; through the windows, the sky and the plant (a
-## building without windows hides the plant from the camera).
+## building without windows hides the plant from the camera). The rain and the snow stay outside.
 func _camera_inside(cam: Camera3D, walking: bool) -> void:
 	var fm = main.field_mode
 	if fm == null or fm.cam == null:
 		return
 	var fc: Camera3D = fm.cam
 	if walking and camera_in != null:
-		fc.cull_mask = 0xFFFFF if bool(info(camera_in).get("windows", false)) else ControlRoomModel.INTERIOR_LAYER
+		fc.cull_mask = (0xFFFFF & ~PlantEnvironment.WEATHER_LAYER) if bool(info(camera_in).get("windows", false)) else ControlRoomModel.INTERIOR_LAYER
 		fc.environment = _interior_env()
 	else:
 		fc.cull_mask = 0xFFFFF

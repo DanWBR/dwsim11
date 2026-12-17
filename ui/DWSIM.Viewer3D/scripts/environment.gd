@@ -18,6 +18,8 @@ const STYLE_NAMES := ["Stylized", "Realistic"]
 ## Southern latitude of a Brazilian plant, degrees; the plot plan's Y is north.
 const LATITUDE := -22.9
 const SETTINGS := "user://environment.cfg"
+## The render layer of the rain and the snow, which a camera inside a building leaves out (room.gd).
+const WEATHER_LAYER := 1 << 16
 
 var main: Node3D
 var env: Environment
@@ -340,6 +342,7 @@ func _particles(rain: bool) -> GPUParticles3D:
 	p.visibility_aabb = AABB(Vector3(-400, -100, -400), Vector3(800, 200, 800))
 	p.emitting = false
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.layers = WEATHER_LAYER
 	add_child(p)
 	return p
 

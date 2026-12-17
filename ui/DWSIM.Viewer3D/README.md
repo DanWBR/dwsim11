@@ -994,7 +994,7 @@ control room", whose panel sends `room.edit` to DWSIM; the building grows with t
 While the field operator walks (F2), the inside shows only to someone in the building or near its
 door (scripts/room.gd). When the camera is inside, the inside (render layer 11) is in the building's
 own light: the sun, the moon and the lamps of the site don't light it, and the sky and the plant show
-through the windows. The site drawn on its own doesn't put anything inside the building, and the
+through the windows. The rain and the snow (render layer 17) don't fall inside, because that camera leaves their layer out. The site drawn on its own doesn't put anything inside the building, and the
 people of the rounds and of the maintenance jobs don't show while their path crosses it. The entrance door swings open in front of whoever comes to it. The other desks have
 operators sitting at them, and someone stands at the coffee machine. Inside the building everyone
 is realistic, whatever the style of the window: the field operator becomes realistic at the
@@ -1112,7 +1112,8 @@ go to selftest_ots.json, and the journal on DWSIM's side shows the commands with
 `--selftest-item=room` (with `--dwsim-scene=`) takes pictures of the building from outside (and of
 the side with the windows, by day and at night), walks
 the operator in through the entrance, checks that the door opened, that the feet stand on the floor
-of the building and that the plant shows through the windows, sits at the free desk, looks at the
+of the building, that the plant shows through the windows and that the rain and the snow stay out
+of the camera inside, sits at the free desk, looks at the
 monitors and stands up, takes a picture of each room, changes the arrangement to ten desks from its
 panel and leaves. It writes the checks and the frame times inside and outside to selftest_room.json.
 
