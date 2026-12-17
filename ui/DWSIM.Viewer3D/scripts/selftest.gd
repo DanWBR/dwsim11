@@ -4056,6 +4056,23 @@ func _run_room() -> void:
 	res["own_light"] = fm.cam.environment != null
 	await _grab("room_3_main")
 	res["main_ms"] = await _frames(3.0)
+	# the operator walks at a desk someone sits at, and stops at the block of the chair
+	for s in inf["seats"]:
+		if int(s["index"]) != r.own_seat:
+			var chair_w: Vector3 = b.global_transform * (s["chair"] as Vector3)
+			var from_w: Vector3 = b.global_transform * ((s["stand"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0))
+			var to_desk: Vector3 = b.global_transform.basis * (s["face"] as Vector3)
+			fm.body.global_position = from_w - to_desk * 0.6
+			fm.yaw = atan2(-to_desk.x, -to_desk.z)
+			await _wait(0.3)
+			_key_hold(KEY_W, true)
+			await _wait(1.5)
+			_key_hold(KEY_W, false)
+			await _wait(0.3)
+			var at: Vector3 = fm.position_now()
+			res["sitting_gap_m"] = snappedf(Vector2(at.x - chair_w.x, at.z - chair_w.z).length(), 0.01)
+			res["stopped_at_sitting"] = res["sitting_gap_m"] > float(r.SITTING_BLOCK.z) / 2.0
+			break
 	fm.body.global_position = stand
 	await _wait(0.3)
 	res["hint_at_desk"] = r._hint != null and r._hint.visible

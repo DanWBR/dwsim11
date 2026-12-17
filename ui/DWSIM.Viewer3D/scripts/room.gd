@@ -341,8 +341,16 @@ func _interior_env() -> Environment:
 
 # --- people at the desks -------------------------------------------------------------------------
 
+## The block of someone sitting at a desk: the chair with its five-star base and the person on it, m
+## (the legs go under the desk, which has its own block).
+const SITTING_BLOCK := Vector3(0.7, 1.4, 0.75)
+## The block of someone standing, m.
+const STANDING_BLOCK := Vector3(0.5, 1.8, 0.5)
+
 ## An operator at each desk but the one kept for this window, and someone at the coffee machine;
 ## the people of the control room are always the realistic ones, whatever the style of the window.
+## The field operator cannot walk through them: each one sitting takes a block round the chair, and
+## the one at the coffee machine a block round the body (the walls' layer, as in control_room.gd).
 func _ensure_people(b: Node3D) -> void:
 	var key := b.get_instance_id()
 	if _people.has(key):
@@ -370,6 +378,8 @@ func _ensure_people(b: Node3D) -> void:
 		p.position = (seat["chair"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0) + seat_offset(p, face)
 		_inside_only(p)
 		PlantPeople.play(p, "sit")
+		var chair: Vector3 = seat["chair"]
+		ControlRoomModel._solid(crowd, SITTING_BLOCK, Vector3(chair.x, p.position.y + SITTING_BLOCK.y / 2.0, chair.z), p.rotation.y)
 		if occupants.has(index):
 			# a trainee at a console: the name over the head
 			var tag := Label3D.new()
@@ -393,6 +403,7 @@ func _ensure_people(b: Node3D) -> void:
 			p.rotation.y = PI
 			_inside_only(p)
 			PlantPeople.play(p, "idle")
+			ControlRoomModel._solid(crowd, STANDING_BLOCK, p.position + Vector3(0, STANDING_BLOCK.y / 2.0, 0))
 	# the supervisor of the shift walks behind the desks and stops at one now and then
 	var path := []
 	for seat in inf.get("seats", []):
