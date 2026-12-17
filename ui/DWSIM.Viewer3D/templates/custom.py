@@ -5,8 +5,9 @@
 # and the user's own site objects), walks the plant with physics bodies and ray casts (field mode),
 # draws smoke and fire with noise (hazards) and can encrypt its link with TLS (mbedtls). The chat
 # with the DWSIM Assistant talks to the assistant over a WebSocket and formats its answers with
-# regular expressions (assistant_chat.gd), so the websocket and regex modules stay in. It uses no
-# navigation, XR, other networking, video, or runtime texture compression.
+# regular expressions (assistant_chat.gd), so the websocket and regex modules stay in. The field
+# operator can walk the plant in a PC headset (vr.gd), so XR and the OpenXR module stay in too.
+# It uses no navigation, mobile or web XR, other networking, video, or runtime texture compression.
 # So those parts are left out, and the binary is optimized for size with full link-time
 # optimization. With deprecated = "no" the deprecated API is gone too, so the scripts use only the
 # current names (Image.create_empty, not Image.create).
@@ -26,7 +27,6 @@ accesskit = "no"
 disable_physics_2d = "yes"
 disable_navigation_2d = "yes"
 disable_navigation_3d = "yes"
-disable_xr = "yes"
 
 # Modules the window does not use (SCons reads plain assignments only, so one line each).
 module_astcenc_enabled = "no"
@@ -55,7 +55,6 @@ module_multiplayer_enabled = "no"
 module_navigation_2d_enabled = "no"
 module_navigation_3d_enabled = "no"
 module_objectdb_profiler_enabled = "no"
-module_openxr_enabled = "no"
 module_raycast_enabled = "no"
 module_text_server_fb_enabled = "no"
 module_tga_enabled = "no"
