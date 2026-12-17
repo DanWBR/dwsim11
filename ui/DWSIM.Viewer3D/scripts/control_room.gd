@@ -266,7 +266,7 @@ static func _mat(key: String) -> Material:
 ## A square grid of tiles as a small texture: one tile of `edge` metres a quarter of the picture.
 static func _tiles(edge: float, fill: Color, line: Color) -> Texture2D:
 	var n := 64
-	var img := Image.create(n, n, false, Image.FORMAT_RGB8)
+	var img := Image.create_empty(n, n, false, Image.FORMAT_RGB8)
 	img.fill(fill)
 	for k in 2:
 		var at := k * n / 2

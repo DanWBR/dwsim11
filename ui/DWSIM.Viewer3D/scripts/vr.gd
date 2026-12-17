@@ -29,10 +29,13 @@ var on := false
 var simulated := false
 ## Why the headset didn't start, or "".
 var message := ""
-var origin: XROrigin3D
-var head: XRCamera3D
-var left: XRController3D
-var right: XRController3D
+## The XR nodes (XROrigin3D, XRCamera3D, XRController3D) are typed by their base classes and made by name, because an
+## export template built without XR (disable_xr) doesn't have those classes, and a script that names them doesn't
+## compile there; then the whole window would stop. Without them the self-test uses plain nodes.
+var origin: Node3D
+var head: Camera3D
+var left: Node3D
+var right: Node3D
 var card: Label3D
 var hint: Label3D
 var tablet: MeshInstance3D
@@ -70,15 +73,20 @@ func start(simulate := false) -> bool:
 		return true
 	simulated = simulate
 	if not simulated:
-		var xr := XRServer.find_interface("OpenXR")
+		if not Engine.has_singleton("XRServer") or not ClassDB.class_exists("XROrigin3D"):
+			message = tr("This build of the 3D window doesn't include virtual reality, so the plant opens on the screen.")
+			main._show_toast(message)
+			return false
+		var xr = Engine.get_singleton("XRServer").find_interface("OpenXR")
 		if xr == null or not xr.is_initialized():
 			message = tr("The headset didn't start. Check that it is connected and that its OpenXR runtime (SteamVR or the Meta Quest Link app) is running and set as the active one, then open the window in VR again.")
 			main._show_toast(message)
 			return false
-		get_viewport().use_xr = true
+		get_viewport().set("use_xr", true)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-		if xr is OpenXRInterface and (xr as OpenXRInterface).display_refresh_rate > 0.0:
-			Engine.physics_ticks_per_second = int(roundf((xr as OpenXRInterface).display_refresh_rate))
+		var rate := float(xr.get("display_refresh_rate")) if "display_refresh_rate" in xr else 0.0
+		if rate > 0.0:
+			Engine.physics_ticks_per_second = int(roundf(rate))
 		# a headset draws the plant twice at its own rate: the high quality of a screen (ambient occlusion, indirect light,
 		# the large shadow atlas) would drop frames, so the medium quality is the most it takes
 		if main.surroundings != null and main.surroundings.quality > PlantEnvironment.Quality.MEDIUM:
@@ -98,11 +106,16 @@ func start(simulate := false) -> bool:
 	return true
 
 
+## A node of an XR class, or a node of its base class when the build doesn't have XR (only the self-test gets there).
+static func _xr_node(cls: String, base: String) -> Node3D:
+	return (ClassDB.instantiate(cls) if ClassDB.class_exists(cls) else ClassDB.instantiate(base)) as Node3D
+
+
 func _build() -> void:
-	origin = XROrigin3D.new()
+	origin = _xr_node("XROrigin3D", "Node3D")
 	origin.name = "vr_origin"
 	main.add_child(origin)
-	head = XRCamera3D.new()
+	head = _xr_node("XRCamera3D", "Camera3D") as Camera3D
 	head.name = "vr_head"
 	head.near = 0.05
 	head.far = 3000.0
@@ -155,11 +168,11 @@ func _build() -> void:
 	_build_tablet()
 
 
-func _hand(tracker: String, color: Color) -> XRController3D:
-	var c := XRController3D.new()
+func _hand(tracker: String, color: Color) -> Node3D:
+	var c := _xr_node("XRController3D", "Node3D")
 	c.name = "vr_" + tracker
-	c.tracker = tracker
-	c.pose = "aim"
+	c.set("tracker", StringName(tracker))
+	c.set("pose", &"aim")
 	origin.add_child(c)
 	var m := MeshInstance3D.new()
 	var box := BoxMesh.new()
@@ -290,19 +303,19 @@ func keypad(key: String) -> void:
 
 # --- each frame -----------------------------------------------------------------------------------------------------
 
-func _vec(c: XRController3D, name: String) -> Vector2:
+func _vec(c: Node3D, name: String) -> Vector2:
 	if simulated:
 		return sim.get(("L:" if c == left else "R:") + name, Vector2.ZERO)
-	return c.get_vector2(name)
+	return c.call("get_vector2", name)
 
 
-func _btn(c: XRController3D, name: String) -> bool:
+func _btn(c: Node3D, name: String) -> bool:
 	if simulated:
 		return bool(sim.get(("L:" if c == left else "R:") + name, false))
-	return c.is_button_pressed(name)
+	return bool(c.call("is_button_pressed", name))
 
 
-func _pressed(c: XRController3D, name: String) -> bool:
+func _pressed(c: Node3D, name: String) -> bool:
 	var key := ("L:" if c == left else "R:") + name
 	var now := _btn(c, name)
 	var was := bool(_prev.get(key, false))

@@ -69,7 +69,7 @@ static func _use(img: Image) -> void:
 ## The global uniforms the people's shader reads.
 static func apply_people() -> void:
 	if _blank == null:
-		var b := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+		var b := Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
 		b.fill(Color(0, 0, 0, 0))
 		_blank = ImageTexture.create_from_image(b)
 	var on := texture != null and on_coveralls

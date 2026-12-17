@@ -4526,6 +4526,10 @@ msgid "LEFT"
 msgstr "LINKS"
 
 #: scripts/vr.gd
+msgid "This build of the 3D window doesn't include virtual reality, so the plant opens on the screen."
+msgstr "Diese Version des 3D-Fensters enthält keine virtuelle Realität, daher öffnet sich die Anlage auf dem Bildschirm."
+
+#: scripts/vr.gd
 msgid "The headset didn't start. Check that it is connected and that its OpenXR runtime (SteamVR or the Meta Quest Link app) is running and set as the active one, then open the window in VR again."
 msgstr "Das Headset ist nicht gestartet. Prüfen Sie, ob es angeschlossen ist und seine OpenXR-Laufzeit (SteamVR oder die App Meta Quest Link) läuft und als aktive eingestellt ist, und öffnen Sie das Fenster dann erneut in VR."
 

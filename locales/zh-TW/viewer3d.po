@@ -4526,6 +4526,10 @@ msgid "LEFT"
 msgstr "左"
 
 #: scripts/vr.gd
+msgid "This build of the 3D window doesn't include virtual reality, so the plant opens on the screen."
+msgstr "此版本的 3D 視窗不包含虛擬實境，因此工廠在螢幕上開啟。"
+
+#: scripts/vr.gd
 msgid "The headset didn't start. Check that it is connected and that its OpenXR runtime (SteamVR or the Meta Quest Link app) is running and set as the active one, then open the window in VR again."
 msgstr "頭顯未能啟動。請檢查頭顯已連接，並且其 OpenXR 執行時（SteamVR 或 Meta Quest Link 應用）正在執行並設為當前執行時，然後再次以 VR 開啟視窗。"
 
