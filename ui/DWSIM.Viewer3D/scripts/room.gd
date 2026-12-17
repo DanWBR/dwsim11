@@ -349,8 +349,9 @@ const STANDING_BLOCK := Vector3(0.5, 1.8, 0.5)
 
 ## An operator at each desk but the one kept for this window, and someone at the coffee machine;
 ## the people of the control room are always the realistic ones, whatever the style of the window.
-## The field operator cannot walk through them: each one sitting takes a block round the chair, and
-## the one at the coffee machine a block round the body (the walls' layer, as in control_room.gd).
+## The field operator cannot walk through them: each one sitting takes a block round the chair, the
+## one at the coffee machine a block round the body (the walls' layer, as in control_room.gd), and the
+## supervisor a block that goes with him.
 func _ensure_people(b: Node3D) -> void:
 	var key := b.get_instance_id()
 	if _people.has(key):
@@ -404,9 +405,12 @@ func _ensure_people(b: Node3D) -> void:
 			_inside_only(p)
 			PlantPeople.play(p, "idle")
 			ControlRoomModel._solid(crowd, STANDING_BLOCK, p.position + Vector3(0, STANDING_BLOCK.y / 2.0, 0))
-	# the supervisor of the shift walks behind the desks and stops at one now and then
+	# the supervisor of the shift walks behind the desks and stops at one now and then; the free desk
+	# of this window is left out, because the field operator stands up right where he would stand
 	var path := []
 	for seat in inf.get("seats", []):
+		if int(seat["index"]) == own_seat and (console or not occupants.has(int(seat["index"]))):
+			continue
 		path.append({"at": (seat["stand"] as Vector3) + Vector3(0, ControlRoomModel.FLOOR, 0) - (seat["face"] as Vector3) * 0.15, "face": seat["face"]})
 	if not path.is_empty():
 		var boss := PlantPeople.make("character-male-c", rng, "engineer", true)
@@ -416,7 +420,11 @@ func _ensure_people(b: Node3D) -> void:
 			boss.position = path[0]["at"]
 			_inside_only(boss)
 			PlantPeople.play(boss, "idle")
-			_supervisors[key] = {"node": boss, "path": path, "i": 0, "wait": 4.0, "walking": false, "rng": rng}
+			# a sibling of his, not his child: the people are scaled, and a scaled body collides wrongly
+			var block := _moving_block(STANDING_BLOCK)
+			crowd.add_child(block)
+			block.position = boss.position
+			_supervisors[key] = {"node": boss, "block": block, "path": path, "i": 0, "wait": 4.0, "walking": false, "rng": rng}
 
 
 ## The supervisor stands behind a desk for a few seconds, looking at its monitors, and then walks to
@@ -439,10 +447,26 @@ func _supervise(b: Node3D, delta: float) -> void:
 	var to: Vector3 = path[int(s["i"])]["at"] - boss.position
 	to.y = 0.0
 	if to.length() > 0.05:
+		# the field operator in the way: he waits, and after a while he goes to another desk
+		if _in_the_way(boss, to):
+			if bool(s["walking"]):
+				s["walking"] = false
+				PlantPeople.play(boss, "idle")
+			s["blocked"] = float(s.get("blocked", 0.0)) + delta
+			if float(s["blocked"]) > 3.0 and path.size() > 1:
+				s["blocked"] = 0.0
+				var rng: RandomNumberGenerator = s["rng"]
+				var other := int(s["i"])
+				while other == int(s["i"]):
+					other = rng.randi_range(0, path.size() - 1)
+				s["i"] = other
+			return
+		s["blocked"] = 0.0
 		if not bool(s["walking"]):
 			s["walking"] = true
 			PlantPeople.play(boss, "walk", 0.8)
 		boss.position += to.normalized() * minf(to.length(), 0.9 * delta)
+		(s["block"] as Node3D).position = boss.position
 		boss.rotation.y = atan2(to.x, to.z)
 		return
 	# at the desk: facing its monitors, for 5 to 12 s
@@ -451,6 +475,38 @@ func _supervise(b: Node3D, delta: float) -> void:
 	s["walking"] = false
 	PlantPeople.play(boss, "idle")
 	s["wait"] = (s["rng"] as RandomNumberGenerator).randf_range(5.0, 12.0)
+
+
+## A block of the walls' layer that moves with someone who walks (its position follows the person's),
+## so that the field operator stops at them.
+static func _moving_block(size: Vector3) -> AnimatableBody3D:
+	var body := AnimatableBody3D.new()
+	body.name = "block"
+	body.sync_to_physics = false
+	body.collision_layer = ControlRoomModel.WALL_LAYER
+	body.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	cs.shape = shape
+	cs.position = Vector3(0, size.y / 2.0, 0)
+	body.add_child(cs)
+	return body
+
+
+## Whether the field operator stands less than a metre ahead of someone walking along `to` (in the
+## frame of the person's parent).
+func _in_the_way(person: Node3D, to: Vector3) -> bool:
+	var fm = main.field_mode
+	if fm == null or not fm.active or fm.body == null:
+		return false
+	var d: Vector3 = fm.position_now() - person.global_position
+	d.y = 0.0
+	var dir: Vector3 = person.get_parent().global_transform.basis * to
+	dir.y = 0.0
+	if d.length() > 1.0 or dir.length() < 1e-4:
+		return false
+	return d.length() < 0.2 or d.normalized().dot(dir.normalized()) > 0.3
 
 
 ## The lights of the rooms come down a little at night, as the people of a night shift keep them so

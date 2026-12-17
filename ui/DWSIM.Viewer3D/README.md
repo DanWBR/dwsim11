@@ -1083,7 +1083,7 @@ along the walls alone would leave less, and the centre stays free. With 8 desks 
 8.2 x 8.9 m and the building 19.7 x 11.4 m. The desks are 0.74 m high, and the monitors stand about
 0.88 m from the eyes of someone sitting. In a stack of 2 x 2 the upper row leans towards the eyes,
 and its upper edge is about 19 degrees above the line of sight; a desk of two or three monitors keeps
-them all below it. The supervisor of the shift walks behind the desks and stops at one now and then.
+them all below it. The supervisor of the shift walks behind the desks and stops at one now and then, but not at the free desk of the window. The field operator stops at him, and when the field operator stands in his way, he waits and after three seconds goes to another desk.
 At night the lights of the rooms come down to 65 % (ISO 11064-6 asks for lighting that can be
 dimmed). The sealed tiles of the raised floor shine a little, and a reflection probe of the main room,
 taken once, gives the floor and the desks the room to reflect.
@@ -1113,7 +1113,7 @@ go to selftest_ots.json, and the journal on DWSIM's side shows the commands with
 the side with the windows, by day and at night), walks
 the operator in through the entrance, checks that the door opened, that the feet stand on the floor
 of the building, that the plant shows through the windows and that the rain and the snow stay out
-of the camera inside, walks at a desk someone sits at and checks that the operator stops at the chair, sits at the free desk, looks at the
+of the camera inside, walks at a desk someone sits at and checks that the operator stops at the chair and then at the supervisor, sits at the free desk, looks at the
 monitors and stands up, takes a picture of each room, changes the arrangement to ten desks from its
 panel and leaves. It writes the checks and the frame times inside and outside to selftest_room.json.
 

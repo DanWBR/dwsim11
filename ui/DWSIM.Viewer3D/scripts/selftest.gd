@@ -4073,6 +4073,26 @@ func _run_room() -> void:
 			res["sitting_gap_m"] = snappedf(Vector2(at.x - chair_w.x, at.z - chair_w.z).length(), 0.01)
 			res["stopped_at_sitting"] = res["sitting_gap_m"] > float(r.SITTING_BLOCK.z) / 2.0
 			break
+	# and at the supervisor, held still at his desk for the check
+	var sup = r._supervisors.get(b.get_instance_id())
+	if sup != null:
+		sup["wait"] = 10.0
+		var boss: Node3D = sup["node"]
+		var away: Vector3 = mid - boss.global_position
+		away.y = 0.0
+		away = away.normalized()
+		var from_b: Vector3 = boss.global_position + away * 1.4
+		from_b.y = mid.y
+		fm.body.global_position = from_b
+		fm.yaw = atan2(away.x, away.z)
+		await _wait(0.3)
+		_key_hold(KEY_W, true)
+		await _wait(1.5)
+		_key_hold(KEY_W, false)
+		await _wait(0.3)
+		var at_b: Vector3 = fm.position_now()
+		res["supervisor_gap_m"] = snappedf(Vector2(at_b.x - boss.global_position.x, at_b.z - boss.global_position.z).length(), 0.01)
+		res["stopped_at_supervisor"] = res["supervisor_gap_m"] > float(r.STANDING_BLOCK.x) / 2.0
 	fm.body.global_position = stand
 	await _wait(0.3)
 	res["hint_at_desk"] = r._hint != null and r._hint.visible
