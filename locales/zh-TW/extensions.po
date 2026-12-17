@@ -1013,6 +1013,11 @@ msgid "Part {0} of {1}: {2}"
 msgstr "第 {0}/{1} 部分：{2}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#, csharp-format
+msgid "All drawings: left out {0}"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
 msgid "Binding the drawing set"
 msgstr "正在合訂圖紙集"
 

@@ -334,6 +334,15 @@ namespace DWSIM.Extensions.SolidCraft
         /// <summary>The item has the size kept in the 3D window (<see cref="PlantSizes"/>) instead of the unit operation's.</summary>
         public bool SizeKept;
 
+        /// <summary>The tag of the unit operation that holds the item, when the item is inner equipment (see <see cref="InnerEquipment"/>); null otherwise.</summary>
+        public string OwnerTag;
+
+        /// <summary>Pump, Compressor or Expander for an inner item drawn as a machine on its skid; null otherwise.</summary>
+        public DWSIM.Interfaces.Enums.GraphicObjects.ObjectType? MachineType;
+
+        /// <summary>The model of an inner item, with the stubs of its lines; null for an item of the plant model.</summary>
+        internal PlantModel OwnModel;
+
         /// <summary>
         /// Turns the item about its origin by quarter turns: parts, the column's own lines and the
         /// footprint. The envelope stays in the item's own frame; nozzles are turned as they are placed.

@@ -75,6 +75,9 @@ namespace DWSIM.Extensions.SolidCraft
             /// <summary>The name of the flowsheet object the sheet describes.</summary>
             public string Source;
 
+            /// <summary>The tag of the unit operation that holds the item, for the sheet of inner equipment (see <see cref="InnerEquipment"/>); null otherwise.</summary>
+            public string Owner;
+
             public List<Section> Sections = new List<Section>();
         }
 
@@ -89,7 +92,8 @@ namespace DWSIM.Extensions.SolidCraft
 
             var sheets = Sheets(fs, model, name, result.Failed);
             if (sheets.Count == 0) { result.Error = "the flowsheet has no equipment or instruments"; return result; }
-            if (only != null) sheets = sheets.Where(s => only.Contains(s.Tag)).ToList();
+            // a unit operation in the list brings the sheets of the equipment it holds
+            if (only != null) sheets = sheets.Where(s => only.Contains(s.Tag) || s.Owner != null && only.Contains(s.Owner)).ToList();
             var drawn = Export(sheets, cadcraftFolder, outputFolder, name, style, titleFor);
             drawn.Failed.InsertRange(0, result.Failed);
             return drawn;
@@ -282,6 +286,8 @@ namespace DWSIM.Extensions.SolidCraft
                 }
                 catch (Exception ex) { failed.Add(loop.Obj.GraphicObject?.Tag + ": " + ex.Message); }
             }
+            // the equipment that the unit operations hold inside them (the drums and valves of a pipe network)
+            sheets.AddRange(InnerEquipmentSource.Of(fs, failed).Where(e => e.Sheet != null).Select(e => e.Sheet));
             return sheets;
         }
 

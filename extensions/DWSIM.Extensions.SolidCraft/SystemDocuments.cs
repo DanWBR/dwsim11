@@ -109,6 +109,16 @@ namespace DWSIM.Extensions.SolidCraft
             }
             if (options.Pfd) Diagram(false);
             if (options.Pid) Diagram(true);
+            if (options.Pid)
+            {
+                // the members that draw themselves (the P&ID of a relief network)
+                var members = new HashSet<string>(set.Members(fs, system.Id).Select(o => o.Name));
+                var failed = new List<string>();
+                foreach (var o in InnerEquipmentSource.Drawers(fs).Where(o => members.Contains(o.Name)))
+                    foreach (var d in InnerEquipmentSource.Drawings(o, result.Folder, name + " - " + system.DisplayCode, failed))
+                        result.Files.AddRange(new[] { d.Dxf, d.Pdf }.Where(f => f != null));
+                result.Errors.AddRange(failed.Select(f => "P&ID: " + f));
+            }
             if (options.PlotPlan)
             {
                 var r = PlotPlanExtender.Export(fs, cadcraftFolder, false, result.Folder, null, system.Id);

@@ -933,7 +933,9 @@ namespace DWSIM.Extensions.SolidCraft
             var options = ExportOptions.Load();
             var entries = new List<DrawingSet.Entry>();
             var missing = new List<string>();
-            const int parts = 6;
+            // the unit operations that draw themselves (the P&ID of a relief network) add a part
+            var drawers = InnerEquipmentSource.Drawers(fs);
+            var parts = drawers.Count > 0 ? 7 : 6;
 
             // the tags as the files have them (a * becomes _) back to the tags themselves, for the drawing list
             var tags = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -942,6 +944,7 @@ namespace DWSIM.Extensions.SolidCraft
                 var tag = obj.GraphicObject?.Tag;
                 if (!string.IsNullOrEmpty(tag)) tags[CadTools.Safe(tag)] = tag;
             }
+            foreach (var e in InnerEquipmentSource.Of(fs)) tags[CadTools.Safe(e.FullTag)] = e.FullTag;
 
             void Part(int i, string what) => CadJob.Stage(L10n.T("Part {0} of {1}: {2}", i, parts, what));
             string Subject(string pdf, string prefix)
@@ -986,6 +989,17 @@ namespace DWSIM.Extensions.SolidCraft
             var plot = PlotPlanExtender.Export(fs, cadcraftFolder, false, null, Path.Combine(outputFolder, name + " - Plot Plan"));
             if (plot.Drawing != null) entries.Add(new DrawingSet.Entry { Pdf = plot.Pdf, Kind = "Plot plan" });
             else missing.Add("the plot plan");
+
+            if (drawers.Count > 0)
+            {
+                Part(7, "drawings of the unit operations");
+                var failed = new List<string>();
+                var own = drawers.SelectMany(o => InnerEquipmentSource.Drawings(o, outputFolder, name, failed)).ToList();
+                foreach (var f in failed.Take(5))
+                    fs.ShowMessage(L10n.T("All drawings: left out {0}", f), IFlowsheet.MessageType.Warning);
+                entries.AddRange(own.Where(d => d.Pdf != null).Select(d => new DrawingSet.Entry { Pdf = d.Pdf, Kind = d.Kind, Subject = d.Subject }));
+                if (own.Count == 0) missing.Add("the drawings of the unit operations");
+            }
 
             CadJob.Stage(null);
             var made = parts - missing.Count;

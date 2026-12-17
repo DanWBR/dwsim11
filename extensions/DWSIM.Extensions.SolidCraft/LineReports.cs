@@ -82,7 +82,11 @@ namespace DWSIM.Extensions.SolidCraft
                 }
                 catch (Exception) { }
                 var sys = systems.SystemOf(g);
-                csv.Row(g.Tag, type, g.Description, sys == null ? "" : sys.DisplayCode + " " + sys.DisplayName, g.PlantArea ?? "", Num(t, 1), Num(p, 3), o.Calculated ? "yes" : "no");
+                var system = sys == null ? "" : sys.DisplayCode + " " + sys.DisplayName;
+                csv.Row(g.Tag, type, g.Description, system, g.PlantArea ?? "", Num(t, 1), Num(p, 3), o.Calculated ? "yes" : "no");
+                // the equipment the unit operation holds inside it, under its own tag, in the same system and area
+                foreach (var e in InnerEquipmentSource.Of(o))
+                    csv.Row(e.FullTag, e.Type ?? "", e.Description ?? "", system, g.PlantArea ?? "", Num(e.InletTemperature, 1), Num(e.InletPressure, 3), o.Calculated ? "yes" : "no");
             }
             csv.Save(path);
         }

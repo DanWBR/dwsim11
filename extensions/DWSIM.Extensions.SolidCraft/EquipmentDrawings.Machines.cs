@@ -30,7 +30,8 @@ namespace DWSIM.Extensions.SolidCraft
         /// <summary>A pump, compressor or expander on its skid: drawn as a machine.</summary>
         static bool IsMachine(IFlowsheet fs, EquipmentItem e)
         {
-            if (e.Name == null || !fs.SimulationObjects.TryGetValue(e.Name, out var o) || o.GraphicObject == null) return false;
+            if (e.MachineType != null) return e.Parts.Any(p => p.Name == "skid");
+            if (fs == null || e.Name == null || !fs.SimulationObjects.TryGetValue(e.Name, out var o) || o.GraphicObject == null) return false;
             var t = o.GraphicObject.ObjectType;
             return (t == ObjectType.Pump || t == ObjectType.Compressor || t == ObjectType.Expander || t == ObjectType.CompressorExpander) &&
                 e.Parts.Any(p => p.Name == "skid");
@@ -50,8 +51,9 @@ namespace DWSIM.Extensions.SolidCraft
             var odd = (item.Rotation / 90) % 2 == 1;
             var parts = item.Parts.Where(p => !p.NoClash && p.Kind != PrimitiveKind.Torus).ToList();
             var nozzles = Nozzles(model, item);
-            fs.SimulationObjects.TryGetValue(item.Name, out var obj);
-            var type = obj?.GraphicObject?.ObjectType ?? ObjectType.Pump;
+            ISimulationObject obj = null;
+            if (fs != null && item.Name != null) fs.SimulationObjects.TryGetValue(item.Name, out obj);
+            var type = item.MachineType ?? obj?.GraphicObject?.ObjectType ?? ObjectType.Pump;
 
             // the extents of the parts and the nozzles, in the machine's own frame
             double fx0 = double.MaxValue, fx1 = double.MinValue, py0 = double.MaxValue, py1 = double.MinValue, fz1 = 0;

@@ -67,7 +67,8 @@ namespace DWSIM.Extensions.SolidCraft
 
             var items = Items(fs, model);
             if (items.Count == 0) { result.Error = "the flowsheet has no vessels, columns, tanks, exchangers, pumps or compressors"; return result; }
-            if (only != null) items = items.Where(i => only.Contains(i.Tag)).ToList();
+            // a unit operation in the list brings the drawings of the equipment it holds
+            if (only != null) items = items.Where(i => only.Contains(i.Tag) || i.OwnerTag != null && only.Contains(i.OwnerTag)).ToList();
 
             var temp = Path.Combine(Path.GetTempPath(), "dwsim-ga-" + Guid.NewGuid().ToString("N").Substring(0, 8));
             Directory.CreateDirectory(temp);
@@ -79,9 +80,10 @@ namespace DWSIM.Extensions.SolidCraft
                     try
                     {
                         var outputBase = Path.Combine(outputFolder, name + " - GA " + Safe(item.Tag));
+                        var own = item.OwnModel ?? model;
                         var file = IsMachine(fs, item)
-                            ? DrawMachine(session, fs, model, item, outputBase, style, titleFor(item), temp)
-                            : Draw(session, model, item, outputBase, style, titleFor(item), temp);
+                            ? DrawMachine(session, fs, own, item, outputBase, style, titleFor(item), temp)
+                            : Draw(session, own, item, outputBase, style, titleFor(item), temp);
                         if (file != null)
                         {
                             result.Drawings.Add(file);
@@ -98,10 +100,58 @@ namespace DWSIM.Extensions.SolidCraft
             return result;
         }
 
-        /// <summary>The items that get a general arrangement drawing: the vessels, columns, tanks, exchangers, pumps and compressors.</summary>
+        /// <summary>
+        /// Draws the inner equipment that a unit operation lists (the drums and machines of a pipe network, say), each in
+        /// its own model with the stubs of its lines; the items without a shape are left out.
+        /// </summary>
+        public static Result Export(IEnumerable<InnerEquipment> equipment, string cadcraftFolder, string outputFolder, string name, DrawingStyle style, Func<EquipmentItem, TitleData> titleFor)
+        {
+            var result = new Result();
+            var items = equipment.Select(InnerEquipmentSource.Drawn).Where(e => e != null && e.Visible &&
+                (e.Envelope.Kind == EnvelopeKind.VerticalCylinder || e.Envelope.Kind == EnvelopeKind.HorizontalCylinder || IsMachine(null, e))).ToList();
+            if (items.Count == 0) { result.Error = "the list doesn't have any vessels, pumps or compressors to draw"; return result; }
+            var temp = Path.Combine(Path.GetTempPath(), "dwsim-ga-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            Directory.CreateDirectory(temp);
+            using (var session = new CADCraftSession(cadcraftFolder))
+            {
+                foreach (var item in items)
+                {
+                    CadJob.Report(L10n.T("CADCraft: drawing {0} of {1}, {2}", items.IndexOf(item) + 1, items.Count, item.Tag));
+                    try
+                    {
+                        var outputBase = Path.Combine(outputFolder, name + " - GA " + Safe(item.Tag));
+                        var file = IsMachine(null, item)
+                            ? DrawMachine(session, null, item.OwnModel, item, outputBase, style, titleFor(item), temp)
+                            : Draw(session, item.OwnModel, item, outputBase, style, titleFor(item), temp);
+                        if (file != null)
+                        {
+                            result.Drawings.Add(file);
+                            if (File.Exists(Path.ChangeExtension(file, ".pdf"))) result.Pdfs.Add(Path.ChangeExtension(file, ".pdf"));
+                        }
+                    }
+                    catch (OperationCanceledException) { throw; }
+                    catch (Exception ex) { result.Failed.Add(item.Tag + ": " + ex.Message); }
+                }
+                result.Failed.AddRange(session.Failed);
+            }
+            try { Directory.Delete(temp, true); } catch (Exception) { }
+            if (result.Drawings.Count == 0 && result.Error == null) result.Error = "CADCraft did not save any drawing" + (result.Failed.Count > 0 ? " (" + result.Failed.Last() + ")" : "");
+            return result;
+        }
+
+        /// <summary>
+        /// The items that get a general arrangement drawing: the vessels, columns, tanks, exchangers,
+        /// pumps and compressors of the plant model, and then those of the equipment that the unit
+        /// operations hold inside them (see <see cref="InnerEquipment"/>).
+        /// </summary>
         public static List<EquipmentItem> Items(IFlowsheet fs, PlantModel model)
-            => model.Equipment.Where(e => e.Visible && !e.IsInstrument && e.Envelope != null &&
-                (e.Envelope.Kind == EnvelopeKind.VerticalCylinder || e.Envelope.Kind == EnvelopeKind.HorizontalCylinder || IsMachine(fs, e))).ToList();
+        {
+            bool Drawable(EquipmentItem e) => e.Visible && !e.IsInstrument && e.Envelope != null &&
+                (e.Envelope.Kind == EnvelopeKind.VerticalCylinder || e.Envelope.Kind == EnvelopeKind.HorizontalCylinder || IsMachine(fs, e));
+            var items = model.Equipment.Where(Drawable).ToList();
+            items.AddRange(InnerEquipmentSource.Of(fs, model.Warnings).Select(InnerEquipmentSource.Drawn).Where(e => e != null && Drawable(e)));
+            return items;
+        }
 
         static string Safe(string s) => string.Concat((s ?? "item").Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
 
