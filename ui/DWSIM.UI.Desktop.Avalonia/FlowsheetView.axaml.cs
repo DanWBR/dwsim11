@@ -768,6 +768,18 @@ public partial class FlowsheetView : UserControl
     private void AddPaletteObject(string name, int x, int y)
     {
         if (_flowsheet == null) return;
+        // a block above the user's membership level can be used, but it keeps the simulation from being saved: say so
+        var before = new HashSet<string>(_flowsheet.SimulationObjects.Keys);
+        try { AddPaletteObjectCore(name, x, y); }
+        finally
+        {
+            var added = _flowsheet.SimulationObjects.Where(kv => !before.Contains(kv.Key)).Select(kv => (object)kv.Value).ToList();
+            if (added.Count > 0) DWSIM.SharedClasses.Utility.NotifyObjectsAdded(added, this);
+        }
+    }
+
+    private void AddPaletteObjectCore(string name, int x, int y)
+    {
 
         // The palette and the Add New Object menu name an object of the engine's list by its type,
         // because its display name is translated and the name lookups below only know the English
@@ -1280,6 +1292,7 @@ public partial class FlowsheetView : UserControl
             await Task.Run(() =>
             {
                 var xdoc = _flowsheet.SaveToXML();
+                DWSIM.SharedClasses.Utility.RemoveGatedSaveData(xdoc, _flowsheet);
 
                 var ext = Path.GetExtension(path).ToLowerInvariant();
                 if (ext == ".dwxmz" || ext == ".zip")
@@ -2132,6 +2145,7 @@ public partial class FlowsheetView : UserControl
             var path = Path.Combine(backupDir, fname);
 
             var xdoc = _flowsheet.SaveToXML();
+            DWSIM.SharedClasses.Utility.RemoveGatedSaveData(xdoc, _flowsheet);
             var xmlfile = Path.ChangeExtension(Path.GetTempFileName(), "xml");
             try
             {

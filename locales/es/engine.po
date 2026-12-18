@@ -19469,6 +19469,11 @@ msgstr "Se necesita el valor de {0} de cada {1} para convertir las fracciones li
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "Falta el valor de {0} de {1} {2}, y es necesario para convertir las fracciones ligeras en fracciones molares."
 
+#: engine/DWSIM.SharedClasses/Misc/SaveGates.vb
+#, csharp-format
+msgid "The {0} data wasn't saved in the file, because saving it needs the level {1} membership."
+msgstr "Los datos de {0} no se guardaron en el archivo, porque guardarlos necesita la membresía de nivel {1}."
+
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 #, csharp-format
 msgid "The plant doesn't have a system with the id {0}."

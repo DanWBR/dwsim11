@@ -19504,6 +19504,11 @@ msgstr "Для пересчета легких фракций в мольные 
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "Отсутствует значение {0} для {1} {2}, а оно требуется для пересчета легких фракций в мольные доли."
 
+#: engine/DWSIM.SharedClasses/Misc/SaveGates.vb
+#, csharp-format
+msgid "The {0} data wasn't saved in the file, because saving it needs the level {1} membership."
+msgstr "Данные «{0}» не сохранены в файле, потому что для их сохранения нужна подписка уровня {1}."
+
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 #, csharp-format
 msgid "The plant doesn't have a system with the id {0}."

@@ -478,7 +478,6 @@ public partial class MainWindow
     {
         string text;
         IBrush back;
-        bool locked = false;
         switch (state)
         {
             case WelcomeCardState.Available when card.RequiredLevel > 0:
@@ -488,7 +487,6 @@ public partial class MainWindow
             case WelcomeCardState.Locked:
                 text = L10n.T("L{0}", card.RequiredLevel);
                 back = Brush("#D97706");
-                locked = true;
                 break;
             case WelcomeCardState.NeedsPatreonEdition:
                 text = L10n.T("Patreon Edition");
@@ -498,7 +496,6 @@ public partial class MainWindow
                 return null;
         }
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
-        if (locked) row.Children.Add(FillIcon(Glyphs.Lock, 11, Brushes.White));
         row.Children.Add(new TextBlock
         {
             Text = text,
@@ -550,6 +547,8 @@ public partial class MainWindow
         switch (WelcomeCatalog.GetState(card, host))
         {
             case WelcomeCardState.Available:
+            case WelcomeCardState.Locked:
+                // a card above the user's level opens too, so that the tool can be tried before joining
                 var handler = WelcomeCatalog.GetHandler(card.Id, host);
                 if (handler == null || _welcomeContext == null) return;
                 try
@@ -560,9 +559,6 @@ public partial class MainWindow
                 {
                     await ConfirmAsync(card.Title, L10n.T("The action of this card failed: {0}", ex.Message), okOnly: true);
                 }
-                break;
-            case WelcomeCardState.Locked:
-                ShowLevelComparison();
                 break;
             case WelcomeCardState.NeedsPatreonEdition:
                 OpenUrl(PatreonJoinUrl);

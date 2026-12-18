@@ -19469,6 +19469,11 @@ msgstr "Der Wert {0} von jedem {1} wird benötigt, um die Leichtsieder in Stoffm
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "Der Wert {0} von {1} {2} fehlt, wird aber benötigt, um die Leichtsieder in Stoffmengenanteile umzurechnen."
 
+#: engine/DWSIM.SharedClasses/Misc/SaveGates.vb
+#, csharp-format
+msgid "The {0} data wasn't saved in the file, because saving it needs the level {1} membership."
+msgstr "Die Daten von {0} wurden nicht in der Datei gespeichert, weil ihr Speichern die Mitgliedschaft der Stufe {1} erfordert."
+
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 #, csharp-format
 msgid "The plant doesn't have a system with the id {0}."
