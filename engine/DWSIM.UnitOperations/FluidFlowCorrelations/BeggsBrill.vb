@@ -306,6 +306,12 @@ Namespace FlowPackages
                 ' the crossing is invisible, without it the two regime formulas disagree. Measured on a
                 ' vertical well tubing, the steps in dP(W) were 338 kPa at 10.79 kg/s and 45 kPa at 11.70.
                 If El_0 < Cl Then El_0 = Cl
+                ' The holdup is the fraction of the pipe cross-section that the liquid occupies (Beggs and Brill,
+                ' "A Study of Two-Phase Flow in Inclined Pipes", J. Pet. Tech. 25(5), 1973, 607-617), so it
+                ' cannot exceed 1. The segregated formula divides by Fr^0.0868 and grows without bound as the
+                ' mixture velocity goes to zero: a nearly all-liquid well tubing at 0.05 kg/s gave a holdup of 3.2
+                ' and a static head three times that of the liquid.
+                If El_0 > 1 Then El_0 = 1
 
                 'calculo do fator de inclinacao
                 Dim beta As Double
@@ -339,6 +345,7 @@ Namespace FlowPackages
                 Dim B_teta = 1 + beta * (Math.Sin(1.8 * teta * Math.PI / 180) - 0.3333 * (Math.Sin(1.8 * teta * Math.PI / 180)) ^ 3)
 
                 El_teta = El_0 * B_teta
+                If El_teta > 1 Then El_teta = 1
 
                 'calculo da densidade da mistura
                 Dim rhom = rhol * El_teta + rhov * (1 - El_teta)
@@ -523,6 +530,7 @@ Namespace FlowPackages
                 El_0 = Cl
             End If
             If El_0.Real < clr Then El_0 = Cl
+            If El_0.Real > 1 Then El_0 = New Complex(1.0, 0.0)
 
             Dim beta As Complex = New Complex(0.0, 0.0)
             Dim vsl = qlz / ap
@@ -548,6 +556,7 @@ Namespace FlowPackages
             Dim sinT = Math.Sin(1.8 * teta * Math.PI / 180)
             Dim B_teta = 1 + beta * (sinT - 0.3333 * sinT ^ 3)
             Dim El_teta = El_0 * B_teta
+            If El_teta.Real > 1 Then El_teta = New Complex(1.0, 0.0)
             Dim rhom = rhol * El_teta + rhov * (1 - El_teta)
             Dim dP_hh = rhom * deltaz
 

@@ -70,6 +70,27 @@ namespace DWSIM.Engine.SmokeTests
         }
 
         [Test]
+        public void SlowNearlyAllLiquidUphillFlowHoldsAtMostAPipeFullOfLiquid()
+        {
+            // a vertical well tubing with very little flow and a trace of gas: the segregated holdup divides
+            // by Fr^0.0868, so without a bound it gave 3.2 and three times the liquid's static head
+            var bb = new BeggsBrill();
+            double D = 0.2094, L = 14.0, dz = 14.0, rhol = 935.0;
+            foreach (var ql in new[] { 1.0, 4.6, 14.0 })
+            {
+                var r = bb.CalculateDeltaP(D, L, dz, 1.83e-4, 0.2, ql, 0.015, 0.5, 150.0, rhol, 0.03);
+                double holdup = Convert.ToDouble(r[1]);
+                double staticHead = Convert.ToDouble(r[3]);
+                Assert.That(holdup, Is.LessThanOrEqualTo(1.0), "liquid holdup at ql=" + ql);
+                Assert.That(staticHead, Is.LessThanOrEqualTo(rhol * 9.80665 * dz * 1.001), "static head at ql=" + ql);
+
+                var g = bb.CalculateDeltaPGradient(D, L, dz, 1.83e-4, 0.2, ql, 0.015, 0.5, 150.0, rhol, 0.03);
+                Assert.That(g, Is.Not.Null);
+                Assert.That(double.IsNaN(g[0]) || double.IsNaN(g[1]), Is.False);
+            }
+        }
+
+        [Test]
         public void SinglePhaseInputHasNoTwoPhaseGradient()
         {
             var bb = new BeggsBrill();
