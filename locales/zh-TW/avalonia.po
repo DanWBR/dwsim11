@@ -4629,6 +4629,21 @@ msgstr "連接出錯：{0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
+msgid "'{0}' doesn't have a free outlet."
+msgstr "'{0}'沒有空閒的出口。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "'{0}' doesn't have a free inlet."
+msgstr "'{0}'沒有空閒的入口。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Connected '{0}' to '{1}' through the new stream '{2}'."
+msgstr "已通過新物流'{2}'將'{0}'連接到'{1}'。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
 msgid "Added '{0}'."
 msgstr "已新增'{0}'。"
 

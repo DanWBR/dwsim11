@@ -2806,11 +2806,15 @@ public partial class FlowsheetView : UserControl
         {
             try
             {
-                _surface.ConnectObject(
-                    (DWSIM.Drawing.SkiaSharp.GraphicObjects.GraphicObject)_connectSource,
-                    (DWSIM.Drawing.SkiaSharp.GraphicObjects.GraphicObject)obj);
-                AppendLog(L10n.T("Connected '{0}' to '{1}'.", _connectSource.Tag, obj.Tag));
+                if (!ConnectBlocksThroughStream(_connectSource, obj))
+                {
+                    _surface.ConnectObject(
+                        (DWSIM.Drawing.SkiaSharp.GraphicObjects.GraphicObject)_connectSource,
+                        (DWSIM.Drawing.SkiaSharp.GraphicObjects.GraphicObject)obj);
+                    AppendLog(L10n.T("Connected '{0}' to '{1}'.", _connectSource.Tag, obj.Tag));
+                }
                 Canvas.Refresh();
+                UpdateResultsPanel();
             }
             catch (Exception ex)
             {
@@ -2818,6 +2822,27 @@ public partial class FlowsheetView : UserControl
             }
             ExitConnectMode();
         }
+    }
+
+    /// <summary>
+    /// When both clicked objects are unit operations, the surface refuses a direct link, so this
+    /// adds a material stream between the first free outlet of the source and the first free
+    /// inlet of the target. Returns false when either object is not a unit operation, so that the
+    /// caller connects them directly.
+    /// </summary>
+    private bool ConnectBlocksThroughStream(DWSIM.Interfaces.IGraphicObject from, DWSIM.Interfaces.IGraphicObject to)
+    {
+        if (_flowsheet == null) return false;
+        if (!_flowsheet.SimulationObjects.TryGetValue(from.Name, out var uoFrom) || !(uoFrom is DWSIM.Interfaces.IUnitOperation)) return false;
+        if (!_flowsheet.SimulationObjects.TryGetValue(to.Name, out var uoTo) || !(uoTo is DWSIM.Interfaces.IUnitOperation)) return false;
+        int fromIdx = from.OutputConnectors.FindIndex(c => c.Type == ConType.ConOut && !c.IsAttached);
+        if (fromIdx < 0) throw new Exception(L10n.T("'{0}' doesn't have a free outlet.", from.Tag));
+        int toIdx = to.InputConnectors.FindIndex(c => c.Type == ConType.ConIn && !c.IsAttached);
+        if (toIdx < 0) throw new Exception(L10n.T("'{0}' doesn't have a free inlet.", to.Tag));
+        _flowsheet.Connect(uoFrom, uoTo, fromIdx, toIdx);
+        var stream = from.OutputConnectors[fromIdx].AttachedConnector?.AttachedTo;
+        AppendLog(L10n.T("Connected '{0}' to '{1}' through the new stream '{2}'.", from.Tag, to.Tag, stream?.Tag ?? ""));
+        return true;
     }
 
     private void ExitConnectMode()

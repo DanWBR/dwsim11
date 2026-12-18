@@ -4566,6 +4566,21 @@ msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
+msgid "'{0}' doesn't have a free outlet."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "'{0}' doesn't have a free inlet."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Connected '{0}' to '{1}' through the new stream '{2}'."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
 msgid "Added '{0}'."
 msgstr ""
 

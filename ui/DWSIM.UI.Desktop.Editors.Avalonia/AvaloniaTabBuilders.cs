@@ -142,8 +142,10 @@ namespace DWSIM.UI.Desktop.Editors
                     return;
                 }
 
-                // 2. Resolve the new partner graphic object by tag.
-                var partnerObj = fs.GraphicObjects.Values.FirstOrDefault(g => g.Tag == newTag);
+                // 2. Resolve the new partner graphic object by tag. The lists only hold streams, so
+                // only a stream of the row's kind can match, even when a block carries the same tag.
+                var partnerType = isEnergy ? ObjectType.EnergyStream : ObjectType.MaterialStream;
+                var partnerObj = fs.GraphicObjects.Values.FirstOrDefault(g => g.Tag == newTag && g.ObjectType == partnerType);
                 if (partnerObj == null) return;
 
                 int fromIdx, toIdx;

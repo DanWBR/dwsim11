@@ -4629,6 +4629,21 @@ msgstr "Kesalahan koneksi: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
+msgid "'{0}' doesn't have a free outlet."
+msgstr "'{0}' tidak memiliki keluaran yang bebas."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "'{0}' doesn't have a free inlet."
+msgstr "'{0}' tidak memiliki masukan yang bebas."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Connected '{0}' to '{1}' through the new stream '{2}'."
+msgstr "'{0}' dihubungkan ke '{1}' melalui aliran baru '{2}'."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
 msgid "Added '{0}'."
 msgstr "'{0}' ditambahkan."
 

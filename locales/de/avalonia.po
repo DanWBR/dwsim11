@@ -4631,6 +4631,21 @@ msgstr "Fehler beim Verbinden: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
+msgid "'{0}' doesn't have a free outlet."
+msgstr "'{0}' hat keinen freien Ausgang."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "'{0}' doesn't have a free inlet."
+msgstr "'{0}' hat keinen freien Eingang."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Connected '{0}' to '{1}' through the new stream '{2}'."
+msgstr "'{0}' wurde über den neuen Strom '{2}' mit '{1}' verbunden."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
 msgid "Added '{0}'."
 msgstr "'{0}' hinzugefügt."
 
