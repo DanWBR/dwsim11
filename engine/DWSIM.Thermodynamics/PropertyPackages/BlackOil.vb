@@ -165,10 +165,10 @@ Namespace PropertyPackages
                             result = 1 / (bop.VaporDensity(T, P, bof.SGG) * 1000 / bop.VaporMolecularWeight(bof.SGG)) / 8.314 / T * P
                             Me.CurrentMaterialStream.Phases(phaseID).Properties.compressibilityFactor = result
                         Case "heatcapacity", "heatcapacitycp"
-                            result = bop.VaporCp(T, P, bof.SGG, bof.SGO)
+                            result = PhaseCp(RET_VMOL(Phase.Vapor), T, P, PropertyPackages.State.Vapor)
                             Me.CurrentMaterialStream.Phases(phaseID).Properties.heatCapacityCp = result
                         Case "heatcapacitycv"
-                            result = bop.VaporCv(T, P, bof.SGG, bof.SGO)
+                            result = PhaseCv(RET_VMOL(Phase.Vapor), T, P, PropertyPackages.State.Vapor)
                             Me.CurrentMaterialStream.Phases(phaseID).Properties.heatCapacityCv = result
                         Case "enthalpy", "enthalpynf"
                             result = Me.DW_CalcEnthalpy(RET_VMOL(Phase.Vapor), T, P, PropertyPackages.State.Vapor)
@@ -219,10 +219,10 @@ Namespace PropertyPackages
                             result = 1 / (bop.LiquidDensity(T, P, bof.SGO, bof.SGG, bof.GOR, bof.BSW, bof.RsMult, bof.BoMult) * 1000 / bop.LiquidMolecularWeight(bof.SGO, bof.BSW)) / 8.314 / T * P
                             Me.CurrentMaterialStream.Phases(phaseID).Properties.compressibilityFactor = result
                         Case "heatcapacity", "heatcapacitycp"
-                            result = bop.LiquidCp(T, P, bof.SGG, bof.SGO, bof.BSW)
+                            result = PhaseCp(RET_VMOL(Phase.Liquid1), T, P, PropertyPackages.State.Liquid)
                             Me.CurrentMaterialStream.Phases(phaseID).Properties.heatCapacityCp = result
                         Case "heatcapacitycv"
-                            result = bop.LiquidCv(T, P, bof.SGG, bof.SGO, bof.BSW)
+                            result = PhaseCv(RET_VMOL(Phase.Liquid1), T, P, PropertyPackages.State.Liquid)
                             Me.CurrentMaterialStream.Phases(phaseID).Properties.heatCapacityCv = result
                         Case "enthalpy", "enthalpynf"
                             result = Me.DW_CalcEnthalpy(RET_VMOL(Phase.Liquid1), T, P, PropertyPackages.State.Liquid)
@@ -316,13 +316,15 @@ Namespace PropertyPackages
 
                 Dim bof As BlackOilFluid = CalcBOFluid(RET_VMOL(Phase.Vapor), DW_GetConstantProperties())
 
-                Me.CurrentMaterialStream.Phases(phaseID).Properties.molecularWeight = bop.VaporMolecularWeight(bof.SGG)
+                ' the molar weight of the phase is the one its mass flow was calculated with (AUX_MMM), so that the molar
+                ' and the mass flows of the phase agree; the compressibility factor takes the molar weight of the gas
+                Me.CurrentMaterialStream.Phases(phaseID).Properties.molecularWeight = AUX_MMM(Phase.Vapor)
 
-                result = 1 / (bop.VaporDensity(T, P, bof.SGG) * 1000 / Me.CurrentMaterialStream.Phases(phaseID).Properties.molecularWeight) / 8.314 / T * P
+                result = 1 / (bop.VaporDensity(T, P, bof.SGG) * 1000 / bop.VaporMolecularWeight(bof.SGG)) / 8.314 / T * P
                 Me.CurrentMaterialStream.Phases(phaseID).Properties.compressibilityFactor = result
-                result = bop.VaporCp(T, P, bof.SGG, bof.SGO)
+                result = PhaseCp(RET_VMOL(Phase.Vapor), T, P, PropertyPackages.State.Vapor)
                 Me.CurrentMaterialStream.Phases(phaseID).Properties.heatCapacityCp = result
-                result = bop.VaporCv(T, P, bof.SGG, bof.SGO)
+                result = PhaseCv(RET_VMOL(Phase.Vapor), T, P, PropertyPackages.State.Vapor)
                 Me.CurrentMaterialStream.Phases(phaseID).Properties.heatCapacityCv = result
                 result = Me.DW_CalcEnthalpy(RET_VMOL(Phase.Vapor), T, P, PropertyPackages.State.Vapor)
                 Me.CurrentMaterialStream.Phases(phaseID).Properties.enthalpy = result
@@ -350,13 +352,13 @@ Namespace PropertyPackages
 
                 Dim bof As BlackOilFluid = CalcBOFluid(RET_VMOL(Phase.Liquid1), DW_GetConstantProperties())
 
-                Me.CurrentMaterialStream.Phases(phaseID).Properties.molecularWeight = bop.LiquidMolecularWeight(bof.SGO, bof.BSW)
+                Me.CurrentMaterialStream.Phases(phaseID).Properties.molecularWeight = AUX_MMM(Phase.Liquid1)
 
-                result = 1 / (bop.LiquidDensity(T, P, bof.SGO, bof.SGG, bof.GOR, bof.BSW, bof.RsMult, bof.BoMult) * 1000 / Me.CurrentMaterialStream.Phases(phaseID).Properties.molecularWeight) / 8.314 / T * P
+                result = 1 / (bop.LiquidDensity(T, P, bof.SGO, bof.SGG, bof.GOR, bof.BSW, bof.RsMult, bof.BoMult) * 1000 / bop.LiquidMolecularWeight(bof.SGO, bof.BSW)) / 8.314 / T * P
                 Me.CurrentMaterialStream.Phases(phaseID).Properties.compressibilityFactor = result
-                result = bop.LiquidCp(T, P, bof.SGG, bof.SGO, bof.BSW)
+                result = PhaseCp(RET_VMOL(Phase.Liquid1), T, P, PropertyPackages.State.Liquid)
                 Me.CurrentMaterialStream.Phases(phaseID).Properties.heatCapacityCp = result
-                result = bop.LiquidCv(T, P, bof.SGG, bof.SGO, bof.BSW)
+                result = PhaseCv(RET_VMOL(Phase.Liquid1), T, P, PropertyPackages.State.Liquid)
                 Me.CurrentMaterialStream.Phases(phaseID).Properties.heatCapacityCv = result
                 result = Me.DW_CalcEnthalpy(RET_VMOL(Phase.Liquid1), T, P, PropertyPackages.State.Liquid)
                 Me.CurrentMaterialStream.Phases(phaseID).Properties.enthalpy = result
@@ -446,11 +448,10 @@ Namespace PropertyPackages
         End Function
 
         Public Overrides Function DW_CalcCp_ISOL(ByVal Phase1 As PropertyPackages.Phase, ByVal T As Double, ByVal P As Double) As Double
-            Dim bof As BlackOilFluid = CalcBOFluid(RET_VMOL(Phase1), DW_GetConstantProperties())
             If Phase1 = Phase.Liquid Then
-                Return bop.LiquidCp(T, P, bof.SGG, bof.SGO, bof.BSW)
+                Return PhaseCp(RET_VMOL(Phase1), T, P, PropertyPackages.State.Liquid)
             ElseIf Phase1 = Phase.Vapor Then
-                Return bop.VaporCp(T, P, bof.SGG, bof.SGO)
+                Return PhaseCp(RET_VMOL(Phase1), T, P, PropertyPackages.State.Vapor)
             End If
         End Function
 
@@ -464,12 +465,7 @@ Namespace PropertyPackages
         End Function
 
         Public Overrides Function DW_CalcMM_ISOL(ByVal Phase1 As PropertyPackages.Phase, ByVal T As Double, ByVal P As Double) As Double
-            Dim bof As BlackOilFluid = CalcBOFluid(RET_VMOL(Phase1), DW_GetConstantProperties())
-            If Phase1 = Phase.Liquid Then
-                Return bop.LiquidMolecularWeight(bof.SGO, bof.BSW)
-            ElseIf Phase1 = Phase.Vapor Then
-                Return bop.VaporMolecularWeight(bof.SGG)
-            End If
+            Return AUX_MMM(Phase1)
         End Function
 
         Public Overrides Function DW_CalcPVAP_ISOL(ByVal T As Double) As Double
@@ -489,21 +485,74 @@ Namespace PropertyPackages
 
         End Function
 
+        ''' <summary>
+        ''' The mass enthalpy of a phase: the mass-weighted sum of the enthalpies of its black oil compounds, each one with
+        ''' its own oil and gas gravities and water cut (ideal mixing of the fluids). The enthalpy of a mixture of black oil
+        ''' streams is then the sum of the enthalpies of the streams, so that a mixer or a pressure-enthalpy flash of the
+        ''' mixture finds the temperature of the streams back.
+        ''' </summary>
         Public Overrides Function DW_CalcEnthalpy(ByVal Vx As System.Array, ByVal T As Double, ByVal P As Double, ByVal st As State) As Double
 
-            Dim bof As BlackOilFluid = CalcBOFluid(Vx, DW_GetConstantProperties())
+            If st <> PropertyPackages.State.Liquid AndAlso st <> PropertyPackages.State.Vapor Then Return 0.0#
+            Return PhaseSum(Vx, Function(c) If(st = PropertyPackages.State.Liquid,
+                                                  bop.LiquidEnthalpy(T, P, c.BO_SGO, c.BO_SGG, c.BO_BSW),
+                                                  bop.VaporEnthalpy(T, P, c.BO_SGG, c.BO_SGO)))
 
-            If DirectCast(Vx, Double()).Sum > 0.0# Then
-                Select Case st
-                    Case State.Liquid
-                        Return bop.LiquidEnthalpy(T, P, bof.SGO, bof.SGG, bof.BSW)
-                    Case State.Vapor
-                        Return bop.VaporEnthalpy(T, P, bof.SGG, bof.SGO)
-                End Select
-            Else
-                Return 0.0#
+        End Function
+
+        ''' <summary>The mass fractions of the compounds in a phase of mole fractions <paramref name="Vx"/>.</summary>
+        Private Function PhaseMassFractions(Vx As Double(), cprops As List(Of Interfaces.ICompoundConstantProperties)) As Double()
+            CalcBOFluid(Vx, cprops)   ' gives a compound without a molar weight its own
+            Dim w(Vx.Length - 1) As Double
+            Dim s As Double = 0.0#
+            For i As Integer = 0 To Vx.Length - 1
+                w(i) = Vx(i) * cprops(i).Molar_Weight
+                s += w(i)
+            Next
+            If s > 0.0# Then
+                For i As Integer = 0 To Vx.Length - 1
+                    w(i) /= s
+                Next
             End If
+            Return w
+        End Function
 
+        ''' <summary>The mass-weighted sum of a property of the compounds of a phase.</summary>
+        Private Function PhaseSum(Vx As System.Array, prop As Func(Of Interfaces.ICompoundConstantProperties, Double)) As Double
+            Dim vx2 = DirectCast(Vx, Double())
+            If vx2.Sum <= 0.0# Then Return 0.0#
+            Dim cprops = DW_GetConstantProperties()
+            Dim w = PhaseMassFractions(vx2, cprops)
+            Dim result As Double = 0.0#
+            For i As Integer = 0 To w.Length - 1
+                If w(i) > 0.0# Then result += w(i) * prop(cprops(i))
+            Next
+            Return result
+        End Function
+
+        Private Function PhaseCp(Vx As System.Array, T As Double, P As Double, st As State) As Double
+            Return PhaseSum(Vx, Function(c) If(st = PropertyPackages.State.Liquid,
+                                                  bop.LiquidCp(T, P, c.BO_SGG, c.BO_SGO, c.BO_BSW),
+                                                  bop.VaporCp(T, P, c.BO_SGG, c.BO_SGO)))
+        End Function
+
+        Private Function PhaseCv(Vx As System.Array, T As Double, P As Double, st As State) As Double
+            Return PhaseSum(Vx, Function(c) If(st = PropertyPackages.State.Liquid,
+                                                  bop.LiquidCv(T, P, c.BO_SGG, c.BO_SGO, c.BO_BSW),
+                                                  bop.VaporCv(T, P, c.BO_SGG, c.BO_SGO)))
+        End Function
+
+        ''' <summary>The molar weight of a phase from the molar weights of its compounds. The flash splits every black oil
+        ''' compound by the mass fraction of its free gas, so the phases take the molar weight of the compounds: the mass of
+        ''' the gas and the liquid then add up to the mass of the stream.</summary>
+        Private Function PhaseMolarWeight(Vx As Double()) As Double
+            Dim cprops = DW_GetConstantProperties()
+            CalcBOFluid(Vx, cprops)
+            Dim mw As Double = 0.0#
+            For i As Integer = 0 To Vx.Length - 1
+                mw += Vx(i) * cprops(i).Molar_Weight
+            Next
+            Return mw
         End Function
 
         Public Overrides Function DW_CalcKvalue(ByVal Vx As System.Array, ByVal T As Double, ByVal P As Double) As Double()
@@ -534,11 +583,10 @@ Namespace PropertyPackages
         End Function
 
         Public Overrides Function DW_CalcCv_ISOL(ByVal Phase1 As Phase, ByVal T As Double, ByVal P As Double) As Double
-            Dim bof As BlackOilFluid = CalcBOFluid(RET_VMOL(Phase1), DW_GetConstantProperties())
             If Phase1 = Phase.Liquid Then
-                Return bop.LiquidCv(T, P, bof.SGG, bof.SGO, bof.BSW)
+                Return PhaseCv(RET_VMOL(Phase1), T, P, PropertyPackages.State.Liquid)
             ElseIf Phase1 = Phase.Vapor Then
-                Return bop.VaporCv(T, P, bof.SGG, bof.SGO)
+                Return PhaseCv(RET_VMOL(Phase1), T, P, PropertyPackages.State.Vapor)
             End If
         End Function
 
@@ -734,25 +782,15 @@ Namespace PropertyPackages
 
         Public Overrides Function AUX_MMM(Vz() As Double, Optional state As String = "") As Double
 
-            Dim bof As BlackOilFluid = CalcBOFluid(Vz, DW_GetConstantProperties())
-
-            If state = "L" Then
-                Return bop.LiquidMolecularWeight(bof.SGO, bof.BSW)
-            Else
-                Return bop.VaporMolecularWeight(bof.SGG)
-            End If
+            Return PhaseMolarWeight(Vz)
 
         End Function
 
         Public Overrides Function AUX_MMM(Phase As Phase) As Double
 
-            Dim bof As BlackOilFluid = CalcBOFluid(RET_VMOL(Phase), DW_GetConstantProperties())
-
             Select Case Phase
-                Case PropertyPackages.Phase.Vapor
-                    Return bop.VaporMolecularWeight(bof.SGG)
-                Case PropertyPackages.Phase.Liquid, PropertyPackages.Phase.Liquid1, PropertyPackages.Phase.Liquid2, PropertyPackages.Phase.Liquid3
-                    Return bop.LiquidMolecularWeight(bof.SGO, bof.BSW)
+                Case PropertyPackages.Phase.Vapor, PropertyPackages.Phase.Liquid, PropertyPackages.Phase.Liquid1, PropertyPackages.Phase.Liquid2, PropertyPackages.Phase.Liquid3
+                    Return PhaseMolarWeight(RET_VMOL(Phase))
                 Case PropertyPackages.Phase.Mixture
                     Dim val As Double = 0.0#
                     Dim subst As Interfaces.ICompound
