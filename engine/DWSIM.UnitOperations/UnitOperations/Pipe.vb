@@ -1091,6 +1091,24 @@ Namespace UnitOperations
         ''' guess happened to hold. On one well that cost 25 increments out of 4111 and left the network
         ''' solving a corrupted temperature profile, at more than three times the run time of the repaired one.
         ''' </summary>
+        ''' <summary>
+        ''' The heat (kW) an increment takes in from its surroundings, from the exact solution of its energy
+        ''' balance for a constant U and heat capacity: the stream approaches the surrounding exponentially,
+        ''' Tout = Text + (Tin - Text) exp(-UA / (W Cp)), and takes W Cp (Tout - Tin). This is the same balance as
+        ''' U A LMTD(Tin, Tout, Text) = W Cp (Tout - Tin); solved this way it needs no guess of Tout, so a large
+        ''' UA / (W Cp) (a short increment of a bare subsea line, say) can't make the iteration on Tout oscillate
+        ''' past its limit.
+        ''' </summary>
+        ''' <param name="ua">U times A, kW/K.</param>
+        ''' <param name="w">Mass flow, kg/s.</param>
+        ''' <param name="cp">Heat capacity of the stream, kJ/[kg.K].</param>
+        Private Shared Function ExponentialDuty(tIn As Double, tExt As Double, ua As Double, w As Double, cp As Double) As Double
+            If w <= 0.0 OrElse cp <= 0.0 OrElse Double.IsNaN(cp) OrElse ua = 0.0 Then Return 0.0
+            Dim ntu = ua / (w * cp)
+            Dim tOut = tExt + (tIn - tExt) * Math.Exp(-ntu)
+            Return w * cp * (tOut - tIn)
+        End Function
+
         Private Shared Function LogMeanDeltaT(tIn As Double, tOut As Double, tExt As Double) As Double
 
             Dim dt1 = tExt - tIn
@@ -1467,6 +1485,9 @@ Namespace UnitOperations
 
                             'the energy balance's previous pass: the temperature guessed and the one the flash
                             'gave back, which is what Wegstein needs to measure the slope of the map
+                            'the heat capacity the flash gave back on the previous pass (the enthalpy change
+                            'over the temperature change of the increment), for the exponential duty
+                            Dim cpEff As Double = 0.0
                             Dim Twg As Double = 0.0
                             Dim Gwg As Double = 0.0
                             Dim Rwg As Double = 0.0
@@ -1670,7 +1691,7 @@ Namespace UnitOperations
                                                 End With
                                             End If
                                             If U <> 0.0# Then
-                                                DQ = LogMeanDeltaT(Tin, Tout, results.External_Temperature) * U / 1000 * A
+                                                DQ = ExponentialDuty(Tin, results.External_Temperature, U / 1000 * A, Win, If(cpEff > 0.0, cpEff, Cp_m))
                                                 DQmax = (results.External_Temperature - Tin) * Cp_m * Win
                                                 Dim SR, Qrad As Double
                                                 If ThermalProfile.IncludeSolarRadiation Then
@@ -1732,6 +1753,10 @@ Namespace UnitOperations
                                     Dim flashresult = oms.PropertyPackage.FlashBase.CalculateEquilibrium(PropertyPackages.FlashSpec.P, PropertyPackages.FlashSpec.H, Pout, Hout, oms.PropertyPackage, oms.PropertyPackage.RET_VMOL(PropertyPackages.Phase.Mixture), Nothing, Tout)
                                     If flashresult.ResultException IsNot Nothing Then Throw flashresult.ResultException
                                     Tout = flashresult.CalculatedTemperature
+                                    If DQ <> 0.0 AndAlso Win > 0.0 AndAlso Math.Abs(Tout - Tin) > 0.001 Then
+                                        Dim cpNew = DQ / (Win * (Tout - Tin))
+                                        If cpNew > 0.0 AndAlso Not Double.IsInfinity(cpNew) Then cpEff = cpNew
+                                    End If
                                 Else
                                     Tout = Tin
                                 End If
