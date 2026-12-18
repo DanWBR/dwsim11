@@ -85,7 +85,8 @@ Namespace PropertyPackages.Auxiliary
 
             Tc = props1.Tc_LeeKesler(NBP, SGO)
             Pc = props1.Pc_LeeKesler(NBP, SGO)
-            MW = VaporMolecularWeight(SGG)
+            ' the heat of vaporization of the dead oil (Vetere, kJ/kmol) per kg of that oil, as LiquidCp takes it
+            MW = LiquidMolecularWeight(SGO, 0)
 
             Dim DHvap As Double
             DHvap = methods.DHvb_Vetere(Tc, Pc, NBP) / MW
