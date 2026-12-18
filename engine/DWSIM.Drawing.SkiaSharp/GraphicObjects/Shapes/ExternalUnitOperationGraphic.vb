@@ -103,7 +103,21 @@ Namespace GraphicObjects.Shapes
 
             MyBase.Draw(g)
 
-            TryCast(Owner, IExternalUnitOperation)?.Draw(g)
+            If Active Then
+                TryCast(Owner, IExternalUnitOperation)?.Draw(g)
+            Else
+                ' an object that is switched off is drawn faded and in grey, so that it stands out on the diagram
+                Using p As New SKPaint()
+                    p.ColorFilter = SKColorFilter.CreateColorMatrix(New Single() {
+                        0.299F, 0.587F, 0.114F, 0, 0,
+                        0.299F, 0.587F, 0.114F, 0, 0,
+                        0.299F, 0.587F, 0.114F, 0, 0,
+                        0, 0, 0, 0.45F, 0})
+                    canvas.SaveLayer(p)
+                    TryCast(Owner, IExternalUnitOperation)?.Draw(g)
+                    canvas.Restore()
+                End Using
+            End If
 
         End Sub
 
