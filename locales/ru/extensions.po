@@ -3318,6 +3318,10 @@ msgid "DWSIM did not add a {0}"
 msgstr "DWSIM не добавил объект «{0}»"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "DWSIM shows a note about the membership level of this block in its window."
+msgstr "DWSIM показывает в своём окне заметку об уровне членства для этого блока."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the ends must be objects of the flowsheet"
 msgstr "концы должны быть объектами схемы"
 

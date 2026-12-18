@@ -888,7 +888,12 @@ func _on_message(m: Dictionary) -> void:
 		"ack":
 			if str(m.get("for", "")) == "ask":
 				_show_toast("The DWSIM Assistant opened in the DWSIM window with your question.")
+			# a block above the membership level: DWSIM shows its note in its own window
+			if m.has("notice"):
+				_show_toast(str(m["notice"]))
 		"added":
+			if m.has("notice"):
+				_show_toast(str(m["notice"]))
 			# what the build bar builds is not selected: the tool stays for the next one
 			if str(m.get("for", "")) != "site.add":
 				_pending_select = str(m.get("id", ""))

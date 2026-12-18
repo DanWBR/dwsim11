@@ -3312,6 +3312,10 @@ msgid "DWSIM did not add a {0}"
 msgstr "DWSIM 未新增 {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "DWSIM shows a note about the membership level of this block in its window."
+msgstr "DWSIM 在其視窗中顯示關於此模組會員資格等級的說明。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the ends must be objects of the flowsheet"
 msgstr "兩端必須是流程圖中的物件"
 

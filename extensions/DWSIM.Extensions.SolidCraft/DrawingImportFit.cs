@@ -69,17 +69,11 @@ namespace DWSIM.Extensions.SolidCraft
         /// <summary>Whether the reconciliation is installed (the Patreon edition's simultaneous solver).</summary>
         public static bool Available => Find("Reconciliation.DataReconciliation") != null;
 
-        /// <summary>What keeps the fit from running: the membership the Patreon features check; empty when it can.</summary>
+        /// <summary>What keeps the fit from running: empty when the reconciliation is installed. The fit runs below every
+        /// membership level; the parameters it moves are saved with their blocks.</summary>
         public static string Denied()
         {
-            var gate = Find("PatreonGate");
-            if (gate == null) return Available ? "" : "the fit needs the data reconciliation of DWSIM's Patreon edition";
-            try
-            {
-                var allowed = (bool)gate.GetMethod("IsAllowed", Type.EmptyTypes).Invoke(null, null);
-                return allowed ? "" : (gate.GetProperty("DeniedMessage")?.GetValue(null) ?? gate.GetField("DeniedMessage")?.GetValue(null))?.ToString() ?? "a Patreon membership is needed";
-            }
-            catch (Exception ex) { return ex.GetBaseException().Message; }
+            return Available ? "" : "the fit needs the data reconciliation of DWSIM's Patreon edition";
         }
 
         /// <summary>

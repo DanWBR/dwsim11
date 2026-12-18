@@ -102,6 +102,42 @@ Partial Public Class Utility
     Public Shared BlockAboveLevelNotice As Action(Of Object, Integer, Object) = Nothing
 
     ''' <summary>
+    ''' True when the user has hidden the notice of a block (the box "Don't show this message again"). Assigned by the
+    ''' Support layer; Nothing in the open edition.
+    ''' </summary>
+    Public Shared BlockNoticeHidden As Func(Of Object, Boolean) = Nothing
+
+    ''' <summary>
+    ''' For objects that another window added to the flowsheet (the DWSIM 3D window): when one of them needs a membership
+    ''' level above the user's to be saved, and the user hasn't hidden its notice, DWSIM shows the notice in the flowsheet's
+    ''' window once the command has answered. Returns True when the notice is coming, so that the other window can point to it.
+    ''' </summary>
+    Public Shared Function NotifyObjectsAddedLater(objects As IList(Of Object), fs As IFlowsheet) As Boolean
+        If UserAccessLevel Is Nothing OrElse BlockAboveLevelNotice Is Nothing OrElse objects Is Nothing OrElse fs Is Nothing Then Return False
+        Dim user = GetUserAccessLevel()
+        Dim due = False
+        For Each o In objects
+            If o IsNot Nothing AndAlso GetRequiredAccessLevel(o) > user Then
+                Dim hidden = False
+                Try
+                    hidden = BlockNoticeHidden IsNot Nothing AndAlso BlockNoticeHidden.Invoke(o)
+                Catch
+                End Try
+                If Not hidden Then due = True
+                Exit For
+            End If
+        Next
+        If Not due Then Return False
+        Threading.Tasks.Task.Run(Sub()
+                                     Try
+                                         fs.RunCodeOnUIThread(Sub() NotifyObjectsAdded(objects, fs))
+                                     Catch
+                                     End Try
+                                 End Sub)
+        Return True
+    End Function
+
+    ''' <summary>
     ''' Called by the interfaces after the user adds objects to the flowsheet from the palette: tells the user, once, when one
     ''' of them needs a membership level above the user's to be saved.
     ''' </summary>

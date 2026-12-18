@@ -196,6 +196,54 @@ namespace DWSIM.FluentAPI.Tests
                 Is.EqualTo(SceneProtocol.Error), "a size below 0.1 m is refused");
         }
 
+        /// <summary>A block that only the level 2 membership may save.</summary>
+        class LevelTwoBlock { public int RequiredAccessLevel => 2; }
+
+        [Test]
+        public void ABlockAboveTheLevelAddedInTheWindowGetsItsNoticeInTheFlowsheetWindow()
+        {
+            var fs = PumpAndHeater();
+            var oldLevel = DWSIM.SharedClasses.Utility.UserAccessLevel;
+            var oldNotice = DWSIM.SharedClasses.Utility.BlockAboveLevelNotice;
+            var oldHidden = DWSIM.SharedClasses.Utility.BlockNoticeHidden;
+            try
+            {
+                var shown = new System.Threading.ManualResetEventSlim(false);
+                object seen = null;
+                var level = 0;
+                var hidden = false;
+                DWSIM.SharedClasses.Utility.UserAccessLevel = () => level;
+                DWSIM.SharedClasses.Utility.BlockAboveLevelNotice = (o, l, owner) => { seen = o; shown.Set(); };
+                DWSIM.SharedClasses.Utility.BlockNoticeHidden = o => hidden;
+                var block = new LevelTwoBlock();
+                var objects = new System.Collections.Generic.List<object> { block };
+
+                Assert.That(DWSIM.SharedClasses.Utility.NotifyObjectsAddedLater(objects, fs.Inner), Is.True);
+                Assert.That(shown.Wait(5000), Is.True, "the notice shows in the flowsheet's window");
+                Assert.That(seen, Is.SameAs(block));
+
+                hidden = true;
+                Assert.That(DWSIM.SharedClasses.Utility.NotifyObjectsAddedLater(objects, fs.Inner), Is.False, "the user hid the notice");
+                hidden = false;
+                level = 2;
+                Assert.That(DWSIM.SharedClasses.Utility.NotifyObjectsAddedLater(objects, fs.Inner), Is.False, "the user has the level");
+
+                // a block that every level saves: the window doesn't get a pointer to a notice
+                level = 0;
+                var link = new FlowsheetLink(fs.Inner);
+                link.Sync();
+                var added = link.Handle(Command(SceneProtocol.Add, new { objectType = "Vessel", tag = "V-9", x = 30000, y = 0 }));
+                Assert.That((string)added["type"], Is.EqualTo(SceneProtocol.Added), (string)added["message"]);
+                Assert.That(added["notice"], Is.Null);
+            }
+            finally
+            {
+                DWSIM.SharedClasses.Utility.UserAccessLevel = oldLevel;
+                DWSIM.SharedClasses.Utility.BlockAboveLevelNotice = oldNotice;
+                DWSIM.SharedClasses.Utility.BlockNoticeHidden = oldHidden;
+            }
+        }
+
         [Test]
         public void AVesselAddedInTheWindowTakesTheSizeGivenThere()
         {

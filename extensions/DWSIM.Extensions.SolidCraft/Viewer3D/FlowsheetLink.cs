@@ -3067,6 +3067,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             var answer = SceneProtocol.Message(SceneProtocol.Added);
             answer["id"] = obj.Name;
             answer["tag"] = obj.GraphicObject?.Tag;
+            // a block above the user's membership level: DWSIM shows its notice in the flowsheet's window
+            if (DWSIM.SharedClasses.Utility.NotifyObjectsAddedLater(new List<object> { obj }, fs))
+                answer["notice"] = L10n.T("DWSIM shows a note about the membership level of this block in its window.");
             return answer;
         }
 
@@ -3624,6 +3627,10 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             }
             var answer = SceneProtocol.Message(SceneProtocol.Ack);
             answer["tag"] = built["tag"];
+            // the network block is above the user's membership level: DWSIM shows its notice in the flowsheet's window
+            var network = fs.GetFlowsheetSimulationObject((string)built["tag"] ?? "");
+            if (network != null && DWSIM.SharedClasses.Utility.NotifyObjectsAddedLater(new List<object> { network }, fs))
+                answer["notice"] = L10n.T("DWSIM shows a note about the membership level of this block in its window.");
             return answer;
         }
 
