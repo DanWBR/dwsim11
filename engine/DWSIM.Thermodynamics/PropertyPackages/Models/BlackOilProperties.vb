@@ -166,6 +166,106 @@ Namespace PropertyPackages.Auxiliary
             MW = LiquidMolecularWeight(SGO, 0)
             Return (100 - BSW) / 100 * PROPS.condl_latini(T, NBP, Tc, MW, "H") + BSW / 100 * water.thconSatLiqTW(T)
         End Function
+        ' ---- stock-tank components: every fluid as its stock-tank oil, its stock-tank gas and its water
+
+        ''' <summary>The pressure of the stock tank the correlations are written for, 14.7 psia, in Pa.</summary>
+        Public ReadOnly StockTankPressure As Double = 14.7 * 6894.757293168
+        ''' <summary>The temperature of the stock tank, 60 F, in K.</summary>
+        Public ReadOnly StockTankTemperature As Double = (60.0 - 32.0) / 1.8 + 273.15
+        ''' <summary>Standard cubic feet per stock-tank barrel in one standard cubic meter per stock-tank cubic meter, from the
+        ''' definitions of the foot (0.3048 m) and of the barrel (0.158987294928 m3).</summary>
+        Public Shared ReadOnly ScfPerStb As Double = 0.158987294928 / 0.3048 ^ 3
+
+        ''' <summary>The density of fresh water in the stock tank, kg/m3.</summary>
+        Public Function StockTankWaterDensity() As Double
+            Return water.densSatLiqTW(StockTankTemperature)
+        End Function
+        ''' <summary>The density of a stock-tank oil of specific gravity SGO, kg/m3.</summary>
+        Public Function StockTankOilDensity(SGO As Double) As Double
+            Return SGO * StockTankWaterDensity()
+        End Function
+        ''' <summary>The density of a stock-tank gas of specific gravity SGG, kg/m3 (ideal gas).</summary>
+        Public Function StockTankGasDensity(SGG As Double) As Double
+            Return StockTankPressure * VaporMolecularWeight(SGG) / 1000.0 / (8.314 * StockTankTemperature)
+        End Function
+
+        ''' <summary>
+        ''' The gas that a saturated oil holds in solution at (T, P), in sm3 per stock-tank m3 of oil: the Standing
+        ''' correlation the property package uses for its whole fluids, with the lab calibration multiplier.
+        ''' </summary>
+        Public Function SolutionGasStanding(T As Double, P As Double, SGO As Double, SGG As Double, Optional RsMult As Double = 1.0) As Double
+            Dim Tf = (T - 273.15) * 9 / 5 + 32
+            Dim Ppsia = P * 0.000145038
+            Dim API = 141.5 / SGO - 131.5
+            Dim rs = SGG * ((Ppsia / 18.2 + 1.4) * 10 ^ (0.0125 * API - 0.00091 * Tf)) ^ 1.2048
+            If Double.IsNaN(rs) OrElse rs < 0.0# Then rs = 0.0#
+            Return rs * RsMult / ScfPerStb
+        End Function
+
+        ''' <summary>
+        ''' The formation volume factor of an oil that holds Rs sm3/sm3 of gas in solution, at (T, P): Standing at its
+        ''' bubble point, and above the bubble point the same undersaturated correction as the whole fluids take.
+        ''' </summary>
+        Public Function OilFormationVolumeFactor(T As Double, P As Double, SGO As Double, SGG As Double, Rs As Double,
+                                                 Optional BoMult As Double = 1.0) As Double
+            Dim Tf = (T - 273.15) * 9 / 5 + 32
+            Dim Ppsia = P * 0.000145038
+            Dim API = 141.5 / SGO - 131.5
+            Dim rsScf = Rs * ScfPerStb
+            Dim bo = 0.9759 + 0.00012 * (rsScf * (SGG / SGO) ^ 0.5 + 1.25 * Tf) ^ 1.2
+            If rsScf > 0.0# Then
+                Dim pb = 18.2 * ((rsScf / SGG) ^ (1 / 1.2048) * 10 ^ (0.00091 * Tf - 0.0125 * API) - 1.4)
+                If pb > 0.0# AndAlso Ppsia > pb Then
+                    Dim sgfg100 = SGG * (1 + 0.00005912 * API * Tf * Math.Log(Ppsia / 114.7) / Math.Log(10))
+                    Dim c = 0.0001 * (2.81 * Rs + 3.1 * Tf + 171 / sgfg100 - 118 * sgfg100 - 1102)
+                    bo = bo * (pb / Ppsia) ^ c
+                End If
+            End If
+            Return bo * BoMult
+        End Function
+
+        ''' <summary>The density of an oil that holds Rs sm3/sm3 of a gas of specific gravity SGG in solution, kg/m3: the
+        ''' mass of its stock-tank oil and of its gas over its volume at (T, P).</summary>
+        Public Function LiveOilDensity(T As Double, P As Double, SGO As Double, SGG As Double, Rs As Double,
+                                       Optional BoMult As Double = 1.0) As Double
+            Return (StockTankOilDensity(SGO) + Rs * StockTankGasDensity(SGG)) / OilFormationVolumeFactor(T, P, SGO, SGG, Rs, BoMult)
+        End Function
+
+        ''' <summary>
+        ''' The viscosity of an oil that holds Rs sm3/sm3 of gas in solution, Pa.s: the viscosity points of the oil when it
+        ''' has them, and otherwise the correlations the whole fluids take, with the oil saturated at Rs and undersaturated
+        ''' above its bubble point.
+        ''' </summary>
+        Public Function LiveOilViscosity(T As Double, P As Double, SGO As Double, SGG As Double, Rs As Double,
+                                         v1 As Double, t1 As Double, v2 As Double, t2 As Double,
+                                         Optional BoMult As Double = 1.0, Optional ViscMult As Double = 1.0) As Double
+            If v1 <> 0 Then Return props1.ViscTwu(T, t1, t2, v1, v2) * LiveOilDensity(T, P, SGO, SGG, Rs, BoMult) * ViscMult
+            ' LiquidViscosity takes the dissolved gas as its gas-oil ratio, so its bubble point is the one of Rs; it reads
+            ' the ratio through its own 5.6738 factor
+            Return LiquidViscosity(T, P, SGO, SGG, Rs * ScfPerStb / 5.6738, 0.0#, 0.0#, 0.0#, 0.0#, 0.0#, 1.0, BoMult, 1.0, ViscMult)
+        End Function
+
+        ''' <summary>The density of a water of specific gravity SGW at T, kg/m3: fresh water scaled by its gravity.</summary>
+        Public Function WaterDensity(T As Double, SGW As Double) As Double
+            Return SGW * water.densSatLiqTW(T)
+        End Function
+
+        ' The water of a black oil fluid on its own, as the liquid correlations above take it for their water part.
+        Public Function WaterDensity(T As Double) As Double
+            Return water.densSatLiqTW(T)
+        End Function
+        Public Function WaterViscosity(T As Double) As Double
+            Return water.viscSatLiqTW(T)
+        End Function
+        Public Function WaterCp(T As Double) As Double
+            Return water.cpSatLiqTW(T)
+        End Function
+        Public Function WaterEnthalpy(T As Double, P As Double) As Double
+            Return water.enthalpyW(T, P / 100000)
+        End Function
+        Public Function WaterThermalConductivity(T As Double) As Double
+            Return water.thconSatLiqTW(T)
+        End Function
         ''' <summary>Standing solution gas-oil ratio Rs at (T, P), in m3/m3 STD (uncalibrated correlation).</summary>
         Public Function SolutionGOR(T As Double, P As Double, SGO As Double, SGG As Double) As Double
             Dim Tf As Double = (T - 273.15) * 9 / 5 + 32

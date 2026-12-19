@@ -22384,6 +22384,22 @@ msgid "Water cut of the produced liquid, as a fraction."
 msgstr "Обводненность добываемой жидкости, в долях."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Black oil component"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "0 for a whole fluid, which splits by its own gas-oil ratio and water cut; 1, 2 and 3 for the stock-tank oil, gas and water of a fluid, which keep apart once separated."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Water specific gravity"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Specific gravity of the produced water relative to fresh water."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Oil viscosity at T1"
 msgstr "Вязкость нефти при T1"
 
@@ -23521,6 +23537,10 @@ msgstr "Поток данных закончился после {0} из {1} б�
 #, csharp-format
 msgid "The persisted block declares a length of {0} bytes."
 msgstr "Сохраненный блок объявляет длину {0} байт."
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/BlackOil.vb
+msgid "The Black Oil package can't mix whole black oil fluids with stock-tank oil, gas and water compounds in one simulation."
+msgstr ""
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CAPEOPENSocket.vb
 msgid "The compounds in DWSIM and CAPE-OPEN Property Package don't match. Please check the compound associations in the Property Package Settings in DWSIM."

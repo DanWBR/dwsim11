@@ -1105,6 +1105,8 @@ Namespace Databases
                         .AppendChild(xmldoc.CreateNode(XmlNodeType.Element, "IsBlackOil", "")).InnerText = comp.IsBlackOil
                         .AppendChild(xmldoc.CreateNode(XmlNodeType.Element, "BlackOil_GOR", "")).InnerText = comp.BO_GOR.ToString(cult)
                         .AppendChild(xmldoc.CreateNode(XmlNodeType.Element, "BlackOil_BSW", "")).InnerText = comp.BO_BSW.ToString(cult)
+                        .AppendChild(xmldoc.CreateNode(XmlNodeType.Element, "BlackOil_Component", "")).InnerText = comp.BO_Component.ToString(cult)
+                        .AppendChild(xmldoc.CreateNode(XmlNodeType.Element, "BlackOil_SGW", "")).InnerText = comp.BO_SGW.ToString(cult)
                         .AppendChild(xmldoc.CreateNode(XmlNodeType.Element, "BlackOil_SGG", "")).InnerText = comp.BO_SGG.ToString(cult)
                         .AppendChild(xmldoc.CreateNode(XmlNodeType.Element, "BlackOil_SGO", "")).InnerText = comp.BO_SGO.ToString(cult)
                         .AppendChild(xmldoc.CreateNode(XmlNodeType.Element, "BlackOil_OilVisc1", "")).InnerText = comp.BO_OilVisc1.ToString(cult)
@@ -1504,6 +1506,10 @@ Namespace Databases
                                 .BO_GOR = Double.Parse(node2.InnerText, nf)
                             Case "BlackOil_BSW"
                                 .BO_BSW = Double.Parse(node2.InnerText, nf)
+                            Case "BlackOil_Component"
+                                .BO_Component = Integer.Parse(node2.InnerText, nf)
+                            Case "BlackOil_SGW"
+                                .BO_SGW = Double.Parse(node2.InnerText, nf)
                             Case "BlackOil_SGG"
                                 .BO_SGG = Double.Parse(node2.InnerText, nf)
                             Case "BlackOil_SGO"

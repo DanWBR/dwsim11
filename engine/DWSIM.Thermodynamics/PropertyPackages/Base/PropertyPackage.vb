@@ -3109,7 +3109,9 @@ Namespace PropertyPackages
 
                             'do a density calculation check to order liquid phases from lighter to heavier
 
-                            If xl2 <> 0.0# And xl = 0.0# Then
+                            If LiquidPhasesKeepFlashOrder Then
+                                ' the flash has put each liquid where it belongs
+                            ElseIf xl2 <> 0.0# And xl = 0.0# Then
                                 xl = result(5)
                                 xl2 = 0.0#
                                 Vx = result(6)
@@ -9905,6 +9907,17 @@ Final3:
         End Function
 
         Public MustOverride Function AUX_Z(Vx As Double(), T As Double, P As Double, state As PhaseName) As Double Implements IPropertyPackage.AUX_Z
+
+        ''' <summary>
+        ''' True when the flash of this package returns each liquid phase in its own place, so that the pressure-temperature
+        ''' equilibrium keeps them there: it otherwise orders two liquids by density, lighter first, and moves a lone second
+        ''' liquid into the first place.
+        ''' </summary>
+        Public Overridable ReadOnly Property LiquidPhasesKeepFlashOrder As Boolean
+            Get
+                Return False
+            End Get
+        End Property
 
         Public Overridable Function AUX_LIQDENS(ByVal T As Double, Optional ByVal P As Double = 0, Optional ByVal Pvp As Double = 0, Optional ByVal phaseid As Integer = 3, Optional ByVal FORCE_EOS As Boolean = False) As Double
 

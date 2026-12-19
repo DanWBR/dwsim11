@@ -51,6 +51,93 @@ Namespace Utilities.BlackOil
         End Function
 
         ''' <summary>
+        ''' Builds the three stock-tank components of a black oil fluid: its oil (named "&lt;name&gt; oil"), its gas
+        ''' ("&lt;name&gt; gas") and its water ("&lt;name&gt; water"). Every one keeps the gravities of the fluid, which the
+        ''' correlations of the other two read (the gas takes the heat capacity of the oil's pseudo-components), and its own
+        ''' molar weight. A stream of the fluid is then these three in the proportions of <see cref="StockTankMassFractions"/>.
+        ''' sgw is the specific gravity of the water (fresh water = 1).
+        ''' </summary>
+        Public Function BuildComponents(name As String, sgo As Double, sgg As Double, gor As Double, bsw As Double, sgw As Double,
+                                        oilVisc1 As Double, oilViscTemp1 As Double, oilVisc2 As Double, oilViscTemp2 As Double,
+                                        comments As String,
+                                        Optional rsMult As Double = 1.0, Optional boMult As Double = 1.0,
+                                        Optional pbMult As Double = 1.0, Optional oilViscMult As Double = 1.0) As List(Of BaseClasses.ConstantProperties)
+            Dim bop As New BlackOilProperties()
+            Dim list As New List(Of BaseClasses.ConstantProperties)
+            Dim kinds = New String() {"oil", "gas", "water"}
+            For k As Integer = 1 To 3
+                Dim dict = BuildCompound(name & " " & kinds(k - 1), sgo, sgg, gor, bsw, oilVisc1, oilViscTemp1, oilVisc2, oilViscTemp2, comments,
+                                         rsMult, boMult, pbMult, oilViscMult)
+                dict("BO_Component") = k
+                dict("BO_SGW") = If(sgw > 0.0, sgw, 1.0)
+                dict("CAS_Number") = "BO-" & name.ToUpper & "-" & kinds(k - 1).ToUpper
+                Select Case k
+                    Case 1 : dict("Molar_Weight") = bop.LiquidMolecularWeight(sgo, 0.0)
+                    Case 2 : dict("Molar_Weight") = bop.VaporMolecularWeight(sgg)
+                    Case 3 : dict("Molar_Weight") = 18.015
+                End Select
+                Dim json = Newtonsoft.Json.JsonConvert.SerializeObject(dict)
+                list.Add(Newtonsoft.Json.JsonConvert.DeserializeObject(Of BaseClasses.ConstantProperties)(json))
+            Next
+            Return list
+        End Function
+
+        ''' <summary>
+        ''' The stock-tank volumes of oil (m3), gas (sm3) and water (m3) in one kg of a stream of mole fractions z over the
+        ''' compounds cprops, for whole black oil fluids and for stock-tank components alike. Compounds that aren't black oil
+        ''' count in the mass and not in the volumes.
+        ''' </summary>
+        Public Function StockTankVolumes(cprops As IList(Of Interfaces.ICompoundConstantProperties), z As Double()) As Double()
+            Dim bop As New BlackOilProperties()
+            Dim rhoW = bop.StockTankWaterDensity()
+            Dim mass(z.Length - 1) As Double
+            Dim total As Double = 0.0
+            For i As Integer = 0 To z.Length - 1
+                mass(i) = z(i) * cprops(i).Molar_Weight
+                total += mass(i)
+            Next
+            Dim vo, vg, vw As Double
+            If total <= 0.0 Then Return {0.0, 0.0, 0.0}
+            For i As Integer = 0 To z.Length - 1
+                Dim c = cprops(i)
+                If Not c.IsBlackOil Then Continue For
+                Dim m = mass(i) / total
+                Dim sgw = If(c.BO_SGW > 0.0, c.BO_SGW, 1.0)
+                Select Case c.BO_Component
+                    Case 1 : vo += m / bop.StockTankOilDensity(c.BO_SGO)
+                    Case 2 : vg += m / bop.StockTankGasDensity(c.BO_SGG)
+                    Case 3 : vw += m / (sgw * rhoW)
+                    Case Else
+                        ' a whole fluid: per stock-tank m3 of its oil, the oil, its gas and its water
+                        If c.BO_BSW >= 100.0 Then
+                            vw += m / rhoW
+                        Else
+                            Dim wor = c.BO_BSW / (100.0 - c.BO_BSW)
+                            Dim perOil = bop.StockTankOilDensity(c.BO_SGO) + c.BO_GOR * bop.StockTankGasDensity(c.BO_SGG) + wor * rhoW
+                            Dim v = m / perOil
+                            vo += v : vg += c.BO_GOR * v : vw += wor * v
+                        End If
+                End Select
+            Next
+            Return {vo, vg, vw}
+        End Function
+
+        ''' <summary>
+        ''' The mass fractions of the stock-tank oil, gas and water of a fluid of oil specific gravity sgo, gas specific
+        ''' gravity sgg, gas-oil ratio gor (sm3/sm3), water cut bsw (%) and water specific gravity sgw, at the stock-tank
+        ''' conditions of the Black Oil package.
+        ''' </summary>
+        Public Function StockTankMassFractions(sgo As Double, sgg As Double, gor As Double, bsw As Double, sgw As Double) As Double()
+            Dim bop As New BlackOilProperties()
+            Dim wor = If(bsw >= 100.0, 0.0, bsw / (100.0 - bsw))
+            Dim oil = If(bsw >= 100.0, 0.0, bop.StockTankOilDensity(sgo))
+            Dim gas = If(bsw >= 100.0, 0.0, gor * bop.StockTankGasDensity(sgg))
+            Dim water = If(bsw >= 100.0, 1.0, wor * If(sgw > 0.0, sgw, 1.0) * bop.StockTankWaterDensity())
+            Dim total = oil + gas + water
+            Return {oil / total, gas / total, water / total}
+        End Function
+
+        ''' <summary>
         ''' Builds the compound and materialises it as a ConstantProperties through the exact addcomps JSON
         ''' round-trip (Dictionary -> JSON -> ConstantProperties), so callers get a ready black-oil compound.
         ''' </summary>

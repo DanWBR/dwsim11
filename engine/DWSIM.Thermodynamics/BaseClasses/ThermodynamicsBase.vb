@@ -2815,6 +2815,10 @@ Namespace BaseClasses
 
         Public Property BO_BSW As Double = 0.0# Implements Interfaces.ICompoundConstantProperties.BO_BSW
 
+        Public Property BO_Component As Integer = 0 Implements Interfaces.ICompoundConstantProperties.BO_Component
+
+        Public Property BO_SGW As Double = 1.0# Implements Interfaces.ICompoundConstantProperties.BO_SGW
+
         Public Property BO_GOR As Double = 0.0# Implements Interfaces.ICompoundConstantProperties.BO_GOR
 
         Public Property BO_OilVisc1 As Double = 0.0# Implements Interfaces.ICompoundConstantProperties.BO_OilVisc1

@@ -1153,6 +1153,19 @@ Public Interface ICompoundConstantProperties
     Property BO_BSW As Double
 
     ''' <summary>
+    ''' black oil component: 0 = a whole fluid (its gas, oil and water by its GOR and BSW), 1 = stock-tank oil,
+    ''' 2 = stock-tank gas, 3 = water
+    ''' </summary>
+    ''' <returns></returns>
+    Property BO_Component As Integer
+
+    ''' <summary>
+    ''' black oil water specific gravity (fresh water = 1)
+    ''' </summary>
+    ''' <returns></returns>
+    Property BO_SGW As Double
+
+    ''' <summary>
     ''' black oil oil viscosity at T1 (m2/s)
     ''' </summary>
     ''' <returns></returns>

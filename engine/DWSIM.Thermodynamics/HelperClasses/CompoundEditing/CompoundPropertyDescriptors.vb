@@ -647,6 +647,10 @@ Namespace CompoundEditing
               L10n.T("Solution gas-oil ratio at standard conditions."), "m3/m3", Function(su) su.gor, isAdvanced:=True)
             D("BO_BSW", L10n.T("Basic sediments and water"), CompoundPropertyGroup.BlackOil, CompoundPropertyKind.Double,
               L10n.T("Water cut of the produced liquid, as a fraction."), isAdvanced:=True)
+            D("BO_Component", L10n.T("Black oil component"), CompoundPropertyGroup.BlackOil, CompoundPropertyKind.Integer,
+              L10n.T("0 for a whole fluid, which splits by its own gas-oil ratio and water cut; 1, 2 and 3 for the stock-tank oil, gas and water of a fluid, which keep apart once separated."), isAdvanced:=True)
+            D("BO_SGW", L10n.T("Water specific gravity"), CompoundPropertyGroup.BlackOil, CompoundPropertyKind.Double,
+              L10n.T("Specific gravity of the produced water relative to fresh water."), isAdvanced:=True)
             D("BO_OilVisc1", L10n.T("Oil viscosity at T1"), CompoundPropertyGroup.BlackOil, CompoundPropertyKind.Double,
               L10n.T("Kinematic viscosity of the dead oil at the first reference temperature."), "m2/s", Function(su) su.cinematic_viscosity, isAdvanced:=True)
             D("BO_OilViscTemp1", L10n.T("Viscosity reference temperature T1"), CompoundPropertyGroup.BlackOil, CompoundPropertyKind.Double,

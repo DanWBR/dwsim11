@@ -56,32 +56,47 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
         Public Overrides Function Flash_PT(ByVal Vz As Double(), ByVal P As Double, ByVal T As Double, ByVal PP As PropertyPackages.PropertyPackage, Optional ByVal ReuseKI As Boolean = False, Optional ByVal PrevKi As Double() = Nothing) As Object
 
-            Dim L, V As Double
+            ' Every phase takes its share of each compound: a whole black oil fluid splits by mass into its free gas (vapor),
+            ' its oil with the gas still in solution (first liquid) and its water (second liquid), and stock-tank components
+            ' go where ComponentSplit puts them. A compound takes one molar weight in every phase, so the shares of its
+            ' moles are the shares of its mass.
             Dim n = Vz.Length - 1
+            Dim Vx(n), Vy(n), Vx2(n) As Double
 
-            Dim Vx(n), Vy(n) As Double
-
-            Dim Vny As Double() = DirectCast(PP, BlackOilPropertyPackage).DW_CalcXY(T, P)
-
-            V = Vny.MultiplyY(Vz).Sum()
-            If V > 0.0# Then Vy = Vny.MultiplyY(Vz).MultiplyConstY(1 / V)
-            L = 1 - V
-
-            Dim Vnx As Double() = Vz.SubtractY(Vny.MultiplyY(Vz))
-            If L > 0.0# Then Vx = Vnx.MultiplyConstY(1 / L)
-
-            If V <= 0.0# Then
-                V = 0.0#
-                L = 1.0#
-                Vx = Vz
-            End If
-            If V >= 1.0# Then
-                V = 1.0#
-                L = 0.0#
-                Vy = Vz
+            Dim bopp = DirectCast(PP, BlackOilPropertyPackage)
+            Dim xg(n), xw(n), xo(n) As Double
+            If bopp.UsesComponents() Then
+                ' stock-tank components: the fractions of every compound's moles in each phase
+                Dim f = bopp.ComponentSplit(Vz, T, P)
+                xg = f(0) : xo = f(1) : xw = f(2)
+            Else
+                Dim split = bopp.DW_CalcPhaseSplit(T, P)
+                xg = split.Item1 : xw = split.Item2
+                For i As Integer = 0 To n
+                    xo(i) = Math.Max(0.0#, 1.0# - xg(i) - xw(i))
+                Next
             End If
 
-            Return New Object() {L, V, Vx, Vy, 1, 0.0#, PP.RET_NullVector, 0.0#, PP.RET_NullVector}
+            Dim V, W, L As Double
+            For i As Integer = 0 To n
+                V += xg(i) * Vz(i)
+                W += xw(i) * Vz(i)
+            Next
+            If V < 0.0# Then V = 0.0#
+            If W < 0.0# Then W = 0.0#
+            For i As Integer = 0 To n
+                L += xo(i) * Vz(i)
+            Next
+
+            For i As Integer = 0 To n
+                If V > 0.0# Then Vy(i) = xg(i) * Vz(i) / V
+                If W > 0.0# Then Vx2(i) = xw(i) * Vz(i) / W
+                If L > 0.0# Then Vx(i) = xo(i) * Vz(i) / L
+            Next
+            If V >= 1.0# Then V = 1.0# : L = 0.0# : W = 0.0# : Vy = Vz
+            If L <= 0.0# AndAlso V <= 0.0# AndAlso W <= 0.0# Then L = 1.0# : Vx = Vz
+
+            Return New Object() {L, V, Vx, Vy, 1, W, Vx2, 0.0#, PP.RET_NullVector}
 
         End Function
 
@@ -200,7 +215,7 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
             WriteDebugInfo("PH Flash [NL]: Converged in " & ecount & " iterations. Time taken: " & dt.TotalMilliseconds & " ms.")
 
-            Return New Object() {L, V, Vx, Vy, T, ecount, Ki, 0.0#, PP.RET_NullVector, 0.0#, PP.RET_NullVector}
+            Return New Object() {L, V, Vx, Vy, T, ecount, Ki, tmp(5), tmp(6), 0.0#, PP.RET_NullVector}
 
         End Function
 
@@ -311,7 +326,7 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
             WriteDebugInfo("PS Flash [NL]: Converged in " & ecount & " iterations. Time taken: " & dt.TotalMilliseconds & " ms.")
 
-            Return New Object() {L, V, Vx, Vy, T, ecount, Ki, 0.0#, PP.RET_NullVector, 0.0#, PP.RET_NullVector}
+            Return New Object() {L, V, Vx, Vy, T, ecount, Ki, tmp(5), tmp(6), 0.0#, PP.RET_NullVector}
 
         End Function
 
@@ -401,7 +416,7 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
             dt = d2 - d1
 
-            Return New Object() {L, V, Vx, Vy, P, ecount, Ki, 0.0#, PP.RET_NullVector, 0.0#, PP.RET_NullVector}
+            Return New Object() {L, V, Vx, Vy, P, ecount, Ki, tmp(5), tmp(6), 0.0#, PP.RET_NullVector}
 
         End Function
 
@@ -491,14 +506,14 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
             dt = d2 - d1
 
-            Return New Object() {L, V, Vx, Vy, T, ecount, Ki, 0.0#, PP.RET_NullVector, 0.0#, PP.RET_NullVector}
+            Return New Object() {L, V, Vx, Vy, T, ecount, Ki, tmp(5), tmp(6), 0.0#, PP.RET_NullVector}
 
         End Function
 
         Function OBJ_FUNC_PH_FLASH(ByVal Type As String, ByVal X As Double, ByVal P As Double, ByVal Vz() As Double, ByVal PP As PropertyPackages.PropertyPackage) As Object
 
             Dim n = Vz.Length - 1
-            Dim L, V, Vx(), Vy(), _Hl, _Hv, T As Double
+            Dim L, V, Vx(), Vy(), T As Double
 
             If Type = "PT" Then
                 Dim tmp = Me.Flash_PT(Vz, P, X, PP)
@@ -516,16 +531,7 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
                 T = tmp(4)
             End If
 
-            _Hv = 0.0#
-            _Hl = 0.0#
-
-            Dim mmg, mml As Double
-            If V > 0.0# Then _Hv = PP.DW_CalcEnthalpy(Vy, T, P, State.Vapor)
-            If L > 0.0# Then _Hl = PP.DW_CalcEnthalpy(Vx, T, P, State.Liquid)
-            mmg = PP.AUX_MMM(Vy, "V")
-            mml = PP.AUX_MMM(Vx, "L")
-
-            Dim herr As Double = Hf - (mmg * V / (mmg * V + mml * L)) * _Hv - (mml * L / (mmg * V + mml * L)) * _Hl
+            Dim herr As Double = Hf - DirectCast(PP, BlackOilPropertyPackage).MixtureEnthalpy(Vz, T, P)
             OBJ_FUNC_PH_FLASH = {herr, T, V, L, Vy, Vx}
 
             WriteDebugInfo("PH Flash [NL]: Current T = " & T & ", Current H Error = " & herr)
@@ -535,7 +541,7 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
         Function OBJ_FUNC_PS_FLASH(ByVal Type As String, ByVal X As Double, ByVal P As Double, ByVal Vz() As Double, ByVal PP As PropertyPackages.PropertyPackage) As Object
 
             Dim n = Vz.Length - 1
-            Dim L, V, Vx(), Vy(), _Sl, _Sv, T As Double
+            Dim L, V, Vx(), Vy(), T As Double
 
             If Type = "PT" Then
                 Dim tmp = Me.Flash_PT(Vz, P, X, PP)
@@ -553,16 +559,7 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
                 T = tmp(4)
             End If
 
-            _Sv = 0.0#
-            _Sl = 0.0#
-            Dim mmg, mml As Double
-
-            If V > 0 Then _Sv = PP.DW_CalcEntropy(Vy, T, P, State.Vapor)
-            If L > 0 Then _Sl = PP.DW_CalcEntropy(Vx, T, P, State.Liquid)
-            mmg = PP.AUX_MMM(Vy, "V")
-            mml = PP.AUX_MMM(Vx, "L")
-
-            Dim serr As Double = Sf - (mmg * V / (mmg * V + mml * L)) * _Sv - (mml * L / (mmg * V + mml * L)) * _Sl
+            Dim serr As Double = Sf - DirectCast(PP, BlackOilPropertyPackage).MixtureEnthalpy(Vz, T, P) / T
             OBJ_FUNC_PS_FLASH = {serr, T, V, L, Vy, Vx}
 
             WriteDebugInfo("PS Flash [NL]: Current T = " & T & ", Current S Error = " & serr)

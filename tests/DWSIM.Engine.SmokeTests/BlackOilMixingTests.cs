@@ -86,6 +86,34 @@ namespace DWSIM.Engine.SmokeTests
         }
 
         [Test]
+        public void TheWaterIsALiquidOfItsOwn()
+        {
+            // at stock-tank conditions the oil has given off its gas, and the water of the fluid is the second liquid:
+            // the share of the water cut in the liquids, by mass
+            foreach (var f in Fluids)
+            {
+                var ms = Stream(f.Name, (60.0 - 32.0) / 1.8 + 273.15, 14.7 * 6894.757293168, 1.0);
+                double sgo = BOB.SGOFromAPI(f.Api), wor = f.Bsw / (100.0 - f.Bsw);
+                double oil = sgo * 997.0, water = 997.0 * wor;
+                double liquids = PhaseMass(ms, "Liquid1") + PhaseMass(ms, "Liquid2");
+                Assert.That(PhaseMass(ms, "Liquid2") / liquids, Is.EqualTo(water / (oil + water)).Within(0.5).Percent, f.Name);
+                Assert.That(ms.GetPhase("Liquid2").Properties.density.GetValueOrDefault(), Is.GreaterThan(ms.GetPhase("Liquid1").Properties.density.GetValueOrDefault()), f.Name + ": the water is denser than the oil");
+                Assert.That(PhaseMass(ms, "OverallLiquid"), Is.EqualTo(liquids).Within(1e-9), f.Name + ": the overall liquid is the two liquids");
+            }
+        }
+
+        [Test]
+        public void AFluidWithoutWaterHasOneLiquid()
+        {
+            var cp = BOB.BuildConstantProperties("Dry oil", BOB.SGOFromAPI(30.0), 0.7, 100.0, 0.0, 0.0, 293.15, 0.0, 323.15, "test");
+            fs.AvailableCompounds[cp.Name] = cp;
+            if (!fs.SelectedCompounds.ContainsKey(cp.Name)) fs.AddCompound(cp.Name);
+            var ms = Stream(cp.Name, T, P, 1.0);
+            Assert.That(PhaseMass(ms, "Liquid2"), Is.EqualTo(0.0).Within(1e-12));
+            Assert.That(PhaseMass(ms, "Liquid1") + PhaseMass(ms, "Vapor"), Is.EqualTo(1.0).Within(1e-9));
+        }
+
+        [Test]
         public void AMixtureFlashesBackToTheTemperatureOfItsStreams()
         {
             var a = Stream(Fluids[0].Name, T, P, 1.0);
