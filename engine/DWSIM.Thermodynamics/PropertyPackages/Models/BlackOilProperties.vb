@@ -283,7 +283,7 @@ Namespace PropertyPackages.Auxiliary
             Dim val As Double
             val = VaporCompressibilityFactor(T, P, SGG)
             val = (8.314 * val * T / P)
-            val = 1 / val * (SGG * 29.97) / 1000
+            val = 1 / val * VaporMolecularWeight(SGG) / 1000
             Return val
         End Function
         Public Function VaporCp(T As Double, P As Double, SGG As Double, SGO As Double) As Double
