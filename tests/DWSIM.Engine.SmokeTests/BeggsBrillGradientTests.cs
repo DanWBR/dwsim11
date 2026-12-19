@@ -91,6 +91,28 @@ namespace DWSIM.Engine.SmokeTests
         }
 
         [Test]
+        public void SlowDownhillFlowHoldsAtLeastAnEmptyPipe()
+        {
+            // a vertical tubing flowing downward at a few grams per second: the downhill inclination factor grows
+            // as the Froude number falls, and without a bound it turned the holdup negative, so the mixture
+            // density was negative and the pressure FELL on the way down
+            var bb = new BeggsBrill();
+            double D = 0.2094, L = 14.0, dz = -14.0, rhov = 150.0, rhol = 935.0;
+            foreach (var q in new[] { 0.001, 0.01, 0.1 })
+            {
+                var r = bb.CalculateDeltaP(D, L, dz, 1.83e-4, q, q, 0.015, 0.5, rhov, rhol, 0.03);
+                double holdup = Convert.ToDouble(r[1]);
+                double staticHead = Convert.ToDouble(r[3]);
+                Assert.That(holdup, Is.GreaterThanOrEqualTo(0.0), "liquid holdup at q=" + q);
+                Assert.That(staticHead, Is.LessThan(0.0), "static head at q=" + q);
+                Assert.That(double.IsNaN(Convert.ToDouble(r[4])), Is.False, "friction at q=" + q);
+
+                var g = bb.CalculateDeltaPGradient(D, L, dz, 1.83e-4, q, q, 0.015, 0.5, rhov, rhol, 0.03);
+                if (g != null) Assert.That(double.IsNaN(g[0]) || double.IsNaN(g[1]), Is.False);
+            }
+        }
+
+        [Test]
         public void SinglePhaseInputHasNoTwoPhaseGradient()
         {
             var bb = new BeggsBrill();

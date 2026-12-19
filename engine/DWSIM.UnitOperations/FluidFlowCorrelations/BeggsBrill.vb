@@ -346,6 +346,11 @@ Namespace FlowPackages
 
                 El_teta = El_0 * B_teta
                 If El_teta > 1 Then El_teta = 1
+                ' Downhill, beta grows as the Froude number falls, and below a few grams per second in a
+                ' vertical tubing B_teta went negative: the holdup came out at -1.2, the mixture density was
+                ' negative and the pressure fell on the way down. As a fraction of the cross-section, the
+                ' holdup cannot be below 0 either.
+                If El_teta < 0 Then El_teta = 0
 
                 'calculo da densidade da mistura
                 Dim rhom = rhol * El_teta + rhov * (1 - El_teta)
@@ -358,14 +363,16 @@ Namespace FlowPackages
                 'calculo do delta P em funcao da friccao
                 ' y = Cl / El^2. The polynomial in ln(y) has a pole at y = 1.01665, which is why the
                 ' correlation switches to ln(2.2 y - 1.2) for 1 < y < 1.2: the interval is on y, not on ln(y).
-                Dim y = Cl / El_teta ^ 2
-                Dim lny = Math.Log(y)
-
+                ' With an empty pipe y is infinite, and S, which goes as 1/ln(y)^3 for a large y, is 0.
                 Dim S = 0.0#
-                If y > 1 And y < 1.2 Then
-                    S = Math.Log(2.2 * y - 1.2)
-                Else
-                    S = lny / (-0.0523 + 3.182 * lny - 0.8725 * lny ^ 2 + 0.01853 * lny ^ 4)
+                If El_teta > 0 Then
+                    Dim y = Cl / El_teta ^ 2
+                    Dim lny = Math.Log(y)
+                    If y > 1 And y < 1.2 Then
+                        S = Math.Log(2.2 * y - 1.2)
+                    Else
+                        S = lny / (-0.0523 + 3.182 * lny - 0.8725 * lny ^ 2 + 0.01853 * lny ^ 4)
+                    End If
                 End If
 
                 IObj?.Paragraphs.Add("<mi>S</mi> = " & S)
@@ -557,16 +564,19 @@ Namespace FlowPackages
             Dim B_teta = 1 + beta * (sinT - 0.3333 * sinT ^ 3)
             Dim El_teta = El_0 * B_teta
             If El_teta.Real > 1 Then El_teta = New Complex(1.0, 0.0)
+            If El_teta.Real < 0 Then El_teta = New Complex(0.0, 0.0)
             Dim rhom = rhol * El_teta + rhov * (1 - El_teta)
             Dim dP_hh = rhom * deltaz
 
-            Dim y = Cl / (El_teta * El_teta)
-            Dim lny = Complex.Log(y)
-            Dim S As Complex
-            If y.Real > 1 And y.Real < 1.2 Then
-                S = Complex.Log(2.2 * y - 1.2)
-            Else
-                S = lny / (-0.0523 + 3.182 * lny - 0.8725 * lny * lny + 0.01853 * lny * lny * lny * lny)
+            Dim S As Complex = New Complex(0.0, 0.0)
+            If El_teta.Real > 0 Then
+                Dim y = Cl / (El_teta * El_teta)
+                Dim lny = Complex.Log(y)
+                If y.Real > 1 And y.Real < 1.2 Then
+                    S = Complex.Log(2.2 * y - 1.2)
+                Else
+                    S = lny / (-0.0523 + 3.182 * lny - 0.8725 * lny * lny + 0.01853 * lny * lny * lny * lny)
+                End If
             End If
 
             Dim rho_ns = Cl * rhol + (1 - Cl) * rhov
