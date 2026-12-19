@@ -39,6 +39,118 @@ VERSION HISTORY / CHANGELOG
 
 The full changelog including souce code changes can be viewed at https://github.com/DanWBR/dwsim11/commits/windows
 
+Version 11.1.0
+
+- [NEW] Compound Subset property package: wraps another package so that it calculates only some of the compounds of the flowsheet, with the others as inert species in the phase you choose
+- [NEW] Black Oil package: water as a liquid phase of its own, and fluids made of stock-tank oil, gas and water components
+- [NEW] CAD documents: a unit operation that holds equipment of its own adds the data sheets, shapes and nozzles of that equipment, and its own drawings
+- [NEW] Cause-and-effect matrices: several causes per item, combined with All, Any or a vote such as 2oo3, with a delay and latching
+- [NEW] Cause-and-effect matrices: export to Excel and import from Excel in the layout of a plant's matrix, one sheet per matrix
+- [NEW] DWSIM 3D: the control room has an inside with desks, an equipment room and windows, and you can sit at the free desk and work the plant from its monitors
+- [NEW] DWSIM 3D: consoles for trainees on other computers, started with --console, each at a desk of the control room
+- [NEW] DWSIM 3D: the control room sees the field operator, and the desks have a radio panel that talks to the field
+- [NEW] DWSIM 3D: platforms, ladders and stairways under the handwheels of manual valves that stand higher than 1.83 m
+- [NEW] DWSIM 3D: the Access category of the Site menu draws and finds the platforms, ladders and stairways of an imported or a new plant
+- [NEW] DWSIM 3D: the Relief category of the Site menu draws a relief valve on each vessel, drum, column and pressurized tank, from an open screening by API 520 and API 521, with the header and the flare
+- [NEW] DWSIM 3D: the Drainage category of the Site menu draws the manual drains, the closed drain drum, the oily water drain, the oil-water separator and the effluent treatment
+- [NEW] DWSIM 3D: two more realistic operators, and people that look less like plastic
+- [NEW] DWSIM 3D: your company's logo on the coveralls of the realistic people and on the tanks
+- [NEW] DWSIM 3D: a named crew of the plant, saved with the flowsheet, that walks the rounds and the inspections you send it on, from the window or from the API
+- [NEW] DWSIM 3D: Shift+V colours the lines and the equipment by a process variable, such as the temperature, the pressure or the fraction of a compound
+- [NEW] DWSIM 3D: X checks the minimum distances between the equipment and to the buildings, roads and fence, from an editable table of typical distances
+- [NEW] DWSIM 3D: Shift+X shows the maintenance envelopes, and DWSIM proposes laydown areas and crane pads with the hook's way to each lift
+- [NEW] DWSIM 3D: Shift+M measures between two points, and Shift+S cuts the plant with a section box
+- [NEW] DWSIM 3D: Export the plant writes a glTF model (.glb), an IFC 4 model (.ifc) or a web page (.html) with the tag, kind and values of each item
+- [NEW] DWSIM 3D: Shift+C shows the construction sequence (4D) of the plant, with six proposed stages over the construction period
+- [NEW] DWSIM 3D: CAD Tools > Walk the Plant in VR opens the 3D window in a PC VR headset through OpenXR, with you as the field operator
+- [NEW] DWSIM 3D: Export the plant also writes an OBJ file that dispersion and CFD programs read as obstacles
+- [NEW] Plant Systems: each object records its plant system and area, and the Plant Systems window lists them and writes the documents of each system apart
+- [NEW] Pipe Network: the Relief panel of DWSIM 3D builds the relief system as a flare network on the flowsheet
+- [NEW] Auxiliary Systems wizard: adds the relief, the drains, the effluent treatment, the cooling water, the steam, the fuel gas, the nitrogen, the instrument air and the fire water around a solved process
+- [NEW] Pipe Network: import of PIPESIM 2012 to 2014 networks from their .tnt and .pst files, with each well fluid as stock-tank oil, gas and water
+- [NEW] Pipe Network: water separator, which takes the water from the oil and the gas
+- [NEW] Pipe Network: blocks out of service, left out of the nodal solve with the parts of the network that they cut off, and drawn in grey
+- [NEW] Pipe Network: Tools > Relief and Flare Documents (CAD) writes the P&ID, data sheets, general arrangement, equipment list and drawing list of the relief system
+- [NEW] Fire water wizard: imports a network from EPANET, PIPENET, AFT Fathom or a pipe table
+- [NEW] DAF: optional removals of the soluble COD and of the orthophosphate with a coagulant, and the total phosphorus removal in the results
+- [NEW] Operator Training: training sessions in the control room of DWSIM 3D, with the operator screens, faceplates, alarm beacon, horn, acknowledge and emergency buttons on the desks
+- [NEW] Operator Training: the interlocks are the items of the cause-and-effect matrix that the schedule runs
+- [NEW] PrHA: the occupational study checks the work at height, the radiation of the flare and the manual drains
+- [NEW] PrHA: fire and gas mapping of point gas, open path and flame detectors against the releases of the plant, after ISA TR84.00.07
+- [NEW] PrHA: the fire and gas mapping follows ISA TR84.00.07 for the design cloud by confinement, the toxic cloud, grade A*, the alarm fire and the FGS effectiveness
+- [NEW] DWSIM 3D: the legend of the fire and gas mapping adds a detector where you click on the ground
+- [NEW] PrHA: the Integrity tab for risk-based inspection in the style of API 580/581, with corrosion loops, thickness points, remaining life and an inspection plan
+- [NEW] PrHA: the DisperSim integral model and the DisperSim radiation and flash fire models as a choice of dispersion model
+- [NEW] PrHA: fire and gas detectors proposed by set covering
+- [NEW] PrHA: Run in DisperSim 3D runs a cloud or an explosion of the study with OpenFOAM or NativeRans, with the 3D plant as obstacles
+- [NEW] Data Regression: a wizard with eight steps, the same in both interfaces
+- [NEW] Data Regression: data from XLSX, CSV, TSV and TXT files and from the clipboard, with the columns placed by their titles
+- [NEW] Data Regression: checks of the data while you type, and the area test of Herington for T-x-y and P-x-y data
+- [NEW] Data Regression: deviations of each measured quantity, warnings for parameters at their limits, and a phase diagram with the model over the data
+- [NEW] Data Regression: Finish writes the parameters into a property package, an interaction parameter database, the case and a CSV file
+- [NEW] Compound Creator: one wizard, the same in both interfaces, for every compound you make, including solids, biomass and black oils, and imports from ThermoData, Cheméo and the Thermo and Chemicals libraries
+- [NEW] Compound Creator: finds the UNIFAC, Modified UNIFAC and Joback groups in the SMILES
+- [NEW] Compound Creator: the constants are one table in the units you pick, with the origin of each value
+- [NEW] Compound Creator: each temperature-dependent property can be estimated, typed or fitted to measured points, with a chart
+- [NEW] Compound Creator: Finish adds the compound to the open simulation, also for a biomass and a black oil, without a restart
+- [NEW] Fluid Characterization: one wizard, the same in both interfaces, for the pseudocomponents of a fluid, which replaces the C7+, distillation curve, bulk, assay, polymer and asphaltene windows
+- [NEW] Fluid Characterization: curves and tables from XLSX, CSV and text files and from the clipboard, and EFV curves
+- [NEW] Fluid Characterization: charts of the curve, the cuts and the pseudocomponents, and the simulation doesn't change until Finish
+- [NEW] Fluid Characterization: light ends, contaminants and PNA in every characterization
+- [NEW] Fluid Characterization: assays, polymers, copolymers and the SARA oil as starting points
+- [NEW] Fluid Characterization: one engine for both interfaces, the FluentAPI and the scripts
+- [NEW] Administrator policies: an IT department can lock the updates, the AI Assistant and its options, the online data, the scripts, the plugins and the network servers for every user of a computer
+- [NEW] Membership levels: every Plus tool opens and runs, and every Plus block calculates, below its level; only saving, exports and reports need the level
+- [NEW] User Guide and Tutorials: the control room, the access, relief and drainage, the plant systems, the colour mode, the fire and gas mapping, the spacing and maintenance, the measuring and export, the integrity study, the construction sequence, virtual reality, the DisperSim models, the Compound Creator, the Compound Subset package and the cause-and-effect matrices
+- [CHG] Classic interface: the cause-and-effect matrices list their items in the grid, and the copy buttons work
+- [CHG] Pipe Network: the editors, designers, dialogs, tabs and result values follow the interface language, with 1,647 new texts in the eight languages
+- [CHG] Pipe Network: a pipe network that solves with the Newton solver or in the dynamic mode needs level 3 to be saved
+- [CHG] PrHA: the HAZOP and the LOPA read every cause-and-effect matrix that a schedule runs as safeguards
+- [CHG] Management of Change: the cause and effect matrix workbook has the layout that the Dynamics Manager imports back
+- [CHG] Process Safety and the tutorials write gauge pressure as barg
+- [CHG] Report viewer: DWSIM ships its own viewer for the TEA, LCA and Markdown reports, with KaTeX and Mermaid
+- [CHG] Installers: ask whether to install for all users or for the current user; an installation for all users goes to Program Files
+- [CHG] Installers: the Organization Policies page is in every installer language
+- [CHG] Chemical Dosing: a note with the amount when the dose forms a precipitate whose compound isn't in the flowsheet
+- [CHG] Regression examples: both interfaces open the old binary case files, and the examples are JSON files now
+- [FIX] Nested Loops flash: near the bubble point of mixtures such as water and ethanol on NRTL, the flash stopped before the phase compositions settled, so a heater that added 50 kW changed the enthalpy by 48.70 kW
+- [FIX] Black Oil package: the gas took a molar weight of 29.97 times its gravity in place of 28.97
+- [FIX] Black Oil package: the phase masses didn't add up to the stream, mixtures didn't add their enthalpies, and the liquid enthalpy divided the heat of vaporization by the wrong molar weight
+- [FIX] Beggs and Brill: the liquid holdup could fall below 0 in slow downhill flow and rise above 1 in slow uphill flow
+- [FIX] Pipe Segment: a pipe with a large heat transfer area for its flow ran out of temperature iterations
+- [FIX] DWSIM 3D: in the normal quality, the realistic vehicles tore their panels and flattened their wheels
+- [FIX] DWSIM 3D: the head of a street lamp floated beside its pole
+- [FIX] DWSIM 3D: a proposed laydown area or crane pad could fall on the control room, fence or vehicles of the window's own site
+- [FIX] DWSIM 3D: the field operator walked through the people in the control room, and the rain and the snow fell inside it
+- [FIX] Copy and paste in the same flowsheet: the pasted object was invisible to the solver and was lost when the file was saved
+- [FIX] Pipe Network: a producing well that would flow backwards stayed open, and the inflow block didn't show the solved rate and drawdown
+- [FIX] Pipe Network: the liquid draw of a separator lagged behind its feed, and gas that ran back into a separator didn't count against its feed
+- [FIX] Pipe Network: the branch above a gas lift injection took its inlet fluid from the wrong mixture
+- [FIX] Pipe Network: the Newton solver could stall on a branch with almost zero flow, a pipe that failed below its feasible rate lost its whole inlet pressure, and the solver trace changed the solution
+- [FIX] Activated Sludge Bioreactor with ASM1: from the second tank on, the model read the last state of the tank before it as acetate when the water didn't carry acetate
+- [FIX] PrHA: the flame detector ranges were compared with a total heat release of 450 kW, so the proposal asked for too many flame detectors
+- [FIX] PrHA: the fire and gas proposal could put a point gas detector right beside a vessel
+- [FIX] Data Regression: each calculation of an equation of state used the kij of the previous evaluation
+- [FIX] Data Regression: every evaluation of liquid-liquid equilibrium data failed
+- [FIX] Data Regression: the solid-liquid equilibrium temperatures came from a vapor-liquid flash
+- [FIX] Data Regression: T-P-x-y data didn't calculate anything
+- [FIX] Data Regression: the temperature-dependent UNIQUAC and NRTL parameters used only their constant terms in the results
+- [FIX] Data Regression: IPOPT stopped at the initial values on badly scaled data; the regression now goes on with Limited Memory BFGS
+- [FIX] Compound Creator: the Cross-Platform interface couldn't open a .dwcsd2 study
+- [FIX] Compound Creator: the estimates used values rounded to two decimals
+- [FIX] Compound Creator: compounds from the Thermo and Chemicals libraries kept their equations in the wrong units as User compounds
+- [FIX] Compound Creator: the Joback estimate took the place of the normal boiling point when ThermoML gave the boiling points only at other pressures
+- [FIX] Fluid Characterization: the Lee-Kesler critical pressure was about ten times too large
+- [FIX] Fluid Characterization: the Twu critical temperature came out near the boiling point
+- [FIX] Fluid Characterization: the Lee-Kesler molar weight could be negative for a light cut
+- [FIX] Fluid Characterization: the Farah critical temperature swapped its inputs, and the Walther viscosity parameters took T in place of log T
+- [FIX] Fluid Characterization: the Riazi correlations used rounded constants, and Riazi (2005) Pc fell back to Riazi-Daubert
+- [FIX] Fluid Characterization: a C7+ with only the boiling point gave an infinite molar weight, and one pseudocomponent lost its gravity
+- [FIX] Fluid Characterization: the next step put back the molar weights that the bulk molar weight had scaled
+- [FIX] Fluid Characterization: the classic C7+ window saved the boiling point of an assay in the units of the screen and read it back as kelvin
+- [FIX] Classic interface: the second property package that an extension or a script added failed with "An item with the same key has already been added"
+- [FIX] Cross-Platform interface: the Connect tool couldn't link two unit operations; it now adds a stream between them
+
 Version 11.0.1
 
 - [NEW] DWSIM 3D with OpenGL: the "Use OpenGL in DWSIM 3D" setting in the Options window (classic) and in the Preferences (cross-platform), and DWSIM switches to OpenGL by itself when the 3D window closes in its first 90 s
