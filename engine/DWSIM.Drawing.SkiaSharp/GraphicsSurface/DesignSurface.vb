@@ -310,6 +310,13 @@ Public Class GraphicsSurface
 
     Public Property MultiSelectMode As Boolean = False
 
+    ''' <summary>
+    ''' With <see cref="MultiSelectMode"/>, a drag that starts on an empty spot moves the view, and Shift+drag draws the
+    ''' selection rectangle; Ctrl+click still adds an object to the selection or takes it out. Without it, a drag on an
+    ''' empty spot draws the selection rectangle and Shift+drag moves the view.
+    ''' </summary>
+    Public Property PanOnEmptyDrag As Boolean = False
+
     Private Sub DrawGrid(canvas As SKCanvas)
 
         Dim gpaint As New SKPaint
@@ -1501,7 +1508,7 @@ Public Class GraphicsSurface
 #If LINUX Then
                 SelectRectangle = False
 #Else
-            If MultiSelectMode Then
+            If MultiSelectMode And Not PanOnEmptyDrag Then
                 SelectRectangle = Not GlobalSettings.KeyboardState.IsShiftDown
             Else
                 SelectRectangle = GlobalSettings.KeyboardState.IsShiftDown
