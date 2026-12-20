@@ -541,6 +541,9 @@ Public Class WizardFileField
     ''' <summary>True asks for a file to save, False for a file to open.</summary>
     Public Property Save As Boolean
 
+    ''' <summary>True asks for a folder in place of a file; <see cref="Patterns"/> and <see cref="Save"/> don't count then.</summary>
+    Public Property Folder As Boolean
+
     Public Overrides Function Check() As String
         If RequiredMessage IsNot Nothing AndAlso String.IsNullOrWhiteSpace(Value) Then Return RequiredMessage
         Return Nothing

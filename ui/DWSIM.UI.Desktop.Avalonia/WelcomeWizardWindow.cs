@@ -1149,6 +1149,13 @@ internal sealed class WelcomeWizardWindow : Window
 
         private async Task PickAsync()
         {
+            if (F.Folder)
+            {
+                var folders = await Owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = F.Label, AllowMultiple = false });
+                var folder = folders.FirstOrDefault()?.TryGetLocalPath();
+                if (folder != null) _box.Text = folder;
+                return;
+            }
             var type = new FilePickerFileType(string.IsNullOrEmpty(F.FilterName) ? L10n.T("All Files") : F.FilterName)
             {
                 Patterns = F.Patterns.Count > 0 ? F.Patterns.ToArray() : new[] { "*.*" }
