@@ -303,11 +303,13 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That((double)c.datasets[0].g1p[0], Is.EqualTo(14.0));
             Assert.That(double.IsNaN((double)c.datasets[0].g2p[0]), Is.True);
 
-            var actions = (WizardActionField)s.Wizard.Field(DataRegressionWizard.DataActionsId);
-            var remove = actions.Actions.First(a => a.Enabled() && a.Title == "Remove This Data Set");
+            var removeField = (WizardActionField)s.Wizard.Field(DataRegressionWizard.RemoveSetId);
+            Assert.That(removeField.Visible(), Is.True);
+            var remove = removeField.Actions.Single();
             s.Wizard.RunActionAsync(remove, new WizardActionContext { Cancellation = CancellationToken.None }).GetAwaiter().GetResult();
             Assert.That(s.DataSetCount, Is.EqualTo(1));
             Assert.That(s.ToCase().datasets.Count, Is.EqualTo(0));
+            Assert.That(removeField.Visible(), Is.False);
         }
     }
 }

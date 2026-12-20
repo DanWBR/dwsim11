@@ -64,6 +64,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         public const string DataId = "data";
         public const string DataSetId = "data-set";
         public const string DataSetActionsId = "data-set-actions";
+        public const string RemoveSetId = "data-set-remove";
         public const string WeightId = "data-set-weight";
         public const string MultiSetInfoId = "multi-set-info";
         public const string ResultSetId = "result-set";
@@ -553,6 +554,9 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             });
             weight.IsVisible = () => _sets.Count > 1;
             weight.Changed = () => { if (!double.IsNaN(weight.Value)) _sets[_current].Weight = weight.Value; };
+            var removeSet = s3.Add(new WizardActionField { Id = RemoveSetId });
+            removeSet.AddAction(L10n.T("Remove This Data Set"), "", ctx => { RemoveDataSet(); return Task.CompletedTask; });
+            removeSet.IsVisible = () => _current > 0;
             var constant = s3.Add(new WizardNumberField { Id = ConstantId, Unit = UnitOfMeasure.pressure, DisplayUnit = "bar" });
             constant.IsVisible = () => RegressionData.ConstantColumn(CurrentType).HasValue;
             var tunit = s3.Add(new WizardChoiceField { Id = TUnitId, Label = L10n.T("Temperature unit of the table"), Style = WizardChoiceStyle.List, Value = "C" });
@@ -595,8 +599,6 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 .IsEnabled = () => _points.Count > 0;
             dataActions.AddAction(L10n.T("Clear the Table"), "", ctx => { _points.Clear(); ConfigureDataTable(); return Task.CompletedTask; })
                 .IsEnabled = () => _points.Count > 0;
-            dataActions.AddAction(L10n.T("Remove This Data Set"), "", ctx => { RemoveDataSet(); return Task.CompletedTask; })
-                .IsEnabled = () => _current > 0;
             var missing = s3.Add(new WizardActionField
             {
                 Id = MissingId,

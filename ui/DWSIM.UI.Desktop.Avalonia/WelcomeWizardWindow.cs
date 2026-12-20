@@ -1810,7 +1810,8 @@ internal sealed class WelcomeWizardWindow : Window
             }
             else
             {
-                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = S(8) };
+                // the buttons go on as many rows as the width needs
+                var row = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = S(8), LineSpacing = S(8) };
                 foreach (var a in available)
                 {
                     var action = a;
