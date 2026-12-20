@@ -15708,6 +15708,30 @@ msgid "Type or paste the measured points, or search the databases. Untick a poin
 msgstr "输入或粘贴测量点，或者搜索数据库。如果要将某个点排除在回归之外，请取消勾选第一列中的该点。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Data set in the table"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Add a Data Set"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fits other data together with the table: other temperatures or pressures, LLE, activity coefficients at infinite dilution or azeotropes. Each set has its own table and weight."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Weight of the data set"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The objective adds the mean squared deviation of each data set times its weight. A weight of 0 leaves the set out of the fit."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The weight must be between 0 and 1000."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Temperature unit of the table"
 msgstr "表格的温度单位"
 
@@ -15728,8 +15752,8 @@ msgid "Spreadsheet or Text File"
 msgstr "电子表格或文本文件"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."
-msgstr "XLSX 工作簿（第一个工作表），或者 CSV、TSV 或 TXT 文件。如果有包含 T、P、x1、y1（LLE 为 x1 和 x2，SLE 为 x1、Liquidus T 和 Solidus T）及单位（如 T (K)）的标题行，程序将按标题行确定各列；如果没有标题行，各列将按表格的顺序排列。"
+msgid "An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE, T, g1 and g2 for activity coefficients at infinite dilution) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -15761,12 +15785,21 @@ msgid "Clear the Table"
 msgstr "清空表格"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Remove This Data Set"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Calculate the Missing Values"
 msgstr "计算缺失值"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Calculates the empty T, P, x1 or y1 of each point from the values it has, with a model and the parameters of its databank."
 msgstr "使用模型及其数据库中的参数，根据每个点已有的值计算该点为空的 T、P、x1 或 y1。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Data set {0}: {1}"
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the model whose interaction parameters you want to fit, and check the initial values and the limits of the parameters."
@@ -15821,12 +15854,24 @@ msgid "Ideal vapor (otherwise Peng-Robinson for the vapor)"
 msgstr "理想气相（否则气相采用 Peng-Robinson）"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Fit temperature-dependent parameters (A + B T + C T²)"
-msgstr "拟合随温度变化的参数 (A + B T + C T²)"
+msgid "Temperature dependence of A12 and A21"
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Fits the parameters at each temperature, and then a parabola in T to them. It needs at least three points at different temperatures."
-msgstr "先在每个温度下拟合参数，然后用 T 的抛物线拟合这些参数。此功能至少需要三个不同温度下的数据点。"
+msgid "Fits the polynomials in T to all the points at once, with T in K. With a single table, the parameters fitted at each temperature give the starting point. A + B T needs points at two temperatures or more, and A + B T + C T² at three or more."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Constant"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A + B T"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A + B T + C T²"
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Fill in the initial value and the limits of every parameter."
@@ -15845,6 +15890,14 @@ msgstr "{0} 的初始值超出了其上下限。"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "The Wilson model can't describe two liquid phases. Pick NRTL or UNIQUAC for LLE data."
 msgstr "Wilson 模型无法描述两个液相。对于 LLE 数据，请选择 NRTL 或 UNIQUAC。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity coefficients at infinite dilution need an activity model. Pick NRTL, UNIQUAC or Wilson."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A + B T + C T² needs points at three temperatures or more. Pick A + B T, or add data at other temperatures."
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Regression Options"
@@ -15889,6 +15942,10 @@ msgstr "相对偏差（每个偏差除以测量值）"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Gives the small values as much weight as the large ones."
 msgstr "使小数值与大数值具有同等权重。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "With more than one data set, each set adds the mean of its squared deviations times its weight. Temperatures and pressures are divided by the measured values, mole fractions are taken as they are, and activity coefficients at infinite dilution are taken on a log scale, all in percent, so that the sets can be added."
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Optimizer"
@@ -15954,6 +16011,10 @@ msgstr "将模型与数据进行比较。如果要改进拟合，请通过左侧
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Use These Values as the Initial Values"
 msgstr "将这些值用作初始值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Data set"
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Chart"
@@ -16043,6 +16104,11 @@ msgid "The case uses {0}, which this installation doesn't have in its databanks.
 msgstr "该案例使用了 {0}，但本安装的数据库中没有该组分。请选择其他组分。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}. {1} (main data)"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "VLE, T-x-y"
 msgstr "VLE，T-x-y"
 
@@ -16069,6 +16135,14 @@ msgstr "LLE，T-P-x-x"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "SLE, eutectic"
 msgstr "SLE，低共熔"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity coefficients at infinite dilution"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Azeotropes"
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "SLE, solid solution"
@@ -16103,6 +16177,14 @@ msgid "Liquidus T"
 msgstr "液相线 T"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "g1 (γ1∞)"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "g2 (γ2∞)"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Solidus T"
 msgstr "固相线 T"
 
@@ -16127,13 +16209,27 @@ msgid "Use"
 msgstr "使用"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "the first compound"
+msgstr "第一个组分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "the second compound"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "g1 is the activity coefficient of {0} at infinite dilution in {1}, and g2 that of {1} in {0}. A point can have one of them or both. Paste a block of cells from a spreadsheet with Ctrl+V."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "x1 is the mole fraction of {0} in the azeotrope, at the temperature T and the pressure P. Paste a block of cells from a spreadsheet with Ctrl+V."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "x1 and y1 are the mole fractions of {0} in the liquid and in the vapor. Paste a block of cells from a spreadsheet with Ctrl+V."
 msgstr "x1 和 y1 是 {0} 在液相和气相中的摩尔分数。可以用 Ctrl+V 从电子表格粘贴一块单元格。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "the first compound"
-msgstr "第一个组分"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "the clipboard"
@@ -16153,6 +16249,11 @@ msgstr "{0} 中已识别的列里没有任何数字。"
 #, csharp-format
 msgid "Point {0}: {1} must be between 0 and 1."
 msgstr "数据点 {0}：{1} 必须介于 0 和 1 之间。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: enter g1, g2 or both."
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16213,14 +16314,32 @@ msgid "compound 1"
 msgstr "组分 1"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-#, csharp-format
-msgid "Mole fraction of {0}"
-msgstr "{0} 的摩尔分数"
+msgid "compound 2"
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "T ({0})"
 msgstr "T ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "γ∞"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} in {1}"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0} in the azeotrope"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}"
+msgstr "{0} 的摩尔分数"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Liquid"
@@ -16316,8 +16435,12 @@ msgid "{0} and {1}, {2}, {3} model."
 msgstr "{0} 和 {1}，{2}，{3} 模型。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "The parameters are fitted at each temperature, and then a parabola in T to them."
-msgstr "先在每个温度下拟合参数，然后用 T 的抛物线拟合这些参数。"
+msgid "A12 and A21 are fitted as A + B T to all the points at once."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A12 and A21 are fitted as A + B T + C T² to all the points at once."
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "The data, the model or the options changed after the last run."
@@ -16431,6 +16554,14 @@ msgid "Liquidus temperature"
 msgstr "液相线温度"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity coefficient at infinite dilution g1"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity coefficient at infinite dilution g2"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Solidus temperature"
 msgstr "固相线温度"
 
@@ -16453,6 +16584,16 @@ msgstr "数据、模型或选项在此次运行后已更改。请重新运行回
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
+msgid "A12(T) = {0} + {1} T + {2} T²"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "A21(T) = {0} + {1} T + {2} T²"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
 msgid "A12(T) = {0} + {1} T + {2} T², R² = {3}"
 msgstr "A12(T) = {0} + {1} T + {2} T²，R² = {3}"
 
@@ -16466,14 +16607,12 @@ msgid "T is in K."
 msgstr "T 的单位为 K。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-#, csharp-format
-msgid "{0}: average absolute deviation {1}, largest {2} (point {3})."
-msgstr "{0}：平均绝对偏差 {1}，最大偏差 {2}（数据点 {3}）。"
+msgid "The polynomials were fitted to all the points at once."
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-#, csharp-format
-msgid "{0}: average absolute deviation {1} {2} ({3} %), largest {4} {2} (point {5})."
-msgstr "{0}：平均绝对偏差 {1} {2}（{3} %），最大偏差 {4} {2}（数据点 {5}）。"
+msgid "The polynomials were fitted to all the points at once. R² compares them with the parameters fitted at each temperature, which were the starting point."
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16495,12 +16634,32 @@ msgstr "IPOPT 没有离开初始值，因此回归改用 Limited Memory BFGS 继
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
+msgid "Data set {0}: the deviation of {1} is large. Another model, other initial values, another weight or the temperature-dependent fit may describe the data better."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
 msgid "The deviation of {0} is large. Another model, other initial values or the temperature-dependent fit may describe the data better."
 msgstr "{0} 的偏差较大。换用其他模型、其他初始值或随温度变化的拟合，可能会更好地描述数据。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "There are fewer points in use than parameters to fit."
 msgstr "使用中的数据点少于待拟合的参数个数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute relative deviation {1} %, largest deviation {2} (point {3})."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute deviation {1}, largest {2} (point {3})."
+msgstr "{0}：平均绝对偏差 {1}，最大偏差 {2}（数据点 {3}）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute deviation {1} {2} ({3} %), largest {4} {2} (point {5})."
+msgstr "{0}：平均绝对偏差 {1} {2}（{3} %），最大偏差 {4} {2}（数据点 {5}）。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Point"
@@ -16521,6 +16680,14 @@ msgid "Deviation"
 msgstr "偏差"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "g1"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "g2"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Measured"
 msgstr "测量值"
 
@@ -16539,6 +16706,20 @@ msgstr "计算值 = 测量值"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Relative deviation (%)"
 msgstr "相对偏差 (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}, measured"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}, calculated"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Bubble point calculated at the same composition and pressure"
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Liquid, measured"
@@ -16636,6 +16817,12 @@ msgstr[0] "使用中的数据点：{0} 个（共 {1} 个）。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
+msgid "{0} point in use in the {1} data sets together."
+msgid_plural "{0} points in use in the {1} data sets together."
+msgstr[0] ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
 msgid "... and {0} more."
 msgid_plural "... and {0} more."
 msgstr[0] "... 以及另外 {0} 个。"
@@ -16645,6 +16832,12 @@ msgstr[0] "... 以及另外 {0} 个。"
 msgid "{0} point couldn't be calculated."
 msgid_plural "{0} points couldn't be calculated."
 msgstr[0] "有 {0} 个数据点无法计算。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: {1} point in use, weight {2}."
+msgid_plural "{0}: {1} points in use, weight {2}."
+msgstr[0] ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -29777,6 +29970,18 @@ msgstr "[仅限旧版模式] 覆盖分离温度。启用此设置需要将一个
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[仅限旧版模式] 如果覆盖了分离温度，请输入所需的值。"
+
+#~ msgid "An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."
+#~ msgstr "XLSX 工作簿（第一个工作表），或者 CSV、TSV 或 TXT 文件。如果有包含 T、P、x1、y1（LLE 为 x1 和 x2，SLE 为 x1、Liquidus T 和 Solidus T）及单位（如 T (K)）的标题行，程序将按标题行确定各列；如果没有标题行，各列将按表格的顺序排列。"
+
+#~ msgid "Fit temperature-dependent parameters (A + B T + C T²)"
+#~ msgstr "拟合随温度变化的参数 (A + B T + C T²)"
+
+#~ msgid "Fits the parameters at each temperature, and then a parabola in T to them. It needs at least three points at different temperatures."
+#~ msgstr "先在每个温度下拟合参数，然后用 T 的抛物线拟合这些参数。此功能至少需要三个不同温度下的数据点。"
+
+#~ msgid "The parameters are fitted at each temperature, and then a parabola in T to them."
+#~ msgstr "先在每个温度下拟合参数，然后用 T 的抛物线拟合这些参数。"
 
 #~ msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
 #~ msgstr "创建组分和固体，回归交互参数，并管理组分数据库。"

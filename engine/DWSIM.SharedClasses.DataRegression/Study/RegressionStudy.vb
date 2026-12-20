@@ -22,6 +22,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         SecondLiquidFraction = 5
         LiquidusTemperature = 6
         SolidusTemperature = 7
+        ''' <summary>The activity coefficient at infinite dilution of the first compound in the second.</summary>
+        GammaInf1 = 8
+        ''' <summary>The activity coefficient at infinite dilution of the second compound in the first.</summary>
+        GammaInf2 = 9
     End Enum
 
     ''' <summary>How far the model is from the data for one quantity, over the points in use.</summary>
@@ -63,6 +67,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         Public Property Count As Integer
         Public Property Value As Double
         Public Property Quantity As DeviationQuantity
+        ''' <summary>The data set of a deviation warning: 0 for the main data, 1 for the first additional set.</summary>
+        Public Property DataSet As Integer
     End Class
 
     ''' <summary>One evaluation of the objective function during a run.</summary>
@@ -74,6 +80,20 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         ''' <summary>For a temperature-dependent run: the point being fitted (from 1) and the number of points.</summary>
         Public Property PointIndex As Integer
         Public Property PointCount As Integer
+        ''' <summary>The parameters of the evaluation by the names that the property package editors use.</summary>
+        Public Property Named As New Dictionary(Of String, Double)
+    End Class
+
+    ''' <summary>How the model compares with one data set: the main data (index 0) or an additional set.</summary>
+    Public Class DataSetResult
+        Public Property Index As Integer
+        Public Property DataType As DataType
+        Public Property Weight As Double = 1.0
+        Public Property Deviations As New List(Of DeviationItem)
+        ''' <summary>One row per point in use, measured and calculated values in the units of the data.</summary>
+        Public Property Points As New List(Of RegressionStatsRow)
+        ''' <summary>The index in the whole table of the set of each row of <see cref="Points"/>.</summary>
+        Public Property PointRows As New List(Of Integer)
     End Class
 
     ''' <summary>The second-degree polynomials A + B T + C T² of a temperature-dependent run, with their R².</summary>
@@ -90,6 +110,13 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         Public Property Temperatures As Double() = New Double() {}
         Public Property Values12 As Double() = New Double() {}
         Public Property Values21 As Double() = New Double() {}
+        ''' <summary>1 for A + B T, 2 for A + B T + C T².</summary>
+        Public Property Degree As Integer = 2
+        ''' <summary>
+        ''' True when the coefficients come from the fit to all the points at once. The R² then compares the polynomials
+        ''' with the parameters fitted at each temperature, which were the starting point.
+        ''' </summary>
+        Public Property Direct As Boolean
     End Class
 
     Public Class RegressionResult
@@ -113,6 +140,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         Public Property PointRows As New List(Of Integer)
         Public Property Warnings As New List(Of RegressionWarning)
         Public Property History As New List(Of RegressionIteration)
+        ''' <summary>The deviations and the points of each data set; the first one is the main data, as in <see cref="Points"/>.</summary>
+        Public Property Sets As New List(Of DataSetResult)
 
         Public ReadOnly Property Succeeded As Boolean
             Get
@@ -147,10 +176,17 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         Public Property MaxDegreeOfParallelism As Integer = Math.Max(1, Math.Min(8, Environment.ProcessorCount))
 
         ''' <summary>
-        ''' True fits the parameters at each temperature and then a polynomial in T to them (UNIQUAC and NRTL, data with
-        ''' more than one temperature).
+        ''' True fits temperature-dependent parameters (UNIQUAC and NRTL, data with more than one temperature): the
+        ''' polynomials in T of <see cref="TemperatureDegree"/> are fitted to all the points at once. When the data are a
+        ''' single table, the parameters fitted at each temperature give the starting point.
         ''' </summary>
         Public Property TemperatureDependent As Boolean
+
+        ''' <summary>1 for A + B T, 2 for A + B T + C T².</summary>
+        Public Property TemperatureDegree As Integer = 2
+
+        ''' <summary>An AARD above this share marks a large deviation of an activity coefficient at infinite dilution (10 %).</summary>
+        Public Property LargeGammaDeviation As Double = 0.1
 
         ''' <summary>An AARD above this share marks a large deviation of a temperature or a pressure (2 %).</summary>
         Public Property LargeRelativeDeviation As Double = 0.02
@@ -167,11 +203,31 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         Public Shared Function SupportsTemperatureDependence(c As RegressionCase) As Boolean
             Dim def = ModelRegistry.GetDefinition(c.model)
             If def Is Nothing OrElse Not def.AllowTDepRegression Then Return False
+            If RegressionData.HasDataSets(c) Then
+                Return Temperatures(c).Select(Function(t) Math.Round(t, 2)).Distinct().Count() >= 2
+            End If
             Select Case c.datatype
                 Case DataType.Txy, DataType.TPxy, DataType.Txx, DataType.TPxx
                     Return True
             End Select
             Return False
+        End Function
+
+        ''' <summary>The temperatures (K) of the points in use of all the data sets, one per point. SLE data don't count.</summary>
+        Public Shared Function Temperatures(c As RegressionCase) As List(Of Double)
+            Dim list As New List(Of Double)
+            For Each s In RegressionData.AllSets(c)
+                If RegressionData.IsSolid(s.datatype) Then Continue For
+                Dim constantT = s.datatype = DataType.Pxy OrElse s.datatype = DataType.Pxx
+                For i = 0 To s.x1p.Count - 1
+                    If i < s.checkp.Count AndAlso Not CBool(s.checkp(i)) Then Continue For
+                    Dim v = RegressionData.Value(s, DataColumn.T, If(constantT, 0, i))
+                    If Double.IsNaN(v) Then Continue For
+                    Dim k = SystemsOfUnits.Converter.ConvertToSI(s.tunit, v)
+                    If k > 0 Then list.Add(k)
+                Next
+            Next
+            Return list
         End Function
 
         Public Function RunAsync(progress As IProgress(Of RegressionIteration), token As CancellationToken) As Task(Of RegressionResult)
@@ -213,6 +269,7 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         Public Function Run(progress As IProgress(Of RegressionIteration), token As CancellationToken) As RegressionResult
             Dim sw = Stopwatch.StartNew()
             Dim result As New RegressionResult With {.TemperatureDependent = TemperatureDependent AndAlso SupportsTemperatureDependence([Case])}
+            [Case].tdependence = If(result.TemperatureDependent, If(TemperatureDegree = 1, 1, 2), 0)
             Dim def = ModelRegistry.GetDefinition([Case].model)
             Try
                 If def Is Nothing Then Throw New InvalidOperationException("Unknown regression model: " & [Case].model)
@@ -246,8 +303,11 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         ''' </summary>
         Private Function RunOnce(def As ModelDefinition, initial As Double(), result As RegressionResult,
                                  progress As IProgress(Of RegressionIteration), token As CancellationToken,
-                                 pointIndex As Integer, pointCount As Integer) As Double()
+                                 pointIndex As Integer, pointCount As Integer,
+                                 Optional lower As Double() = Nothing, Optional upper As Double() = Nothing,
+                                 Optional fixedFlags As Boolean() = Nothing, Optional direct As DirectTemperatureFit = Nothing) As Double()
             Dim engine = NewEngine()
+            engine.Direct = direct
             Dim best As Double = Double.MaxValue
             Dim bestX As Double() = Nothing
             Dim first As Double = Double.NaN
@@ -266,7 +326,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                         bestX = e.Parameters
                     End If
                     Dim it As New RegressionIteration With {.Iteration = result.Evaluations, .Objective = e.FunctionValue, .Best = best,
-                        .Parameters = e.Parameters, .PointIndex = pointIndex, .PointCount = pointCount}
+                        .Parameters = e.Parameters, .PointIndex = pointIndex, .PointCount = pointCount,
+                        .Named = New Dictionary(Of String, Double)(engine.RegressedParameters)}
                     SyncLock result.History
                         result.History.Add(it)
                     End SyncLock
@@ -275,18 +336,18 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
             'IPOPT writes its answer into the vector it starts from
             Dim start = CType(initial.Clone(), Double())
             Using token.Register(Sub() engine.Cancel())
-                engine.Run([Case], initial, Compounds)
+                engine.Run([Case], initial, Compounds, lower, upper, fixedFlags)
                 'IPOPT sometimes stops at the initial values, or leaves them for NaN, when the objective is badly scaled; the
                 'best point can then be one of the points of the gradient, next to the initial values
                 If [Case].method = "IPOPT" AndAlso Not token.IsCancellationRequested AndAlso bestX IsNot Nothing AndAlso
                    Not Double.IsNaN(first) AndAlso (sawNaN OrElse best >= first * (1 - 0.000001) OrElse
-                   Not MovedFrom(start, bestX, CaseAccessor.GetLowerBoundVector([Case], start.Length), CaseAccessor.GetUpperBoundVector([Case], start.Length))) Then
+                   Not MovedFrom(start, bestX, If(lower, CaseAccessor.GetLowerBoundVector([Case], start.Length)), If(upper, CaseAccessor.GetUpperBoundVector([Case], start.Length)))) Then
                     result.Warnings.Add(New RegressionWarning With {.Kind = RegressionWarningKind.OptimizerSwitched})
                     Dim method = [Case].method
                     Try
                         [Case].method = "Limited Memory BFGS"
                         engine.ResetCancel()
-                        engine.Run([Case], bestX, Compounds)
+                        engine.Run([Case], bestX, Compounds, lower, upper, fixedFlags)
                     Finally
                         [Case].method = method
                     End Try
@@ -296,6 +357,13 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
             Return bestX
         End Function
 
+        ''' <summary>
+        ''' Fits temperature-dependent parameters: A + B T (+ C T²) for A12 and A21, with alpha12 constant, to all the points
+        ''' of all the data sets at once. When the data are a single table, the parameters fitted at each temperature and a
+        ''' polynomial through them give the starting point; otherwise the fit starts from the initial values of the table
+        ''' with B and C at zero, and A + B T + C T² starts from A + B T fitted first. The slopes and curvatures are bounded
+        ''' so that, over the temperatures of the data, they can't move a parameter by more than the width of its limits.
+        ''' </summary>
         ''' <summary>
         ''' True when a parameter of <paramref name="x"/> is farther from its initial value than the steps of the numerical
         ''' gradient (1 % of the value, or 1E-5 of the width of the limits at zero).
@@ -312,12 +380,107 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
 
         Private Sub RunTemperatureDependent(def As ModelDefinition, result As RegressionResult,
                                             progress As IProgress(Of RegressionIteration), token As CancellationToken)
+            Dim degree = If(TemperatureDegree = 1, 1, 2)
+            Dim temps = Temperatures([Case])
+            If temps.Count = 0 Then Throw New InvalidOperationException("A temperature-dependent fit needs points with temperatures.")
+            Dim tref = temps.Average()
+            Dim span = Math.Max(temps.Max() - temps.Min(), 10.0)
+            Dim n = def.ParameterCount
+            Dim init = CaseAccessor.GetInitialVector([Case], n)
+            Dim lb = CaseAccessor.GetLowerBoundVector([Case], n)
+            Dim ub = CaseAccessor.GetUpperBoundVector([Case], n)
+            Dim fx = CaseAccessor.GetFixedVector([Case], n)
+            Dim slopes = New Double() {0.0, 0.0}, curvatures = New Double() {0.0, 0.0}
+            Dim fit As New TemperatureFit With {.Degree = degree, .Direct = True}
+
+            If Not RegressionData.HasDataSets([Case]) Then
+                Dim t As New List(Of Double), p12 As New List(Of Double), p21 As New List(Of Double), alphas As New List(Of Double)
+                FitEachTemperature(def, result, progress, token, t, p12, p21, alphas)
+                If token.IsCancellationRequested Then Return
+                If t.Count >= degree + 1 Then
+                    fit.Temperatures = t.ToArray()
+                    fit.Values12 = p12.ToArray()
+                    fit.Values21 = p21.ToArray()
+                    Dim r2 As Double
+                    For pair = 0 To 1
+                        Dim c = FitPolynomial(fit.Temperatures, If(pair = 0, fit.Values12, fit.Values21), degree, r2)
+                        'the same polynomial around the temperature of reference: a + b (T - Tref) + c (T - Tref)²
+                        init(pair) = c(0) + c(1) * tref + c(2) * tref * tref
+                        slopes(pair) = (c(1) + 2 * c(2) * tref) * span
+                        curvatures(pair) = c(2) * span * span
+                    Next
+                    If alphas.Count > 0 AndAlso n > 2 AndAlso Not fx(2) Then init(2) = alphas.Average()
+                End If
+            End If
+
+            'a parabola starts from the line fitted first, unless the parameters fitted at each temperature give the start
+            Dim x As Double() = Nothing
+            Dim direct As DirectTemperatureFit = Nothing
+            For Each deg In If(degree = 2 AndAlso fit.Temperatures.Length = 0, {1, 2}, {degree})
+                Dim count = n + 2 * deg
+                Dim x0(count - 1), lo(count - 1), hi(count - 1) As Double
+                Dim fixed(count - 1) As Boolean
+                For i = 0 To n - 1
+                    x0(i) = init(i)
+                    lo(i) = Math.Min(lb(i), init(i))
+                    hi(i) = Math.Max(ub(i), init(i))
+                    fixed(i) = fx(i)
+                Next
+                For pair = 0 To 1
+                    'over the span of the data, the slope and the curvature move a parameter by at most the width of its limits
+                    Dim width = Math.Max(hi(pair) - lo(pair), 1.0)
+                    Dim ib = n + pair
+                    lo(ib) = -width : hi(ib) = width
+                    x0(ib) = If(fx(pair), 0.0, Math.Min(Math.Max(slopes(pair), lo(ib)), hi(ib)))
+                    fixed(ib) = fx(pair)
+                    If deg > 1 Then
+                        Dim ic = n + 2 + pair
+                        lo(ic) = -width : hi(ic) = width
+                        x0(ic) = If(fx(pair), 0.0, Math.Min(Math.Max(curvatures(pair), lo(ic)), hi(ic)))
+                        fixed(ic) = fx(pair)
+                    End If
+                Next
+                direct = New DirectTemperatureFit With {.Degree = deg, .TRef = tref, .Span = span, .BaseCount = n}
+                x = RunOnce(def, x0, result, progress, token, 0, 0, lo, hi, fixed, direct)
+                If x Is Nothing OrElse token.IsCancellationRequested Then Return
+                For i = 0 To n - 1
+                    init(i) = x(i)
+                Next
+                slopes(0) = x(n) : slopes(1) = x(n + 1)
+            Next
+
+            'the points with the parameters found
+            Dim engine = NewEngine()
+            engine.Output = False
+            engine.Direct = direct
+            engine.PreparePropertyPackage([Case], Compounds)
+            engine.FunctionValue(x)
+            For Each kv In engine.RegressedParameters
+                result.Parameters(kv.Key) = kv.Value
+            Next
+
+            Dim c12 = direct.Coefficients(x, 0), c21 = direct.Coefficients(x, 1)
+            fit.A12 = c12(0) : fit.B12 = c12(1) : fit.C12 = c12(2)
+            fit.A21 = c21(0) : fit.B21 = c21(1) : fit.C21 = c21(2)
+            fit.R2_12 = RSquared(fit.Temperatures, fit.Values12, c12)
+            fit.R2_21 = RSquared(fit.Temperatures, fit.Values21, c21)
+            result.TemperatureFit = fit
+            'A12 and A21 at the temperature of reference, and alpha12
+            result.Values = x.Take(n).ToArray()
+        End Sub
+
+        ''' <summary>
+        ''' Fits the parameters to each point of the main table alone, and returns the temperatures (K) of the points that
+        ''' converged with the parameters fitted at each one.
+        ''' </summary>
+        Private Sub FitEachTemperature(def As ModelDefinition, result As RegressionResult,
+                                       progress As IProgress(Of RegressionIteration), token As CancellationToken,
+                                       temps As List(Of Double), p12 As List(Of Double), p21 As List(Of Double), alphas As List(Of Double))
             Dim used As New List(Of Integer)
             For i = 0 To [Case].checkp.Count - 1
                 If CBool([Case].checkp(i)) Then used.Add(i)
             Next
             Dim original = [Case].checkp.Cast(Of Object).ToList()
-            Dim temps As New List(Of Double), p12 As New List(Of Double), p21 As New List(Of Double), alphas As New List(Of Double)
             Dim initial = CaseAccessor.GetInitialVector([Case], def.ParameterCount)
             Try
                 For k = 0 To used.Count - 1
@@ -338,40 +501,35 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                     [Case].checkp(i) = original(i)
                 Next
             End Try
-            If token.IsCancellationRequested Then Return
-            If temps.Count < 3 Then Throw New InvalidOperationException("A temperature-dependent fit needs at least three points that converge.")
-
-            Dim fit As New TemperatureFit With {.Temperatures = temps.ToArray(), .Values12 = p12.ToArray(), .Values21 = p21.ToArray()}
-            Dim c12 = FitQuadratic(fit.Temperatures, fit.Values12, fit.R2_12)
-            Dim c21 = FitQuadratic(fit.Temperatures, fit.Values21, fit.R2_21)
-            fit.A12 = c12(0) : fit.B12 = c12(1) : fit.C12 = c12(2)
-            fit.A21 = c21(0) : fit.B21 = c21(1) : fit.C21 = c21(2)
-            result.TemperatureFit = fit
-
-            result.Parameters("A12") = fit.A12
-            result.Parameters("B12") = fit.B12
-            result.Parameters("C12") = fit.C12
-            result.Parameters("A21") = fit.A21
-            result.Parameters("B21") = fit.B21
-            result.Parameters("C21") = fit.C21
-            Dim values = CaseAccessor.GetInitialVector([Case], def.ParameterCount)
-            values(0) = fit.A12
-            values(1) = fit.A21
-            If alphas.Count > 0 Then
-                values(2) = alphas.Average()
-                result.Parameters("alpha12") = values(2)
-            End If
-            result.Values = values
-
-            'the points with the polynomials
-            Dim engine = NewEngine()
-            engine.Output = False
-            engine.PreparePropertyPackage([Case], Compounds)
-            engine.TDep.Enabled = True
-            engine.TDep.A12 = fit.A12 : engine.TDep.B12 = fit.B12 : engine.TDep.C12 = fit.C12
-            engine.TDep.A21 = fit.A21 : engine.TDep.B21 = fit.B21 : engine.TDep.C21 = fit.C21
-            result.Objective = engine.FunctionValue(values)
         End Sub
+
+        ''' <summary>The R² of the polynomial A + B T + C T² against the values, or NaN without values.</summary>
+        Private Shared Function RSquared(t As Double(), y As Double(), c As Double()) As Double
+            If t Is Nothing OrElse t.Length < 2 Then Return Double.NaN
+            Dim ym = y.Average(), ssr = 0.0, sst = 0.0
+            For i = 0 To t.Length - 1
+                Dim f = c(0) + c(1) * t(i) + c(2) * t(i) * t(i)
+                ssr += (y(i) - f) ^ 2
+                sst += (y(i) - ym) ^ 2
+            Next
+            Return If(sst > 0, 1 - ssr / sst, 1.0)
+        End Function
+
+        ''' <summary>A line (degree 1) or a parabola (degree 2) through the points, as A, B and C of A + B T + C T², with its R².</summary>
+        Public Shared Function FitPolynomial(t As Double(), y As Double(), degree As Integer, ByRef r2 As Double) As Double()
+            If degree > 1 Then Return FitQuadratic(t, y, r2)
+            Dim n = t.Length
+            Dim tm = t.Average(), ym = y.Average()
+            Dim sxy = 0.0, sxx = 0.0
+            For i = 0 To n - 1
+                sxy += (t(i) - tm) * (y(i) - ym)
+                sxx += (t(i) - tm) ^ 2
+            Next
+            Dim b = If(sxx > 0, sxy / sxx, 0.0)
+            Dim c = New Double() {ym - b * tm, b, 0.0}
+            r2 = RSquared(t, y, c)
+            Return c
+        End Function
 
         ''' <summary>
         ''' Calculates the model with the parameters <paramref name="values"/> along a grid of compositions of the first
@@ -384,6 +542,7 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
             Dim dt = [Case].datatype
             If dt <> DataType.Txy AndAlso dt <> DataType.Pxy AndAlso dt <> DataType.TTxSE AndAlso dt <> DataType.TTxSS Then Return Nothing
             Dim c = Files.RegressionCaseFile.Read(New IO.MemoryStream(Text.Encoding.UTF8.GetBytes(Files.RegressionCaseFile.ToJson([Case]))))
+            c.datasets.Clear()
             Dim mean = Function(list As ArrayList) As Double
                            Dim vals As New List(Of Double)
                            For i = 0 To list.Count - 1
@@ -396,7 +555,7 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
             Dim t0 = If([Case].tp.Count > 0, Convert.ToDouble([Case].tp(0)), Double.NaN)
             Dim p0 = If([Case].pp.Count > 0, Convert.ToDouble([Case].pp(0)), Double.NaN)
             Dim tMean = mean([Case].tp), pMean = mean([Case].pp), tlMean = mean([Case].tl), tsMean = mean([Case].ts)
-            For Each list In {c.tp, c.pp, c.x1p, c.x2p, c.yp, c.tl, c.ts, c.checkp, c.calct, c.calcp, c.calcy, c.calcx1l1, c.calcx1l2, c.calctl, c.calcts}
+            For Each list In {c.tp, c.pp, c.x1p, c.x2p, c.yp, c.tl, c.ts, c.g1p, c.g2p, c.checkp, c.calct, c.calcp, c.calcy, c.calcx1l1, c.calcx1l2, c.calctl, c.calcts, c.calcg1, c.calcg2}
                 list.Clear()
             Next
             For i = 0 To count - 1
@@ -404,6 +563,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                 c.x1p.Add(x)
                 c.x2p.Add(Double.NaN)
                 c.yp.Add(Double.NaN)
+                c.g1p.Add(Double.NaN)
+                c.g2p.Add(Double.NaN)
                 c.checkp.Add(True)
                 Select Case dt
                     Case DataType.Txy
@@ -489,20 +650,33 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         Private Sub Finish(result As RegressionResult, def As ModelDefinition, sw As Stopwatch)
             result.Elapsed = sw.Elapsed
             If def Is Nothing Then Return
-            Dim rowIndex = 0
-            Dim rows = RegressionStatsBuilder.Build([Case])
-            For i = 0 To [Case].checkp.Count - 1
-                If CBool([Case].checkp(i)) Then result.PointRows.Add(i)
+            Dim sets = RegressionData.AllSets([Case])
+            result.Sets.Clear()
+            For k = 0 To sets.Count - 1
+                Dim s = sets(k)
+                Dim rows = RegressionStatsBuilder.Build(s)
+                Dim pointRows As New List(Of Integer)
+                For i = 0 To s.checkp.Count - 1
+                    If CBool(s.checkp(i)) Then pointRows.Add(i)
+                Next
+                If pointRows.Count > rows.Count Then pointRows = pointRows.Take(rows.Count).ToList()
+                result.Sets.Add(New DataSetResult With {.Index = k, .DataType = s.datatype, .Weight = s.weight,
+                                .Points = rows, .PointRows = pointRows, .Deviations = Deviations(s, rows, pointRows)})
             Next
-            result.Points = rows
-            If result.PointRows.Count > rows.Count Then result.PointRows = result.PointRows.Take(rows.Count).ToList()
-            result.Deviations = Deviations([Case], rows, result.PointRows)
+            Dim main = result.Sets(0)
+            result.Points = main.Points
+            result.PointRows = main.PointRows
+            result.Deviations = main.Deviations
 
-            Dim used = result.PointRows.Count
+            Dim used = result.Sets.Sum(Function(r) r.PointRows.Count)
             Dim free = Enumerable.Range(0, def.ParameterCount).Count(Function(i) Not CaseAccessor.GetFixed([Case], i))
+            If result.TemperatureDependent Then
+                Dim degree = If(result.TemperatureFit IsNot Nothing, result.TemperatureFit.Degree, If(TemperatureDegree = 1, 1, 2))
+                free += degree * Enumerable.Range(0, Math.Min(2, def.ParameterCount)).Count(Function(i) Not CaseAccessor.GetFixed([Case], i))
+            End If
             If used < free Then result.Warnings.Add(New RegressionWarning With {.Kind = RegressionWarningKind.NotEnoughPoints, .Count = used, .Value = free})
             If result.Parameters.Count = 0 OrElse result.IsEvaluation Then
-                AddFailedPoints(result, rows)
+                AddFailedPoints(result)
                 Return
             End If
 
@@ -520,29 +694,41 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
             If Not result.Cancelled AndAlso [Case].maxits > 0 AndAlso [Case].method <> "IPOPT" AndAlso result.Evaluations >= [Case].maxits Then
                 result.Warnings.Add(New RegressionWarning With {.Kind = RegressionWarningKind.IterationLimit, .Count = result.Evaluations})
             End If
-            AddFailedPoints(result, rows)
-            For Each d In result.Deviations
-                Dim large As Boolean
-                Select Case d.Quantity
-                    Case DeviationQuantity.Temperature, DeviationQuantity.Pressure, DeviationQuantity.LiquidusTemperature, DeviationQuantity.SolidusTemperature
-                        large = d.AARD > LargeRelativeDeviation
-                    Case Else
-                        large = d.AAD > LargeFractionDeviation
-                End Select
-                If large Then result.Warnings.Add(New RegressionWarning With {.Kind = RegressionWarningKind.LargeDeviation, .Quantity = d.Quantity, .Value = If(d.Unit = "", d.AAD, d.AARD)})
+            AddFailedPoints(result)
+            For Each set1 In result.Sets
+                For Each d In set1.Deviations
+                    Dim large As Boolean
+                    Select Case d.Quantity
+                        Case DeviationQuantity.Temperature, DeviationQuantity.Pressure, DeviationQuantity.LiquidusTemperature, DeviationQuantity.SolidusTemperature
+                            large = d.AARD > LargeRelativeDeviation
+                        Case DeviationQuantity.GammaInf1, DeviationQuantity.GammaInf2
+                            large = d.AARD > LargeGammaDeviation
+                        Case Else
+                            large = d.AAD > LargeFractionDeviation
+                    End Select
+                    If large Then
+                        result.Warnings.Add(New RegressionWarning With {.Kind = RegressionWarningKind.LargeDeviation, .Quantity = d.Quantity,
+                                            .Value = If(d.Unit = "", d.AAD, d.AARD), .DataSet = set1.Index})
+                    End If
+                Next
             Next
         End Sub
 
-        Private Sub AddFailedPoints(result As RegressionResult, rows As List(Of RegressionStatsRow))
+        ''' <summary>Counts the points of all the data sets that the model couldn't calculate.</summary>
+        Private Sub AddFailedPoints(result As RegressionResult)
             Dim failed = 0
-            For Each r In rows
-                For Each q In MeasuredQuantities([Case])
-                    Dim v = CalcValue(r, q)
-                    If Double.IsNaN(v) OrElse Double.IsInfinity(v) OrElse (q <> DeviationQuantity.VaporFraction AndAlso q <> DeviationQuantity.LiquidFraction AndAlso
-                        q <> DeviationQuantity.FirstLiquidFraction AndAlso q <> DeviationQuantity.SecondLiquidFraction AndAlso v <= 0) Then
-                        failed += 1
-                        Exit For
-                    End If
+            Dim sets = RegressionData.AllSets([Case])
+            For Each sr In result.Sets
+                Dim qs = MeasuredQuantities(sets(sr.Index))
+                For Each r In sr.Points
+                    For Each q In qs
+                        Dim v = CalcValue(r, q)
+                        If Double.IsNaN(v) OrElse Double.IsInfinity(v) OrElse (q <> DeviationQuantity.VaporFraction AndAlso q <> DeviationQuantity.LiquidFraction AndAlso
+                            q <> DeviationQuantity.FirstLiquidFraction AndAlso q <> DeviationQuantity.SecondLiquidFraction AndAlso v <= 0) Then
+                            failed += 1
+                            Exit For
+                        End If
+                    Next
                 Next
             Next
             If failed > 0 Then result.Warnings.Add(New RegressionWarning With {.Kind = RegressionWarningKind.PointsFailed, .Count = failed})
@@ -564,6 +750,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                     If c.useTLdata Then l.Add(DeviationQuantity.LiquidusTemperature)
                     If c.useTSdata Then l.Add(DeviationQuantity.SolidusTemperature)
                     Return l
+                Case DataType.GammaInf
+                    Return New List(Of DeviationQuantity) From {DeviationQuantity.GammaInf1, DeviationQuantity.GammaInf2}
+                Case DataType.Azeotrope
+                    Return New List(Of DeviationQuantity) From {DeviationQuantity.Temperature, DeviationQuantity.VaporFraction}
             End Select
             Return New List(Of DeviationQuantity)
         End Function
@@ -577,6 +767,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                 Case DeviationQuantity.SecondLiquidFraction : Return r.X1L2Exp
                 Case DeviationQuantity.LiquidusTemperature : Return ToDouble(c.tl, row)
                 Case DeviationQuantity.SolidusTemperature : Return ToDouble(c.ts, row)
+                Case DeviationQuantity.GammaInf1 : Return r.G1Exp
+                Case DeviationQuantity.GammaInf2 : Return r.G2Exp
             End Select
             Return Double.NaN
         End Function
@@ -590,6 +782,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                 Case DeviationQuantity.SecondLiquidFraction : Return r.X1L2Calc
                 Case DeviationQuantity.LiquidusTemperature : Return r.TLCalc
                 Case DeviationQuantity.SolidusTemperature : Return r.TSCalc
+                Case DeviationQuantity.GammaInf1 : Return r.G1Calc
+                Case DeviationQuantity.GammaInf2 : Return r.G2Calc
             End Select
             Return Double.NaN
         End Function

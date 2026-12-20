@@ -54,15 +54,19 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Files
         ''' that were saved as zero, the Use flag of each point and the empty lists.
         ''' </summary>
         Public Sub Normalize(c As RegressionCase)
+            Normalize(c, True)
+        End Sub
+
+        Private Sub Normalize(c As RegressionCase, main As Boolean)
             If c.model Is Nothing Then c.model = "Peng-Robinson"
             If c.model.ToLowerInvariant() = "prsv2" Then c.model = "PRSV2-M"
             If c.model = "PC-SAFT" Then c.model = "Peng-Robinson"
-            For Each name In {"tp", "x1p", "x2p", "yp", "pp", "calct", "calcp", "calcy", "calcx1l1", "calcx1l2", "checkp", "ts", "tl", "calcts", "calctl"}
+            For Each name In {"tp", "x1p", "x2p", "yp", "pp", "calct", "calcp", "calcy", "calcx1l1", "calcx1l2", "checkp", "ts", "tl", "calcts", "calctl", "g1p", "g2p", "calcg1", "calcg2"}
                 Dim f = GetType(RegressionCase).GetField(name)
                 If f.GetValue(c) Is Nothing Then f.SetValue(c, New ArrayList())
             Next
             Dim n = c.x1p.Count
-            For Each list In {c.x2p, c.yp, c.tp, c.pp, c.ts, c.tl}
+            For Each list In {c.x2p, c.yp, c.tp, c.pp, c.ts, c.tl, c.g1p, c.g2p}
                 While list.Count < n
                     list.Add(0.0)
                 End While
@@ -71,7 +75,7 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Files
                 c.checkp.Add(True)
             End While
             'JSON gives back whole numbers as Int64 and text as String; the engine reads Double and Boolean
-            For Each list In {c.tp, c.x1p, c.x2p, c.yp, c.pp, c.ts, c.tl, c.calct, c.calcp, c.calcy, c.calcx1l1, c.calcx1l2, c.calcts, c.calctl}
+            For Each list In {c.tp, c.x1p, c.x2p, c.yp, c.pp, c.ts, c.tl, c.calct, c.calcp, c.calcy, c.calcx1l1, c.calcx1l2, c.calcts, c.calctl, c.g1p, c.g2p, c.calcg1, c.calcg2}
                 For i = 0 To list.Count - 1
                     list(i) = ToNumber(list(i))
                 Next
@@ -87,6 +91,18 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Files
             If String.IsNullOrEmpty(c.objfunction) Then c.objfunction = "Least Squares (min T/P)"
             If c.tolerance <= 0 Then c.tolerance = 0.00001
             If c.maxits <= 0 Then c.maxits = 250
+            If Double.IsNaN(c.weight) OrElse c.weight < 0 Then c.weight = 1.0
+            If c.tdependence < 0 OrElse c.tdependence > 2 Then c.tdependence = 0
+            If c.datasets Is Nothing Then c.datasets = New List(Of RegressionCase)
+            If Not main Then
+                'an additional data set doesn't carry sets of its own
+                c.datasets.Clear()
+                Return
+            End If
+            c.datasets.RemoveAll(Function(d) d Is Nothing)
+            For Each d In c.datasets
+                Normalize(d, False)
+            Next
             Dim def = ModelRegistry.GetDefinition(c.model)
             If def IsNot Nothing Then
                 For i = 0 To def.ParameterCount - 1

@@ -55,6 +55,12 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Reporting
         Public Property TSCalc As Double = Double.NaN
         Public Property TLErrPct As Double = Double.NaN
         Public Property TSErrPct As Double = Double.NaN
+
+        ' activity coefficients at infinite dilution
+        Public Property G1Exp As Double = Double.NaN
+        Public Property G1Calc As Double = Double.NaN
+        Public Property G2Exp As Double = Double.NaN
+        Public Property G2Calc As Double = Double.NaN
     End Class
 
 End Namespace

@@ -76,7 +76,7 @@ internal sealed class DataRegressionActions : IWizardActionHost
             await dl.ShowDialog(owner);
             if (!dl.Succeeded) throw new InvalidOperationException(L10n.T("The database wasn't installed."));
         }
-        var filter = PhaseEqDatasetLoader.TypeFilterFor(s.DataType);
+        var filter = PhaseEqDatasetLoader.TypeFilterFor(s.TableDataType);
         var dlg = new PhaseEqSearchDialog(s.Compound1!, s.Compound2!, filter, s.TemperatureUnit, s.PressureUnit);
         await dlg.ShowDialog(owner);
         if (dlg.SelectedPoints == null) return;

@@ -4,6 +4,7 @@ Imports DotNumerics
 Imports DWSIM.GlobalSettings
 Imports DWSIM.Interfaces
 Imports DWSIM.SharedClasses.DataRegression.Models
+Imports DWSIM.SharedClasses.DataRegression.Study
 Imports DWSIM.Thermodynamics
 Imports DWSIM.Thermodynamics.BaseClasses
 Imports DWSIM.Thermodynamics.PropertyPackages
@@ -45,6 +46,40 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
     End Class
 
     ''' <summary>
+    ''' A fit of temperature-dependent parameters to all the points at once. The vector of the optimizer is the parameter
+    ''' table of the model (A12 and A21 at <see cref="TRef"/>, then alpha12 for NRTL), followed by b12 and b21 and, for
+    ''' <see cref="Degree"/> 2, c12 and c21, so that A12(T) = a12 + b12 τ + c12 τ², with τ = (T - TRef) / <see cref="Span"/>.
+    ''' With a temperature of reference inside the data and the span of the data, every entry of the vector is in the units
+    ''' of A12, which keeps the vector well scaled for the optimizers.
+    ''' </summary>
+    Public Class DirectTemperatureFit
+        ''' <summary>1 for A + B T, 2 for A + B T + C T².</summary>
+        Public Property Degree As Integer = 2
+        ''' <summary>The temperature of reference, in K.</summary>
+        Public Property TRef As Double = 298.15
+        ''' <summary>The number of parameters of the model (the first entries of the vector).</summary>
+        Public Property BaseCount As Integer = 2
+        ''' <summary>The span of the temperatures of the data, in K.</summary>
+        Public Property Span As Double = 1.0
+
+        ''' <summary>The length of the vector of the optimizer.</summary>
+        Public ReadOnly Property Count As Integer
+            Get
+                Return BaseCount + 2 * Degree
+            End Get
+        End Property
+
+        ''' <summary>A, B and C of A + B T + C T² for the pair 12 (index 0) or 21 (index 1), from the vector.</summary>
+        Public Function Coefficients(x As Double(), pair As Integer) As Double()
+            Dim s = If(Span > 0, Span, 1.0)
+            Dim a = x(pair)
+            Dim b = x(BaseCount + pair) / s
+            Dim c = If(Degree > 1, x(BaseCount + 2 + pair) / (s * s), 0.0)
+            Return New Double() {a - b * TRef + c * TRef * TRef, b - 2 * c * TRef, c}
+        End Function
+    End Class
+
+    ''' <summary>
     ''' UI-agnostic regression engine. Owns the property package, optimizer
     ''' dispatch, objective function, and per-(model, datatype) flash helpers.
     ''' Raises events for iteration progress, free-text log lines, and
@@ -63,6 +98,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
         Public Property PropertyPackage As PropertyPackage
         Public Property RegressedParameters As New Dictionary(Of String, Double)
         Public Property TDep As New TDepCoefficients
+        ''' <summary>When set, the optimizer fits temperature-dependent parameters to all the points at once.</summary>
+        Public Property Direct As DirectTemperatureFit
         Public Property IterationCount As Integer
         Public Property Output As Boolean = True
 
@@ -123,16 +160,23 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
             PropertyPackage.ActivityCoefficientModels_IgnoreMissingInteractionParameters = True
         End Sub
 
+        ''' <summary>
+        ''' Runs the optimizer from <paramref name="initval"/>. The limits and the fixed flags come from the parameter table
+        ''' of the case, unless <paramref name="lower"/>, <paramref name="upper"/> and <paramref name="fixedFlags"/> give
+        ''' them (a vector longer than the table, as the fit of temperature-dependent parameters uses).
+        ''' </summary>
         Public Sub Run(currcase As RegressionCase, initval As Double(),
-                       availableComps As IDictionary(Of String, ICompoundConstantProperties))
+                       availableComps As IDictionary(Of String, ICompoundConstantProperties),
+                       Optional lower As Double() = Nothing, Optional upper As Double() = Nothing,
+                       Optional fixedFlags As Boolean() = Nothing)
             PreparePropertyPackage(currcase, availableComps)
 
             Dim modelDef = ModelRegistry.GetDefinition(currcase.model)
-            Dim nvar As Integer = modelDef.ParameterCount
+            Dim nvar As Integer = initval.Length
             Dim initval2() As Double = initval
-            Dim lconstr2() As Double = CaseAccessor.GetLowerBoundVector(currcase, nvar)
-            Dim uconstr2() As Double = CaseAccessor.GetUpperBoundVector(currcase, nvar)
-            Dim fixed() As Boolean = CaseAccessor.GetFixedVector(currcase, nvar)
+            Dim lconstr2() As Double = If(lower IsNot Nothing, CType(lower.Clone(), Double()), CaseAccessor.GetLowerBoundVector(currcase, nvar))
+            Dim uconstr2() As Double = If(upper IsNot Nothing, CType(upper.Clone(), Double()), CaseAccessor.GetUpperBoundVector(currcase, nvar))
+            Dim fixed() As Boolean = If(fixedFlags IsNot Nothing, CType(fixedFlags.Clone(), Boolean()), CaseAccessor.GetFixedVector(currcase, nvar))
             _gradLower = CType(lconstr2.Clone(), Double())
             _gradUpper = CType(uconstr2.Clone(), Double())
             _fixedFlags = CType(fixed.Clone(), Boolean())
@@ -274,18 +318,6 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
 
             If _cancel Then Return 0
 
-            Dim doparallel As Boolean = EnableParallel
-            Dim poptions As New ParallelOptions() With {.MaxDegreeOfParallelism = MaxDegreeOfParallelism}
-
-            Dim inputs = InputUnpacker.Unpack(CurrentCase)
-            Dim Vx1 = inputs.Vx1, Vx2 = inputs.Vx2, Vy = inputs.Vy
-            Dim VP = inputs.VP, VT = inputs.VT, VTL = inputs.VTL, VTS = inputs.VTS
-            Dim Vx1c = inputs.Vx1c, Vx2c = inputs.Vx2c, Vyc = inputs.Vyc
-            Dim VPc = inputs.VPc, VTc = inputs.VTc, VTLc = inputs.VTLc, VTSc = inputs.VTSc
-            Dim np As Integer = inputs.Np
-            Dim PVF As Boolean = inputs.PVF
-            Dim i As Integer = 0
-
             Dim f As Double = 0.0#
             Dim vartext As String = ""
 
@@ -293,120 +325,16 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
 
             Try
 
-                CurrentCase.calcp.Clear()
-                CurrentCase.calct.Clear()
-                CurrentCase.calcy.Clear()
-                CurrentCase.calcx1l1.Clear()
-                CurrentCase.calcx1l2.Clear()
-                CurrentCase.calctl.Clear()
-                CurrentCase.calcts.Clear()
+                Dim baseX = If(Direct IsNot Nothing, ApplyDirect(x), x)
 
-                Select Case CurrentCase.datatype
-                    Case DataType.Pxy, DataType.Txy
-                        PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoops
-                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=TDep.Enabled)
-                        If PVF Then
-                            RunBubT(CurrentCase.model, x, np, Vx1, VP, VT, VTc, Vyc, doparallel, poptions)
-                        Else
-                            RunBubP(CurrentCase.model, x, np, Vx1, VT, VP, VPc, Vyc, doparallel, poptions)
-                        End If
-                        vartext = BuildParameterText(CurrentCase.model, x)
-                    Case DataType.TPxy
-                        PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoops
-                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=TDep.Enabled)
-                        RunTPxyFlashLoop(np, Vx1, Vy, VT, VP, Vx1c, Vyc)
-                        vartext = BuildParameterText(CurrentCase.model, x)
-                    Case DataType.Pxx, DataType.Txx
-                        'the package's FlashBase is always the universal flash, so the LLE flash is an instance of its own
-                        Dim flashinstance As New FlashAlgorithms.SimpleLLE With {
-                            .UseInitialEstimatesForPhase1 = True,
-                            .UseInitialEstimatesForPhase2 = True
-                        }
-                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=TDep.Enabled)
-                        RunLLEFlashPTLoop(flashinstance, np, Vx1, Vx2, VP, VT, Vx1c, Vx2c)
-                        vartext = BuildParameterText(CurrentCase.model, x)
-                    Case DataType.TPxx
-                        RunTPxxFlashLoop(CurrentCase.model, x, np, Vx1, Vx2, VT, VP, Vx1c, Vx2c)
-                        vartext = BuildParameterText(CurrentCase.model, x)
-                    Case DataType.TTxSE, DataType.TTxSS
-                        'the package's FlashBase is always the universal flash, so the SLE flash is an instance of its own
-                        _sleSolidSolution = CurrentCase.datatype = DataType.TTxSS
-                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=TDep.Enabled)
-                        RunSLEFlashes(np, Vx1, VP, VTL, VTS, VTLc, VTSc,
-                                      CurrentCase.useTLdata, CurrentCase.useTSdata,
-                                      doparallel, poptions)
-                        vartext = BuildParameterText(CurrentCase.model, x)
-                End Select
-
-                ' --- residual computation ---
-                Select Case CurrentCase.datatype
-                    Case DataType.Pxy, DataType.Txy
-                        For i = 0 To np - 1
-                            CurrentCase.calct.Add(VTc(i))
-                            CurrentCase.calcp.Add(VPc(i))
-                            CurrentCase.calcy.Add(Vyc(i))
-                            CurrentCase.calcx1l1.Add(0.0#)
-                            CurrentCase.calcx1l2.Add(0.0#)
-                            CurrentCase.calctl.Add(0.0#)
-                            CurrentCase.calcts.Add(0.0#)
-                            f += ComputeVLEResidual(CurrentCase.objfunction, PVF, VTc(i), VT(i), VPc(i), VP(i), Vyc(i), Vy(i))
-                        Next
-                    Case DataType.TPxy
-                        For i = 0 To np - 1
-                            CurrentCase.calct.Add(VT(i))
-                            CurrentCase.calcp.Add(VP(i))
-                            CurrentCase.calcy.Add(Vyc(i))
-                            CurrentCase.calcx1l1.Add(Vx1c(i))
-                            CurrentCase.calcx1l2.Add(0.0#)
-                            CurrentCase.calctl.Add(0.0#)
-                            CurrentCase.calcts.Add(0.0#)
-                            f += ComputeTPxyResidual(CurrentCase.objfunction, Vx1c(i), Vx1(i), Vyc(i), Vy(i))
-                        Next
-                    Case DataType.Pxx, DataType.Txx
-                        If Math.Abs(Vx1(0) - Vx1c(0)) > Math.Abs(Vx1(0) - Vx2c(0)) Then
-                            Dim tmpvec As ArrayList = Vx1c.Clone
-                            Vx1c = Vx2c.Clone
-                            Vx2c = tmpvec
-                        End If
-                        For i = 0 To np - 1
-                            CurrentCase.calcx1l1.Add(Vx1c(i))
-                            CurrentCase.calcx1l2.Add(Vx2c(i))
-                            CurrentCase.calct.Add(0.0#)
-                            CurrentCase.calcp.Add(0.0#)
-                            CurrentCase.calcy.Add(0.0#)
-                            CurrentCase.calctl.Add(0.0#)
-                            CurrentCase.calcts.Add(0.0#)
-                            f += ComputeLLEResidual(CurrentCase.objfunction, Vx1c(i), Vx1(i), Vx2c(i), Vx2(i))
-                        Next
-                    Case DataType.TPxx
-                        If Math.Abs(Vx1(0) - Vx1c(0)) > Math.Abs(Vx1(0) - Vx2c(0)) Then
-                            Dim tmpvec As ArrayList = Vx1c.Clone
-                            Vx1c = Vx2c.Clone
-                            Vx2c = tmpvec
-                        End If
-                        For i = 0 To np - 1
-                            CurrentCase.calcx1l1.Add(Vx1c(i))
-                            CurrentCase.calcx1l2.Add(Vx2c(i))
-                            CurrentCase.calct.Add(0.0#)
-                            CurrentCase.calcp.Add(0.0#)
-                            CurrentCase.calcy.Add(0.0#)
-                            CurrentCase.calctl.Add(0.0#)
-                            CurrentCase.calcts.Add(0.0#)
-                            f += ComputeTPxxResidual(CurrentCase.objfunction, Vx1c(i), Vx1(i), Vx2c(i), Vx2(i))
-                        Next
-                    Case DataType.TTxSE, DataType.TTxSS
-                        For i = 0 To np - 1
-                            CurrentCase.calct.Add(VTc(i))
-                            CurrentCase.calctl.Add(VTLc(i))
-                            CurrentCase.calcts.Add(VTSc(i))
-                            CurrentCase.calcp.Add(VPc(i))
-                            CurrentCase.calcy.Add(Vyc(i))
-                            CurrentCase.calcx1l1.Add(Vx1c(i))
-                            CurrentCase.calcx1l2.Add(Vx2c(i))
-                            If CurrentCase.useTLdata Then f += (VTLc(i) - VTL(i)) ^ 2
-                            If CurrentCase.useTSdata Then f += (VTSc(i) - VTS(i)) ^ 2
-                        Next
-                End Select
+                'with more than one data set, each set adds the mean of its squared relative deviations times its weight
+                Dim sets = RegressionData.AllSets(CurrentCase)
+                Dim relative = sets.Count > 1
+                For Each s In sets
+                    Dim fs = EvaluateSet(s, baseX, relative)
+                    f += If(relative, Math.Max(s.weight, 0.0) * fs, fs)
+                Next
+                vartext = BuildParameterText(CurrentCase.model, x)
 
                 IterationCount += 1
                 If Output Then
@@ -434,6 +362,176 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
 
             Return f
         End Function
+
+        ''' <summary>
+        ''' Sets the temperature-dependent parameters of the package from the vector of a direct fit, and returns the
+        ''' parameters of the model table (A12 and A21 at the temperature of reference, and alpha12).
+        ''' </summary>
+        Private Function ApplyDirect(x As Double()) As Double()
+            Dim d = Direct
+            Dim baseX(d.BaseCount - 1) As Double
+            Array.Copy(x, baseX, d.BaseCount)
+            Dim c12 = d.Coefficients(x, 0), c21 = d.Coefficients(x, 1)
+            TDep.Enabled = True
+            TDep.A12 = c12(0) : TDep.B12 = c12(1) : TDep.C12 = c12(2)
+            TDep.A21 = c21(0) : TDep.B21 = c21(1) : TDep.C21 = c21(2)
+            Return baseX
+        End Function
+
+        ''' <summary>
+        ''' Calculates the points of one data set with the parameters <paramref name="x"/>, fills its calculated values, and
+        ''' returns its part of the objective: the sum of the squared deviations as the objective of the case defines them,
+        ''' or with <paramref name="relative"/> the mean of the squared deviations in percent, with temperatures and pressures
+        ''' divided by the measured values, mole fractions as they are, and activity coefficients on a log scale.
+        ''' </summary>
+        Private Function EvaluateSet(s As RegressionCase, x As Double(), relative As Boolean) As Double
+
+            Dim doparallel As Boolean = EnableParallel
+            Dim poptions As New ParallelOptions() With {.MaxDegreeOfParallelism = MaxDegreeOfParallelism}
+            Dim model = CurrentCase.model
+            Dim objfn = CurrentCase.objfunction
+
+            Dim inputs = InputUnpacker.Unpack(s)
+            Dim Vx1 = inputs.Vx1, Vx2 = inputs.Vx2, Vy = inputs.Vy
+            Dim VP = inputs.VP, VT = inputs.VT, VTL = inputs.VTL, VTS = inputs.VTS
+            Dim Vx1c = inputs.Vx1c, Vx2c = inputs.Vx2c, Vyc = inputs.Vyc
+            Dim VPc = inputs.VPc, VTc = inputs.VTc, VTLc = inputs.VTLc, VTSc = inputs.VTSc
+            Dim VG1 = inputs.VG1, VG2 = inputs.VG2, VG1c = inputs.VG1c, VG2c = inputs.VG2c
+            Dim np As Integer = inputs.Np
+            Dim PVF As Boolean = inputs.PVF
+            Dim i As Integer = 0
+            Dim f As Double = 0.0#
+
+            If s.calcg1 Is Nothing Then s.calcg1 = New ArrayList
+            If s.calcg2 Is Nothing Then s.calcg2 = New ArrayList
+            For Each list In {s.calcp, s.calct, s.calcy, s.calcx1l1, s.calcx1l2, s.calctl, s.calcts, s.calcg1, s.calcg2}
+                list.Clear()
+            Next
+
+            Select Case s.datatype
+                Case DataType.Pxy, DataType.Txy
+                    PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoops
+                    ConfigureProppackIPs(model, x, useTDep:=TDep.Enabled)
+                    If PVF Then
+                        RunBubT(model, x, np, Vx1, VP, VT, VTc, Vyc, doparallel, poptions)
+                    Else
+                        RunBubP(model, x, np, Vx1, VT, VP, VPc, Vyc, doparallel, poptions)
+                    End If
+                Case DataType.TPxy
+                    PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoops
+                    ConfigureProppackIPs(model, x, useTDep:=TDep.Enabled)
+                    RunTPxyFlashLoop(np, Vx1, Vy, VT, VP, Vx1c, Vyc)
+                Case DataType.Pxx, DataType.Txx
+                    'the package's FlashBase is always the universal flash, so the LLE flash is an instance of its own
+                    Dim flashinstance As New FlashAlgorithms.SimpleLLE With {
+                        .UseInitialEstimatesForPhase1 = True,
+                        .UseInitialEstimatesForPhase2 = True
+                    }
+                    ConfigureProppackIPs(model, x, useTDep:=TDep.Enabled)
+                    RunLLEFlashPTLoop(flashinstance, np, Vx1, Vx2, VP, VT, Vx1c, Vx2c)
+                Case DataType.TPxx
+                    If TDep.Enabled Then ConfigureProppackIPs(model, x, useTDep:=True)
+                    RunTPxxFlashLoop(model, x, np, Vx1, Vx2, VT, VP, Vx1c, Vx2c)
+                Case DataType.TTxSE, DataType.TTxSS
+                    'the package's FlashBase is always the universal flash, so the SLE flash is an instance of its own
+                    _sleSolidSolution = s.datatype = DataType.TTxSS
+                    ConfigureProppackIPs(model, x, useTDep:=TDep.Enabled)
+                    RunSLEFlashes(np, Vx1, VP, VTL, VTS, VTLc, VTSc,
+                                  s.useTLdata, s.useTSdata,
+                                  doparallel, poptions)
+                Case DataType.GammaInf
+                    ConfigureProppackIPs(model, x, useTDep:=TDep.Enabled)
+                    RunGammaInf(np, VT, VG1c, VG2c)
+                Case DataType.Azeotrope
+                    PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoops
+                    ConfigureProppackIPs(model, x, useTDep:=TDep.Enabled)
+                    RunAzeotropes(np, Vx1, VP, VT, VTc, Vyc, doparallel, poptions)
+            End Select
+
+            ' --- residual computation ---
+            Select Case s.datatype
+                Case DataType.Pxy, DataType.Txy
+                    For i = 0 To np - 1
+                        AddCalculated(s, VTc(i), VPc(i), Vyc(i), 0.0#, 0.0#, 0.0#, 0.0#)
+                        If relative Then
+                            f += RelativeVLEResidual(objfn, PVF, VTc(i), VT(i), VPc(i), VP(i), Vyc(i), Vy(i))
+                        Else
+                            f += ComputeVLEResidual(objfn, PVF, VTc(i), VT(i), VPc(i), VP(i), Vyc(i), Vy(i))
+                        End If
+                    Next
+                Case DataType.TPxy
+                    For i = 0 To np - 1
+                        AddCalculated(s, VT(i), VP(i), Vyc(i), Vx1c(i), 0.0#, 0.0#, 0.0#)
+                        If relative Then
+                            f += (Vx1c(i) - Vx1(i)) ^ 2 + (Vyc(i) - Vy(i)) ^ 2
+                        Else
+                            f += ComputeTPxyResidual(objfn, Vx1c(i), Vx1(i), Vyc(i), Vy(i))
+                        End If
+                    Next
+                Case DataType.Pxx, DataType.Txx, DataType.TPxx
+                    If np > 0 AndAlso Math.Abs(Vx1(0) - Vx1c(0)) > Math.Abs(Vx1(0) - Vx2c(0)) Then
+                        Dim tmpvec As ArrayList = Vx1c.Clone
+                        Vx1c = Vx2c.Clone
+                        Vx2c = tmpvec
+                    End If
+                    For i = 0 To np - 1
+                        AddCalculated(s, 0.0#, 0.0#, 0.0#, Vx1c(i), Vx2c(i), 0.0#, 0.0#)
+                        If relative Then
+                            f += RelativeLLEResidual(Vx1c(i), Vx1(i), Vx2c(i), Vx2(i))
+                        ElseIf s.datatype = DataType.TPxx Then
+                            f += ComputeTPxxResidual(objfn, Vx1c(i), Vx1(i), Vx2c(i), Vx2(i))
+                        Else
+                            f += ComputeLLEResidual(objfn, Vx1c(i), Vx1(i), Vx2c(i), Vx2(i))
+                        End If
+                    Next
+                Case DataType.TTxSE, DataType.TTxSS
+                    For i = 0 To np - 1
+                        s.calct.Add(VTc(i))
+                        s.calctl.Add(VTLc(i))
+                        s.calcts.Add(VTSc(i))
+                        s.calcp.Add(VPc(i))
+                        s.calcy.Add(Vyc(i))
+                        s.calcx1l1.Add(Vx1c(i))
+                        s.calcx1l2.Add(Vx2c(i))
+                        s.calcg1.Add(Double.NaN)
+                        s.calcg2.Add(Double.NaN)
+                        If relative Then
+                            If s.useTLdata Then f += ((VTLc(i) - VTL(i)) / VTL(i)) ^ 2
+                            If s.useTSdata Then f += ((VTSc(i) - VTS(i)) / VTS(i)) ^ 2
+                        Else
+                            If s.useTLdata Then f += (VTLc(i) - VTL(i)) ^ 2
+                            If s.useTSdata Then f += (VTSc(i) - VTS(i)) ^ 2
+                        End If
+                    Next
+                Case DataType.GammaInf
+                    For i = 0 To np - 1
+                        AddCalculated(s, VT(i), 0.0#, 0.0#, 0.0#, 0.0#, VG1c(i), VG2c(i))
+                        f += GammaResidual(VG1c(i), VG1(i)) + GammaResidual(VG2c(i), VG2(i))
+                    Next
+                Case DataType.Azeotrope
+                    For i = 0 To np - 1
+                        AddCalculated(s, VTc(i), VP(i), Vyc(i), 0.0#, 0.0#, 0.0#, 0.0#)
+                        f += ((VTc(i) - VT(i)) / VT(i)) ^ 2 + (Vyc(i) - Vy(i)) ^ 2
+                    Next
+            End Select
+
+            'the relative deviations count in percent, so that the objective and its gradient keep a size that the optimizers
+            'don't take for zero
+            If relative AndAlso np > 0 Then f *= 10000.0 / np
+            Return f
+        End Function
+
+        Private Shared Sub AddCalculated(s As RegressionCase, t As Double, p As Double, y As Double, x1l1 As Double, x1l2 As Double, g1 As Double, g2 As Double)
+            s.calct.Add(t)
+            s.calcp.Add(p)
+            s.calcy.Add(y)
+            s.calcx1l1.Add(x1l1)
+            s.calcx1l2.Add(x1l2)
+            s.calctl.Add(0.0#)
+            s.calcts.Add(0.0#)
+            s.calcg1.Add(If(g1 = 0.0#, Double.NaN, g1))
+            s.calcg2.Add(If(g2 = 0.0#, Double.NaN, g2))
+        End Sub
 
         Public Function FunctionGradient(x As Double()) As Double()
             If _cancel Then Return x
@@ -549,6 +647,38 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
             End Select
         End Function
 
+        ''' <summary>
+        ''' A VLE point of a regression with more than one data set: the temperature or the pressure divided by the measured
+        ''' value, and the vapor mole fraction as it is, as the objective of the case picks them.
+        ''' </summary>
+        Private Shared Function RelativeVLEResidual(objfn As String, PVF As Boolean,
+                                                    VTci As Double, VTi As Double,
+                                                    VPci As Double, VPi As Double,
+                                                    Vyci As Double, Vyi As Double) As Double
+            Dim state = If(PVF, (VTci - VTi) / VTi, (VPci - VPi) / VPi)
+            Dim comp = Vyci - Vyi
+            If objfn.Contains("T/P+y/x") Then Return state ^ 2 + comp ^ 2
+            If objfn.Contains("min T/P)") Then Return state ^ 2
+            If objfn.Contains("min y/x") Then Return comp ^ 2
+            Return state ^ 2 + comp ^ 2
+        End Function
+
+        ''' <summary>An LLE point of a regression with more than one data set: both liquid compositions, with the penalty for two liquids that come out the same.</summary>
+        Private Shared Function RelativeLLEResidual(Vx1ci As Double, Vx1i As Double, Vx2ci As Double, Vx2i As Double) As Double
+            Const SmallGapPenalty As Double = 10000000000.0
+            If Math.Abs(Vx1ci - Vx2ci) < 0.001 Then Return (Vx1ci - Vx1i) ^ 2 * SmallGapPenalty
+            Return (Vx1ci - Vx1i) ^ 2 + (Vx2ci - Vx2i) ^ 2
+        End Function
+
+        ''' <summary>The squared deviation of an activity coefficient at infinite dilution on a log scale, or 0 when the point doesn't have it.</summary>
+        Private Shared Function GammaResidual(calculated As Object, measured As Object) As Double
+            Dim e = CDbl(measured)
+            If Double.IsNaN(e) OrElse e <= 0 Then Return 0.0
+            Dim c = CDbl(calculated)
+            If Double.IsNaN(c) OrElse c <= 0 Then Return Double.NaN
+            Return (Math.Log(c) - Math.Log(e)) ^ 2
+        End Function
+
         ''' <summary>VLE points with both T and P measured: the residual is on the liquid and the vapor compositions.</summary>
         Private Shared Function ComputeTPxyResidual(objfn As String,
                                                     Vx1ci As Double, Vx1i As Double,
@@ -653,6 +783,21 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                     RegressedParameters.Add("A21", x(1))
                     RegressedParameters.Add("alpha12", x(2))
             End Select
+            If Direct IsNot Nothing AndAlso TDep.Enabled Then
+                'the parameters of a direct fit are the coefficients of A + B T + C T²
+                sb.Clear()
+                sb.Append(", Parameters = {")
+                RegressedParameters("A12") = TDep.A12
+                RegressedParameters("B12") = TDep.B12
+                RegressedParameters("C12") = TDep.C12
+                RegressedParameters("A21") = TDep.A21
+                RegressedParameters("B21") = TDep.B21
+                RegressedParameters("C21") = TDep.C21
+                sb.AppendFormat("A12 = {0}, B12 = {1}, C12 = {2}, A21 = {3}, B21 = {4}, C21 = {5}",
+                                TDep.A12.ToString("G6"), TDep.B12.ToString("G6"), TDep.C12.ToString("G6"),
+                                TDep.A21.ToString("G6"), TDep.B21.ToString("G6"), TDep.C21.ToString("G6"))
+                If RegressedParameters.ContainsKey("alpha12") Then sb.AppendFormat(", alpha12 = {0}", RegressedParameters("alpha12").ToString("N4"))
+            End If
             sb.Append("}")
             Return sb.ToString()
         End Function
@@ -673,6 +818,13 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                 Catch ae As AggregateException
                     Throw ae.Flatten().InnerException
                 End Try
+            ElseIf TDep.Enabled Then
+                'the matrices of the serial flash don't carry B and C, so the package keeps the parameters it has
+                For i = 0 To np - 1
+                    Dim r As Object = PropertyPackage.DW_CalcBubT(New Double() {Vx1(i), 1 - Vx1(i)}, VP(0), VT(i))
+                    VTc(i) = r(4)
+                    Vyc(i) = r(3)(0)
+                Next
             Else
                 Dim comps = New Object() {CurrentCase.comp1, CurrentCase.comp2}
                 For i = 0 To np - 1
@@ -703,6 +855,12 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                 Catch ae As AggregateException
                     Throw ae.Flatten().InnerException
                 End Try
+            ElseIf TDep.Enabled Then
+                For i = 0 To np - 1
+                    Dim r As Object = PropertyPackage.DW_CalcBubP(New Double() {Vx1(i), 1 - Vx1(i)}, VT(0), VP(i))
+                    VPc(i) = r(4)
+                    Vyc(i) = r(3)(0)
+                Next
             Else
                 Dim comps = New Object() {CurrentCase.comp1, CurrentCase.comp2}
                 Dim vfArg As Integer = If(model = "UNIQUAC" OrElse model = "Wilson", 1, 2)
@@ -789,14 +947,66 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
             Dim comps = New Object() {CurrentCase.comp1, CurrentCase.comp2}
             For i = 0 To np - 1
                 Dim fz = New Double() {(Vx1(i) + Vx2(i)) / 2, 1 - (Vx1(i) + Vx2(i)) / 2}
-                Dim r As Object = ExcelAddIn.ExcelIntegrationNoAttr.PTFlash(
-                    PropertyPackage, 3, VP(i), VT(i), comps, fz,
-                    SerialIPMatrix1(model, x), SerialIPMatrix2(model, x),
-                    SerialIPMatrix3(model, x), SerialIPMatrix4(model, x),
-                    Nothing, Nothing, Nothing, Nothing)
+                'with temperature-dependent parameters the package keeps the parameters it has: the matrices don't carry B and C
+                Dim r As Object
+                If TDep.Enabled Then
+                    r = ExcelAddIn.ExcelIntegrationNoAttr.PTFlash(
+                        PropertyPackage, 3, VP(i), VT(i), comps, fz,
+                        Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing)
+                Else
+                    r = ExcelAddIn.ExcelIntegrationNoAttr.PTFlash(
+                        PropertyPackage, 3, VP(i), VT(i), comps, fz,
+                        SerialIPMatrix1(model, x), SerialIPMatrix2(model, x),
+                        SerialIPMatrix3(model, x), SerialIPMatrix4(model, x),
+                        Nothing, Nothing, Nothing, Nothing)
+                End If
                 Vx1c(i) = r(2, 1)
                 Vx2c(i) = r(2, 2)
             Next
+        End Sub
+
+        ''' <summary>
+        ''' The activity coefficients at infinite dilution of each compound in the other, from the activity model at the
+        ''' temperature of each point. A mole fraction of 1E-8 stands for the infinite dilution, because some models
+        ''' divide by the mole fraction.
+        ''' </summary>
+        Private Sub RunGammaInf(np As Integer, VT As ArrayList, VG1c As ArrayList, VG2c As ArrayList)
+            Dim acp = TryCast(PropertyPackage, ActivityCoefficientPropertyPackage)
+            If acp Is Nothing OrElse acp.m_act Is Nothing Then
+                Throw New InvalidOperationException("Activity coefficients at infinite dilution need an activity model (NRTL, UNIQUAC or Wilson).")
+            End If
+            Const xinf As Double = 0.00000001
+            Dim args = acp.GetArguments()
+            For i = 0 To np - 1
+                Dim T = CDbl(VT(i))
+                Dim g1 = DirectCast(acp.m_act.CalcActivityCoefficients(T, New Double() {xinf, 1 - xinf}, args), Array)
+                Dim g2 = DirectCast(acp.m_act.CalcActivityCoefficients(T, New Double() {1 - xinf, xinf}, args), Array)
+                VG1c(i) = Convert.ToDouble(g1.GetValue(0))
+                VG2c(i) = Convert.ToDouble(g2.GetValue(1))
+            Next
+        End Sub
+
+        ''' <summary>The bubble temperature and the vapor composition of each azeotrope, at its composition and its pressure.</summary>
+        Private Sub RunAzeotropes(np As Integer, Vx1 As ArrayList, VP As ArrayList, VT As ArrayList,
+                                  VTc As ArrayList, Vyc As ArrayList,
+                                  doparallel As Boolean, poptions As ParallelOptions)
+            Dim calc = Sub(k As Integer)
+                           Dim r As Object = PropertyPackage.DW_CalcBubT(New Double() {Vx1(k), 1 - Vx1(k)}, VP(k), VT(k))
+                           VTc(k) = r(4)
+                           Vyc(k) = r(3)(0)
+                       End Sub
+            If doparallel Then
+                Try
+                    Dim task1 As Task = Task.Factory.StartNew(Sub() Parallel.For(0, np, poptions, Sub(ipar) calc(ipar)))
+                    task1.Wait()
+                Catch ae As AggregateException
+                    Throw ae.Flatten().InnerException
+                End Try
+            Else
+                For i = 0 To np - 1
+                    calc(i)
+                Next
+            End If
         End Sub
 
         Private _sleSolidSolution As Boolean

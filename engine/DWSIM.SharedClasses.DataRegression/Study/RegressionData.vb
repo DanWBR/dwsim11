@@ -14,6 +14,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
         Y1 = 4
         TL = 5
         TS = 6
+        ''' <summary>The activity coefficient at infinite dilution of the first compound in the second.</summary>
+        G1 = 7
+        ''' <summary>The activity coefficient at infinite dilution of the second compound in the first.</summary>
+        G2 = 8
     End Enum
 
     Public Enum DataIssueKind
@@ -76,6 +80,36 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
             Return dt = DataType.TTxSE OrElse dt = DataType.TTxSS
         End Function
 
+        Public Function IsGammaInf(dt As DataType) As Boolean
+            Return dt = DataType.GammaInf
+        End Function
+
+        Public Function IsAzeotrope(dt As DataType) As Boolean
+            Return dt = DataType.Azeotrope
+        End Function
+
+        ''' <summary>True when the model calculates a vapor for the data: VLE and azeotropes.</summary>
+        Public Function HasVapor(dt As DataType) As Boolean
+            Return IsVLE(dt) OrElse IsAzeotrope(dt)
+        End Function
+
+        ''' <summary>The data types that a case can take as an additional data set.</summary>
+        Public ReadOnly Property AdditionalTypes As DataType() = {
+            DataType.Txy, DataType.Pxy, DataType.TPxy, DataType.Txx, DataType.Pxx, DataType.TPxx,
+            DataType.GammaInf, DataType.Azeotrope}
+
+        ''' <summary>The main data of the case followed by its additional data sets.</summary>
+        Public Function AllSets(c As RegressionCase) As List(Of RegressionCase)
+            Dim l As New List(Of RegressionCase) From {c}
+            If c.datasets IsNot Nothing Then l.AddRange(c.datasets)
+            Return l
+        End Function
+
+        ''' <summary>True when the case has additional data sets.</summary>
+        Public Function HasDataSets(c As RegressionCase) As Boolean
+            Return c.datasets IsNot Nothing AndAlso c.datasets.Count > 0
+        End Function
+
         ''' <summary>The columns that a data type uses, in the order of the table.</summary>
         Public Function Columns(dt As DataType) As List(Of DataColumn)
             Select Case dt
@@ -83,6 +117,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                     Return New List(Of DataColumn) From {DataColumn.T, DataColumn.P, DataColumn.X1, DataColumn.Y1}
                 Case DataType.Txx, DataType.Pxx, DataType.TPxx
                     Return New List(Of DataColumn) From {DataColumn.T, DataColumn.P, DataColumn.X1, DataColumn.X2}
+                Case DataType.GammaInf
+                    Return New List(Of DataColumn) From {DataColumn.T, DataColumn.G1, DataColumn.G2}
+                Case DataType.Azeotrope
+                    Return New List(Of DataColumn) From {DataColumn.T, DataColumn.P, DataColumn.X1}
                 Case Else
                     Return New List(Of DataColumn) From {DataColumn.X1, DataColumn.TL, DataColumn.TS, DataColumn.P}
             End Select
@@ -107,6 +145,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                 Case DataColumn.X2 : Return c.x2p
                 Case DataColumn.Y1 : Return c.yp
                 Case DataColumn.TL : Return c.tl
+                Case DataColumn.G1 : Return c.g1p
+                Case DataColumn.G2 : Return c.g2p
                 Case Else : Return c.ts
             End Select
         End Function
@@ -131,6 +171,7 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
             Select Case col
                 Case DataColumn.TL : Return c.useTLdata
                 Case DataColumn.TS : Return c.useTSdata
+                Case DataColumn.G1, DataColumn.G2 : Return False
             End Select
             Return True
         End Function
@@ -150,7 +191,7 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                     Dim v = Value(c, col, i)
                     'an old file keeps 0 in an empty cell: 0 is empty for a pressure, and for a temperature in K or R
                     Dim absoluteT = c.tunit = "K" OrElse c.tunit = "R"
-                    Dim empty = Double.IsNaN(v) OrElse (v = 0.0 AndAlso (col = DataColumn.P OrElse (absoluteT AndAlso (col = DataColumn.T OrElse col = DataColumn.TL OrElse col = DataColumn.TS))))
+                    Dim empty = Double.IsNaN(v) OrElse (v = 0.0 AndAlso (col = DataColumn.P OrElse col = DataColumn.G1 OrElse col = DataColumn.G2 OrElse (absoluteT AndAlso (col = DataColumn.T OrElse col = DataColumn.TL OrElse col = DataColumn.TS))))
                     If empty Then
                         If Needed(c.datatype, col, i, c) Then
                             Dim constant = ConstantColumn(c.datatype)
@@ -159,11 +200,17 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                         End If
                     ElseIf col = DataColumn.X1 OrElse col = DataColumn.X2 OrElse col = DataColumn.Y1 Then
                         If v < 0 OrElse v > 1 Then issues.Add(New DataIssue With {.Kind = DataIssueKind.FractionOutOfRange, .Row = i, .Column = col, .IsError = True, .Value = v})
-                    ElseIf v < 0 AndAlso (col = DataColumn.P OrElse c.tunit = "K" OrElse c.tunit = "R") Then
+                    ElseIf v < 0 AndAlso (col = DataColumn.P OrElse col = DataColumn.G1 OrElse col = DataColumn.G2 OrElse c.tunit = "K" OrElse c.tunit = "R") Then
                         issues.Add(New DataIssue With {.Kind = DataIssueKind.NotPositive, .Row = i, .Column = col, .IsError = True, .Value = v})
                     End If
                     key.Append(If(Double.IsNaN(v), "", v.ToString("R", Globalization.CultureInfo.InvariantCulture))).Append("|"c)
                 Next
+                If IsGammaInf(c.datatype) Then
+                    Dim g1 = Value(c, DataColumn.G1, i), g2 = Value(c, DataColumn.G2, i)
+                    If (Double.IsNaN(g1) OrElse g1 = 0.0) AndAlso (Double.IsNaN(g2) OrElse g2 = 0.0) Then
+                        issues.Add(New DataIssue With {.Kind = DataIssueKind.MissingValue, .Row = i, .Column = DataColumn.G1, .IsError = True})
+                    End If
+                End If
                 If IsLLE(c.datatype) Then
                     Dim a = Value(c, DataColumn.X1, i), b = Value(c, DataColumn.X2, i)
                     If Not Double.IsNaN(a) AndAlso Not Double.IsNaN(b) AndAlso Math.Abs(a - b) < 0.000001 Then

@@ -228,6 +228,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Files
                     Return DataColumn.TL
                 Case "ts", "tsol", "solidus", "solidust", "tsolidus"
                     Return DataColumn.TS
+                Case "g1", "gamma1", "γ1", "γ1∞", "γ∞1", "ginf1", "g1inf", "gammainf1", "gamma1inf"
+                    Return DataColumn.G1
+                Case "g2", "gamma2", "γ2", "γ2∞", "γ∞2", "ginf2", "g2inf", "gammainf2", "gamma2inf"
+                    Return DataColumn.G2
             End Select
             Return Nothing
         End Function

@@ -62,6 +62,11 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         public const string TUnitId = "t-unit";
         public const string PUnitId = "p-unit";
         public const string DataId = "data";
+        public const string DataSetId = "data-set";
+        public const string DataSetActionsId = "data-set-actions";
+        public const string WeightId = "data-set-weight";
+        public const string MultiSetInfoId = "multi-set-info";
+        public const string ResultSetId = "result-set";
         public const string UseTLId = "use-tl";
         public const string UseTSId = "use-ts";
         public const string DataActionsId = "data-actions";
@@ -119,6 +124,10 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         public const string ObjectiveState = "state";
         public const string ObjectiveComposition = "composition";
 
+        public const string TDepNone = "none";
+        public const string TDepLinear = "linear";
+        public const string TDepQuadratic = "quadratic";
+
         public const string ChartDiagram = "diagram";
         public const string ChartParity = "parity";
         public const string ChartDeviation = "deviation";
@@ -148,7 +157,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         private sealed class Point
         {
             public bool Use = true;
-            public double T = double.NaN, P = double.NaN, X1 = double.NaN, X2 = double.NaN, Y1 = double.NaN, TL = double.NaN, TS = double.NaN;
+            public double T = double.NaN, P = double.NaN, X1 = double.NaN, X2 = double.NaN, Y1 = double.NaN, TL = double.NaN, TS = double.NaN, G1 = double.NaN, G2 = double.NaN;
 
             public double Get(DataColumn c)
             {
@@ -160,6 +169,8 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                     case DataColumn.X2: return X2;
                     case DataColumn.Y1: return Y1;
                     case DataColumn.TL: return TL;
+                    case DataColumn.G1: return G1;
+                    case DataColumn.G2: return G2;
                     default: return TS;
                 }
             }
@@ -174,12 +185,31 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                     case DataColumn.X2: X2 = v; break;
                     case DataColumn.Y1: Y1 = v; break;
                     case DataColumn.TL: TL = v; break;
+                    case DataColumn.G1: G1 = v; break;
+                    case DataColumn.G2: G2 = v; break;
                     default: TS = v; break;
                 }
             }
         }
 
-        private readonly List<Point> _points = new List<Point>();
+        /// <summary>
+        /// A table of experimental data. The first set is the main data, whose kind the Compounds step picks; the others
+        /// are fitted together with it, each with its own kind and weight.
+        /// </summary>
+        private sealed class DataSet
+        {
+            public DataType Type = DataType.Txy;
+            public readonly List<Point> Points = new List<Point>();
+            /// <summary>The value that the data keep constant (T or P), in SI units, while another set is in the table.</summary>
+            public double Constant = double.NaN;
+            public double Weight = 1.0;
+        }
+
+        private readonly List<DataSet> _sets = new List<DataSet> { new DataSet() };
+        private int _current;
+
+        /// <summary>The points of the data set in the table.</summary>
+        private List<Point> _points => _sets[_current].Points;
         private readonly List<DataColumn> _tableColumns = new List<DataColumn>();
         private readonly List<double[]> _parameters = new List<double[]>();
         private readonly List<bool> _fixed = new List<bool>();
@@ -317,6 +347,28 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                     case Sle: return DataType.TTxSE;
                     case Sse: return DataType.TTxSS;
                     default: return Measured == MeasuredP ? DataType.Pxy : Measured == MeasuredTP ? DataType.TPxy : DataType.Txy;
+                }
+            }
+        }
+
+        /// <summary>The data type of the data set in the table: the main data or an additional set.</summary>
+        public DataType TableDataType => _current == 0 ? DataType : _sets[_current].Type;
+
+        private DataType CurrentType => TableDataType;
+
+        /// <summary>The number of data sets, the main data included.</summary>
+        public int DataSetCount => _sets.Count;
+
+        /// <summary>The degree of the temperature dependence that the user picked: 0, 1 or 2.</summary>
+        private int TDepDegree
+        {
+            get
+            {
+                switch (Wizard.Choice(TemperatureDependentId))
+                {
+                    case TDepLinear: return 1;
+                    case TDepQuadratic: return 2;
+                    default: return 0;
                 }
             }
         }
@@ -471,8 +523,38 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
 
             // 3. the experimental data
             var s3 = w.AddStep(L10n.T("Experimental Data"), L10n.T("Type or paste the measured points, or search the databases. Untick a point in the first column to leave it out of the regression."));
+            var setChoice = s3.Add(new WizardChoiceField { Id = DataSetId, Label = L10n.T("Data set in the table"), Style = WizardChoiceStyle.List, Value = "0" });
+            setChoice.IsVisible = () => _sets.Count > 1;
+            setChoice.Changed = () =>
+            {
+                if (int.TryParse(setChoice.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var k) && k != _current) ShowSet(k);
+            };
+            var setActions = s3.Add(new WizardActionField
+            {
+                Id = DataSetActionsId,
+                AsMenu = true,
+                Label = L10n.T("Add a Data Set"),
+                Help = L10n.T("Fits other data together with the table: other temperatures or pressures, LLE, activity coefficients at infinite dilution or azeotropes. Each set has its own table and weight."),
+            });
+            foreach (var t in RegressionData.AdditionalTypes)
+            {
+                var type = t;
+                setActions.AddAction(DataTypeName(type), "", ctx => { AddDataSet(type); return Task.CompletedTask; });
+            }
+            var weight = s3.Add(new WizardNumberField
+            {
+                Id = WeightId,
+                Label = L10n.T("Weight of the data set"),
+                Help = L10n.T("The objective adds the mean squared deviation of each data set times its weight. A weight of 0 leaves the set out of the fit."),
+                Value = 1.0,
+                Minimum = 0,
+                Maximum = 1000,
+                RangeMessage = L10n.T("The weight must be between 0 and 1000."),
+            });
+            weight.IsVisible = () => _sets.Count > 1;
+            weight.Changed = () => { if (!double.IsNaN(weight.Value)) _sets[_current].Weight = weight.Value; };
             var constant = s3.Add(new WizardNumberField { Id = ConstantId, Unit = UnitOfMeasure.pressure, DisplayUnit = "bar" });
-            constant.IsVisible = () => RegressionData.ConstantColumn(DataType).HasValue;
+            constant.IsVisible = () => RegressionData.ConstantColumn(CurrentType).HasValue;
             var tunit = s3.Add(new WizardChoiceField { Id = TUnitId, Label = L10n.T("Temperature unit of the table"), Style = WizardChoiceStyle.List, Value = "C" });
             foreach (var u in UnitsOf(UnitOfMeasure.temperature)) tunit.AddOption(u, u);
             tunit.IsVisible = () => _tableColumns.Any(c => c == DataColumn.T || c == DataColumn.TL || c == DataColumn.TS);
@@ -483,14 +565,14 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             punit.Changed = () => { SyncPointsFromTable(); ConfigureDataTable(); };
             var data = s3.Add(new WizardTableField { Id = DataId, CanAddRows = true, CanPaste = true });
             data.Changed = () => SyncPointsFromTable();
-            s3.Add(new WizardCheckField { Id = UseTLId, Label = L10n.T("Fit the liquidus temperatures"), Value = true, IsVisible = () => RegressionData.IsSolid(DataType) });
-            s3.Add(new WizardCheckField { Id = UseTSId, Label = L10n.T("Fit the solidus temperatures"), Value = true, IsVisible = () => RegressionData.IsSolid(DataType) });
+            s3.Add(new WizardCheckField { Id = UseTLId, Label = L10n.T("Fit the liquidus temperatures"), Value = true, IsVisible = () => RegressionData.IsSolid(CurrentType) });
+            s3.Add(new WizardCheckField { Id = UseTSId, Label = L10n.T("Fit the solidus temperatures"), Value = true, IsVisible = () => RegressionData.IsSolid(CurrentType) });
             var importFile = s3.Add(new WizardFileField
             {
                 Id = ImportFileId,
                 Label = L10n.T("Import the points from a file"),
                 FilterName = L10n.T("Spreadsheet or Text File"),
-                Help = L10n.T("An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."),
+                Help = L10n.T("An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE, T, g1 and g2 for activity coefficients at infinite dilution) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."),
             });
             importFile.Patterns.AddRange(DataImport.FilePatterns);
             importFile.Changed = () =>
@@ -504,19 +586,24 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             s3.Add(new WizardCheckField { Id = ReplaceOnImportId, Label = L10n.T("An import replaces the points of the table"), Value = true });
             var dataActions = s3.Add(new WizardActionField { Id = DataActionsId });
             dataActions.AddAction(L10n.T("Paste From the Clipboard"), Actions.PasteClipboard);
-            dataActions.AddAction(L10n.T("Search the KDB..."), Actions.SearchKdb);
-            dataActions.AddAction(L10n.T("Search the Local Database..."), Actions.SearchLocal);
+            // the databases have phase equilibrium points, which the tables of activity coefficients and azeotropes don't take
+            dataActions.AddAction(L10n.T("Search the KDB..."), Actions.SearchKdb)
+                .IsEnabled = () => !RegressionData.IsGammaInf(CurrentType) && !RegressionData.IsAzeotrope(CurrentType);
+            dataActions.AddAction(L10n.T("Search the Local Database..."), Actions.SearchLocal)
+                .IsEnabled = () => !RegressionData.IsGammaInf(CurrentType) && !RegressionData.IsAzeotrope(CurrentType);
             dataActions.AddAction(L10n.T("Use All Points"), "", ctx => { SyncPointsFromTable(); foreach (var p in _points) p.Use = true; ConfigureDataTable(); return Task.CompletedTask; })
                 .IsEnabled = () => _points.Count > 0;
             dataActions.AddAction(L10n.T("Clear the Table"), "", ctx => { _points.Clear(); ConfigureDataTable(); return Task.CompletedTask; })
                 .IsEnabled = () => _points.Count > 0;
+            dataActions.AddAction(L10n.T("Remove This Data Set"), "", ctx => { RemoveDataSet(); return Task.CompletedTask; })
+                .IsEnabled = () => _current > 0;
             var missing = s3.Add(new WizardActionField
             {
                 Id = MissingId,
                 AsMenu = true,
                 Label = L10n.T("Calculate the Missing Values"),
                 Help = L10n.T("Calculates the empty T, P, x1 or y1 of each point from the values it has, with a model and the parameters of its databank."),
-                IsVisible = () => RegressionData.IsVLE(DataType),
+                IsVisible = () => RegressionData.IsVLE(CurrentType),
             });
             foreach (var m in new[] { "NRTL", "UNIQUAC", "Peng-Robinson", "Soave-Redlich-Kwong", "PRSV2-M", "PRSV2-VL" })
             {
@@ -528,6 +615,8 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             s3.Add(new WizardChartField { Id = DataChartId, Height = 280, Content = DataChart });
             s3.Entering = () =>
             {
+                _sets[0].Type = DataType;
+                FillDataSetChoice();
                 ConfigureConstant();
                 ConfigureDataTable();
             };
@@ -535,9 +624,16 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             {
                 SyncPointsFromTable();
                 var c = ToCase();
-                var issues = RegressionData.Check(c, ModelDef?.ParameterCount ?? 1);
-                var error = issues.FirstOrDefault(i => i.IsError);
-                return error == null ? null : IssueText(error);
+                var sets = RegressionData.AllSets(c);
+                for (int k = 0; k < sets.Count; k++)
+                {
+                    var issues = RegressionData.Check(sets[k], k == 0 ? ModelDef?.ParameterCount ?? 1 : 0);
+                    var error = issues.FirstOrDefault(i => i.IsError);
+                    if (error == null) continue;
+                    if (k != _current) ShowSet(k);
+                    return sets.Count > 1 ? L10n.T("Data set {0}: {1}", k + 1, IssueText(error, sets[k].datatype)) : IssueText(error, sets[k].datatype);
+                }
+                return null;
             };
 
             // 4. the model
@@ -571,15 +667,20 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 Id = IdealVaporId,
                 Label = L10n.T("Ideal vapor (otherwise Peng-Robinson for the vapor)"),
                 Value = true,
-                IsVisible = () => ModelDef?.AllowIdealVaporOption == true && !RegressionData.IsLLE(DataType),
+                IsVisible = () => ModelDef?.AllowIdealVaporOption == true && (!RegressionData.IsLLE(DataType) || SetTypes().Any(RegressionData.HasVapor)),
             });
-            s4.Add(new WizardCheckField
+            var tdep = s4.Add(new WizardChoiceField
             {
                 Id = TemperatureDependentId,
-                Label = L10n.T("Fit temperature-dependent parameters (A + B T + C T²)"),
-                Help = L10n.T("Fits the parameters at each temperature, and then a parabola in T to them. It needs at least three points at different temperatures."),
+                Label = L10n.T("Temperature dependence of A12 and A21"),
+                Style = WizardChoiceStyle.Inline,
+                Value = TDepNone,
+                Help = L10n.T("Fits the polynomials in T to all the points at once, with T in K. With a single table, the parameters fitted at each temperature give the starting point. A + B T needs points at two temperatures or more, and A + B T + C T² at three or more."),
                 IsVisible = () => RegressionStudy.SupportsTemperatureDependence(ToCase(false)),
             });
+            tdep.AddOption(TDepNone, L10n.T("Constant"));
+            tdep.AddOption(TDepLinear, L10n.T("A + B T"));
+            tdep.AddOption(TDepQuadratic, L10n.T("A + B T + C T²"));
             s4.Entering = EnterModel;
             s4.Validate = () =>
             {
@@ -591,15 +692,19 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                     if (p[1] > p[2]) return L10n.T("The lower limit of {0} is above its upper limit.", ModelDef.DefaultRows[i].Label);
                     if (!_fixed[i] && (p[0] < p[1] || p[0] > p[2])) return L10n.T("The initial value of {0} is outside its limits.", ModelDef.DefaultRows[i].Label);
                 }
-                if (ModelAdvisor.Suitability(Model, DataType) == ModelAdvisor.Unsuitability.NoLiquidSplit)
+                if (SetTypes().Any(t => ModelAdvisor.Suitability(Model, t) == ModelAdvisor.Unsuitability.NoLiquidSplit))
                     return L10n.T("The Wilson model can't describe two liquid phases. Pick NRTL or UNIQUAC for LLE data.");
+                if (SetTypes().Any(RegressionData.IsGammaInf) && ModelDef?.AllowEstimators != true)
+                    return L10n.T("Activity coefficients at infinite dilution need an activity model. Pick NRTL, UNIQUAC or Wilson.");
+                if (TDepDegree == 2 && Wizard.Field(TemperatureDependentId).Visible() && DistinctTemperatures() < 3)
+                    return L10n.T("A + B T + C T² needs points at three temperatures or more. Pick A + B T, or add data at other temperatures.");
                 return null;
             };
 
             // 5. the options of the optimizer
             var s5 = w.AddStep(L10n.T("Regression Options"), L10n.T("The defaults suit most data: you can go on without changing anything."));
             var objective = s5.Add(new WizardChoiceField { Id = ObjectiveId, Label = L10n.T("What the regression minimizes"), Value = ObjectiveBoth });
-            objective.IsVisible = () => RegressionData.IsVLE(DataType) && DataType != DataType.TPxy;
+            objective.IsVisible = () => SetTypes().Any(t => t == DataType.Txy || t == DataType.Pxy);
             objective.AddOption(ObjectiveBoth, L10n.T("Temperature or Pressure, and Vapor Composition"), L10n.T("The sum of the squared deviations of the calculated bubble temperature or pressure and of the vapor mole fraction. Recommended."));
             objective.AddOption(ObjectiveState, L10n.T("Temperature or Pressure Only"), L10n.T("When the data don't have the vapor composition, or it is less reliable."));
             objective.AddOption(ObjectiveComposition, L10n.T("Vapor Composition Only"), L10n.T("When the temperatures or the pressures are less reliable."));
@@ -608,7 +713,13 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 Id = WeightedId,
                 Label = L10n.T("Relative deviations (divide each deviation by the measured value)"),
                 Help = L10n.T("Gives the small values as much weight as the large ones."),
-                IsVisible = () => !RegressionData.IsSolid(DataType),
+                IsVisible = () => !RegressionData.IsSolid(DataType) && _sets.Count == 1,
+            });
+            s5.Add(new WizardInfoField
+            {
+                Id = MultiSetInfoId,
+                Content = () => L10n.T("With more than one data set, each set adds the mean of its squared deviations times its weight. Temperatures and pressures are divided by the measured values, mole fractions are taken as they are, and activity coefficients at infinite dilution are taken on a log scale, all in percent, so that the sets can be added."),
+                IsVisible = () => _sets.Count > 1,
             });
             var method = s5.Add(new WizardChoiceField { Id = MethodId, Label = L10n.T("Optimizer"), Style = WizardChoiceStyle.List, Value = Methods[0] });
             foreach (var m in Methods) method.AddOption(m, m);
@@ -642,13 +753,20 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             var resultActions = s7.Add(new WizardActionField { Id = ResultActionsId });
             resultActions.AddAction(L10n.T("Use These Values as the Initial Values"), "", ctx => { UseResultAsInitial(); return Task.CompletedTask; })
                 .IsEnabled = () => Result?.Values?.Length > 0 && !Result.TemperatureDependent;
+            var resultSet = s7.Add(new WizardChoiceField { Id = ResultSetId, Label = L10n.T("Data set"), Style = WizardChoiceStyle.List, Value = "0" });
+            resultSet.IsVisible = () => Result != null && Result.Sets.Count > 1;
+            resultSet.Changed = FillPointsTable;
             var chartKind = s7.Add(new WizardChoiceField { Id = ChartKindId, Label = L10n.T("Chart"), Style = WizardChoiceStyle.Inline, Value = ChartDiagram });
             chartKind.AddOption(ChartDiagram, L10n.T("Phase diagram"));
             chartKind.AddOption(ChartParity, L10n.T("Calculated against measured"));
             chartKind.AddOption(ChartDeviation, L10n.T("Deviation of each point"));
             s7.Add(new WizardChartField { Id = ResultChartId, Height = 320, Content = ResultChart });
             s7.Add(new WizardTableField { Id = PointsId, Label = L10n.T("Points"), CanAddRows = false });
-            s7.Entering = FillPointsTable;
+            s7.Entering = () =>
+            {
+                FillResultSetChoice();
+                FillPointsTable();
+            };
 
             // 8. what to do with the result
             var s8 = w.AddStep(L10n.T("Use the Results"), IsCallback
@@ -755,7 +873,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
 
         private void NewCase()
         {
-            _points.Clear();
+            ResetSets();
             Pick(Compound1Id).Value = null;
             Pick(Compound2Id).Value = null;
             ((WizardTextField)Wizard.Field(TitleId)).Value = "";
@@ -776,28 +894,27 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             SetDataType(c.datatype);
             ChoiceField(TUnitId).Value = string.IsNullOrEmpty(c.tunit) ? "C" : c.tunit;
             ChoiceField(PUnitId).Value = string.IsNullOrEmpty(c.punit) ? "bar" : c.punit;
-            _points.Clear();
-            var cols = RegressionData.Columns(c.datatype);
-            var constant = RegressionData.ConstantColumn(c.datatype);
-            for (int i = 0; i < c.x1p.Count; i++)
+            ResetSets();
+            _sets[0].Type = c.datatype;
+            _sets[0].Weight = c.weight;
+            ReadPoints(c, _sets[0]);
+            foreach (var d in c.datasets ?? new List<RegressionCase>())
             {
-                var p = new Point { Use = i >= c.checkp.Count || (bool)c.checkp[i] };
-                foreach (var col in cols)
-                {
-                    var v = RegressionData.Value(c, col, i);
-                    if (constant.HasValue && constant.Value == col) continue;
-                    p.Set(col, ToSI(col, v, c.tunit, c.punit));
-                }
-                _points.Add(p);
+                if (!RegressionData.AdditionalTypes.Contains(d.datatype)) continue;
+                var set = new DataSet { Type = d.datatype, Weight = d.weight };
+                ReadPoints(d, set);
+                _sets.Add(set);
             }
+            FillDataSetChoice();
             var cf = (WizardNumberField)Wizard.Field(ConstantId);
+            var constant = RegressionData.ConstantColumn(c.datatype);
             if (constant.HasValue)
             {
-                var v = RegressionData.Value(c, constant.Value, 0);
                 ConfigureConstant();
                 cf.DisplayUnit = constant.Value == DataColumn.T ? c.tunit : c.punit;
-                cf.Value = ToSI(constant.Value, v, c.tunit, c.punit);
+                cf.Value = _sets[0].Constant;
             }
+            ChoiceField(TemperatureDependentId).Value = c.tdependence == 1 ? TDepLinear : c.tdependence == 2 ? TDepQuadratic : TDepNone;
             Wizard.Field(UseTLId).Let<WizardCheckField>(f => f.Value = c.useTLdata);
             Wizard.Field(UseTSId).Let<WizardCheckField>(f => f.Value = c.useTSdata);
             Wizard.Field(IdealVaporId).Let<WizardCheckField>(f => f.Value = c.idealvapormodel);
@@ -860,6 +977,165 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         }
 
         // ---------------------------------------------------------------------
+        // Data sets
+        // ---------------------------------------------------------------------
+
+        /// <summary>The columns that a point keeps, in the order of the lists of a case.</summary>
+        private static readonly DataColumn[] AllColumns =
+        {
+            DataColumn.T, DataColumn.P, DataColumn.X1, DataColumn.X2, DataColumn.Y1, DataColumn.TL, DataColumn.TS, DataColumn.G1, DataColumn.G2
+        };
+
+        /// <summary>Leaves the main data alone in the table, without points.</summary>
+        private void ResetSets()
+        {
+            _sets.Clear();
+            _sets.Add(new DataSet { Type = DataType });
+            _current = 0;
+            FillDataSetChoice();
+        }
+
+        /// <summary>Reads the points of a case, in SI units, into a data set.</summary>
+        private static void ReadPoints(RegressionCase c, DataSet set)
+        {
+            var cols = RegressionData.Columns(c.datatype);
+            var constant = RegressionData.ConstantColumn(c.datatype);
+            for (int i = 0; i < c.x1p.Count; i++)
+            {
+                var p = new Point { Use = i >= c.checkp.Count || (bool)c.checkp[i] };
+                foreach (var col in cols)
+                {
+                    if (constant.HasValue && constant.Value == col) continue;
+                    var v = RegressionData.Value(c, col, i);
+                    // an empty activity coefficient of an old list keeps 0
+                    if ((col == DataColumn.G1 || col == DataColumn.G2) && v == 0) v = double.NaN;
+                    p.Set(col, ToSI(col, v, c.tunit, c.punit));
+                }
+                set.Points.Add(p);
+            }
+            set.Constant = constant.HasValue ? ToSI(constant.Value, RegressionData.Value(c, constant.Value, 0), c.tunit, c.punit) : double.NaN;
+        }
+
+        /// <summary>Writes the points of a data set into the lists of a case, in the units of the case.</summary>
+        private static void WritePoints(RegressionCase c, DataSet set, DataType type, double constantValue)
+        {
+            var constant = RegressionData.ConstantColumn(type);
+            foreach (var p in set.Points)
+            {
+                c.checkp.Add(p.Use);
+                foreach (var col in AllColumns)
+                {
+                    var v = constant.HasValue && constant.Value == col ? constantValue : p.Get(col);
+                    RegressionData.ListFor(c, col).Add(FromSI(col, v, c.tunit, c.punit));
+                }
+            }
+        }
+
+        /// <summary>The value that a data set keeps constant, in SI units: the number field holds it for the set in the table.</summary>
+        private double ConstantOf(int k) => k == _current ? Wizard.Number(ConstantId) : _sets[k].Constant;
+
+        /// <summary>The data types of the main data and of the additional sets.</summary>
+        private IEnumerable<DataType> SetTypes() => Enumerable.Range(0, _sets.Count).Select(k => k == 0 ? DataType : _sets[k].Type);
+
+        /// <summary>The number of different temperatures among the points in use of all the data sets.</summary>
+        private int DistinctTemperatures() => RegressionStudy.Temperatures(ToCase(false)).Select(t => Math.Round(t, 2)).Distinct().Count();
+
+        /// <summary>The points in use of all the data sets.</summary>
+        private int PointsInUse() => _sets.Sum(set => set.Points.Count(p => p.Use));
+
+        /// <summary>The main data (0) or an additional set of a case.</summary>
+        private static RegressionCase SetCase(RegressionCase c, int k) => k <= 0 || c.datasets == null || k > c.datasets.Count ? c : c.datasets[k - 1];
+
+        private string SetTitle(int k, DataType type)
+        {
+            return k == 0
+                ? L10n.T("{0}. {1} (main data)", k + 1, DataTypeName(type))
+                : L10n.T("{0}. {1}", k + 1, DataTypeName(type));
+        }
+
+        private void FillDataSetChoice()
+        {
+            var f = Wizard.Field(DataSetId) as WizardChoiceField;
+            if (f == null) return;
+            f.Options.Clear();
+            for (int k = 0; k < _sets.Count; k++) f.AddOption(k.ToString(CultureInfo.InvariantCulture), SetTitle(k, k == 0 ? DataType : _sets[k].Type));
+            f.Value = _current.ToString(CultureInfo.InvariantCulture);
+            f.Rebuild();
+        }
+
+        /// <summary>Keeps the points and the constant of the data set in the table before another one takes its place.</summary>
+        private void KeepCurrentSet()
+        {
+            SyncPointsFromTable();
+            _sets[_current].Constant = Wizard.Number(ConstantId);
+        }
+
+        /// <summary>Puts a data set in the table: its constant, its weight and its points.</summary>
+        private void PresentSet(int k)
+        {
+            _current = k;
+            ConfigureConstant();
+            var cf = (WizardNumberField)Wizard.Field(ConstantId);
+            var constant = RegressionData.ConstantColumn(CurrentType);
+            if (constant.HasValue)
+            {
+                cf.Value = _sets[k].Constant;
+                cf.Rebuild();
+            }
+            var wf = (WizardNumberField)Wizard.Field(WeightId);
+            wf.Value = _sets[k].Weight;
+            wf.Rebuild();
+            _importNote = null;
+            FillDataSetChoice();
+            ConfigureDataTable();
+        }
+
+        private void ShowSet(int k)
+        {
+            if (k < 0 || k >= _sets.Count || k == _current) return;
+            KeepCurrentSet();
+            PresentSet(k);
+        }
+
+        private void AddDataSet(DataType type)
+        {
+            KeepCurrentSet();
+            _sets.Add(new DataSet { Type = type });
+            PresentSet(_sets.Count - 1);
+        }
+
+        private void RemoveDataSet()
+        {
+            if (_current == 0) return;
+            var k = _current;
+            _sets.RemoveAt(k);
+            PresentSet(k - 1);
+        }
+
+        private void FillResultSetChoice()
+        {
+            var f = ChoiceField(ResultSetId);
+            var keep = f.Value;
+            f.Options.Clear();
+            var c = ToCase(false);
+            var sets = RegressionData.AllSets(c);
+            for (int k = 0; k < sets.Count; k++) f.AddOption(k.ToString(CultureInfo.InvariantCulture), SetTitle(k, sets[k].datatype));
+            f.Value = f.Options.Any(o => o.Value == keep) ? keep : "0";
+            f.Rebuild();
+        }
+
+        /// <summary>The data set that the results show, with its case and its result.</summary>
+        private (int Index, RegressionCase Case, DataSetResult Result) ResultSet()
+        {
+            var c = ToCase(false);
+            int.TryParse(Wizard.Choice(ResultSetId) ?? "0", NumberStyles.Integer, CultureInfo.InvariantCulture, out var k);
+            if (Result == null || k < 0 || k >= Result.Sets.Count) k = 0;
+            var r = Result != null && Result.Sets.Count > k ? Result.Sets[k] : null;
+            return (k, SetCase(c, k), r);
+        }
+
+
+        // ---------------------------------------------------------------------
         // Data
         // ---------------------------------------------------------------------
 
@@ -874,20 +1150,26 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 case DataType.Pxx: return L10n.T("LLE, P-x-x");
                 case DataType.TPxx: return L10n.T("LLE, T-P-x-x");
                 case DataType.TTxSE: return L10n.T("SLE, eutectic");
+                case DataType.GammaInf: return L10n.T("Activity coefficients at infinite dilution");
+                case DataType.Azeotrope: return L10n.T("Azeotropes");
                 default: return L10n.T("SLE, solid solution");
             }
         }
 
-        private string ColumnTitle(DataColumn c)
+        private string ColumnTitle(DataColumn c) => ColumnTitle(c, CurrentType);
+
+        private string ColumnTitle(DataColumn c, DataType type)
         {
             switch (c)
             {
                 case DataColumn.T: return L10n.T("T");
                 case DataColumn.P: return L10n.T("P");
-                case DataColumn.X1: return RegressionData.IsLLE(DataType) ? L10n.T("x1, liquid 1") : L10n.T("x1");
+                case DataColumn.X1: return RegressionData.IsLLE(type) ? L10n.T("x1, liquid 1") : L10n.T("x1");
                 case DataColumn.X2: return L10n.T("x1, liquid 2");
                 case DataColumn.Y1: return L10n.T("y1");
                 case DataColumn.TL: return L10n.T("Liquidus T");
+                case DataColumn.G1: return L10n.T("g1 (γ1∞)");
+                case DataColumn.G2: return L10n.T("g2 (γ2∞)");
                 default: return L10n.T("Solidus T");
             }
         }
@@ -896,7 +1178,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         private void ConfigureConstant()
         {
             var f = (WizardNumberField)Wizard.Field(ConstantId);
-            var constant = RegressionData.ConstantColumn(DataType);
+            var constant = RegressionData.ConstantColumn(CurrentType);
             if (!constant.HasValue) return;
             var isT = constant.Value == DataColumn.T;
             var kind = isT ? UnitOfMeasure.temperature : UnitOfMeasure.pressure;
@@ -915,9 +1197,10 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         private void ConfigureDataTable()
         {
             var t = Table(DataId);
-            var constant = RegressionData.ConstantColumn(DataType);
+            var type = CurrentType;
+            var constant = RegressionData.ConstantColumn(type);
             _tableColumns.Clear();
-            _tableColumns.AddRange(RegressionData.Columns(DataType).Where(c => !(constant.HasValue && constant.Value == c)));
+            _tableColumns.AddRange(RegressionData.Columns(type).Where(c => !(constant.HasValue && constant.Value == c)));
             t.Columns.Clear();
             t.AddColumn("use", L10n.T("Use"), WizardColumnKind.Check).Weight = 0.45;
             foreach (var c in _tableColumns)
@@ -942,7 +1225,14 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 for (int i = 1; i < r.Length; i++) r[i] = double.NaN;
                 return r;
             };
-            t.Help = L10n.T("x1 and y1 are the mole fractions of {0} in the liquid and in the vapor. Paste a block of cells from a spreadsheet with Ctrl+V.", Comp1 ?? L10n.T("the first compound"));
+            var c1 = Comp1 ?? L10n.T("the first compound");
+            var c2 = Comp2 ?? L10n.T("the second compound");
+            if (RegressionData.IsGammaInf(type))
+                t.Help = L10n.T("g1 is the activity coefficient of {0} at infinite dilution in {1}, and g2 that of {1} in {0}. A point can have one of them or both. Paste a block of cells from a spreadsheet with Ctrl+V.", c1, c2);
+            else if (RegressionData.IsAzeotrope(type))
+                t.Help = L10n.T("x1 is the mole fraction of {0} in the azeotrope, at the temperature T and the pressure P. Paste a block of cells from a spreadsheet with Ctrl+V.", c1);
+            else
+                t.Help = L10n.T("x1 and y1 are the mole fractions of {0} in the liquid and in the vapor. Paste a block of cells from a spreadsheet with Ctrl+V.", c1);
             FillDataTable();
             t.Rebuild();
         }
@@ -986,7 +1276,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             SyncPointsFromTable();
             if (replace) _points.Clear();
             var list = points.ToList();
-            var constant = RegressionData.ConstantColumn(DataType);
+            var constant = RegressionData.ConstantColumn(CurrentType);
             foreach (var d in list)
             {
                 var p = new Point
@@ -1044,7 +1334,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             if (added.Count == 0) throw new InvalidOperationException(L10n.T("{0} doesn't have any number in the recognized columns.", source));
             if (Wizard.Checked(ReplaceOnImportId)) _points.Clear();
             _points.AddRange(added);
-            var constant = RegressionData.ConstantColumn(DataType);
+            var constant = RegressionData.ConstantColumn(CurrentType);
             if (constant.HasValue && cols.Any(c => c.Column == constant.Value))
             {
                 var v = added.Select(p => p.Get(constant.Value)).FirstOrDefault(x => !double.IsNaN(x));
@@ -1088,16 +1378,23 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 case ObjectiveComposition: c.objfunction = weighted + "Least Squares (min y/x)"; break;
                 default: c.objfunction = weighted + "Least Squares (min T/P+y/x)"; break;
             }
-            var constant = RegressionData.ConstantColumn(dt);
-            var constantValue = Wizard.Number(ConstantId);
-            foreach (var p in _points)
+            c.weight = _sets[0].Weight;
+            c.tdependence = TDepDegree;
+            WritePoints(c, _sets[0], dt, ConstantOf(0));
+            for (int k = 1; k < _sets.Count; k++)
             {
-                c.checkp.Add(p.Use);
-                foreach (var col in new[] { DataColumn.T, DataColumn.P, DataColumn.X1, DataColumn.X2, DataColumn.Y1, DataColumn.TL, DataColumn.TS })
+                var d = new RegressionCase
                 {
-                    var v = constant.HasValue && constant.Value == col ? constantValue : p.Get(col);
-                    RegressionData.ListFor(c, col).Add(FromSI(col, v, c.tunit, c.punit));
-                }
+                    comp1 = c.comp1,
+                    comp2 = c.comp2,
+                    model = c.model,
+                    datatype = _sets[k].Type,
+                    tunit = c.tunit,
+                    punit = c.punit,
+                    weight = _sets[k].Weight,
+                };
+                WritePoints(d, _sets[k], _sets[k].Type, ConstantOf(k));
+                c.datasets.Add(d);
             }
             if (includeParameters && ModelDef != null)
             {
@@ -1113,14 +1410,19 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             return c;
         }
 
-        private string IssueText(DataIssue i)
+        private string IssueText(DataIssue i) => IssueText(i, CurrentType);
+
+        private string IssueText(DataIssue i, DataType type)
         {
             var row = i.Row + 1;
-            var col = ColumnTitle(i.Column);
+            var col = ColumnTitle(i.Column, type);
             switch (i.Kind)
             {
                 case DataIssueKind.FractionOutOfRange: return L10n.T("Point {0}: {1} must be between 0 and 1.", row, col);
-                case DataIssueKind.MissingValue: return L10n.T("Point {0}: {1} is empty.", row, col);
+                case DataIssueKind.MissingValue:
+                    if (RegressionData.IsGammaInf(type) && (i.Column == DataColumn.G1 || i.Column == DataColumn.G2))
+                        return L10n.T("Point {0}: enter g1, g2 or both.", row);
+                    return L10n.T("Point {0}: {1} is empty.", row, col);
                 case DataIssueKind.Duplicate: return L10n.T("Point {0} repeats point {1}.", row, i.OtherRow + 1);
                 case DataIssueKind.NotPositive: return L10n.T("Point {0}: {1} must be above zero.", row, col);
                 case DataIssueKind.TooFewPoints: return L10n.T("The table has fewer points in use than the model has parameters, so the fit isn't unique.");
@@ -1137,17 +1439,20 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             var sb = new StringBuilder();
             if (!string.IsNullOrEmpty(_importNote)) sb.AppendLine(_importNote);
             if (_points.Count == 0) return (sb + L10n.T("The table is empty. Type the points, paste them, import a file, or search the databases.")).TrimEnd();
-            var c = ToCase(false);
-            var issues = RegressionData.Check(c, ModelDef?.ParameterCount ?? 1);
+            var type = CurrentType;
+            var c = SetCase(ToCase(false), _current);
+            var issues = RegressionData.Check(c, _current == 0 ? ModelDef?.ParameterCount ?? 1 : 0);
             sb.AppendLine(L10n.N("{0} point in use of {1}.", "{0} points in use of {1}.", _points.Count(p => p.Use), _points.Count(p => p.Use), _points.Count));
-            foreach (var i in issues.Take(6)) sb.AppendLine((i.IsError ? "✖ " : "⚠ ") + IssueText(i));
+            if (_sets.Count > 1)
+                sb.AppendLine(L10n.N("{0} point in use in the {1} data sets together.", "{0} points in use in the {1} data sets together.", PointsInUse(), PointsInUse(), _sets.Count));
+            foreach (var i in issues.Take(6)) sb.AppendLine((i.IsError ? "✖ " : "⚠ ") + IssueText(i, type));
             if (issues.Count > 6) sb.AppendLine(L10n.N("... and {0} more.", "... and {0} more.", issues.Count - 6, issues.Count - 6));
-            if (issues.All(i => !i.IsError) && (DataType == DataType.Txy || DataType == DataType.Pxy))
+            if (issues.All(i => !i.IsError) && (type == DataType.Txy || type == DataType.Pxy))
             {
                 var h = RegressionData.Herington(c, Compounds);
                 if (h.Applicable)
                 {
-                    var line = DataType == DataType.Txy
+                    var line = type == DataType.Txy
                         ? L10n.T("Herington consistency test: D = {0} %, J = {1} %, D - J = {2} %.", Fmt(h.D, 3), Fmt(h.J, 3), Fmt(h.D - h.J, 3))
                         : L10n.T("Herington consistency test: D = {0} %.", Fmt(h.D, 3));
                     sb.AppendLine(line);
@@ -1165,8 +1470,24 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             var chart = new WizardChart { EmptyText = L10n.T("The chart shows the points once the table has them.") };
             var used = _points.Where(p => p.Use).ToList();
             var c1 = Comp1 ?? L10n.T("compound 1");
-            switch (DataType)
+            var c2 = Comp2 ?? L10n.T("compound 2");
+            switch (CurrentType)
             {
+                case DataType.GammaInf:
+                    {
+                        chart.XTitle = L10n.T("T ({0})", TUnit);
+                        chart.YTitle = L10n.T("γ∞");
+                        var g1 = used.Where(p => !double.IsNaN(p.G1)).ToList();
+                        var g2 = used.Where(p => !double.IsNaN(p.G2)).ToList();
+                        chart.AddSeries(L10n.T("{0} in {1}", c1, c2), g1.Select(p => Converter.ConvertFromSI(TUnit, p.T)), g1.Select(p => p.G1), WizardSeriesStyle.Points);
+                        chart.AddSeries(L10n.T("{0} in {1}", c2, c1), g2.Select(p => Converter.ConvertFromSI(TUnit, p.T)), g2.Select(p => p.G2), WizardSeriesStyle.Points);
+                        break;
+                    }
+                case DataType.Azeotrope:
+                    chart.XTitle = L10n.T("Mole fraction of {0} in the azeotrope", c1);
+                    chart.YTitle = L10n.T("T ({0})", TUnit);
+                    chart.AddSeries(L10n.T("Azeotropes"), used.Select(p => p.X1), used.Select(p => Converter.ConvertFromSI(TUnit, p.T)), WizardSeriesStyle.Points);
+                    break;
                 case DataType.Txy:
                 case DataType.TPxy:
                     chart.XTitle = L10n.T("Mole fraction of {0}", c1);
@@ -1206,7 +1527,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         private async Task CalculateMissingAsync(string model, WizardActionContext ctx)
         {
             SyncPointsFromTable();
-            var constant = RegressionData.ConstantColumn(DataType);
+            var constant = RegressionData.ConstantColumn(CurrentType);
             var constantValue = Wizard.Number(ConstantId);
             var comp1 = Comp1;
             var comp2 = Comp2;
@@ -1256,16 +1577,20 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         {
             var rec = ChoiceField(RecommendedId);
             rec.Options.Clear();
-            var maxP = _points.Select(p => p.P).Where(v => !double.IsNaN(v)).DefaultIfEmpty(0).Max();
-            var constant = RegressionData.ConstantColumn(DataType);
-            if (constant == DataColumn.P) maxP = Math.Max(maxP, Wizard.Number(ConstantId) is double v && !double.IsNaN(v) ? v : 0);
+            var maxP = _sets.SelectMany(set => set.Points).Select(p => p.P).Where(v => !double.IsNaN(v)).DefaultIfEmpty(0).Max();
+            for (int k = 0; k < _sets.Count; k++)
+            {
+                if (RegressionData.ConstantColumn(k == 0 ? DataType : _sets[k].Type) != DataColumn.P) continue;
+                var v = ConstantOf(k);
+                if (!double.IsNaN(v)) maxP = Math.Max(maxP, v);
+            }
             foreach (var m in ModelAdvisor.Recommend(DataType, Compound(Comp1), Compound(Comp2), maxP))
                 rec.AddOption(m, m, ModelDescription(m), "regression");
             rec.Value = rec.Options.Any(o => o.Value == Model) ? Model : null;
             ChoiceField(OtherModelId).Value = Model;
             foreach (var o in ChoiceField(OtherModelId).Options)
             {
-                var unsuitable = ModelAdvisor.Suitability(o.Value, DataType) != ModelAdvisor.Unsuitability.None;
+                var unsuitable = SetTypes().Any(t => ModelAdvisor.Suitability(o.Value, t) != ModelAdvisor.Unsuitability.None);
                 o.Enabled = !unsuitable;
                 o.DisabledReason = unsuitable ? L10n.T("The Wilson model can't describe two liquid phases.") : "";
             }
@@ -1384,7 +1709,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             if (c1 == null || c2 == null) throw new InvalidOperationException(L10n.T("Pick the two compounds first."));
             SyncParametersFromTable();
             var model = Model;
-            var lle = RegressionData.IsLLE(DataType);
+            var lle = SetTypes().Any(RegressionData.IsLLE);
             var variant = unifac == "MODFAC" ? "MODFAC" : model == "Wilson" || !lle ? "UNIFAC" : "UNIFAC-LL";
             var initial = new[] { _parameters[0][0], _parameters[1][0] };
             ctx.Progress?.Report(new WizardProgress(double.NaN, L10n.T("Estimating the parameters...")));
@@ -1420,7 +1745,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             c.filename = "";
             c.title = "";
             c.description = "";
-            return RegressionCaseFile.ToJson(c) + "|" + Wizard.Checked(TemperatureDependentId);
+            return RegressionCaseFile.ToJson(c) + "|" + TDepDegree;
         }
 
         private bool IsCurrent => Result != null && _resultSignature == Signature();
@@ -1429,9 +1754,20 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         {
             var sb = new StringBuilder();
             sb.AppendLine(L10n.T("{0} and {1}, {2}, {3} model.", Comp1 ?? "?", Comp2 ?? "?", DataTypeName(DataType), Model));
-            sb.AppendLine(L10n.N("{0} point in use.", "{0} points in use.", _points.Count(p => p.Use), _points.Count(p => p.Use)));
-            if (Wizard.Checked(TemperatureDependentId) && RegressionStudy.SupportsTemperatureDependence(ToCase(false)))
-                sb.AppendLine(L10n.T("The parameters are fitted at each temperature, and then a parabola in T to them."));
+            if (_sets.Count > 1)
+            {
+                for (int k = 0; k < _sets.Count; k++)
+                {
+                    var n = _sets[k].Points.Count(p => p.Use);
+                    sb.AppendLine(L10n.N("{0}: {1} point in use, weight {2}.", "{0}: {1} points in use, weight {2}.", n, SetTitle(k, k == 0 ? DataType : _sets[k].Type), n, Fmt(_sets[k].Weight, 4)));
+                }
+            }
+            else
+                sb.AppendLine(L10n.N("{0} point in use.", "{0} points in use.", _points.Count(p => p.Use), _points.Count(p => p.Use)));
+            if (TDepDegree > 0 && RegressionStudy.SupportsTemperatureDependence(ToCase(false)))
+                sb.AppendLine(TDepDegree == 1
+                    ? L10n.T("A12 and A21 are fitted as A + B T to all the points at once.")
+                    : L10n.T("A12 and A21 are fitted as A + B T + C T² to all the points at once."));
             if (Result != null)
             {
                 if (!IsCurrent) sb.AppendLine(L10n.T("The data, the model or the options changed after the last run."));
@@ -1452,19 +1788,25 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             SyncPointsFromTable();
             var c = ToCase();
             var signature = Signature();
-            var study = new RegressionStudy(c, Compounds) { TemperatureDependent = Wizard.Checked(TemperatureDependentId) && RegressionStudy.SupportsTemperatureDependence(c) };
+            var study = new RegressionStudy(c, Compounds)
+            {
+                TemperatureDependent = TDepDegree > 0 && RegressionStudy.SupportsTemperatureDependence(c),
+                TemperatureDegree = Math.Max(1, TDepDegree),
+            };
             _history = new List<RegressionIteration>();
             var history = _history;
             lock (_logLock) _log.Clear();
             Log(evaluateOnly
                 ? L10n.T("Calculating the points with the initial values of the {0} model...", c.model)
-                : L10n.T("Fitting the {0} model to {1} points with {2}...", c.model, c.checkp.Cast<bool>().Count(b => b), c.method));
+                : L10n.T("Fitting the {0} model to {1} points with {2}...", c.model, PointsInUse(), c.method));
             var last = DateTime.MinValue;
             var labels = ModelDef.DefaultRows.Select(r => r.Label).ToArray();
             var progress = new SyncProgress<RegressionIteration>(it =>
             {
                 lock (history) history.Add(it);
-                var pars = string.Join(", ", it.Parameters.Select((v, i) => (i < labels.Length ? labels[i] : "x" + i) + " = " + Fmt(v, 6)));
+                var pars = it.Named != null && it.Named.Count > 0
+                    ? string.Join(", ", it.Named.Select(kv => kv.Key + " = " + Fmt(kv.Value, 6)))
+                    : string.Join(", ", it.Parameters.Select((v, i) => (i < labels.Length ? labels[i] : "x" + i) + " = " + Fmt(v, 6)));
                 var line = it.PointCount > 0
                     ? L10n.T("Point {0} of {1}, evaluation {2}: F = {3}, {4}", it.PointIndex, it.PointCount, it.Iteration, Fmt(it.Objective, 6), pars)
                     : L10n.T("Evaluation {0}: F = {1}, {2}", it.Iteration, Fmt(it.Objective, 6), pars);
@@ -1534,6 +1876,8 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 case DeviationQuantity.FirstLiquidFraction: return L10n.T("x1 of liquid 1");
                 case DeviationQuantity.SecondLiquidFraction: return L10n.T("x1 of liquid 2");
                 case DeviationQuantity.LiquidusTemperature: return L10n.T("Liquidus temperature");
+                case DeviationQuantity.GammaInf1: return L10n.T("Activity coefficient at infinite dilution g1");
+                case DeviationQuantity.GammaInf2: return L10n.T("Activity coefficient at infinite dilution g2");
                 default: return L10n.T("Solidus temperature");
             }
         }
@@ -1556,17 +1900,28 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             var fit = Result.TemperatureFit;
             if (fit != null)
             {
-                sb.AppendLine(L10n.T("A12(T) = {0} + {1} T + {2} T², R² = {3}", Fmt(fit.A12, 6), Fmt(fit.B12, 6), Fmt(fit.C12, 6), Fmt(fit.R2_12, 4)));
-                sb.AppendLine(L10n.T("A21(T) = {0} + {1} T + {2} T², R² = {3}", Fmt(fit.A21, 6), Fmt(fit.B21, 6), Fmt(fit.C21, 6), Fmt(fit.R2_21, 4)));
-                sb.AppendLine(L10n.T("T is in K."));
-            }
-            sb.AppendLine();
-            foreach (var d in Result.Deviations)
-            {
-                if (string.IsNullOrEmpty(d.Unit))
-                    sb.AppendLine(L10n.T("{0}: average absolute deviation {1}, largest {2} (point {3}).", QuantityName(d.Quantity), Fmt(d.AAD, 4), Fmt(d.MaxAbs, 4), d.MaxRow + 1));
+                if (double.IsNaN(fit.R2_12) || double.IsNaN(fit.R2_21))
+                {
+                    sb.AppendLine(L10n.T("A12(T) = {0} + {1} T + {2} T²", Fmt(fit.A12, 6), Fmt(fit.B12, 6), Fmt(fit.C12, 6)));
+                    sb.AppendLine(L10n.T("A21(T) = {0} + {1} T + {2} T²", Fmt(fit.A21, 6), Fmt(fit.B21, 6), Fmt(fit.C21, 6)));
+                }
                 else
-                    sb.AppendLine(L10n.T("{0}: average absolute deviation {1} {2} ({3} %), largest {4} {2} (point {5}).", QuantityName(d.Quantity), Fmt(d.AAD, 4), d.Unit, Pct(d.AARD), Fmt(d.MaxAbs, 4), d.MaxRow + 1));
+                {
+                    sb.AppendLine(L10n.T("A12(T) = {0} + {1} T + {2} T², R² = {3}", Fmt(fit.A12, 6), Fmt(fit.B12, 6), Fmt(fit.C12, 6), Fmt(fit.R2_12, 4)));
+                    sb.AppendLine(L10n.T("A21(T) = {0} + {1} T + {2} T², R² = {3}", Fmt(fit.A21, 6), Fmt(fit.B21, 6), Fmt(fit.C21, 6), Fmt(fit.R2_21, 4)));
+                }
+                sb.AppendLine(L10n.T("T is in K."));
+                if (fit.Direct)
+                    sb.AppendLine(double.IsNaN(fit.R2_12)
+                        ? L10n.T("The polynomials were fitted to all the points at once.")
+                        : L10n.T("The polynomials were fitted to all the points at once. R² compares them with the parameters fitted at each temperature, which were the starting point."));
+            }
+            for (int k = 0; k < Result.Sets.Count; k++)
+            {
+                var set = Result.Sets[k];
+                sb.AppendLine();
+                if (Result.Sets.Count > 1) sb.AppendLine(SetTitle(k, set.DataType));
+                foreach (var d in set.Deviations) sb.AppendLine(DeviationText(d));
             }
             if (Result.Warnings.Count > 0) sb.AppendLine();
             foreach (var w in Result.Warnings) sb.AppendLine("⚠ " + WarningText(w));
@@ -1587,10 +1942,21 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 case RegressionWarningKind.OptimizerSwitched:
                     return L10n.T("IPOPT didn't move from the initial values, so the regression went on with Limited Memory BFGS.");
                 case RegressionWarningKind.LargeDeviation:
-                    return L10n.T("The deviation of {0} is large. Another model, other initial values or the temperature-dependent fit may describe the data better.", QuantityName(w.Quantity).ToLowerInvariant());
+                    return Result != null && Result.Sets.Count > 1
+                        ? L10n.T("Data set {0}: the deviation of {1} is large. Another model, other initial values, another weight or the temperature-dependent fit may describe the data better.", w.DataSet + 1, QuantityName(w.Quantity).ToLowerInvariant())
+                        : L10n.T("The deviation of {0} is large. Another model, other initial values or the temperature-dependent fit may describe the data better.", QuantityName(w.Quantity).ToLowerInvariant());
                 default:
                     return L10n.T("There are fewer points in use than parameters to fit.");
             }
+        }
+
+        private string DeviationText(DeviationItem d)
+        {
+            if (d.Quantity == DeviationQuantity.GammaInf1 || d.Quantity == DeviationQuantity.GammaInf2)
+                return L10n.T("{0}: average absolute relative deviation {1} %, largest deviation {2} (point {3}).", QuantityName(d.Quantity), Pct(d.AARD), Fmt(d.MaxAbs, 4), d.MaxRow + 1);
+            if (string.IsNullOrEmpty(d.Unit))
+                return L10n.T("{0}: average absolute deviation {1}, largest {2} (point {3}).", QuantityName(d.Quantity), Fmt(d.AAD, 4), Fmt(d.MaxAbs, 4), d.MaxRow + 1);
+            return L10n.T("{0}: average absolute deviation {1} {2} ({3} %), largest {4} {2} (point {5}).", QuantityName(d.Quantity), Fmt(d.AAD, 4), d.Unit, Pct(d.AARD), Fmt(d.MaxAbs, 4), d.MaxRow + 1);
         }
 
         private void UseResultAsInitial()
@@ -1613,7 +1979,8 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             t.AddColumn("row", L10n.T("Point")).ReadOnly = true;
             t.Columns[0].Weight = 0.5;
             if (Result == null) { t.Rebuild(); return; }
-            var c = ToCase(false);
+            var (_, c, set) = ResultSet();
+            if (set == null) { t.Rebuild(); return; }
             var qs = RegressionStudy.MeasuredQuantities(c);
             foreach (var q in qs)
             {
@@ -1624,14 +1991,14 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 t.AddColumn(q + "-dev", L10n.T("Deviation") + unit, WizardColumnKind.Number).ReadOnly = true;
             }
             foreach (var col in t.Columns.Skip(1)) col.Digits = 5;
-            for (int k = 0; k < Result.Points.Count; k++)
+            for (int k = 0; k < set.Points.Count; k++)
             {
-                var row = k < Result.PointRows.Count ? Result.PointRows[k] : k;
+                var row = k < set.PointRows.Count ? set.PointRows[k] : k;
                 var r = new List<object> { (row + 1).ToString(CultureInfo.CurrentCulture) };
                 foreach (var q in qs)
                 {
-                    var e = RegressionStudy.ExpValue(Result.Points[k], q, c, row);
-                    var v = RegressionStudy.CalcValue(Result.Points[k], q);
+                    var e = RegressionStudy.ExpValue(set.Points[k], q, c, row);
+                    var v = RegressionStudy.CalcValue(set.Points[k], q);
                     r.Add(e);
                     r.Add(v);
                     r.Add(v - e);
@@ -1652,6 +2019,8 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 case DeviationQuantity.FirstLiquidFraction: return L10n.T("x1, liquid 1");
                 case DeviationQuantity.SecondLiquidFraction: return L10n.T("x1, liquid 2");
                 case DeviationQuantity.LiquidusTemperature: return L10n.T("Liquidus T");
+                case DeviationQuantity.GammaInf1: return L10n.T("g1");
+                case DeviationQuantity.GammaInf2: return L10n.T("g2");
                 default: return L10n.T("Solidus T");
             }
         }
@@ -1659,11 +2028,13 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         private WizardChart ResultChart()
         {
             var chart = new WizardChart { EmptyText = L10n.T("Run the regression first.") };
-            if (Result == null || Result.Points.Count == 0) return chart;
-            var c = ToCase(false);
+            if (Result == null) return chart;
+            var (setIndex, c, set) = ResultSet();
+            if (set == null || set.Points.Count == 0) return chart;
             var qs = RegressionStudy.MeasuredQuantities(c);
-            var rows = Result.Points;
-            var idx = Result.PointRows;
+            var rows = set.Points;
+            var idx = set.PointRows;
+            var c2 = Comp2 ?? "";
             Func<int, int> rowOf = k => k < idx.Count ? idx[k] : k;
             var kind = Wizard.Choice(ChartKindId) ?? ChartDiagram;
             var c1 = Comp1 ?? "";
@@ -1679,7 +2050,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                     chart.AddSeries(QuantityName(q), e, v, WizardSeriesStyle.Points);
                     foreach (var x in e.Concat(v).Where(x => !double.IsNaN(x) && !double.IsInfinity(x))) { lo = Math.Min(lo, x); hi = Math.Max(hi, x); }
                 }
-                if (qs.Count > 1 && qs.Any(q => q == DeviationQuantity.Temperature || q == DeviationQuantity.Pressure))
+                if (qs.Count > 1 && qs.Any(q => q == DeviationQuantity.Temperature || q == DeviationQuantity.Pressure) && qs.Any(q => q == DeviationQuantity.VaporFraction || q == DeviationQuantity.LiquidFraction))
                     chart.Subtitle = L10n.T("Mole fractions and temperatures or pressures share the axes: pick the deviation chart to see them apart.");
                 if (lo < hi) chart.AddSeries(L10n.T("Calculated = measured"), new[] { lo, hi }, new[] { lo, hi }, WizardSeriesStyle.DashedLine);
                 return chart;
@@ -1714,25 +2085,49 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             };
             var all = Enumerable.Range(0, rows.Count).ToList();
             chart.XTitle = L10n.T("Mole fraction of {0}", c1);
-            switch (DataType)
+            var type = c.datatype;
+            // the curves of the phase diagram are those of the main data
+            var curve = setIndex == 0 ? _curve : null;
+            switch (type)
             {
+                case DataType.GammaInf:
+                    {
+                        chart.XTitle = L10n.T("T ({0})", TUnit);
+                        chart.YTitle = L10n.T("γ∞");
+                        Func<int, double> t = k => RegressionData.Value(c, DataColumn.T, rowOf(k));
+                        foreach (var (q, title) in new[] { (DeviationQuantity.GammaInf1, L10n.T("{0} in {1}", c1, c2)), (DeviationQuantity.GammaInf2, L10n.T("{0} in {1}", c2, c1)) })
+                        {
+                            var ks = all.Where(k => !double.IsNaN(RegressionStudy.ExpValue(rows[k], q, c, rowOf(k)))).ToList();
+                            if (ks.Count == 0) continue;
+                            chart.AddSeries(L10n.T("{0}, measured", title), ks.Select(t), ks.Select(k => RegressionStudy.ExpValue(rows[k], q, c, rowOf(k))), WizardSeriesStyle.Points);
+                            var line = sorted(ks, t, k => RegressionStudy.CalcValue(rows[k], q));
+                            chart.AddSeries(L10n.T("{0}, calculated", title), line.Item1, line.Item2, WizardSeriesStyle.LineAndPoints);
+                        }
+                        break;
+                    }
+                case DataType.Azeotrope:
+                    chart.XTitle = L10n.T("Mole fraction of {0} in the azeotrope", c1);
+                    chart.YTitle = L10n.T("T ({0})", TUnit);
+                    chart.AddSeries(L10n.T("Measured"), all.Select(k => rows[k].X1L1Exp), all.Select(k => rows[k].TExp), WizardSeriesStyle.Points);
+                    chart.AddSeries(L10n.T("Bubble point calculated at the same composition and pressure"), all.Select(k => rows[k].X1L1Exp), all.Select(k => rows[k].TCalc), WizardSeriesStyle.Points);
+                    break;
                 case DataType.Txy:
                 case DataType.Pxy:
                     {
-                        var isT = DataType == DataType.Txy;
+                        var isT = type == DataType.Txy;
                         chart.YTitle = isT ? L10n.T("T ({0})", TUnit) : L10n.T("P ({0})", PUnit);
                         Func<int, double> ye = k => isT ? rows[k].TExp : rows[k].PExp;
                         Func<int, double> yc = k => isT ? rows[k].TCalc : rows[k].PCalc;
                         chart.AddSeries(L10n.T("Liquid, measured"), all.Select(k => rows[k].X1L1Exp), all.Select(ye), WizardSeriesStyle.Points);
                         chart.AddSeries(L10n.T("Vapor, measured"), all.Select(k => rows[k].Y1Exp), all.Select(ye), WizardSeriesStyle.Points);
-                        if (_curve != null && _curve.calcy.Count == _curve.x1p.Count)
+                        if (curve != null && curve.calcy.Count == curve.x1p.Count)
                         {
                             var unit = isT ? TUnit : PUnit;
-                            var n = _curve.x1p.Count;
-                            var ok = Enumerable.Range(0, n).Where(i => Convert.ToDouble(isT ? _curve.calct[i] : _curve.calcp[i]) > 0).ToList();
-                            var ys = ok.Select(i => Converter.ConvertFromSI(unit, Convert.ToDouble(isT ? _curve.calct[i] : _curve.calcp[i]))).ToList();
-                            chart.AddSeries(L10n.T("Liquid, calculated"), ok.Select(i => Convert.ToDouble(_curve.x1p[i])), ys, WizardSeriesStyle.Line);
-                            chart.AddSeries(L10n.T("Vapor, calculated"), ok.Select(i => Convert.ToDouble(_curve.calcy[i])), ys, WizardSeriesStyle.Line);
+                            var n = curve.x1p.Count;
+                            var ok = Enumerable.Range(0, n).Where(i => Convert.ToDouble(isT ? curve.calct[i] : curve.calcp[i]) > 0).ToList();
+                            var ys = ok.Select(i => Converter.ConvertFromSI(unit, Convert.ToDouble(isT ? curve.calct[i] : curve.calcp[i]))).ToList();
+                            chart.AddSeries(L10n.T("Liquid, calculated"), ok.Select(i => Convert.ToDouble(curve.x1p[i])), ys, WizardSeriesStyle.Line);
+                            chart.AddSeries(L10n.T("Vapor, calculated"), ok.Select(i => Convert.ToDouble(curve.calcy[i])), ys, WizardSeriesStyle.Line);
                         }
                         else
                         {
@@ -1754,7 +2149,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                 case DataType.Pxx:
                 case DataType.TPxx:
                     {
-                        var isP = DataType == DataType.Pxx;
+                        var isP = type == DataType.Pxx;
                         chart.YTitle = isP ? L10n.T("P ({0})", PUnit) : L10n.T("T ({0})", TUnit);
                         Func<int, double> y = k => isP ? Converter.ConvertFromSI(PUnit, ToSI(DataColumn.P, RegressionData.Value(c, DataColumn.P, rowOf(k)), TUnit, PUnit))
                                                        : RegressionData.Value(c, DataColumn.T, rowOf(k));
@@ -1771,14 +2166,14 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                         chart.YTitle = L10n.T("T ({0})", TUnit);
                         chart.AddSeries(L10n.T("Liquidus, measured"), all.Select(k => RegressionData.Value(c, DataColumn.X1, rowOf(k))), all.Select(k => rows[k].TLExp), WizardSeriesStyle.Points);
                         chart.AddSeries(L10n.T("Solidus, measured"), all.Select(k => RegressionData.Value(c, DataColumn.X1, rowOf(k))), all.Select(k => rows[k].TSExp), WizardSeriesStyle.Points);
-                        if (_curve != null && _curve.calctl.Count == _curve.x1p.Count)
+                        if (curve != null && curve.calctl.Count == curve.x1p.Count)
                         {
-                            var n = _curve.x1p.Count;
-                            foreach (var (list, title, use) in new[] { (_curve.calctl, L10n.T("Liquidus, calculated"), c.useTLdata), (_curve.calcts, L10n.T("Solidus, calculated"), c.useTSdata) })
+                            var n = curve.x1p.Count;
+                            foreach (var (list, title, use) in new[] { (curve.calctl, L10n.T("Liquidus, calculated"), c.useTLdata), (curve.calcts, L10n.T("Solidus, calculated"), c.useTSdata) })
                             {
                                 if (!use) continue;
                                 var ok = Enumerable.Range(0, n).Where(i => Convert.ToDouble(list[i]) > 0).ToList();
-                                chart.AddSeries(title, ok.Select(i => Convert.ToDouble(_curve.x1p[i])), ok.Select(i => Converter.ConvertFromSI(TUnit, Convert.ToDouble(list[i]))), WizardSeriesStyle.Line);
+                                chart.AddSeries(title, ok.Select(i => Convert.ToDouble(curve.x1p[i])), ok.Select(i => Converter.ConvertFromSI(TUnit, Convert.ToDouble(list[i]))), WizardSeriesStyle.Line);
                             }
                         }
                         else if (c.useTLdata)
@@ -1887,13 +2282,28 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
         /// <summary>The table of points as CSV with the separator of the current culture.</summary>
         public string PointsCsv()
         {
-            FillPointsTable();
-            var t = Table(PointsId);
             var sep = CultureInfo.CurrentCulture.TextInfo.ListSeparator;
             var sb = new StringBuilder();
-            sb.AppendLine(string.Join(sep, t.Columns.Select(col => "\"" + col.Title.Replace("\"", "'") + "\"")));
-            foreach (var r in t.Rows)
-                sb.AppendLine(string.Join(sep, r.Select(v => v is double d ? d.ToString("R", CultureInfo.CurrentCulture) : "\"" + (v?.ToString() ?? "") + "\"")));
+            var choice = ChoiceField(ResultSetId);
+            var keep = choice.Value;
+            var count = Math.Max(1, Result?.Sets.Count ?? 1);
+            for (int k = 0; k < count; k++)
+            {
+                choice.Value = k.ToString(CultureInfo.InvariantCulture);
+                FillPointsTable();
+                var t = Table(PointsId);
+                // a file with more than one data set names each table on the line above it
+                if (count > 1)
+                {
+                    if (k > 0) sb.AppendLine();
+                    sb.AppendLine("\"" + SetTitle(k, Result.Sets[k].DataType).Replace("\"", "'") + "\"");
+                }
+                sb.AppendLine(string.Join(sep, t.Columns.Select(col => "\"" + col.Title.Replace("\"", "'") + "\"")));
+                foreach (var r in t.Rows)
+                    sb.AppendLine(string.Join(sep, r.Select(v => v is double d ? d.ToString("R", CultureInfo.CurrentCulture) : "\"" + (v?.ToString() ?? "") + "\"")));
+            }
+            choice.Value = keep;
+            FillPointsTable();
             return sb.ToString();
         }
     }

@@ -15,6 +15,9 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
         Public Property VT As New ArrayList
         Public Property VTL As New ArrayList
         Public Property VTS As New ArrayList
+        ''' <summary>The activity coefficients at infinite dilution; NaN where the point doesn't have one.</summary>
+        Public Property VG1 As New ArrayList
+        Public Property VG2 As New ArrayList
 
         Public Property Vx1c As New ArrayList
         Public Property Vx2c As New ArrayList
@@ -23,6 +26,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
         Public Property VTc As New ArrayList
         Public Property VTLc As New ArrayList
         Public Property VTSc As New ArrayList
+        Public Property VG1c As New ArrayList
+        Public Property VG2c As New ArrayList
 
         Public Property Np As Integer
         ''' <summary>True for Txy data: bubble-T flash with VP fixed.</summary>
@@ -47,6 +52,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                 r.VTc.Add(0.0#)
                 r.VTLc.Add(0.0#)
                 r.VTSc.Add(0.0#)
+                r.VG1c.Add(Double.NaN)
+                r.VG2c.Add(Double.NaN)
             Next
 
             Select Case c.datatype
@@ -100,9 +107,30 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                                               r.VTL.Add(SystemsOfUnits.Converter.ConvertToSI(c.tunit, c.tl(i)))
                                               r.VTS.Add(SystemsOfUnits.Converter.ConvertToSI(c.tunit, c.ts(i)))
                                           End Sub)
+                Case DataType.GammaInf
+                    ForEachActivePoint(c, Sub(i)
+                                              r.VT.Add(SystemsOfUnits.Converter.ConvertToSI(c.tunit, c.tp(i)))
+                                              r.VG1.Add(Gamma(c.g1p, i))
+                                              r.VG2.Add(Gamma(c.g2p, i))
+                                          End Sub)
+                Case DataType.Azeotrope
+                    'at the azeotrope the vapor has the composition of the liquid
+                    ForEachActivePoint(c, Sub(i)
+                                              r.Vx1.Add(c.x1p(i))
+                                              r.Vy.Add(c.x1p(i))
+                                              r.VP.Add(SystemsOfUnits.Converter.ConvertToSI(c.punit, c.pp(i)))
+                                              r.VT.Add(SystemsOfUnits.Converter.ConvertToSI(c.tunit, c.tp(i)))
+                                          End Sub)
             End Select
 
             Return r
+        End Function
+
+        ''' <summary>A measured activity coefficient, or NaN when the cell is empty (an empty cell of an old list keeps 0).</summary>
+        Private Function Gamma(list As ArrayList, i As Integer) As Double
+            If list Is Nothing OrElse i >= list.Count OrElse list(i) Is Nothing Then Return Double.NaN
+            Dim v = Convert.ToDouble(list(i), Globalization.CultureInfo.InvariantCulture)
+            Return If(v > 0, v, Double.NaN)
         End Function
 
         Private Sub ForEachActivePoint(c As RegressionCase, action As Action(Of Integer))

@@ -180,7 +180,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Reporting
             r.X1L1Calc = SafeAt(c.calcx1l1, j)
             r.X1L2Exp = SafeAt(c.x2p, i)
             r.X1L2Calc = SafeAt(c.calcx1l2, j)
-            r.Y1Exp = SafeAt(c.yp, i)
+            'at an azeotrope the vapor has the composition of the liquid
+            r.Y1Exp = If(c.datatype = DataType.Azeotrope, r.X1L1Exp, SafeAt(c.yp, i))
             r.Y1Calc = SafeAt(c.calcy, j)
             r.TExp = SafeAt(c.tp, i)
             r.TCalc = SystemsOfUnits.Converter.ConvertFromSI(c.tunit, SafeAt(c.calct, j))
@@ -228,12 +229,24 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Reporting
             r.TLErrPct = SafeRatio(tlCalc - tlExp, tlExp) * 100.0
             r.TSErrPct = SafeRatio(tsCalc - tsExp, tsExp) * 100.0
 
+            r.G1Exp = GammaAt(c.g1p, i)
+            r.G2Exp = GammaAt(c.g2p, i)
+            r.G1Calc = GammaAt(c.calcg1, j)
+            r.G2Calc = GammaAt(c.calcg2, j)
+
             Return r
         End Function
 
         Private Function SafeAt(list As ArrayList, i As Integer) As Double
             If list Is Nothing OrElse i >= list.Count OrElse list(i) Is Nothing Then Return 0.0
             Return Convert.ToDouble(list(i))
+        End Function
+
+        ''' <summary>An activity coefficient, or NaN when the list doesn't have it (an empty cell keeps 0 or NaN).</summary>
+        Private Function GammaAt(list As ArrayList, i As Integer) As Double
+            If list Is Nothing OrElse i >= list.Count OrElse list(i) Is Nothing Then Return Double.NaN
+            Dim v = Convert.ToDouble(list(i))
+            Return If(v > 0, v, Double.NaN)
         End Function
 
         Private Function SafeRatio(num As Double, denom As Double) As Double
