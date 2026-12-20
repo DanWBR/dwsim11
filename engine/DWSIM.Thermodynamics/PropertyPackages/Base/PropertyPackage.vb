@@ -2770,7 +2770,7 @@ Namespace PropertyPackages
             viw = Me.CurrentMaterialStream.Phases(6).Properties.viscosity.GetValueOrDefault
 
             'vil = vil1 * wl1 + vil2 * wl2 + kl3 * vil3 + viw * ww
-            vil = vil1 * phi1 + vil2 * phi2 + kl3 * phi3 + viw * phiw
+            vil = vil1 * phi1 + vil2 * phi2 + vil3 * phi3 + viw * phiw
 
             If Double.IsNaN(vil) Then vil = 0.0
 
