@@ -399,8 +399,7 @@ Namespace PropertyPackages
 
         ''' <summary>The enthalpy of a stock-tank component, kJ/kg: the dead oil, the gas (dissolved or free, with no heat of
         ''' solution) and the water, each on its own.</summary>
-        Private Function ComponentEnthalpy(i As Integer, T As Double, P As Double) As Double
-            Dim c = DW_GetConstantProperties()(i)
+        Private Function ComponentEnthalpy(c As Interfaces.ICompoundConstantProperties, T As Double, P As Double) As Double
             Select Case c.BO_Component
                 Case 1 : Return bop.LiquidEnthalpy(T, P, c.BO_SGO, c.BO_SGG, 0.0#)
                 Case 2 : Return bop.VaporEnthalpy(T, P, c.BO_SGG, c.BO_SGO)
@@ -409,8 +408,7 @@ Namespace PropertyPackages
         End Function
 
         ''' <summary>The heat capacity of a stock-tank component, kJ/kg.K (Cv for the gas when <paramref name="cv"/>).</summary>
-        Private Function ComponentCp(i As Integer, T As Double, P As Double, cv As Boolean) As Double
-            Dim c = DW_GetConstantProperties()(i)
+        Private Function ComponentCp(c As Interfaces.ICompoundConstantProperties, T As Double, P As Double, cv As Boolean) As Double
             Select Case c.BO_Component
                 Case 1 : Return bop.LiquidCp(T, P, c.BO_SGG, c.BO_SGO, 0.0#)
                 Case 2 : Return If(cv, bop.VaporCv(T, P, c.BO_SGG, c.BO_SGO), bop.VaporCp(T, P, c.BO_SGG, c.BO_SGO))
@@ -431,6 +429,7 @@ Namespace PropertyPackages
             Dim cprops = DW_GetConstantProperties()
             Dim oil As New LiveOil
             Dim mo, vo, mg, vg, sggOwn As Double
+            Dim allPoints As Boolean = True
             For i As Integer = 0 To vx.Length - 1
                 Dim c = cprops(i)
                 Dim m = vx(i) * c.Molar_Weight
@@ -439,6 +438,7 @@ Namespace PropertyPackages
                     mo += m
                     vo += m / bop.StockTankOilDensity(c.BO_SGO)
                     sggOwn += m * c.BO_SGG
+                    If c.BO_OilVisc1 = 0.0# OrElse c.BO_OilVisc2 = 0.0# Then allPoints = False
                     oil.v1 += m * c.BO_OilVisc1 : oil.t1 += m * c.BO_OilViscTemp1
                     oil.v2 += m * c.BO_OilVisc2 : oil.t2 += m * c.BO_OilViscTemp2
                     oil.BoMult += m * c.BO_BoMult : oil.ViscMult += m * c.BO_OilViscMult
@@ -457,6 +457,9 @@ Namespace PropertyPackages
             oil.Rs = vg / vo
             oil.SGG = If(vg > 0.0#, oil.SGG / vg, sggOwn / mo)
             oil.v1 /= mo : oil.t1 /= mo : oil.v2 /= mo : oil.t2 /= mo
+            ' the viscosity points of the oils only stand for the phase when every oil has them: averaged with the zeros
+            ' of an oil without points, they came out below the range of the Twu correlation, whose viscosity was then NaN
+            If Not allPoints Then oil.v1 = 0.0# : oil.v2 = 0.0#
             oil.BoMult /= mo : oil.ViscMult /= mo
             Return oil
         End Function
@@ -674,7 +677,7 @@ Namespace PropertyPackages
         Public Overrides Function DW_CalcEnthalpy(ByVal Vx As System.Array, ByVal T As Double, ByVal P As Double, ByVal st As State) As Double
 
             If st <> PropertyPackages.State.Liquid AndAlso st <> PropertyPackages.State.Vapor Then Return 0.0#
-            If UsesComponents() Then Return PhaseSumIndexed(Vx, Function(i) ComponentEnthalpy(i, T, P))
+            If UsesComponents() Then Return PhaseSum(Vx, Function(c) ComponentEnthalpy(c, T, P))
             If st = PropertyPackages.State.Vapor Then Return PhaseSum(Vx, Function(c) bop.VaporEnthalpy(T, P, c.BO_SGG, c.BO_SGO))
             Dim fw = LiquidWaterFractions(T, P)
             Dim cprops = DW_GetConstantProperties()
@@ -704,7 +707,7 @@ Namespace PropertyPackages
         ''' pressure-enthalpy flash solves for it.
         ''' </summary>
         Public Function MixtureEnthalpy(Vz As Double(), T As Double, P As Double) As Double
-            If UsesComponents() Then Return PhaseSumIndexed(Vz, Function(i) ComponentEnthalpy(i, T, P))
+            If UsesComponents() Then Return PhaseSum(Vz, Function(c) ComponentEnthalpy(c, T, P))
             Dim split = DW_CalcPhaseSplit(T, P)
             Dim cprops = DW_GetConstantProperties()
             Dim hw = bop.WaterEnthalpy(T, P)
@@ -758,7 +761,7 @@ Namespace PropertyPackages
         End Function
 
         Private Function PhaseCp(Vx As System.Array, T As Double, P As Double, st As State) As Double
-            If UsesComponents() Then Return PhaseSumIndexed(Vx, Function(i) ComponentCp(i, T, P, False))
+            If UsesComponents() Then Return PhaseSum(Vx, Function(c) ComponentCp(c, T, P, False))
             If st <> PropertyPackages.State.Liquid Then Return PhaseSum(Vx, Function(c) bop.VaporCp(T, P, c.BO_SGG, c.BO_SGO))
             Dim fw = LiquidWaterFractions(T, P)
             Dim cprops = DW_GetConstantProperties()
@@ -767,7 +770,7 @@ Namespace PropertyPackages
         End Function
 
         Private Function PhaseCv(Vx As System.Array, T As Double, P As Double, st As State) As Double
-            If UsesComponents() Then Return PhaseSumIndexed(Vx, Function(i) ComponentCp(i, T, P, True))
+            If UsesComponents() Then Return PhaseSum(Vx, Function(c) ComponentCp(c, T, P, True))
             If st <> PropertyPackages.State.Liquid Then Return PhaseSum(Vx, Function(c) bop.VaporCv(T, P, c.BO_SGG, c.BO_SGO))
             Return PhaseCp(Vx, T, P, st)
         End Function
@@ -1052,37 +1055,6 @@ Namespace PropertyPackages
                 Case Else
                     Return 0.0#
             End Select
-
-        End Function
-
-        Public Overrides Function AUX_CONVERT_MOL_TO_MASS(subst As String, phasenumber As Integer) As Double
-
-            Dim mol_x_mm As Double
-            Dim sub1 As Interfaces.ICompound
-
-            For Each sub1 In Me.CurrentMaterialStream.Phases(phasenumber).Compounds.Values
-                If phasenumber = 2 Then
-                    mol_x_mm += sub1.MoleFraction.GetValueOrDefault * bop.VaporMolecularWeight(sub1.ConstantProperties.BO_SGG)
-                ElseIf phasenumber = 3 Then
-                    mol_x_mm += sub1.MoleFraction.GetValueOrDefault * bop.LiquidMolecularWeight(sub1.ConstantProperties.BO_SGO, sub1.ConstantProperties.BO_BSW)
-                Else
-                    mol_x_mm += sub1.MoleFraction.GetValueOrDefault * bop.LiquidMolecularWeight(sub1.ConstantProperties.BO_SGG, sub1.ConstantProperties.BO_BSW)
-                End If
-            Next
-
-            sub1 = Me.CurrentMaterialStream.Phases(phasenumber).Compounds(subst)
-
-            If mol_x_mm <> 0.0# Then
-                If phasenumber = 2 Then
-                    Return sub1.MoleFraction.GetValueOrDefault * bop.VaporMolecularWeight(sub1.ConstantProperties.BO_SGG) / mol_x_mm
-                ElseIf phasenumber = 3 Then
-                    Return sub1.MoleFraction.GetValueOrDefault * bop.LiquidMolecularWeight(sub1.ConstantProperties.BO_SGO, sub1.ConstantProperties.BO_BSW) / mol_x_mm
-                Else
-                    Return sub1.MoleFraction.GetValueOrDefault * bop.LiquidMolecularWeight(sub1.ConstantProperties.BO_SGO, sub1.ConstantProperties.BO_BSW) / mol_x_mm
-                End If
-            Else
-                Return 0.0#
-            End If
 
         End Function
 

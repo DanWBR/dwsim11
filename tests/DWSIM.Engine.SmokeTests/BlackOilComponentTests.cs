@@ -42,6 +42,12 @@ namespace DWSIM.Engine.SmokeTests
                     fs.AvailableCompounds[cp.Name] = cp;
                     fs.AddCompound(cp.Name);
                 }
+            // an oil with two points of dead oil viscosity, 20 and 8 cSt at 40 and 80 C
+            foreach (var cp in BOB.BuildComponents("Pointed", BOB.SGOFromAPI(25.0), 0.7, 100.0, 0.0, 1.0, 20e-6, 313.15, 8e-6, 353.15, "test"))
+            {
+                fs.AvailableCompounds[cp.Name] = cp;
+                fs.AddCompound(cp.Name);
+            }
             fs.CreateAndAddPropertyPackage(fs.AvailablePropertyPackages.Keys.First(k => k.Contains("Black Oil")));
         }
 
@@ -121,6 +127,42 @@ namespace DWSIM.Engine.SmokeTests
                         f.Name + ": the " + name + " of the separator flashes back to all " + name);
                 }
             }
+        }
+
+        [Test]
+        public void EachComponentKeepsItsMassAcrossThePhases()
+        {
+            foreach (var f in Fluids)
+            {
+                var ms = Stream(f.Name, T, P, 1.0);
+                foreach (var c in new[] { " oil", " gas", " water" })
+                {
+                    string name = f.Name + c;
+                    double total = ms.GetPhase("Mixture").Compounds[name].MassFraction.GetValueOrDefault();
+                    double sum = 0.0;
+                    foreach (var phase in new[] { "Vapor", "Liquid1", "Liquid2" })
+                        sum += Mass(ms, phase) * ms.GetPhase(phase).Compounds[name].MassFraction.GetValueOrDefault();
+                    Assert.That(sum, Is.EqualTo(total).Within(1e-9), name + ": the phases hold the mass of the component");
+                }
+            }
+        }
+
+        [Test]
+        public void AnOilWithViscosityPointsMixesWithOneWithout()
+        {
+            var light = Fluids[0];
+            var xl = BOB.StockTankMassFractions(BOB.SGOFromAPI(light.Api), light.Sgg, light.Gor, light.Bsw, light.Sgw);
+            var xp = BOB.StockTankMassFractions(BOB.SGOFromAPI(25.0), 0.7, 100.0, 0.0, 1.0);
+            var mass = fs.SelectedCompounds.Keys.Select(n =>
+                n == "Light oil" ? 0.995 * xl[0] : n == "Light gas" ? 0.995 * xl[1] : n == "Light water" ? 0.995 * xl[2] :
+                n == "Pointed oil" ? 0.005 * xp[0] : n == "Pointed gas" ? 0.005 * xp[1] : n == "Pointed water" ? 0.005 * xp[2] : 0.0).ToArray();
+            var mw = fs.SelectedCompounds.Values.Select(c => c.Molar_Weight).ToArray();
+            var moles = mass.Select((m, i) => m / mw[i]).ToArray();
+            double s = moles.Sum();
+            var ms = Stream(moles.Select(v => v / s).ToArray(), T, P, 1.0);
+            double mu = ms.GetPhase("Liquid1").Properties.viscosity.GetValueOrDefault();
+            Assert.That(double.IsNaN(mu), Is.False, "the oil of the two fluids has a viscosity");
+            Assert.That(mu, Is.GreaterThan(0.0));
         }
 
         [Test]
