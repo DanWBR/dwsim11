@@ -1015,7 +1015,7 @@ msgstr "第 {0}/{1} 部分：{2}"
 #: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
 #, csharp-format
 msgid "All drawings: left out {0}"
-msgstr ""
+msgstr "所有图纸：已略过 {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
 msgid "Binding the drawing set"

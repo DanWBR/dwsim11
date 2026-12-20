@@ -7180,55 +7180,55 @@ msgstr "Subset Senyawa"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Black Oil"
-msgstr ""
+msgstr "Black Oil"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Gas in Solution"
-msgstr ""
+msgstr "Gas Terlarut"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Solution gas correlation"
-msgstr ""
+msgstr "Korelasi gas terlarut"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil Viscosity"
-msgstr ""
+msgstr "Viskositas Minyak"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Dead oil"
-msgstr ""
+msgstr "Minyak mati"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Standard"
-msgstr ""
+msgstr "Standar"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Saturated oil"
-msgstr ""
+msgstr "Minyak jenuh"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "When an oil has two viscosity points, they are its dead oil viscosity, and the dead oil correlation doesn't apply to it. Above the bubble point, the oil viscosity follows Vasquez and Beggs."
-msgstr ""
+msgstr "Jika suatu minyak memiliki dua titik viskositas, keduanya adalah viskositas minyak matinya, dan korelasi minyak mati tidak berlaku untuknya. Di atas titik gelembung, viskositas minyak mengikuti Vasquez dan Beggs."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil and Water Mixture"
-msgstr ""
+msgstr "Campuran Minyak dan Air"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Liquid viscosity"
-msgstr ""
+msgstr "Viskositas cairan"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Average by volume"
-msgstr ""
+msgstr "Rata-rata menurut volume"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil or water by the water cut"
-msgstr ""
+msgstr "Minyak atau air menurut kadar air"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Water cut of the inversion (%)"
-msgstr ""
+msgstr "Kadar air inversi (%)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
@@ -12873,11 +12873,27 @@ msgstr "Satuan Y"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "Well correlation above (degrees from horizontal)"
-msgstr ""
+msgstr "Korelasi sumur di atas (derajat dari horizontal)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "Horizontal correlation"
-msgstr ""
+msgstr "Korelasi horizontal"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Friction multiplier (well correlation)"
+msgstr "Pengali gesekan (korelasi sumur)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Holdup multiplier (well correlation)"
+msgstr "Pengali holdup (korelasi sumur)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Friction multiplier (horizontal correlation)"
+msgstr "Pengali gesekan (korelasi horizontal)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Holdup multiplier (horizontal correlation)"
+msgstr "Pengali holdup (korelasi horizontal)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "If checked, DWSIM will use Flowsheet-defined weather conditions for ambient temperature, pressure and air (wind) speed."

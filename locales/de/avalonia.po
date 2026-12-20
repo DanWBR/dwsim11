@@ -7186,55 +7186,55 @@ msgstr "Komponenten-Teilmenge"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Black Oil"
-msgstr ""
+msgstr "Black Oil"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Gas in Solution"
-msgstr ""
+msgstr "Gelöstes Gas"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Solution gas correlation"
-msgstr ""
+msgstr "Korrelation für das gelöste Gas"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil Viscosity"
-msgstr ""
+msgstr "Ölviskosität"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Dead oil"
-msgstr ""
+msgstr "Entgastes Öl"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Saturated oil"
-msgstr ""
+msgstr "Gesättigtes Öl"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "When an oil has two viscosity points, they are its dead oil viscosity, and the dead oil correlation doesn't apply to it. Above the bubble point, the oil viscosity follows Vasquez and Beggs."
-msgstr ""
+msgstr "Wenn ein Öl zwei Viskositätspunkte hat, sind sie seine Viskosität als entgastes Öl, und die Korrelation für entgastes Öl gilt dafür nicht. Oberhalb des Siedepunkts folgt die Ölviskosität Vasquez und Beggs."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil and Water Mixture"
-msgstr ""
+msgstr "Öl-Wasser-Gemisch"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Liquid viscosity"
-msgstr ""
+msgstr "Flüssigkeitsviskosität"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Average by volume"
-msgstr ""
+msgstr "Volumengewichteter Mittelwert"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil or water by the water cut"
-msgstr ""
+msgstr "Öl oder Wasser nach dem Wasseranteil"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Water cut of the inversion (%)"
-msgstr ""
+msgstr "Wasseranteil der Phasenumkehr (%)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
@@ -12881,11 +12881,27 @@ msgstr "Einheit von Y"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "Well correlation above (degrees from horizontal)"
-msgstr ""
+msgstr "Bohrlochkorrelation oberhalb von (Grad gegen die Horizontale)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "Horizontal correlation"
-msgstr ""
+msgstr "Horizontale Korrelation"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Friction multiplier (well correlation)"
+msgstr "Reibungsfaktor (Bohrlochkorrelation)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Holdup multiplier (well correlation)"
+msgstr "Holdup-Faktor (Bohrlochkorrelation)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Friction multiplier (horizontal correlation)"
+msgstr "Reibungsfaktor (horizontale Korrelation)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Holdup multiplier (horizontal correlation)"
+msgstr "Holdup-Faktor (horizontale Korrelation)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "If checked, DWSIM will use Flowsheet-defined weather conditions for ambient temperature, pressure and air (wind) speed."

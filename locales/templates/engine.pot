@@ -15679,6 +15679,10 @@ msgid "The weight must be between 0 and 1000."
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Remove This Data Set"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Temperature unit of the table"
 msgstr ""
 
@@ -15729,10 +15733,6 @@ msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Clear the Table"
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Remove This Data Set"
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs

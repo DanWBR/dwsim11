@@ -7180,55 +7180,55 @@ msgstr "組分子集"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Black Oil"
-msgstr ""
+msgstr "黑油"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Gas in Solution"
-msgstr ""
+msgstr "溶解氣"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Solution gas correlation"
-msgstr ""
+msgstr "溶解氣關聯式"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil Viscosity"
-msgstr ""
+msgstr "原油黏度"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Dead oil"
-msgstr ""
+msgstr "脫氣原油"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Standard"
-msgstr ""
+msgstr "標準"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Saturated oil"
-msgstr ""
+msgstr "飽和原油"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "When an oil has two viscosity points, they are its dead oil viscosity, and the dead oil correlation doesn't apply to it. Above the bubble point, the oil viscosity follows Vasquez and Beggs."
-msgstr ""
+msgstr "當原油有兩個黏度點時，它們即為其脫氣原油黏度，脫氣原油關聯式不適用於該原油。在泡點以上，原油黏度採用 Vasquez 和 Beggs 關聯式。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil and Water Mixture"
-msgstr ""
+msgstr "油水混合物"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Liquid viscosity"
-msgstr ""
+msgstr "液體黏度"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Average by volume"
-msgstr ""
+msgstr "按體積平均"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Oil or water by the water cut"
-msgstr ""
+msgstr "按含水率取油或水"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Water cut of the inversion (%)"
-msgstr ""
+msgstr "反相含水率 (%)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
@@ -12873,11 +12873,27 @@ msgstr "Y 單位"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "Well correlation above (degrees from horizontal)"
-msgstr ""
+msgstr "井筒關聯式適用傾角大於（與水平方向夾角，度）"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "Horizontal correlation"
-msgstr ""
+msgstr "水平管關聯式"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Friction multiplier (well correlation)"
+msgstr "摩阻乘數（井筒關聯式）"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Holdup multiplier (well correlation)"
+msgstr "持液率乘數（井筒關聯式）"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Friction multiplier (horizontal correlation)"
+msgstr "摩阻乘數（水平管關聯式）"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
+msgid "Holdup multiplier (horizontal correlation)"
+msgstr "持液率乘數（水平管關聯式）"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
 msgid "If checked, DWSIM will use Flowsheet-defined weather conditions for ambient temperature, pressure and air (wind) speed."

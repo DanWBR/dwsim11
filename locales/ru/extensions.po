@@ -1017,7 +1017,7 @@ msgstr "Часть {0} из {1}: {2}"
 #: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
 #, csharp-format
 msgid "All drawings: left out {0}"
-msgstr ""
+msgstr "Все чертежи: пропущено {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
 msgid "Binding the drawing set"

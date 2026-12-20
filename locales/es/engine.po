@@ -15714,27 +15714,31 @@ msgstr "Escriba o pegue los puntos medidos, o busque en las bases de datos. Desm
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Data set in the table"
-msgstr ""
+msgstr "Conjunto de datos en la tabla"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Add a Data Set"
-msgstr ""
+msgstr "Agregar un Conjunto de Datos"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Fits other data together with the table: other temperatures or pressures, LLE, activity coefficients at infinite dilution or azeotropes. Each set has its own table and weight."
-msgstr ""
+msgstr "Ajusta otros datos junto con la tabla: otras temperaturas o presiones, ELL, coeficientes de actividad a dilución infinita o azeótropos. Cada conjunto tiene su propia tabla y su propio peso."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Weight of the data set"
-msgstr ""
+msgstr "Peso del conjunto de datos"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "The objective adds the mean squared deviation of each data set times its weight. A weight of 0 leaves the set out of the fit."
-msgstr ""
+msgstr "El objetivo suma la desviación cuadrática media de cada conjunto de datos multiplicada por su peso. Un peso de 0 deja el conjunto fuera del ajuste."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "The weight must be between 0 and 1000."
-msgstr ""
+msgstr "El peso debe estar entre 0 y 1000."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Remove This Data Set"
+msgstr "Quitar Este Conjunto de Datos"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Temperature unit of the table"
@@ -15758,7 +15762,7 @@ msgstr "Hoja de cálculo o archivo de texto"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE, T, g1 and g2 for activity coefficients at infinite dilution) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."
-msgstr ""
+msgstr "Un libro XLSX (primera hoja), o un archivo CSV, TSV o TXT. Una fila de encabezado con T, P, x1, y1 (x1 y x2 para ELL, x1, Liquidus T y Solidus T para ESL, T, g1 y g2 para coeficientes de actividad a dilución infinita) y las unidades, como en T (K), ubica las columnas; sin ella, las columnas siguen el orden de la tabla."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -15790,10 +15794,6 @@ msgid "Clear the Table"
 msgstr "Vaciar la tabla"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Remove This Data Set"
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Calculate the Missing Values"
 msgstr "Calcular los valores faltantes"
 
@@ -15804,7 +15804,7 @@ msgstr "Calcula los valores vacíos de T, P, x1 o y1 de cada punto a partir de l
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "Data set {0}: {1}"
-msgstr ""
+msgstr "Conjunto de datos {0}: {1}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the model whose interaction parameters you want to fit, and check the initial values and the limits of the parameters."
@@ -15860,23 +15860,23 @@ msgstr "Vapor ideal (de lo contrario, Peng-Robinson para el vapor)"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Temperature dependence of A12 and A21"
-msgstr ""
+msgstr "Dependencia de A12 y A21 con la temperatura"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Fits the polynomials in T to all the points at once, with T in K. With a single table, the parameters fitted at each temperature give the starting point. A + B T needs points at two temperatures or more, and A + B T + C T² at three or more."
-msgstr ""
+msgstr "Ajusta los polinomios en T a todos los puntos a la vez, con T en K. Con una sola tabla, los parámetros ajustados a cada temperatura dan el punto de partida. A + B T necesita puntos a dos temperaturas o más, y A + B T + C T² a tres o más."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Constant"
-msgstr ""
+msgstr "Constante"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "A + B T"
-msgstr ""
+msgstr "A + B T"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "A + B T + C T²"
-msgstr ""
+msgstr "A + B T + C T²"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Fill in the initial value and the limits of every parameter."
@@ -15898,11 +15898,11 @@ msgstr "El modelo de Wilson no puede describir dos fases líquidas. Seleccione N
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Activity coefficients at infinite dilution need an activity model. Pick NRTL, UNIQUAC or Wilson."
-msgstr ""
+msgstr "Los coeficientes de actividad a dilución infinita necesitan un modelo de actividad. Elija NRTL, UNIQUAC o Wilson."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "A + B T + C T² needs points at three temperatures or more. Pick A + B T, or add data at other temperatures."
-msgstr ""
+msgstr "A + B T + C T² necesita puntos a tres temperaturas o más. Elija A + B T, o agregue datos a otras temperaturas."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Regression Options"
@@ -15950,7 +15950,7 @@ msgstr "Da a los valores pequeños tanto peso como a los grandes."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "With more than one data set, each set adds the mean of its squared deviations times its weight. Temperatures and pressures are divided by the measured values, mole fractions are taken as they are, and activity coefficients at infinite dilution are taken on a log scale, all in percent, so that the sets can be added."
-msgstr ""
+msgstr "Con más de un conjunto de datos, cada conjunto suma la media de sus desviaciones al cuadrado multiplicada por su peso. Las desviaciones de temperaturas y presiones se dividen por los valores medidos, las de fracciones molares se toman tal cual y las de coeficientes de actividad a dilución infinita se toman en escala logarítmica, todas en porcentaje, para que los conjuntos puedan sumarse."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Optimizer"
@@ -16019,7 +16019,7 @@ msgstr "Usar estos valores como valores iniciales"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Data set"
-msgstr ""
+msgstr "Conjunto de datos"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Chart"
@@ -16112,7 +16112,7 @@ msgstr "El caso usa {0}, que esta instalación no tiene en sus bancos de datos. 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "{0}. {1} (main data)"
-msgstr ""
+msgstr "{0}. {1} (datos principales)"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "VLE, T-x-y"
@@ -16144,11 +16144,11 @@ msgstr "SLE, eutéctico"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Activity coefficients at infinite dilution"
-msgstr ""
+msgstr "Coeficientes de actividad a dilución infinita"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Azeotropes"
-msgstr ""
+msgstr "Azeótropos"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "SLE, solid solution"
@@ -16184,11 +16184,11 @@ msgstr "T liquidus"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "g1 (γ1∞)"
-msgstr ""
+msgstr "g1 (γ1∞)"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "g2 (γ2∞)"
-msgstr ""
+msgstr "g2 (γ2∞)"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Solidus T"
@@ -16220,17 +16220,17 @@ msgstr "el primer componente"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "the second compound"
-msgstr ""
+msgstr "el segundo componente"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "g1 is the activity coefficient of {0} at infinite dilution in {1}, and g2 that of {1} in {0}. A point can have one of them or both. Paste a block of cells from a spreadsheet with Ctrl+V."
-msgstr ""
+msgstr "g1 es el coeficiente de actividad de {0} a dilución infinita en {1}, y g2 el de {1} en {0}. Un punto puede tener uno de ellos o ambos. Pegue un bloque de celdas de una hoja de cálculo con Ctrl+V."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "x1 is the mole fraction of {0} in the azeotrope, at the temperature T and the pressure P. Paste a block of cells from a spreadsheet with Ctrl+V."
-msgstr ""
+msgstr "x1 es la fracción molar de {0} en el azeótropo, a la temperatura T y la presión P. Pegue un bloque de celdas de una hoja de cálculo con Ctrl+V."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16259,7 +16259,7 @@ msgstr "Punto {0}: {1} debe estar entre 0 y 1."
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "Point {0}: enter g1, g2 or both."
-msgstr ""
+msgstr "Punto {0}: ingrese g1, g2 o ambos."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16321,7 +16321,7 @@ msgstr "componente 1"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "compound 2"
-msgstr ""
+msgstr "componente 2"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16330,17 +16330,17 @@ msgstr "T ({0})"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "γ∞"
-msgstr ""
+msgstr "γ∞"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "{0} in {1}"
-msgstr ""
+msgstr "{0} en {1}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "Mole fraction of {0} in the azeotrope"
-msgstr ""
+msgstr "Fracción molar de {0} en el azeótropo"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16442,11 +16442,11 @@ msgstr "{0} y {1}, {2}, modelo {3}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "A12 and A21 are fitted as A + B T to all the points at once."
-msgstr ""
+msgstr "A12 y A21 se ajustan como A + B T a todos los puntos a la vez."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "A12 and A21 are fitted as A + B T + C T² to all the points at once."
-msgstr ""
+msgstr "A12 y A21 se ajustan como A + B T + C T² a todos los puntos a la vez."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "The data, the model or the options changed after the last run."
@@ -16561,11 +16561,11 @@ msgstr "Temperatura de liquidus"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Activity coefficient at infinite dilution g1"
-msgstr ""
+msgstr "Coeficiente de actividad a dilución infinita g1"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Activity coefficient at infinite dilution g2"
-msgstr ""
+msgstr "Coeficiente de actividad a dilución infinita g2"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Solidus temperature"
@@ -16591,12 +16591,12 @@ msgstr "Los datos, el modelo o las opciones cambiaron después de esta ejecució
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "A12(T) = {0} + {1} T + {2} T²"
-msgstr ""
+msgstr "A12(T) = {0} + {1} T + {2} T²"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "A21(T) = {0} + {1} T + {2} T²"
-msgstr ""
+msgstr "A21(T) = {0} + {1} T + {2} T²"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16614,11 +16614,11 @@ msgstr "T está en K."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "The polynomials were fitted to all the points at once."
-msgstr ""
+msgstr "Los polinomios se ajustaron a todos los puntos a la vez."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "The polynomials were fitted to all the points at once. R² compares them with the parameters fitted at each temperature, which were the starting point."
-msgstr ""
+msgstr "Los polinomios se ajustaron a todos los puntos a la vez. El R² los compara con los parámetros ajustados a cada temperatura, que fueron el punto de partida."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16641,7 +16641,7 @@ msgstr "IPOPT no se movió de los valores iniciales, por lo que la regresión co
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "Data set {0}: the deviation of {1} is large. Another model, other initial values, another weight or the temperature-dependent fit may describe the data better."
-msgstr ""
+msgstr "Conjunto de datos {0}: la desviación de {1} es grande. Otro modelo, otros valores iniciales, otro peso o el ajuste dependiente de la temperatura pueden describir mejor los datos."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16655,7 +16655,7 @@ msgstr "Hay menos puntos en uso que parámetros por ajustar."
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "{0}: average absolute relative deviation {1} %, largest deviation {2} (point {3})."
-msgstr ""
+msgstr "{0}: desviación relativa absoluta media {1} %, mayor desviación {2} (punto {3})."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16687,11 +16687,11 @@ msgstr "Desviación"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "g1"
-msgstr ""
+msgstr "g1"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "g2"
-msgstr ""
+msgstr "g2"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Measured"
@@ -16716,16 +16716,16 @@ msgstr "Desviación relativa (%)"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "{0}, measured"
-msgstr ""
+msgstr "{0}, medido"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "{0}, calculated"
-msgstr ""
+msgstr "{0}, calculado"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Bubble point calculated at the same composition and pressure"
-msgstr ""
+msgstr "Punto de burbuja calculado a la misma composición y presión"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Liquid, measured"
@@ -16827,8 +16827,8 @@ msgstr[1] "{0} puntos en uso de {1}."
 #, csharp-format
 msgid "{0} point in use in the {1} data sets together."
 msgid_plural "{0} points in use in the {1} data sets together."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{0} punto en uso en los {1} conjuntos de datos juntos."
+msgstr[1] "{0} puntos en uso en los {1} conjuntos de datos juntos."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -16848,8 +16848,8 @@ msgstr[1] "No se pudieron calcular {0} puntos."
 #, csharp-format
 msgid "{0}: {1} point in use, weight {2}."
 msgid_plural "{0}: {1} points in use, weight {2}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{0}: {1} punto en uso, peso {2}."
+msgstr[1] "{0}: {1} puntos en uso, peso {2}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
@@ -22545,19 +22545,19 @@ msgstr "Corte de agua del líquido producido, como fracción."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Black oil component"
-msgstr ""
+msgstr "Componente black oil"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "0 for a whole fluid, which splits by its own gas-oil ratio and water cut; 1, 2 and 3 for the stock-tank oil, gas and water of a fluid, which keep apart once separated."
-msgstr ""
+msgstr "0 para un fluido completo, que se divide según su propia relación gas-petróleo y su corte de agua; 1, 2 y 3 para el petróleo en condiciones de tanque, el gas y el agua de un fluido, que se mantienen aparte una vez separados."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Water specific gravity"
-msgstr ""
+msgstr "Gravedad específica del agua"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Specific gravity of the produced water relative to fresh water."
-msgstr ""
+msgstr "Gravedad específica del agua producida respecto al agua dulce."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Oil viscosity at T1"
@@ -23700,7 +23700,7 @@ msgstr "El bloque persistido declara una longitud de {0} bytes."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/BlackOil.vb
 msgid "The Black Oil package can't mix whole black oil fluids with stock-tank oil, gas and water compounds in one simulation."
-msgstr ""
+msgstr "El paquete Black Oil no puede mezclar fluidos black oil completos con componentes de petróleo en condiciones de tanque, gas y agua en una misma simulación."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CAPEOPENSocket.vb
 msgid "The compounds in DWSIM and CAPE-OPEN Property Package don't match. Please check the compound associations in the Property Package Settings in DWSIM."
@@ -28585,27 +28585,27 @@ msgstr "Beta del orificio (d/D): {0}"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Weymouth (gas)"
-msgstr ""
+msgstr "Weymouth (gas)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Panhandle A (gas)"
-msgstr ""
+msgstr "Panhandle A (gas)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Panhandle B (gas)"
-msgstr ""
+msgstr "Panhandle B (gas)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Hagedorn & Brown, Duns & Ros map"
-msgstr ""
+msgstr "Hagedorn & Brown, mapa de Duns & Ros"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Gray (modified)"
-msgstr ""
+msgstr "Gray (modificada)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Ansari et al."
-msgstr ""
+msgstr "Ansari et al."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Divides the current time step by this value for enhanced precision"
