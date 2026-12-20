@@ -31,6 +31,29 @@ Namespace PropertyPackages
 
         Protected bop As New Auxiliary.BlackOilProperties
 
+        ''' <summary>The correlation for the gas in solution in the oil of the stock-tank components (Standing or Lasater).</summary>
+        Public Property SolutionGasCorrelation As Auxiliary.SolutionGasCorrelation
+            Get
+                Return bop.RsCorrelation
+            End Get
+            Set(value As Auxiliary.SolutionGasCorrelation)
+                bop.RsCorrelation = value
+            End Set
+        End Property
+
+        Public Overrides Function SaveData() As System.Collections.Generic.List(Of System.Xml.Linq.XElement)
+            Dim data = MyBase.SaveData()
+            data.Add(New System.Xml.Linq.XElement("SolutionGasCorrelation", CInt(SolutionGasCorrelation)))
+            Return data
+        End Function
+
+        Public Overrides Function LoadData(data As System.Collections.Generic.List(Of System.Xml.Linq.XElement)) As Boolean
+            Dim el = data.FirstOrDefault(Function(x) x.Name.LocalName = "SolutionGasCorrelation")
+            Dim v As Integer
+            If el IsNot Nothing AndAlso Integer.TryParse(el.Value, v) Then SolutionGasCorrelation = CType(v, Auxiliary.SolutionGasCorrelation)
+            Return MyBase.LoadData(data)
+        End Function
+
         Public Sub New(ByVal comode As Boolean)
 
             MyBase.New(comode)
@@ -380,7 +403,7 @@ Namespace PropertyPackages
                 Select Case c.BO_Component
                     Case 1
                         fo(i) = 1.0#
-                        capacity += m / bop.StockTankOilDensity(c.BO_SGO) * bop.SolutionGasStanding(T, P, c.BO_SGO, c.BO_SGG, c.BO_RsMult)
+                        capacity += m / bop.StockTankOilDensity(c.BO_SGO) * bop.SolutionGas(T, P, c.BO_SGO, c.BO_SGG, c.BO_RsMult)
                     Case 2
                         gasStd += m / bop.StockTankGasDensity(c.BO_SGG)
                     Case Else

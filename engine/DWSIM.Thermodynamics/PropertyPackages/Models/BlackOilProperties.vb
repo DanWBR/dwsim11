@@ -21,6 +21,12 @@ Imports System.Math
 Imports props1 = DWSIM.Thermodynamics.PetroleumCharacterization.Methods.PropertyMethods
 
 Namespace PropertyPackages.Auxiliary
+    ''' <summary>Correlations for the gas in solution in the oil of the stock-tank components.</summary>
+    Public Enum SolutionGasCorrelation
+        Standing = 0
+        Lasater = 1
+    End Enum
+
     <System.Serializable> Public Class BlackOilFluid
 
         Public SGG, SGO, BSW, GOR, v1, t1, v2, t2, PNA_P, PNA_N, PNA_A As Double
@@ -193,6 +199,61 @@ Namespace PropertyPackages.Auxiliary
         ''' The gas that a saturated oil holds in solution at (T, P), in sm3 per stock-tank m3 of oil: the Standing
         ''' correlation the property package uses for its whole fluids, with the lab calibration multiplier.
         ''' </summary>
+        ''' <summary>The correlation for the gas in solution of the stock-tank components.</summary>
+        Public Property RsCorrelation As SolutionGasCorrelation = SolutionGasCorrelation.Standing
+
+        ''' <summary>The gas that a saturated oil holds in solution at (T, P), sm3/sm3, by <see cref="RsCorrelation"/>.</summary>
+        Public Function SolutionGas(T As Double, P As Double, SGO As Double, SGG As Double, Optional RsMult As Double = 1.0) As Double
+            If RsCorrelation = SolutionGasCorrelation.Lasater Then Return SolutionGasLasater(T, P, SGO, SGG, RsMult)
+            Return SolutionGasStanding(T, P, SGO, SGG, RsMult)
+        End Function
+
+        ' Lasater (1958), as given by J. P. Brill and H. Mukherjee, Multiphase Flow in Wells, SPE Monograph Vol. 17 (1999),
+        ' Eq. B-7 with Figs. B-6 and B-7, which were digitized for DWSIM from the 300 dpi scan of the printed figures. Fig. B-6
+        ' (molar weight of the tank oil against its gravity) is read as a table; the curve of Fig. B-7 (bubble point pressure
+        ' factor against the mole fraction of gas) runs through scattered data points, so the line was read row by row and
+        ' fitted with a fourth-degree polynomial (rms deviation 0.068 in the factor), tabulated here.
+        Private Shared ReadOnly LasaterAPI As Double() = {16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54}
+        Private Shared ReadOnly LasaterMo As Double() = {477.3, 460.3, 438.5, 420.6, 402.7, 378.8, 359.8, 335.6, 314.6, 290.5, 273.1, 256.6, 234.9, 217.1, 204.1, 185.9, 172.2, 160.4, 150.3, 141.5}
+        Private Shared ReadOnly LasaterYg As Double() = {0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85}
+        Private Shared ReadOnly LasaterFactor As Double() = {0.081, 0.188, 0.299, 0.424, 0.569, 0.743, 0.95, 1.197, 1.489, 1.829, 2.221, 2.666, 3.167, 3.724, 4.338, 5.007, 5.73, 6.505}
+
+        Private Shared Function Interpolate(xs As Double(), ys As Double(), x As Double) As Double
+            Dim n = xs.Length
+            Dim i As Integer = 1
+            If x <= xs(0) Then
+                i = 1
+            ElseIf x >= xs(n - 1) Then
+                i = n - 1
+            Else
+                While xs(i) < x
+                    i += 1
+                End While
+            End If
+            Return ys(i - 1) + (ys(i) - ys(i - 1)) * (x - xs(i - 1)) / (xs(i) - xs(i - 1))
+        End Function
+
+        ''' <summary>
+        ''' The gas in solution of a saturated oil at (T, P) by Lasater (1958), sm3/sm3: the bubble point pressure factor
+        ''' p yg / T (psia, R) gives the mole fraction of the gas in the oil (Fig. B-7), and Rs = 132,755 SGO / Mo x
+        ''' yg / (1 - yg) scf/STB (Eq. B-7), with the molar weight Mo of the tank oil from its gravity (Fig. B-6).
+        ''' </summary>
+        Public Function SolutionGasLasater(T As Double, P As Double, SGO As Double, SGG As Double, Optional RsMult As Double = 1.0) As Double
+            Dim TR = (T - 273.15) * 9 / 5 + 32 + 459.67
+            Dim Ppsia = P * 0.000145038
+            Dim API = 141.5 / SGO - 131.5
+            Dim Mo = Math.Max(100.0#, Interpolate(LasaterAPI, LasaterMo, API))
+            Dim pf = Ppsia * SGG / TR
+            Dim yg As Double
+            If pf <= LasaterFactor(0) Then
+                yg = 0.0#
+            Else
+                yg = Math.Min(0.95, Math.Max(0.0#, Interpolate(LasaterFactor, LasaterYg, pf)))
+            End If
+            Dim rs = 132755.0# * SGO / Mo * yg / (1.0# - yg)
+            Return rs * RsMult / ScfPerStb
+        End Function
+
         Public Function SolutionGasStanding(T As Double, P As Double, SGO As Double, SGG As Double, Optional RsMult As Double = 1.0) As Double
             Dim Tf = (T - 273.15) * 9 / 5 + 32
             Dim Ppsia = P * 0.000145038

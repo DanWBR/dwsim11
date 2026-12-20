@@ -166,6 +166,20 @@ namespace DWSIM.Engine.SmokeTests
         }
 
         [Test]
+        public void LasaterSolutionGasFollowsItsCharts()
+        {
+            // Brill and Mukherjee (1999), Eq. B-7 with Figs. B-6 and B-7: a 30 API oil has a tank-oil molar weight of
+            // about 336, and the mole fraction of gas at a bubble point pressure factor of 2.22 psia/R is about 0.5
+            var bop = new BOP();
+            double sgo = BOB.SGOFromAPI(30.0), sgg = 0.75, TR = 660.0, T = TR / 1.8;
+            double p = 2.221 * TR / sgg / 0.000145038;
+            double rs = bop.SolutionGasLasater(T, p, sgo, sgg) * BOP.ScfPerStb;
+            double expected = 132755.0 * sgo / 335.6 * 0.5 / 0.5;
+            Assert.That(rs, Is.EqualTo(expected).Within(1.0).Percent);
+            Assert.That(bop.SolutionGasLasater(T, 0.5 * p, sgo, sgg), Is.LessThan(bop.SolutionGasLasater(T, p, sgo, sgg)));
+        }
+
+        [Test]
         public void AboveTheBubblePointAllTheGasIsInTheOil()
         {
             var ms = Stream("Light", T, 400e5, 1.0);
