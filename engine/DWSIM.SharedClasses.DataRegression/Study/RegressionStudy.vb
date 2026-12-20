@@ -272,11 +272,15 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
                     End SyncLock
                     progress?.Report(it)
                 End Sub
+            'IPOPT writes its answer into the vector it starts from
+            Dim start = CType(initial.Clone(), Double())
             Using token.Register(Sub() engine.Cancel())
                 engine.Run([Case], initial, Compounds)
-                'IPOPT sometimes stops at the initial values, or leaves them for NaN, when the objective is badly scaled
+                'IPOPT sometimes stops at the initial values, or leaves them for NaN, when the objective is badly scaled; the
+                'best point can then be one of the points of the gradient, next to the initial values
                 If [Case].method = "IPOPT" AndAlso Not token.IsCancellationRequested AndAlso bestX IsNot Nothing AndAlso
-                   Not Double.IsNaN(first) AndAlso (sawNaN OrElse best >= first * (1 - 0.000001)) Then
+                   Not Double.IsNaN(first) AndAlso (sawNaN OrElse best >= first * (1 - 0.000001) OrElse
+                   Not MovedFrom(start, bestX, CaseAccessor.GetLowerBoundVector([Case], start.Length), CaseAccessor.GetUpperBoundVector([Case], start.Length))) Then
                     result.Warnings.Add(New RegressionWarning With {.Kind = RegressionWarningKind.OptimizerSwitched})
                     Dim method = [Case].method
                     Try
@@ -290,6 +294,20 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Study
             End Using
             If bestX IsNot Nothing Then result.Objective = best
             Return bestX
+        End Function
+
+        ''' <summary>
+        ''' True when a parameter of <paramref name="x"/> is farther from its initial value than the steps of the numerical
+        ''' gradient (1 % of the value, or 1E-5 of the width of the limits at zero).
+        ''' </summary>
+        Private Shared Function MovedFrom(initial As Double(), x As Double(), lower As Double(), upper As Double()) As Boolean
+            For i = 0 To Math.Min(initial.Length, x.Length) - 1
+                Dim width = If(i < lower.Length AndAlso i < upper.Length, upper(i) - lower(i), 1.0)
+                If width <= 0 OrElse Double.IsInfinity(width) OrElse Double.IsNaN(width) Then width = 1.0
+                Dim stepSize = If(initial(i) <> 0.0, 0.01 * Math.Abs(initial(i)), 0.00001 * Math.Max(1.0, width))
+                If Math.Abs(x(i) - initial(i)) > 1.5 * stepSize Then Return True
+            Next
+            Return False
         End Function
 
         Private Sub RunTemperatureDependent(def As ModelDefinition, result As RegressionResult,

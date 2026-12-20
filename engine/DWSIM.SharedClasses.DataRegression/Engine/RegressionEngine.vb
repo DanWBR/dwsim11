@@ -133,6 +133,9 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
             Dim lconstr2() As Double = CaseAccessor.GetLowerBoundVector(currcase, nvar)
             Dim uconstr2() As Double = CaseAccessor.GetUpperBoundVector(currcase, nvar)
             Dim fixed() As Boolean = CaseAccessor.GetFixedVector(currcase, nvar)
+            _gradLower = CType(lconstr2.Clone(), Double())
+            _gradUpper = CType(uconstr2.Clone(), Double())
+            _fixedFlags = CType(fixed.Clone(), Boolean())
 
             IterationCount = 0
             RaiseLog("Starting experimental data regression for " & currcase.model & " model parameter estimation..." & vbCrLf)
@@ -441,6 +444,11 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
             Dim x2(x.Length - 1), x3(x.Length - 1) As Double
 
             For i = 0 To x.Length - 1
+                'a fixed parameter doesn't move: perturbing it would put points with another value among the evaluations
+                If _fixedFlags IsNot Nothing AndAlso i < _fixedFlags.Length AndAlso _fixedFlags(i) Then
+                    g(i) = 0.0
+                    Continue For
+                End If
                 For j = 0 To x.Length - 1
                     x2(j) = x(j)
                     x3(j) = x(j)
@@ -454,6 +462,18 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                     x2(i) = x(i) + h
                     x3(i) = x(i) - h
                 End If
+                'at a point inside the limits the steps stay inside them, so that no evaluation, and no best point, falls
+                'outside; a point that an optimizer tries outside the limits keeps both steps, so that its gradient doesn't
+                'mix a failed calculation with one at the limit
+                If _gradLower IsNot Nothing AndAlso i < _gradLower.Length AndAlso i < _gradUpper.Length AndAlso _gradUpper(i) > _gradLower(i) AndAlso
+                   x(i) >= _gradLower(i) AndAlso x(i) <= _gradUpper(i) Then
+                    x2(i) = Math.Min(x2(i), _gradUpper(i))
+                    x3(i) = Math.Max(x3(i), _gradLower(i))
+                End If
+                If x2(i) = x3(i) Then
+                    g(i) = 0.0
+                    Continue For
+                End If
                 f2(i) = FunctionValue(x2)
                 f3(i) = FunctionValue(x3)
                 g(i) = (f2(i) - f3(i)) / (x2(i) - x3(i))
@@ -463,10 +483,19 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
 
 #End Region
 
-        ''' <summary>The width between the limits of a parameter of the current case, or 1 when the case doesn't have them.</summary>
+        Private _gradLower, _gradUpper As Double()
+        Private _fixedFlags As Boolean()
+
+        ''' <summary>The width between the limits of a parameter of the current run, or 1 when the run doesn't have them.</summary>
         Private Function GradientRange(i As Integer) As Double
-            If CurrentCase Is Nothing Then Return 1.0
-            Dim lo = CaseAccessor.GetLowerBound(CurrentCase, i), hi = CaseAccessor.GetUpperBound(CurrentCase, i)
+            Dim lo, hi As Double
+            If _gradLower IsNot Nothing AndAlso i < _gradLower.Length AndAlso i < _gradUpper.Length Then
+                lo = _gradLower(i) : hi = _gradUpper(i)
+            ElseIf CurrentCase IsNot Nothing AndAlso i < 3 Then
+                lo = CaseAccessor.GetLowerBound(CurrentCase, i) : hi = CaseAccessor.GetUpperBound(CurrentCase, i)
+            Else
+                Return 1.0
+            End If
             Dim w = hi - lo
             Return If(w > 0 AndAlso Not Double.IsInfinity(w), w, 1.0)
         End Function
