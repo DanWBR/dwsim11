@@ -102,6 +102,21 @@ namespace DWSIM.UI.Desktop.Editors
                     panel.OnAfterEdit?.Invoke();
                 });
 
+            // The well correlations hand the increments flatter than the angle to the horizontal correlation.
+            panel.CreateAndAddTextBoxRow(nf, L10n.T("Well correlation above (degrees from horizontal)"),
+                pipe.VerticalCorrelationAngle,
+                (tb, e) =>
+                {
+                    if (UnitOpEditorRows.TryParse(tb.Text, out var v) && v >= 0.0 && v <= 90.0) pipe.VerticalCorrelationAngle = v;
+                });
+            panel.CreateAndAddDropDownRow(L10n.T("Horizontal correlation"), new List<string>(FlowPackages.Take(3)),
+                Math.Min(2, (int)pipe.HorizontalFlowPackage), (dd, e) =>
+                {
+                    if (dd.SelectedIndex < 0) return;
+                    pipe.HorizontalFlowPackage = (DWSIM.UnitOperations.UnitOperations.FlowPackage)dd.SelectedIndex;
+                    panel.OnAfterEdit?.Invoke();
+                });
+
             // Efficiency factor used only by the Weymouth / Panhandle gas pipeline equations.
             panel.CreateAndAddTextBoxRow(nf, "Pipeline efficiency (gas equations, 0-1)",
                 pipe.PipelineEfficiency,
