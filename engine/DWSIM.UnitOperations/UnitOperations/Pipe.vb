@@ -48,6 +48,23 @@ Namespace UnitOperations
         Panhandle_A
         ''' <summary>Panhandle B single-phase gas pipeline equation (Menon SI form).</summary>
         Panhandle_B
+        ''' <summary>Hagedorn and Brown (1965) for upward flow in wells, with the Griffith bubble flow and the no-slip
+        ''' holdup floor (Brill and Mukherjee, 1999).</summary>
+        Hagedorn_Brown
+        ''' <summary>Hagedorn and Brown, with Duns and Ros in the transition and mist regions of the Duns and Ros map.</summary>
+        Hagedorn_Brown_Duns_Ros_Map
+        ''' <summary>Duns and Ros (1963) for upward flow in wells.</summary>
+        Duns_Ros
+        ''' <summary>Gray (1974) for gas wells, modified: actual Reynolds number, roughness below the radius.</summary>
+        Gray_Modified
+        ''' <summary>Aziz, Govier and Fogarasi (1972) for upward flow in wells.</summary>
+        Aziz_Govier_Fogarasi
+        ''' <summary>Orkiszewski (1967) for upward flow in wells.</summary>
+        Orkiszewski
+        ''' <summary>Mukherjee and Brill (1983, 1985) for upward inclined flow.</summary>
+        Mukherjee_Brill
+        ''' <summary>Ansari et al. (1994) mechanistic model for upward flow in wells.</summary>
+        Ansari
     End Enum
 
     ''' <summary>
@@ -208,6 +225,16 @@ Namespace UnitOperations
         ''' <summary>Gets or sets the flow correlation used for pressure-drop calculations.</summary>
         Public Property SelectedFlowPackage As FlowPackage = FlowPackage.Beggs_Brill
 
+        ''' <summary>
+        ''' Smallest inclination from the horizontal, degrees, at which a correlation for wells (Hagedorn and Brown, Duns and
+        ''' Ros, Gray, Aziz et al., Orkiszewski, Mukherjee and Brill, Ansari et al.) is used. Flatter or downward increments
+        ''' use <see cref="HorizontalFlowPackage"/>.
+        ''' </summary>
+        Public Property VerticalCorrelationAngle As Double = 45.0#
+
+        ''' <summary>The correlation for the increments that a correlation for wells leaves out.</summary>
+        Public Property HorizontalFlowPackage As FlowPackage = FlowPackage.Beggs_Brill
+
         ''' <summary>Pipeline efficiency factor E used by the single-phase gas pipeline equations
         ''' (Weymouth, Panhandle A/B). 1.0 = perfectly clean/new pipe; 0.92-0.98 is typical.</summary>
         Public Property PipelineEfficiency As Double = 0.95
@@ -284,6 +311,50 @@ Namespace UnitOperations
         End Function
 
         ''' <summary>True when the selected flow package is one of the single-phase gas pipeline equations.</summary>
+        ''' <summary>
+        ''' The pressure drop correlation for a choice of <see cref="FlowPackage"/>. The gas pipeline equations are
+        ''' calculated by the pipe itself, so they get Beggs and Brill here, which the pipe uses for everything else.
+        ''' </summary>
+        ''' <summary>The correlation for a choice of <see cref="FlowPackage"/>; a correlation for wells takes the angle
+        ''' below which it hands an increment to <paramref name="horizontal"/>.</summary>
+        Public Shared Function CreateFlowPackage(pkg As FlowPackage, angle As Double, horizontal As FlowPackage) As FlowPackages.FPBaseClass
+            Dim fpp = CreateFlowPackage(pkg)
+            Dim vc = TryCast(fpp, FlowPackages.VerticalCorrelation)
+            If vc IsNot Nothing Then
+                vc.AngleThreshold = angle
+                Dim h = CreateFlowPackage(horizontal)
+                If TypeOf h Is FlowPackages.VerticalCorrelation Then h = New FlowPackages.BeggsBrill
+                vc.HorizontalPackage = h
+            End If
+            Return fpp
+        End Function
+
+        ''' <summary>The names of the <see cref="FlowPackage"/> values, in the order of the enumeration, for the editors.</summary>
+        Public Shared Function FlowPackageNames() As String()
+            Return New String() {
+                "Beggs & Brill", "Lockhart & Martinelli", "Petalas & Aziz",
+                L10n.T("Weymouth (gas)"), L10n.T("Panhandle A (gas)"), L10n.T("Panhandle B (gas)"),
+                "Hagedorn & Brown", L10n.T("Hagedorn & Brown, Duns & Ros map"), "Duns & Ros",
+                L10n.T("Gray (modified)"), "Aziz, Govier & Fogarasi", "Orkiszewski", "Mukherjee & Brill",
+                L10n.T("Ansari et al.")}
+        End Function
+
+        Public Shared Function CreateFlowPackage(pkg As FlowPackage) As FlowPackages.FPBaseClass
+            Select Case pkg
+                Case FlowPackage.Lockhart_Martinelli : Return New FlowPackages.LockhartMartinelli
+                Case FlowPackage.Petalas_Aziz : Return New FlowPackages.PetalasAziz
+                Case FlowPackage.Hagedorn_Brown : Return New FlowPackages.HagedornBrown
+                Case FlowPackage.Hagedorn_Brown_Duns_Ros_Map : Return New FlowPackages.HagedornBrown With {.UseDunsRosMap = True}
+                Case FlowPackage.Duns_Ros : Return New FlowPackages.DunsRos
+                Case FlowPackage.Gray_Modified : Return New FlowPackages.Gray
+                Case FlowPackage.Aziz_Govier_Fogarasi : Return New FlowPackages.AzizGovierFogarasi
+                Case FlowPackage.Orkiszewski : Return New FlowPackages.Orkiszewski
+                Case FlowPackage.Mukherjee_Brill : Return New FlowPackages.MukherjeeBrill
+                Case FlowPackage.Ansari : Return New FlowPackages.Ansari
+                Case Else : Return New FlowPackages.BeggsBrill
+            End Select
+        End Function
+
         Private Function IsGasPipelineEquation() As Boolean
             Return SelectedFlowPackage = FlowPackage.Weymouth OrElse
                    SelectedFlowPackage = FlowPackage.Panhandle_A OrElse
@@ -485,14 +556,7 @@ Namespace UnitOperations
 
             Dim fpp As FlowPackages.FPBaseClass
 
-            Select Case SelectedFlowPackage
-                Case FlowPackage.Lockhart_Martinelli
-                    fpp = New FlowPackages.LockhartMartinelli
-                Case FlowPackage.Petalas_Aziz
-                    fpp = New FlowPackages.PetalasAziz
-                Case Else
-                    fpp = New FlowPackages.BeggsBrill
-            End Select
+            fpp = CreateFlowPackage(SelectedFlowPackage, VerticalCorrelationAngle, HorizontalFlowPackage)
 
             Dim ims1, oms1 As MaterialStream, es As Streams.EnergyStream
 
@@ -687,6 +751,8 @@ Namespace UnitOperations
                                                                                   Tin, z, rho_v, ms_transition.Phases(0).Properties.pressure.GetValueOrDefault,
                                                                                   PipelineEfficiency)
                                                      Else
+                                                         fpp.Pressure = ms_transition.Phases(0).Properties.pressure.GetValueOrDefault
+                                                         fpp.Temperature = Tin
                                                          resv = fpp.CalculateDeltaP(segmento.DI * 0.0254, Lcell, Elcell,
                                                                                 GetRugosity(segmento.Material, segmento), Qvin * 24 * 3600, Qlin * 24 * 3600,
                                                                                 eta_v * 1000, eta_l * 1000, rho_v, rho_l, tens)
@@ -1272,14 +1338,7 @@ Namespace UnitOperations
 
             Dim fpp As FlowPackages.FPBaseClass
 
-            Select Case SelectedFlowPackage
-                Case FlowPackage.Lockhart_Martinelli
-                    fpp = New FlowPackages.LockhartMartinelli
-                Case FlowPackage.Petalas_Aziz
-                    fpp = New FlowPackages.PetalasAziz
-                Case Else
-                    fpp = New FlowPackages.BeggsBrill
-            End Select
+            fpp = CreateFlowPackage(SelectedFlowPackage, VerticalCorrelationAngle, HorizontalFlowPackage)
 
             Dim ims, oms As MaterialStream, es As Streams.EnergyStream
 
@@ -1550,6 +1609,8 @@ Namespace UnitOperations
                                             If IsGasPipelineEquation() Then
                                                 resv = GasPipelineDeltaP(.DI * 0.0254, Lcell, Elcell, w_v, oms.Phases(2).Properties.molecularWeight.GetValueOrDefault, Tin, z, rho_v, oms.Phases(0).Properties.pressure.GetValueOrDefault, PipelineEfficiency)
                                             Else
+                                                fpp.Pressure = Pin
+                                                fpp.Temperature = Tin
                                                 resv = fpp.CalculateDeltaP(.DI * 0.0254, Lcell, Elcell, GetRugosity(.Material, segmento), Qvin * 24 * 3600, Qlin * 24 * 3600, eta_v * 1000, eta_l * 1000, rho_v, rho_l, tens)
                                             End If
                                         Else

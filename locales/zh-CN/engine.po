@@ -28354,6 +28354,30 @@ msgid "Orifice Beta (d/D): {0}"
 msgstr "孔板直径比Beta（d/D）：{0}"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Weymouth (gas)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Panhandle A (gas)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Panhandle B (gas)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Hagedorn & Brown, Duns & Ros map"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Gray (modified)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
+msgid "Ansari et al."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb
 msgid "Divides the current time step by this value for enhanced precision"
 msgstr "将当前时间步长除以此值以提高精度"
 

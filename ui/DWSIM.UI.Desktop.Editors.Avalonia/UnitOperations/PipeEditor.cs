@@ -43,15 +43,7 @@ namespace DWSIM.UI.Desktop.Editors
             "Specify Outlet Temperature"
         };
 
-        private static readonly string[] FlowPackages =
-        {
-            "Beggs & Brill",
-            "Lockhart & Martinelli",
-            "Petalas & Aziz",
-            "Weymouth (gas)",
-            "Panhandle A (gas)",
-            "Panhandle B (gas)"
-        };
+        private static string[] FlowPackages => DWSIM.UnitOperations.UnitOperations.Pipe.FlowPackageNames();
 
         private static readonly string[] SlurryViscosity = { "Disabled", "Yoshida et al" };
 

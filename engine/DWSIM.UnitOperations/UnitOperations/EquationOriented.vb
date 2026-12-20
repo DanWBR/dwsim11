@@ -2434,14 +2434,12 @@ Namespace UnitOperations
             Dim z = oms.Phases(2).Properties.compressibilityFactor.GetValueOrDefault
             If Qvin + Qlin = 0.0 Then Return {0.0, 0.0}
             Dim fpp As FlowPackages.FPBaseClass
-            Select Case SelectedFlowPackage
-                Case FlowPackage.Lockhart_Martinelli : fpp = New FlowPackages.LockhartMartinelli
-                Case FlowPackage.Petalas_Aziz : fpp = New FlowPackages.PetalasAziz
-                Case Else : fpp = New FlowPackages.BeggsBrill
-            End Select
+            fpp = Pipe.CreateFlowPackage(SelectedFlowPackage)
             Dim D = sec.DI * 0.0254
             Dim T = oms.Phases(0).Properties.temperature.GetValueOrDefault
             Dim P = oms.Phases(0).Properties.pressure.GetValueOrDefault
+            fpp.Pressure = P
+            fpp.Temperature = T
             Dim MWv = oms.Phases(2).Properties.molecularWeight.GetValueOrDefault
             Dim resv As Object()
             If IsStraightSection(sec) Then

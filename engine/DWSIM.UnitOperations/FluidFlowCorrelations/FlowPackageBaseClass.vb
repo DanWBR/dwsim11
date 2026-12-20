@@ -28,6 +28,13 @@ Namespace FlowPackages
 
         End Sub
 
+        ''' <summary>Pressure at the inlet of the increment, Pa, for the correlations that read it (0 when the caller
+        ''' doesn't give it). The pipe sets it before each call.</summary>
+        Public Property Pressure As Double = 0.0#
+
+        ''' <summary>Temperature at the inlet of the increment, K (0 when the caller doesn't give it).</summary>
+        Public Property Temperature As Double = 0.0#
+
         ''' <summary>
         ''' 
         ''' </summary>
