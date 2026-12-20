@@ -235,6 +235,20 @@ Namespace UnitOperations
         ''' <summary>The correlation for the increments that a correlation for wells leaves out.</summary>
         Public Property HorizontalFlowPackage As FlowPackage = FlowPackage.Beggs_Brill
 
+        ''' <summary>Multiplier on the friction pressure drop of the increments at or above
+        ''' <see cref="VerticalCorrelationAngle"/> (1 leaves the correlation as it is).</summary>
+        Public Property VerticalFrictionFactor As Double = 1.0#
+
+        ''' <summary>Multiplier on the liquid holdup of the increments at or above <see cref="VerticalCorrelationAngle"/>;
+        ''' it changes the elevation pressure drop.</summary>
+        Public Property VerticalHoldupFactor As Double = 1.0#
+
+        ''' <summary>Multiplier on the friction pressure drop of the increments below <see cref="VerticalCorrelationAngle"/>.</summary>
+        Public Property HorizontalFrictionFactor As Double = 1.0#
+
+        ''' <summary>Multiplier on the liquid holdup of the increments below <see cref="VerticalCorrelationAngle"/>.</summary>
+        Public Property HorizontalHoldupFactor As Double = 1.0#
+
         ''' <summary>Pipeline efficiency factor E used by the single-phase gas pipeline equations
         ''' (Weymouth, Panhandle A/B). 1.0 = perfectly clean/new pipe; 0.92-0.98 is typical.</summary>
         Public Property PipelineEfficiency As Double = 0.95
@@ -327,6 +341,19 @@ Namespace UnitOperations
                 vc.HorizontalPackage = h
             End If
             Return fpp
+        End Function
+
+        ''' <summary>The correlation with the matching factors of the vertical and the horizontal increments; without
+        ''' factors other than 1 it is the correlation itself.</summary>
+        Public Shared Function CreateFlowPackage(pkg As FlowPackage, angle As Double, horizontal As FlowPackage,
+                                                 verticalFriction As Double, verticalHoldup As Double,
+                                                 horizontalFriction As Double, horizontalHoldup As Double) As FlowPackages.FPBaseClass
+            Dim fpp = CreateFlowPackage(pkg, angle, horizontal)
+            If Not FlowPackages.TunedFlowPackage.IsTuned(verticalFriction, verticalHoldup, horizontalFriction, horizontalHoldup) Then Return fpp
+            Return New FlowPackages.TunedFlowPackage With {
+                .Inner = fpp, .AngleThreshold = angle,
+                .VerticalFrictionFactor = verticalFriction, .VerticalHoldupFactor = verticalHoldup,
+                .HorizontalFrictionFactor = horizontalFriction, .HorizontalHoldupFactor = horizontalHoldup}
         End Function
 
         ''' <summary>The names of the <see cref="FlowPackage"/> values, in the order of the enumeration, for the editors.</summary>
@@ -556,7 +583,8 @@ Namespace UnitOperations
 
             Dim fpp As FlowPackages.FPBaseClass
 
-            fpp = CreateFlowPackage(SelectedFlowPackage, VerticalCorrelationAngle, HorizontalFlowPackage)
+            fpp = CreateFlowPackage(SelectedFlowPackage, VerticalCorrelationAngle, HorizontalFlowPackage,
+                                    VerticalFrictionFactor, VerticalHoldupFactor, HorizontalFrictionFactor, HorizontalHoldupFactor)
 
             Dim ims1, oms1 As MaterialStream, es As Streams.EnergyStream
 
@@ -1338,7 +1366,8 @@ Namespace UnitOperations
 
             Dim fpp As FlowPackages.FPBaseClass
 
-            fpp = CreateFlowPackage(SelectedFlowPackage, VerticalCorrelationAngle, HorizontalFlowPackage)
+            fpp = CreateFlowPackage(SelectedFlowPackage, VerticalCorrelationAngle, HorizontalFlowPackage,
+                                    VerticalFrictionFactor, VerticalHoldupFactor, HorizontalFrictionFactor, HorizontalHoldupFactor)
 
             Dim ims, oms As MaterialStream, es As Streams.EnergyStream
 

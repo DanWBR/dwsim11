@@ -117,6 +117,16 @@ namespace DWSIM.UI.Desktop.Editors
                     panel.OnAfterEdit?.Invoke();
                 });
 
+            // Multipliers on the friction pressure drop and on the liquid holdup of each correlation; they stay positive.
+            panel.CreateAndAddTextBoxRow(nf, L10n.T("Friction multiplier (well correlation)"), pipe.VerticalFrictionFactor,
+                (tb, e) => { if (UnitOpEditorRows.TryParse(tb.Text, out var v) && v > 0.0) pipe.VerticalFrictionFactor = v; });
+            panel.CreateAndAddTextBoxRow(nf, L10n.T("Holdup multiplier (well correlation)"), pipe.VerticalHoldupFactor,
+                (tb, e) => { if (UnitOpEditorRows.TryParse(tb.Text, out var v) && v > 0.0) pipe.VerticalHoldupFactor = v; });
+            panel.CreateAndAddTextBoxRow(nf, L10n.T("Friction multiplier (horizontal correlation)"), pipe.HorizontalFrictionFactor,
+                (tb, e) => { if (UnitOpEditorRows.TryParse(tb.Text, out var v) && v > 0.0) pipe.HorizontalFrictionFactor = v; });
+            panel.CreateAndAddTextBoxRow(nf, L10n.T("Holdup multiplier (horizontal correlation)"), pipe.HorizontalHoldupFactor,
+                (tb, e) => { if (UnitOpEditorRows.TryParse(tb.Text, out var v) && v > 0.0) pipe.HorizontalHoldupFactor = v; });
+
             // Efficiency factor used only by the Weymouth / Panhandle gas pipeline equations.
             panel.CreateAndAddTextBoxRow(nf, "Pipeline efficiency (gas equations, 0-1)",
                 pipe.PipelineEfficiency,
