@@ -8,6 +8,7 @@ using DWSIM.GlobalSettings;
 using DWSIM.Interfaces.Enums;
 using DWSIM.Interfaces.Enums.GraphicObjects;
 using DWSIM.Thermodynamics.Streams;
+using DWSIM.Thermodynamics.PropertyPackages.Auxiliary;
 using BOB = DWSIM.Thermodynamics.Utilities.BlackOil.BlackOilCompoundBuilder;
 using BOP = DWSIM.Thermodynamics.PropertyPackages.Auxiliary.BlackOilProperties;
 using NUnit.Framework;
@@ -163,6 +164,82 @@ namespace DWSIM.Engine.SmokeTests
             double mu = ms.GetPhase("Liquid1").Properties.viscosity.GetValueOrDefault();
             Assert.That(double.IsNaN(mu), Is.False, "the oil of the two fluids has a viscosity");
             Assert.That(mu, Is.GreaterThan(0.0));
+        }
+
+        // T. Ahmed, Reservoir Engineering Handbook, 2nd ed. (2001), Example 2-34 with the PVT data of Example 2-29:
+        // temperature (F), gas in solution (scf/STB), API gravity and measured dead oil viscosity (cP), then the results
+        // of the book for the dead oil (Beggs and Robinson, Glaso) and for the saturated oil from the measured dead oil
+        // viscosity (Chew and Connally, Beggs and Robinson), and for the undersaturated oil (Vasquez and Beggs, from the
+        // measured saturated oil viscosity at the bubble point, psia, to the pressure, psia). The book lists oil 4 at 6000
+        // psia, and its result of 0.472 cP is the one at 5000 psia, so the test takes 5000.
+        static readonly (double Tf, double Rs, double Api, double MuOd, double Br, double Glaso, double Cc, double BrSat,
+            double MuOb, double Pb, double P, double Vb)[] Ahmed =
+        {
+            (250, 751, 47.1, 0.765, 0.568, 0.417, 0.313, 0.287, 0.224, 2377, 5000, 0.303),
+            (220, 768, 40.7, 1.286, 1.020, 0.775, 0.426, 0.377, 0.373, 2620, 5000, 0.485),
+            (260, 693, 48.6, 0.686, 0.493, 0.363, 0.308, 0.279, 0.221, 2051, 5000, 0.318),
+            (237, 968, 40.5, 1.014, 0.917, 0.714, 0.311, 0.297, 0.377, 2884, 5000, 0.472),
+            (218, 943, 44.2, 1.009, 0.829, 0.598, 0.316, 0.300, 0.305, 3065, 6000, 0.417),
+            (180, 807, 27.3, 4.166, 4.246, 4.536, 0.842, 0.689, 0.950, 4239, 5000, 1.016),
+        };
+
+        [Test]
+        public void OilViscosityCorrelationsReproduceAhmedExample()
+        {
+            var bop = new BOP();
+            foreach (var o in Ahmed)
+            {
+                bop.DeadOilViscosity = DeadOilViscosityCorrelation.BeggsRobinson;
+                Assert.That(bop.DeadOilViscosityCP(o.Tf, o.Api), Is.EqualTo(o.Br).Within(0.0015), "Beggs and Robinson dead oil");
+                bop.DeadOilViscosity = DeadOilViscosityCorrelation.Glaso;
+                Assert.That(bop.DeadOilViscosityCP(o.Tf, o.Api), Is.EqualTo(o.Glaso).Within(0.0015), "Glaso dead oil");
+                bop.SaturatedOilViscosity = SaturatedOilViscosityCorrelation.ChewConnally;
+                Assert.That(bop.SaturatedOilViscosityCP(o.Rs, o.MuOd), Is.EqualTo(o.Cc).Within(0.0015), "Chew and Connally");
+                bop.SaturatedOilViscosity = SaturatedOilViscosityCorrelation.BeggsRobinson;
+                Assert.That(bop.SaturatedOilViscosityCP(o.Rs, o.MuOd), Is.EqualTo(o.BrSat).Within(0.0015), "Beggs and Robinson saturated oil");
+                Assert.That(BOP.UndersaturatedOilViscosityCP(o.MuOb, o.P, o.Pb), Is.EqualTo(o.Vb).Within(0.0015), "Vasquez and Beggs");
+            }
+        }
+
+        [Test]
+        public void ViscosityPointsAreTheOnesOfTheDeadOil()
+        {
+            // the Pointed oil has 20 cSt at 40 C: a gas-free oil at the stock-tank pressure and 40 C has that viscosity,
+            // and the gas in solution thins it
+            var bop = new BOP();
+            double sgo = BOB.SGOFromAPI(25.0), t = 313.15;
+            double rho = bop.LiveOilDensity(t, 101325.0, sgo, 0.7, 0.0);
+            double dead = bop.LiveOilViscosity(t, 101325.0, sgo, 0.7, 0.0, 20e-6, 313.15, 8e-6, 353.15);
+            Assert.That(dead, Is.EqualTo(20e-6 * rho).Within(1.0).Percent);
+            double live = bop.LiveOilViscosity(t, 50e5, sgo, 0.7, bop.SolutionGas(t, 50e5, sgo, 0.7), 20e-6, 313.15, 8e-6, 353.15);
+            Assert.That(live, Is.LessThan(dead));
+        }
+
+        [Test]
+        public void SwapEmulsionTakesTheWaterViscosityAboveItsCutoff()
+        {
+            var pp = (DWSIM.Thermodynamics.PropertyPackages.BlackOilPropertyPackage)fs.PropertyPackages.Values.First();
+            pp.EmulsionViscosity = EmulsionViscosity.Swap;
+            pp.EmulsionCutoff = 60.0;
+            try
+            {
+                // the Watery fluid has 84 % of water at the stock tank, and more than 60 % of the liquid at the separator
+                var ms = Stream("Watery", T, P, 1.0);
+                double l1 = ms.GetPhase("Liquid1").Properties.volumetric_flow.GetValueOrDefault();
+                double l2 = ms.GetPhase("Liquid2").Properties.volumetric_flow.GetValueOrDefault();
+                Assume.That(100.0 * l2 / (l1 + l2), Is.GreaterThan(60.0));
+                Assert.That(ms.GetPhase("OverallLiquid").Properties.viscosity.GetValueOrDefault(),
+                    Is.EqualTo(ms.GetPhase("Liquid2").Properties.viscosity.GetValueOrDefault()).Within(1e-9).Percent);
+                pp.EmulsionCutoff = 99.0;
+                ms = Stream("Watery", T, P, 1.0);
+                Assert.That(ms.GetPhase("OverallLiquid").Properties.viscosity.GetValueOrDefault(),
+                    Is.EqualTo(ms.GetPhase("Liquid1").Properties.viscosity.GetValueOrDefault()).Within(1e-9).Percent);
+            }
+            finally
+            {
+                pp.EmulsionViscosity = EmulsionViscosity.VolumeAverage;
+                pp.EmulsionCutoff = 60.0;
+            }
         }
 
         [Test]

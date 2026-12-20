@@ -93,6 +93,9 @@ public class PropertyPackageEditorWindow : Window
         if (_pp is ElectrolyteBasePropertyPackage)
             tabs.Items.Add(new TabItem { Header = "Electrolyte Settings", Content = BuildElectrolyteTab() });
 
+        if (_pp is BlackOilPropertyPackage blackOil)
+            tabs.Items.Add(new TabItem { Header = L10n.T("Black Oil"), Content = BuildBlackOilTab(blackOil) });
+
         tabs.Items.Add(new TabItem { Header = "Advanced Settings", Content = BuildAdvancedTab() });
 
         FinishLayout(tabs);
@@ -984,6 +987,49 @@ public class PropertyPackageEditorWindow : Window
             v => _pp.IgnoreVaporFractionLimit = v);
         cbVFrac.IsEnabled = _pp is SourWaterPropertyPackage;
         panel.Children.Add(cbVFrac);
+
+        return new ScrollViewer { Content = panel };
+    }
+
+    // =========================================================================
+    // Black Oil correlations (conditional)
+    // =========================================================================
+
+    private ScrollViewer BuildBlackOilTab(BlackOilPropertyPackage bo)
+    {
+        var panel = new StackPanel { Spacing = 4, Margin = new Thickness(8) };
+
+        panel.Children.Add(MakeHeader(L10n.T("Gas in Solution")));
+        panel.Children.Add(MakeDropDownRow(L10n.T("Solution gas correlation"),
+            new[] { "Standing", "Lasater" },
+            (int)bo.SolutionGasCorrelation,
+            idx => bo.SolutionGasCorrelation = (SolutionGasCorrelation)idx));
+
+        panel.Children.Add(MakeHeader(L10n.T("Oil Viscosity")));
+        panel.Children.Add(MakeDropDownRow(L10n.T("Dead oil"),
+            new[] { L10n.T("Standard"), "Beggs & Robinson", "Glaso" },
+            (int)bo.DeadOilViscosityCorrelation,
+            idx => bo.DeadOilViscosityCorrelation = (DeadOilViscosityCorrelation)idx));
+        panel.Children.Add(MakeDropDownRow(L10n.T("Saturated oil"),
+            new[] { "Beggs & Robinson", "Chew & Connally" },
+            (int)bo.SaturatedOilViscosityCorrelation,
+            idx => bo.SaturatedOilViscosityCorrelation = (SaturatedOilViscosityCorrelation)idx));
+        panel.Children.Add(new TextBlock
+        {
+            Text = L10n.T("When an oil has two viscosity points, they are its dead oil viscosity, and the dead oil correlation doesn't apply to it. Above the bubble point, the oil viscosity follows Vasquez and Beggs."),
+            TextWrapping = TextWrapping.Wrap,
+            MaxWidth = 580,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11)
+        });
+
+        panel.Children.Add(MakeHeader(L10n.T("Oil and Water Mixture")));
+        panel.Children.Add(MakeDropDownRow(L10n.T("Liquid viscosity"),
+            new[] { L10n.T("Average by volume"), L10n.T("Oil or water by the water cut") },
+            (int)bo.EmulsionViscosity,
+            idx => bo.EmulsionViscosity = (EmulsionViscosity)idx));
+        panel.Children.Add(MakeTextBoxRow(L10n.T("Water cut of the inversion (%)"), bo.EmulsionCutoff,
+            v => bo.EmulsionCutoff = Math.Max(0.0, Math.Min(100.0, v))));
 
         return new ScrollViewer { Content = panel };
     }

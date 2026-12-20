@@ -27,6 +27,28 @@ Namespace PropertyPackages.Auxiliary
         Lasater = 1
     End Enum
 
+    ''' <summary>Correlations for the viscosity of the oil without gas in solution (dead oil).</summary>
+    Public Enum DeadOilViscosityCorrelation
+        ''' <summary>The formula the package used before the correlation could be chosen.</summary>
+        Standard = 0
+        BeggsRobinson = 1
+        Glaso = 2
+    End Enum
+
+    ''' <summary>Correlations that take the dead oil viscosity to the viscosity of the oil saturated with gas.</summary>
+    Public Enum SaturatedOilViscosityCorrelation
+        BeggsRobinson = 0
+        ChewConnally = 1
+    End Enum
+
+    ''' <summary>How the viscosity of a liquid of oil and water is made from the viscosity of each one.</summary>
+    Public Enum EmulsionViscosity
+        ''' <summary>The two viscosities averaged by volume.</summary>
+        VolumeAverage = 0
+        ''' <summary>The oil viscosity up to a water cut, and the water viscosity above it.</summary>
+        Swap = 1
+    End Enum
+
     <System.Serializable> Public Class BlackOilFluid
 
         Public SGG, SGO, BSW, GOR, v1, t1, v2, t2, PNA_P, PNA_N, PNA_A As Double
@@ -195,12 +217,93 @@ Namespace PropertyPackages.Auxiliary
             Return StockTankPressure * VaporMolecularWeight(SGG) / 1000.0 / (8.314 * StockTankTemperature)
         End Function
 
-        ''' <summary>
-        ''' The gas that a saturated oil holds in solution at (T, P), in sm3 per stock-tank m3 of oil: the Standing
-        ''' correlation the property package uses for its whole fluids, with the lab calibration multiplier.
-        ''' </summary>
         ''' <summary>The correlation for the gas in solution of the stock-tank components.</summary>
         Public Property RsCorrelation As SolutionGasCorrelation = SolutionGasCorrelation.Standing
+
+        ''' <summary>The correlation for the viscosity of the dead oil, when the oil doesn't have viscosity points.</summary>
+        Public Property DeadOilViscosity As DeadOilViscosityCorrelation = DeadOilViscosityCorrelation.Standard
+
+        ''' <summary>The correlation that takes the dead oil viscosity to the oil saturated with gas.</summary>
+        Public Property SaturatedOilViscosity As SaturatedOilViscosityCorrelation = SaturatedOilViscosityCorrelation.BeggsRobinson
+
+        ''' <summary>How the viscosity of a liquid of oil and water is made.</summary>
+        Public Property Emulsion As EmulsionViscosity = EmulsionViscosity.VolumeAverage
+
+        ''' <summary>The water cut, in % of the liquid volume, above which <see cref="EmulsionViscosity.Swap"/> takes the
+        ''' water viscosity for the liquid.</summary>
+        Public Property EmulsionCutoff As Double = 60.0#
+
+        ''' <summary>Takes the choice of correlations of another set of properties.</summary>
+        Public Sub CopyCorrelationsFrom(other As BlackOilProperties)
+            RsCorrelation = other.RsCorrelation
+            DeadOilViscosity = other.DeadOilViscosity
+            SaturatedOilViscosity = other.SaturatedOilViscosity
+            Emulsion = other.Emulsion
+            EmulsionCutoff = other.EmulsionCutoff
+        End Sub
+
+        ' The oil viscosity correlations below are the ones given by T. Ahmed, Reservoir Engineering Handbook, 2nd ed.
+        ' (Gulf Professional Publishing, 2001), Chapter 2, in field units: temperature in F, pressure in psia, gas in
+        ' solution in scf/STB and viscosity in cP.
+
+        ''' <summary>The viscosity of the dead oil at Tf (F), cP, by <see cref="DeadOilViscosity"/>.</summary>
+        Public Function DeadOilViscosityCP(Tf As Double, API As Double) As Double
+            ' the correlations take the logarithm of the temperature in F, so the temperature stays above 1 F
+            Tf = Math.Max(Tf, 1.0#)
+            Select Case DeadOilViscosity
+                Case DeadOilViscosityCorrelation.BeggsRobinson
+                    ' Beggs and Robinson (1975), Eq. 2-118
+                    Dim x = 10 ^ (3.0324 - 0.02023 * API) * Tf ^ -1.163
+                    Return 10 ^ x - 1.0#
+                Case DeadOilViscosityCorrelation.Glaso
+                    ' Glaso (1980), Eq. 2-119
+                    Dim a = 10.313 * Log10(Tf) - 36.447
+                    Return 31410000000.0# * Tf ^ -3.444 * Log10(API) ^ a
+                Case Else
+                    Return -1.0# + 10 ^ (10 ^ (1.8653 - 0.025086 * API - 0.5644 * Log10(Tf)))
+            End Select
+        End Function
+
+        ''' <summary>The viscosity of the oil saturated with rsScf scf/STB of gas, cP, from the dead oil viscosity, by
+        ''' <see cref="SaturatedOilViscosity"/>.</summary>
+        Public Function SaturatedOilViscosityCP(rsScf As Double, muod As Double) As Double
+            If SaturatedOilViscosity = SaturatedOilViscosityCorrelation.ChewConnally Then
+                ' Chew and Connally (1959), in the form of Standing (1977), Eq. 2-120
+                Dim a = rsScf * (0.00000022 * rsScf - 0.00074)
+                Dim b = 0.68 / 10 ^ (0.0000862 * rsScf) + 0.25 / 10 ^ (0.0011 * rsScf) + 0.062 / 10 ^ (0.00374 * rsScf)
+                Return 10 ^ a * muod ^ b
+            End If
+            ' Beggs and Robinson (1975), Eq. 2-121
+            Return 10.715 * (rsScf + 100) ^ -0.515 * muod ^ (5.44 * (rsScf + 150) ^ -0.338)
+        End Function
+
+        ''' <summary>The viscosity of an oil compressed above its bubble point, cP: Vazquez and Beggs (1980), Eq. 2-123.</summary>
+        Public Shared Function UndersaturatedOilViscosityCP(muob As Double, Ppsia As Double, Pbpsia As Double) As Double
+            Dim m = 2.6 * Ppsia ^ 1.187 * 10 ^ (-0.000039 * Ppsia - 5)
+            Return muob * (Ppsia / Pbpsia) ^ m
+        End Function
+
+        ''' <summary>The viscosity of a liquid of oil and water from their volumes and viscosities, by <see cref="Emulsion"/>.</summary>
+        Public Function LiquidMixtureViscosity(volO As Double, muO As Double, volW As Double, muW As Double) As Double
+            If volO + volW <= 0.0# Then Return 0.0#
+            If Emulsion = EmulsionViscosity.Swap Then Return If(100.0# * volW / (volO + volW) > EmulsionCutoff, muW, muO)
+            Return (volO * muO + volW * muW) / (volO + volW)
+        End Function
+
+        ''' <summary>The bubble point of an oil that holds Rs sm3/sm3 of gas at T, Pa: the pressure at which the oil
+        ''' saturates, by <see cref="RsCorrelation"/>, searched between the stock-tank pressure and pMax.</summary>
+        Public Function BubblePoint(T As Double, Rs As Double, SGO As Double, SGG As Double, pMax As Double,
+                                    Optional RsMult As Double = 1.0) As Double
+            Dim lo = StockTankPressure, hi = pMax
+            If hi <= lo OrElse SolutionGas(T, lo, SGO, SGG, RsMult) >= Rs Then Return lo
+            If SolutionGas(T, hi, SGO, SGG, RsMult) <= Rs Then Return hi
+            For i As Integer = 1 To 60
+                Dim mid = Math.Sqrt(lo * hi)
+                If SolutionGas(T, mid, SGO, SGG, RsMult) < Rs Then lo = mid Else hi = mid
+                If hi / lo < 1.000001 Then Exit For
+            Next
+            Return Math.Sqrt(lo * hi)
+        End Function
 
         ''' <summary>The gas that a saturated oil holds in solution at (T, P), sm3/sm3, by <see cref="RsCorrelation"/>.</summary>
         Public Function SolutionGas(T As Double, P As Double, SGO As Double, SGG As Double, Optional RsMult As Double = 1.0) As Double
@@ -254,6 +357,10 @@ Namespace PropertyPackages.Auxiliary
             Return rs * RsMult / ScfPerStb
         End Function
 
+        ''' <summary>
+        ''' The gas that a saturated oil holds in solution at (T, P), in sm3 per stock-tank m3 of oil: the Standing
+        ''' correlation the property package uses for its whole fluids, with the lab calibration multiplier.
+        ''' </summary>
         Public Function SolutionGasStanding(T As Double, P As Double, SGO As Double, SGG As Double, Optional RsMult As Double = 1.0) As Double
             Dim Tf = (T - 273.15) * 9 / 5 + 32
             Dim Ppsia = P * 0.000145038
@@ -293,17 +400,27 @@ Namespace PropertyPackages.Auxiliary
         End Function
 
         ''' <summary>
-        ''' The viscosity of an oil that holds Rs sm3/sm3 of gas in solution, Pa.s: the viscosity points of the oil when it
-        ''' has them, and otherwise the correlations the whole fluids take, with the oil saturated at Rs and undersaturated
-        ''' above its bubble point.
+        ''' The viscosity of an oil that holds Rs sm3/sm3 of gas in solution, Pa.s. The dead oil viscosity comes from the
+        ''' viscosity points of the stock-tank oil when it has them (kinematic viscosity, m2/s, at t1 and t2, K), and
+        ''' otherwise from <see cref="DeadOilViscosity"/>. <see cref="SaturatedOilViscosity"/> takes it to the oil with Rs
+        ''' in solution, and when the oil could hold more gas at P, Vazquez and Beggs compress it from its bubble point.
         ''' </summary>
         Public Function LiveOilViscosity(T As Double, P As Double, SGO As Double, SGG As Double, Rs As Double,
                                          v1 As Double, t1 As Double, v2 As Double, t2 As Double,
-                                         Optional BoMult As Double = 1.0, Optional ViscMult As Double = 1.0) As Double
-            If v1 <> 0 Then Return props1.ViscTwu(T, t1, t2, v1, v2) * LiveOilDensity(T, P, SGO, SGG, Rs, BoMult) * ViscMult
-            ' LiquidViscosity takes the dissolved gas as its gas-oil ratio, so its bubble point is the one of Rs; it reads
-            ' the ratio through its own 5.6738 factor
-            Return LiquidViscosity(T, P, SGO, SGG, Rs * ScfPerStb / 5.6738, 0.0#, 0.0#, 0.0#, 0.0#, 0.0#, 1.0, BoMult, 1.0, ViscMult)
+                                         Optional BoMult As Double = 1.0, Optional ViscMult As Double = 1.0,
+                                         Optional RsMult As Double = 1.0) As Double
+            Dim muod As Double
+            If v1 <> 0 Then
+                muod = props1.ViscTwu(T, t1, t2, v1, v2) * LiveOilDensity(T, StockTankPressure, SGO, SGG, 0.0#, BoMult) * 1000.0#
+            Else
+                muod = DeadOilViscosityCP((T - 273.15) * 9 / 5 + 32, 141.5 / SGO - 131.5)
+            End If
+            Dim mu = SaturatedOilViscosityCP(Rs * ScfPerStb, muod)
+            If SolutionGas(T, P, SGO, SGG, RsMult) > Rs * (1.0# + 0.000001) Then
+                Dim pb = BubblePoint(T, Rs, SGO, SGG, P, RsMult)
+                mu = UndersaturatedOilViscosityCP(mu, P * 0.000145038, pb * 0.000145038)
+            End If
+            Return mu * 0.001 * ViscMult
         End Function
 
         ''' <summary>The density of a water of specific gravity SGW at T, kg/m3: fresh water scaled by its gravity.</summary>
@@ -405,11 +522,11 @@ Namespace PropertyPackages.Auxiliary
 
                 Dim muod, muos, muoss, muo, muossat As Double
 
-                muod = -1 + 10 ^ (10 ^ (1.8653 - 0.025086 * API - 0.5644 * Log(Tf) / Log(10)))
+                muod = DeadOilViscosityCP(Tf, API)
 
-                muos = 10.715 * (Rs + 100) ^ -0.515 * (muod) ^ (5.44 * (Rs + 150) ^ -0.338)
+                muos = SaturatedOilViscosityCP(Rs, muod)
 
-                muossat = 10.715 * (GORss + 100) ^ -0.515 * (muod) ^ (5.44 * (GORss + 150) ^ -0.338)
+                muossat = SaturatedOilViscosityCP(GORss, muod)
 
                 muoss = muossat * (Pb / Ppsia) ^ (2.6 * Ppsia ^ 1.187 * 10 ^ (-0.000039 * Ppsia - 5))
 
@@ -417,7 +534,7 @@ Namespace PropertyPackages.Auxiliary
 
                 muo = muo * ViscMult   ' lab-PVT oil viscosity calibration
 
-                Return (100 - BSW) / 100 * (muo * 0.001) + BSW / 100 * water.viscSatLiqTW(T)
+                Return LiquidMixtureViscosity(100 - BSW, muo * 0.001, BSW, water.viscSatLiqTW(T))
 
             End If
 

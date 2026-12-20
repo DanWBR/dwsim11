@@ -41,16 +41,77 @@ Namespace PropertyPackages
             End Set
         End Property
 
+        ''' <summary>The correlation for the viscosity of the dead oil, when the oil doesn't have viscosity points.</summary>
+        Public Property DeadOilViscosityCorrelation As Auxiliary.DeadOilViscosityCorrelation
+            Get
+                Return bop.DeadOilViscosity
+            End Get
+            Set(value As Auxiliary.DeadOilViscosityCorrelation)
+                bop.DeadOilViscosity = value
+            End Set
+        End Property
+
+        ''' <summary>The correlation that takes the dead oil viscosity to the oil saturated with gas.</summary>
+        Public Property SaturatedOilViscosityCorrelation As Auxiliary.SaturatedOilViscosityCorrelation
+            Get
+                Return bop.SaturatedOilViscosity
+            End Get
+            Set(value As Auxiliary.SaturatedOilViscosityCorrelation)
+                bop.SaturatedOilViscosity = value
+            End Set
+        End Property
+
+        ''' <summary>How the viscosity of a liquid of oil and water is made from the viscosity of each one.</summary>
+        Public Property EmulsionViscosity As Auxiliary.EmulsionViscosity
+            Get
+                Return bop.Emulsion
+            End Get
+            Set(value As Auxiliary.EmulsionViscosity)
+                bop.Emulsion = value
+            End Set
+        End Property
+
+        ''' <summary>The water cut, in % of the liquid volume, above which the Swap emulsion takes the water viscosity.</summary>
+        Public Property EmulsionCutoff As Double
+            Get
+                Return bop.EmulsionCutoff
+            End Get
+            Set(value As Double)
+                bop.EmulsionCutoff = value
+            End Set
+        End Property
+
+        ''' <summary>The correlations of the package, for code that evaluates the stock-tank components without streams.</summary>
+        Public ReadOnly Property Correlations As Auxiliary.BlackOilProperties
+            Get
+                Return bop
+            End Get
+        End Property
+
         Public Overrides Function SaveData() As System.Collections.Generic.List(Of System.Xml.Linq.XElement)
             Dim data = MyBase.SaveData()
             data.Add(New System.Xml.Linq.XElement("SolutionGasCorrelation", CInt(SolutionGasCorrelation)))
+            data.Add(New System.Xml.Linq.XElement("DeadOilViscosityCorrelation", CInt(DeadOilViscosityCorrelation)))
+            data.Add(New System.Xml.Linq.XElement("SaturatedOilViscosityCorrelation", CInt(SaturatedOilViscosityCorrelation)))
+            data.Add(New System.Xml.Linq.XElement("EmulsionViscosity", CInt(EmulsionViscosity)))
+            data.Add(New System.Xml.Linq.XElement("EmulsionCutoff", EmulsionCutoff.ToString(System.Globalization.CultureInfo.InvariantCulture)))
             Return data
         End Function
 
         Public Overrides Function LoadData(data As System.Collections.Generic.List(Of System.Xml.Linq.XElement)) As Boolean
-            Dim el = data.FirstOrDefault(Function(x) x.Name.LocalName = "SolutionGasCorrelation")
+            Dim read = Function(name As String) data.FirstOrDefault(Function(x) x.Name.LocalName = name)
             Dim v As Integer
+            Dim el = read("SolutionGasCorrelation")
             If el IsNot Nothing AndAlso Integer.TryParse(el.Value, v) Then SolutionGasCorrelation = CType(v, Auxiliary.SolutionGasCorrelation)
+            el = read("DeadOilViscosityCorrelation")
+            If el IsNot Nothing AndAlso Integer.TryParse(el.Value, v) Then DeadOilViscosityCorrelation = CType(v, Auxiliary.DeadOilViscosityCorrelation)
+            el = read("SaturatedOilViscosityCorrelation")
+            If el IsNot Nothing AndAlso Integer.TryParse(el.Value, v) Then SaturatedOilViscosityCorrelation = CType(v, Auxiliary.SaturatedOilViscosityCorrelation)
+            el = read("EmulsionViscosity")
+            If el IsNot Nothing AndAlso Integer.TryParse(el.Value, v) Then EmulsionViscosity = CType(v, Auxiliary.EmulsionViscosity)
+            el = read("EmulsionCutoff")
+            Dim cut As Double
+            If el IsNot Nothing AndAlso Double.TryParse(el.Value, Globalization.NumberStyles.Float, Globalization.CultureInfo.InvariantCulture, cut) Then EmulsionCutoff = cut
             Return MyBase.LoadData(data)
         End Function
 
@@ -64,7 +125,7 @@ Namespace PropertyPackages
 
             MyBase.New()
 
-            Me.IsConfigurable = False
+            Me.IsConfigurable = True
 
             Me._packagetype = PropertyPackages.PackageType.Specialized
 
@@ -264,6 +325,22 @@ Namespace PropertyPackages
 
         End Sub
 
+        ''' <summary>The overall liquid of the base class, whose viscosity the Swap emulsion takes from the oil or from
+        ''' the water by the water cut, where the base class averages the liquid phases by volume.</summary>
+        Public Overrides Sub DW_CalcLiqMixtureProps()
+            MyBase.DW_CalcLiqMixtureProps()
+            If bop.Emulsion <> Auxiliary.EmulsionViscosity.Swap Then Return
+            With Me.CurrentMaterialStream
+                Dim volO = .Phases(3).Properties.volumetric_flow.GetValueOrDefault
+                Dim volW = .Phases(4).Properties.volumetric_flow.GetValueOrDefault
+                If volO + volW <= 0.0# Then Return
+                Dim mu = bop.LiquidMixtureViscosity(volO, .Phases(3).Properties.viscosity.GetValueOrDefault, volW, .Phases(4).Properties.viscosity.GetValueOrDefault)
+                .Phases(1).Properties.viscosity = mu
+                Dim rho = .Phases(1).Properties.density.GetValueOrDefault
+                If rho > 0.0# Then .Phases(1).Properties.kinematic_viscosity = mu / rho
+            End With
+        End Sub
+
         Public Overrides Sub DW_CalcPhaseProps(ByVal Phase As PropertyPackages.Phase)
 
             Dim result As Double
@@ -443,7 +520,7 @@ Namespace PropertyPackages
         Public Structure LiveOil
             ''' <summary>Stock-tank oil specific gravity; gravity of the gas in solution; gas in solution, sm3/sm3.</summary>
             Public SGO, SGG, Rs As Double
-            Public v1, t1, v2, t2, BoMult, ViscMult As Double
+            Public v1, t1, v2, t2, BoMult, ViscMult, RsMult As Double
         End Structure
 
         ''' <summary>The oil phase of mole fractions <paramref name="vx"/> as one live oil: its stock-tank oils by volume, its
@@ -464,7 +541,7 @@ Namespace PropertyPackages
                     If c.BO_OilVisc1 = 0.0# OrElse c.BO_OilVisc2 = 0.0# Then allPoints = False
                     oil.v1 += m * c.BO_OilVisc1 : oil.t1 += m * c.BO_OilViscTemp1
                     oil.v2 += m * c.BO_OilVisc2 : oil.t2 += m * c.BO_OilViscTemp2
-                    oil.BoMult += m * c.BO_BoMult : oil.ViscMult += m * c.BO_OilViscMult
+                    oil.BoMult += m * c.BO_BoMult : oil.ViscMult += m * c.BO_OilViscMult : oil.RsMult += m * c.BO_RsMult
                 ElseIf c.BO_Component = 2 Then
                     mg += m
                     Dim v = m / bop.StockTankGasDensity(c.BO_SGG)
@@ -473,7 +550,7 @@ Namespace PropertyPackages
                 End If
             Next
             If mo <= 0.0# Then
-                oil.SGO = 0.85 : oil.SGG = 0.7 : oil.BoMult = 1.0# : oil.ViscMult = 1.0#
+                oil.SGO = 0.85 : oil.SGG = 0.7 : oil.BoMult = 1.0# : oil.ViscMult = 1.0# : oil.RsMult = 1.0#
                 Return oil
             End If
             oil.SGO = mo / vo / bop.StockTankWaterDensity()
@@ -483,7 +560,7 @@ Namespace PropertyPackages
             ' the viscosity points of the oils only stand for the phase when every oil has them: averaged with the zeros
             ' of an oil without points, they came out below the range of the Twu correlation, whose viscosity was then NaN
             If Not allPoints Then oil.v1 = 0.0# : oil.v2 = 0.0#
-            oil.BoMult /= mo : oil.ViscMult /= mo
+            oil.BoMult /= mo : oil.ViscMult /= mo : oil.RsMult /= mo
             Return oil
         End Function
 
@@ -513,7 +590,7 @@ Namespace PropertyPackages
                     Else
                         Dim oil = OilPhaseOf(vx)
                         rho = bop.LiveOilDensity(T, P, oil.SGO, oil.SGG, oil.Rs, oil.BoMult)
-                        .viscosity = bop.LiveOilViscosity(T, P, oil.SGO, oil.SGG, oil.Rs, oil.v1, oil.t1, oil.v2, oil.t2, oil.BoMult, oil.ViscMult)
+                        .viscosity = bop.LiveOilViscosity(T, P, oil.SGO, oil.SGG, oil.Rs, oil.v1, oil.t1, oil.v2, oil.t2, oil.BoMult, oil.ViscMult, oil.RsMult)
                         .thermalConductivity = bop.LiquidThermalConductivity(T, P, oil.SGO, 0.0#)
                     End If
                 ElseIf phase = PropertyPackages.Phase.Liquid2 Then
@@ -633,8 +710,8 @@ Namespace PropertyPackages
             Select Case what
                 Case 0 : Return (mo + mw) / (volO + volW)
                 Case 1
-                    Dim muO = If(mo > 0.0#, bop.LiveOilViscosity(T, P, oil.SGO, oil.SGG, oil.Rs, oil.v1, oil.t1, oil.v2, oil.t2, oil.BoMult, oil.ViscMult), 0.0#)
-                    Return (volO * muO + volW * bop.WaterViscosity(T)) / (volO + volW)
+                    Dim muO = If(mo > 0.0#, bop.LiveOilViscosity(T, P, oil.SGO, oil.SGG, oil.Rs, oil.v1, oil.t1, oil.v2, oil.t2, oil.BoMult, oil.ViscMult, oil.RsMult), 0.0#)
+                    Return bop.LiquidMixtureViscosity(volO, muO, volW, bop.WaterViscosity(T))
                 Case Else
                     Dim kO = If(mo > 0.0#, bop.LiquidThermalConductivity(T, P, oil.SGO, 0.0#), 0.0#)
                     Return (volO * kO + volW * bop.WaterThermalConductivity(T)) / (volO + volW)
