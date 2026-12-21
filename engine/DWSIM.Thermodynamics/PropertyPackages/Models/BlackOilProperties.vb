@@ -204,10 +204,12 @@ Namespace PropertyPackages.Auxiliary
         ''' definitions of the foot (0.3048 m) and of the barrel (0.158987294928 m3).</summary>
         Public Shared ReadOnly ScfPerStb As Double = 0.158987294928 / 0.3048 ^ 3
 
-        ''' <summary>The density of fresh water in the stock tank, kg/m3.</summary>
+        ''' <summary>The density of fresh water in the stock tank, kg/m3. The stock-tank temperature is fixed, so the value is
+        ''' computed once.</summary>
         Public Function StockTankWaterDensity() As Double
-            Return water.densSatLiqTW(StockTankTemperature)
+            Return StockTankWater
         End Function
+        Private Shared ReadOnly StockTankWater As Double = New Auxiliary.IAPWS_IF97().densSatLiqTW((60.0 - 32.0) / 1.8 + 273.15)
         ''' <summary>The density of a stock-tank oil of specific gravity SGO, kg/m3.</summary>
         Public Function StockTankOilDensity(SGO As Double) As Double
             Return SGO * StockTankWaterDensity()
