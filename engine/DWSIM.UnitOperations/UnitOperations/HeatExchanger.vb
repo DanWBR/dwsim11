@@ -3218,6 +3218,15 @@ Namespace UnitOperations
                     tmp2 = StInHot.PropertyPackage.CalculateEquilibrium2(FlashCalculationType.PressureEnthalpy, Ph2, Hh2, 0.0)
                     Th2 = tmp2.CalculatedTemperature
 
+                    If CalculationMode = HeatExchangerCalcMode.ShellandTube_Rating Then
+                        ' A previous iterate may help convergence but cannot validate the final outlet temperatures.
+                        Dim finalF = STCorrectionFactor(Tc1, Tc2, Th1, Th2, Double.NaN, R, P)
+                        Me.LMTD_F = finalF
+                        If Double.IsNaN(finalF) OrElse Double.IsInfinity(finalF) Then
+                            Throw New Exception(FlowSheet.GetTranslatedString("HXCalcError"))
+                        End If
+                    End If
+
             End Select
 
             CheckSpec(Tc2, True, "cold stream outlet temperature")
