@@ -262,6 +262,7 @@ public class App : Application
     {
         return !string.IsNullOrEmpty(path) && File.Exists(path) &&
                (path.EndsWith(".dwxmz", System.StringComparison.OrdinalIgnoreCase) ||
+                path.EndsWith(DWSIM.SharedClasses.Utility.ProtectedFileExtension, System.StringComparison.OrdinalIgnoreCase) ||
                 path.EndsWith(".dwcsd2", System.StringComparison.OrdinalIgnoreCase) ||
                 path.EndsWith(".dwcsd", System.StringComparison.OrdinalIgnoreCase) ||
                 path.EndsWith(".dwxml", System.StringComparison.OrdinalIgnoreCase) ||

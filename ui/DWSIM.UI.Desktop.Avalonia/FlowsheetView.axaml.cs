@@ -1000,7 +1000,7 @@ public partial class FlowsheetView : UserControl
             {
                 new FilePickerFileType("DWSIM Simulation")
                 {
-                    Patterns = new[] { "*.dwxmz", "*.dwxml", "*.xml" }
+                    Patterns = new[] { "*.dwxmz", "*.dwxml", "*.xml", "*.locked" }
                 },
                 FilePickerFileTypes.All
             }
@@ -1028,6 +1028,18 @@ public partial class FlowsheetView : UserControl
 
     private async Task LoadSimulationAsync(string path)
     {
+        // A protected copy: the licensing server unlocks it for a license of its level. DWSIM loads its contents from a
+        // temporary file, and the simulation then saves to the file name without the extension of the protected copy.
+        var filePath = path;
+        string? plain = null;
+        if (DWSIM.SharedClasses.Utility.IsProtectedFile(path))
+        {
+            plain = DWSIM.SharedClasses.Utility.OpenProtectedFile?.Invoke(path, this);
+            if (plain == null) throw new InvalidOperationException(L10n.T("DWSIM couldn't open the protected simulation {0}.", Path.GetFileName(path)));
+            filePath = path.Substring(0, path.Length - DWSIM.SharedClasses.Utility.ProtectedFileExtension.Length);
+            path = plain;
+        }
+
         var fs = new AvaloniaFlowsheet();
         fs.OnLogMessage = (msg, type, eid) => AppendLog(msg, type, eid);
         fs.OnUpdateInterface = () =>
@@ -1048,7 +1060,7 @@ public partial class FlowsheetView : UserControl
         // is invoked during LoadFromXML/LoadZippedXML on the background thread.
         WireSpreadsheet(fs);
 
-        var dlg = new LoadingDialog(L10n.T("Loading Simulation"), L10n.T("Reading {0}...", Path.GetFileName(path)));
+        var dlg = new LoadingDialog(L10n.T("Loading Simulation"), L10n.T("Reading {0}...", Path.GetFileName(filePath)));
         dlg.Show(HostWindow);
 
         try
@@ -1067,8 +1079,8 @@ public partial class FlowsheetView : UserControl
             _watchPanel.SetFlowsheet(fs);
             RegisterReportWindow(fs);
             // Without this, Save silently degrades to Save As for every opened file.
-            _flowsheet.FilePath = path;
-            if (_flowsheet.Options != null) _flowsheet.Options.FilePath = path;
+            _flowsheet.FilePath = filePath;
+            if (_flowsheet.Options != null) _flowsheet.Options.FilePath = filePath;
             _surface = (GraphicsSurface)fs.GetSurface();
             _surface.Flowsheet = _flowsheet;
 
@@ -1096,6 +1108,7 @@ public partial class FlowsheetView : UserControl
         finally
         {
             dlg.Finish();
+            if (plain != null) try { File.Delete(plain); } catch { }
         }
     }
 
@@ -1287,46 +1300,18 @@ public partial class FlowsheetView : UserControl
         }
         catch { }
 
+        // a simulation that needs a membership level above the user's isn't written: the window offers the
+        // membership and a protected copy instead
+        var above = DWSIM.SharedClasses.Utility.HandleSaveAboveLevel(this, _flowsheet, path, tmp => WriteSimulationFile(tmp, preview, true));
+        if (above != DWSIM.SharedClasses.SaveAboveLevelResult.NotNeeded)
+        {
+            SetStatus(above == DWSIM.SharedClasses.SaveAboveLevelResult.ProtectedCopySaved ? "Protected copy saved." : "Not saved.");
+            return;
+        }
+
         try
         {
-            await Task.Run(() =>
-            {
-                var xdoc = _flowsheet.SaveToXML();
-                DWSIM.SharedClasses.Utility.RemoveGatedSaveData(xdoc, _flowsheet);
-
-                var ext = Path.GetExtension(path).ToLowerInvariant();
-                if (ext == ".dwxmz" || ext == ".zip")
-                {
-                    var xmlfile = Path.ChangeExtension(Path.GetTempFileName(), "xml");
-                    try
-                    {
-                        xdoc.Save(xmlfile);
-                        using var zip = new ZipArchive(File.Create(path), ZipArchiveMode.Create);
-                        zip.CreateEntryFromFile(xmlfile, Path.GetFileName(xmlfile),
-                            CompressionLevel.Optimal);
-                        AddStoredFiles(zip);
-                        if (preview != null)
-                        {
-                            // PNG is compressed already
-                            var entry = zip.CreateEntry(DWSIM.SharedClasses.FlowsheetFileInfo.PreviewEntryName,
-                                                        CompressionLevel.NoCompression);
-                            using var es = entry.Open();
-                            es.Write(preview, 0, preview.Length);
-                        }
-                    }
-                    finally
-                    {
-                        try { File.Delete(xmlfile); } catch { }
-                    }
-                }
-                else
-                {
-                    xdoc.Save(path);
-                }
-
-                _flowsheet.FilePath = path;
-                _flowsheet.Options.FilePath = path;
-            });
+            await Task.Run(() => WriteSimulationFile(path, preview, false));
 
             // Saving does not rename a flowsheet the user has named. A flowsheet that was never named
             // adopts the file name (without extension) as its name on the first save. Either way the
@@ -1350,6 +1335,51 @@ public partial class FlowsheetView : UserControl
             AppendLog(L10n.T("Save error: {0}", ex.Message));
             SetStatus("Save failed.");
         }
+    }
+
+    /// <summary>
+    /// Writes the flowsheet to a simulation file (.dwxmz, .zip or .dwxml). A protected copy goes to a temporary file that
+    /// DWSIM encrypts afterwards, so it doesn't change the file of the flowsheet.
+    /// </summary>
+    private void WriteSimulationFile(string path, byte[]? preview, bool protectedCopy)
+    {
+        var xdoc = _flowsheet.SaveToXML();
+        DWSIM.SharedClasses.Utility.RemoveGatedSaveData(xdoc, _flowsheet);
+
+        var ext = Path.GetExtension(path).ToLowerInvariant();
+        if (ext == ".dwxmz" || ext == ".zip")
+        {
+            var xmlfile = Path.ChangeExtension(Path.GetTempFileName(), "xml");
+            try
+            {
+                xdoc.Save(xmlfile);
+                using var zip = new ZipArchive(File.Create(path), ZipArchiveMode.Create);
+                zip.CreateEntryFromFile(xmlfile, Path.GetFileName(xmlfile),
+                    CompressionLevel.Optimal);
+                AddStoredFiles(zip);
+                if (preview != null)
+                {
+                    // PNG is compressed already
+                    var entry = zip.CreateEntry(DWSIM.SharedClasses.FlowsheetFileInfo.PreviewEntryName,
+                                                CompressionLevel.NoCompression);
+                    using var es = entry.Open();
+                    es.Write(preview, 0, preview.Length);
+                }
+            }
+            finally
+            {
+                try { File.Delete(xmlfile); } catch { }
+            }
+        }
+        else
+        {
+            xdoc.Save(path);
+        }
+
+        // the temporary file of a protected copy doesn't become the file of the flowsheet
+        if (protectedCopy) return;
+        _flowsheet.FilePath = path;
+        _flowsheet.Options.FilePath = path;
     }
 
     private async Task SaveAsAsync()

@@ -2,6 +2,16 @@
 Imports DWSIM.Interfaces
 Imports DWSIM.Localization
 
+''' <summary>What <see cref="Utility.HandleSaveAboveLevel"/> did with a save.</summary>
+Public Enum SaveAboveLevelResult
+    ''' <summary>The user has the level that the simulation needs, or validated a key of that level in the window: the interface saves it as usual.</summary>
+    NotNeeded
+    ''' <summary>DWSIM saved a protected copy of the simulation; the interface doesn't save it.</summary>
+    ProtectedCopySaved
+    ''' <summary>The user closed the window without a protected copy: the simulation isn't saved.</summary>
+    NotSaved
+End Enum
+
 Partial Public Class Utility
 
     ''' <summary>
@@ -155,5 +165,108 @@ Partial Public Class Utility
             End If
         Next
     End Sub
+
+    ''' <summary>
+    ''' The membership level that saving <paramref name="fs"/> needs: the highest level that one of its blocks or property
+    ''' packages declares, or 0 when anyone can save it. <paramref name="names"/>, when given, gets the blocks and property
+    ''' packages whose level is above <paramref name="userLevel"/>.
+    ''' </summary>
+    Public Shared Function LevelToSave(fs As IFlowsheet, userLevel As Integer, Optional names As List(Of String) = Nothing) As Integer
+        If fs Is Nothing Then Return 0
+        Dim level = 0
+        For Each o In fs.SimulationObjects.Values.ToList()
+            Dim l = GetRequiredAccessLevel(o)
+            level = Math.Max(level, l)
+            If l > userLevel AndAlso names IsNot Nothing Then
+                Dim tag = If(o.GraphicObject?.Tag, o.Name)
+                Dim kind = ""
+                Try
+                    kind = o.GetDisplayName()
+                Catch
+                End Try
+                names.Add(If(String.IsNullOrEmpty(kind), tag, tag & " (" & kind & ")"))
+            End If
+        Next
+        For Each pp In fs.PropertyPackages.Values.ToList()
+            Dim l = GetRequiredAccessLevel(pp)
+            level = Math.Max(level, l)
+            If l > userLevel AndAlso names IsNot Nothing Then names.Add(pp.Tag)
+        Next
+        Dim checks As List(Of Func(Of IFlowsheet, IList(Of String), Integer))
+        SyncLock _saveLevels
+            checks = _saveLevels.ToList()
+        End SyncLock
+        For Each check In checks
+            Dim found As New List(Of String)
+            Dim l = 0
+            Try
+                l = check.Invoke(fs, found)
+            Catch
+            End Try
+            level = Math.Max(level, l)
+            If l > userLevel AndAlso names IsNot Nothing Then names.AddRange(found)
+        Next
+        Return level
+    End Function
+
+    Private Shared ReadOnly _saveLevels As New List(Of Func(Of IFlowsheet, IList(Of String), Integer))
+
+    ''' <summary>
+    ''' Registers a part of a pack that raises the level that saving a flowsheet needs, besides the levels that the blocks
+    ''' and the property packages declare (a column solver, say). The check returns that level for the flowsheet, or 0, and
+    ''' adds the items that need it to the list.
+    ''' </summary>
+    Public Shared Sub RegisterSaveLevel(check As Func(Of IFlowsheet, IList(Of String), Integer))
+        If check Is Nothing Then Return
+        SyncLock _saveLevels
+            _saveLevels.Add(check)
+        End SyncLock
+    End Sub
+
+    ''' <summary>The extension that DWSIM adds to a protected simulation file (name.dwxmz.locked).</summary>
+    Public Const ProtectedFileExtension As String = ".locked"
+
+    ''' <summary>
+    ''' Shows the window of a save that needs a membership level above the user's, which offers the membership and a
+    ''' protected copy of the simulation. Arguments: the owner window, the flowsheet, the path that the user saves to, the
+    ''' level and the items that need it, and the routine that writes the simulation file to a path. Returns 1 when DWSIM
+    ''' saved the protected copy, 2 when the user validated a license key of the level in the window, and 0 otherwise.
+    ''' Assigned by the Support layer; Nothing in the open edition.
+    ''' </summary>
+    Public Shared SaveAboveLevel As Func(Of Object, Object, String, Integer, IList(Of String), Action(Of String), Integer) = Nothing
+
+    ''' <summary>
+    ''' Called by the interfaces before they write a simulation file. When the flowsheet needs a membership level above the
+    ''' user's, it shows the window of <see cref="SaveAboveLevel"/>, and the interface doesn't save.
+    ''' </summary>
+    Public Shared Function HandleSaveAboveLevel(owner As Object, fs As IFlowsheet, path As String, writer As Action(Of String)) As SaveAboveLevelResult
+        If SaveAboveLevel Is Nothing OrElse UserAccessLevel Is Nothing OrElse fs Is Nothing Then Return SaveAboveLevelResult.NotNeeded
+        Dim user = GetUserAccessLevel()
+        Dim names As New List(Of String)
+        Dim level = LevelToSave(fs, user, names)
+        If level <= user Then Return SaveAboveLevelResult.NotNeeded
+        Select Case SaveAboveLevel.Invoke(owner, fs, path, level, names, writer)
+            Case 1
+                Return SaveAboveLevelResult.ProtectedCopySaved
+            Case 2
+                ' a license key of the level was validated in the window: the interface saves as usual
+                If LevelToSave(fs, GetUserAccessLevel()) <= GetUserAccessLevel() Then Return SaveAboveLevelResult.NotNeeded
+                Return SaveAboveLevelResult.NotSaved
+            Case Else
+                Return SaveAboveLevelResult.NotSaved
+        End Select
+    End Function
+
+    ''' <summary>
+    ''' Opens a protected simulation file: returns the path of a temporary simulation file with its contents, or Nothing
+    ''' when it can't be opened, after the Support layer told the user why. Arguments: the protected file and the owner
+    ''' window. Assigned by the Support layer; Nothing in the open edition.
+    ''' </summary>
+    Public Shared OpenProtectedFile As Func(Of String, Object, String) = Nothing
+
+    ''' <summary>True when <paramref name="path"/> is a protected simulation file.</summary>
+    Public Shared Function IsProtectedFile(path As String) As Boolean
+        Return Not String.IsNullOrEmpty(path) AndAlso path.EndsWith(ProtectedFileExtension, StringComparison.OrdinalIgnoreCase)
+    End Function
 
 End Class

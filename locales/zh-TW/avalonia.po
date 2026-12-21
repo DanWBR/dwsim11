@@ -4371,6 +4371,11 @@ msgid "Error loading simulation: {0}"
 msgstr "載入模擬出錯：{0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "DWSIM couldn't open the protected simulation {0}."
+msgstr "DWSIM 無法開啟受保護的模擬 {0}。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Loading Simulation"
 msgstr "正在載入模擬"
 

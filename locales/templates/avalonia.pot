@@ -4308,6 +4308,11 @@ msgid "Error loading simulation: {0}"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "DWSIM couldn't open the protected simulation {0}."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Loading Simulation"
 msgstr ""
 

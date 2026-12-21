@@ -899,7 +899,7 @@ public partial class MainWindow : Window
             AllowMultiple = false,
             FileTypeFilter = new[]
             {
-                new FilePickerFileType("DWSIM Simulation") { Patterns = new[] { "*.dwxmz", "*.dwxml", "*.xml" } },
+                new FilePickerFileType("DWSIM Simulation") { Patterns = new[] { "*.dwxmz", "*.dwxml", "*.xml", "*.locked" } },
                 FilePickerFileTypes.All
             }
         });
@@ -973,7 +973,7 @@ public partial class MainWindow : Window
             {
                 new FilePickerFileType("DWSIM Simulation")
                 {
-                    Patterns = new[] { "*.dwxmz", "*.dwxml", "*.xml" }
+                    Patterns = new[] { "*.dwxmz", "*.dwxml", "*.xml", "*.locked" }
                 },
                 new FilePickerFileType(L10n.T("Compound Creator Study"))
                 {

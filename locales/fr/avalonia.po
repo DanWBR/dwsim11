@@ -4373,6 +4373,11 @@ msgid "Error loading simulation: {0}"
 msgstr "Erreur lors du chargement de la simulation: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "DWSIM couldn't open the protected simulation {0}."
+msgstr "DWSIM n'a pas pu ouvrir la simulation protégée {0}."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Loading Simulation"
 msgstr "Chargement de la simulation"
 

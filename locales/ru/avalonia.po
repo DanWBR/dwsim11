@@ -4375,6 +4375,11 @@ msgid "Error loading simulation: {0}"
 msgstr "Ошибка загрузки моделирования: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "DWSIM couldn't open the protected simulation {0}."
+msgstr "DWSIM не смог открыть защищённое моделирование {0}."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Loading Simulation"
 msgstr "Загрузка модели"
 
