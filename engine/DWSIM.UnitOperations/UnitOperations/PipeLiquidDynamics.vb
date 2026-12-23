@@ -227,6 +227,13 @@ Namespace UnitOperations
                 'a line at rest still carries the weight of its content
                 drop.Hydrostatic = cell.Mixture.Properties.density.GetValueOrDefault * 9.8 * CellRise(seg)
 
+            ElseIf IsGasPipelineEquation() AndAlso Qv > 0.0 AndAlso (IsStraightSection(seg) OrElse (Not seg.TipoSegmento.Contains("[27]") AndAlso Kfit(seg.TipoSegmento)(1) = 1.0)) Then
+
+                Dim straight = IsStraightSection(seg)
+                drop = Unpack(GasPipelineDeltaP(D, If(straight, CellLength(seg), Kfit(seg.TipoSegmento)(0) * D), CellRise(seg), rho_v * Qv,
+                                                vap.molecularWeight.GetValueOrDefault, cell.GetTemperature(), vap.compressibilityFactor.GetValueOrDefault, rho_v,
+                                                cell.GetPressure(), PipelineEfficiency))
+
             ElseIf IsStraightSection(seg) Then
 
                 fpp.Pressure = cell.GetPressure()
@@ -276,7 +283,7 @@ Namespace UnitOperations
                     .MUl = mu_l
                     .MUv = mu_v
                     .Surft = sigma
-                    .LiqRe = 4 / Math.PI * rho_l * .Ql / (mu_l * D)
+                    .LiqRe = If(.Ql > 0.0, 4 / Math.PI * rho_l * .Ql / (mu_l * D), 0.0)
                     .VapRe = If(Qv > 0.0, 4 / Math.PI * rho_v * Qv / (mu_v * D), 0.0)
                     .LiqVel = .Ql / area
                     .VapVel = Qv / area

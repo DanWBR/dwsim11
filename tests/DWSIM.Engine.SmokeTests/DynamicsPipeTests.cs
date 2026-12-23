@@ -61,11 +61,12 @@ namespace DWSIM.Engine.SmokeTests
         /// <summary>Feed [- valve] - pipe(s) - valve - product, solved at steady state, with the valves sized for it.</summary>
         private static Line Build(string compound = "Water", double flow = Water, double t = 298.15, double p = 5e5,
             double di = 2.0, double length = 50.0, int increments = 5, double valveDrop = 3e5, double u = 0.0, double tAmbient = 298.15,
-            bool upstreamValve = false, int pipes = 1, double rise = 0.0)
+            bool upstreamValve = false, int pipes = 1, double rise = 0.0, string? second = null, double secondFraction = 0.0, FlowPackage method = FlowPackage.Beggs_Brill)
         {
             var fs = new DWSIM.DynamicRunner.Flowsheet(null, null);
             fs.Init();
             fs.AddCompound(compound);
+            if (second != null) fs.AddCompound(second);
             var pp = new DWSIM.Thermodynamics.PropertyPackages.PengRobinsonPropertyPackage { Flowsheet = fs };
             fs.AddPropertyPackage(pp);
 
@@ -106,6 +107,7 @@ namespace DWSIM.Engine.SmokeTests
                 var pipe = (Pipe)fs.SimulationObjects[fs.AddObject(ObjectType.Pipe, 0, 0, "P-" + i).Name];
                 pipe.SetFlowsheet(fs);
                 pipe.PropertyPackage = pp;
+                pipe.SelectedFlowPackage = method;
                 pipe.Profile.Sections.Clear();
                 pipe.Profile.Sections.Add(1, new PipeSection
                 { Indice = 1, TipoSegmento = "Straight Tube", Quantidade = 1, Incrementos = increments, Material = "CarbonSteel", Comprimento = length, Elevacao = rise, DE = di * 1.1, DI = di });
@@ -130,7 +132,7 @@ namespace DWSIM.Engine.SmokeTests
             c.Feed.SetTemperature(t);
             c.Feed.SetPressure(p);
             c.Feed.SetMassFlow(flow);
-            c.Feed.SetOverallComposition(new[] { 1.0 });
+            c.Feed.SetOverallComposition(second == null ? new[] { 1.0 } : new[] { 1.0 - secondFraction, secondFraction });
             c.Feed.DynamicsSpec = DynamicsSpecType.Flow;
 
             var errors = fs.SolveFlowsheet2();
@@ -189,15 +191,150 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(Holdup(c), Is.EqualTo(c.Volume * c.Feed.Phases[0].Properties.density.GetValueOrDefault()).Within(1e-3 * c.Volume * 1000));
         }
 
-        [Test]
-        public void AGasLineStaysAtItsSteadyState()
+        // The pressures of a short gas line even out within a millisecond: solved step by step they swung to 36 and 16 bar.
+        [TestCase(500.0, 5, 0.5, 20.0), TestCase(100.0, 10, 0.5, 20.0), TestCase(10.0, 5, 0.5, 10.0), TestCase(100.0, 10, 10.0, 200.0), TestCase(10.0, 1, 5.0, 50.0)]
+        public void AGasLineStaysAtItsSteadyState(double length, int increments, double step, double duration)
         {
-            var c = Build("Methane", flow: 1.0, p: 20e5, di: 4.0, length: 500.0, valveDrop: 5e5);
+            var c = Build("Methane", flow: 1.0, p: 20e5, di: 4.0, length: length, valveDrop: 5e5, increments: increments);
             double pin = c.Inlet.GetPressure(), pout = c.Outlet.GetPressure();
             Print("steady", c);
-            Run(c, 0.5, 30.0);
+            Run(c, step, duration, t =>
+            {
+                Assert.That(c.Inlet.GetPressure(), Is.EqualTo(pin).Within(0.005 * pin), $"inlet pressure at {t} s");
+                Assert.That(c.Outlet.GetPressure(), Is.EqualTo(pout).Within(0.005 * pout), $"outlet pressure at {t} s");
+            });
             Print("dynamic", c);
-            Assert.That(c.Product.GetMassFlow(), Is.EqualTo(1.0).Within(0.02));
+            Assert.That(c.Product.GetMassFlow(), Is.EqualTo(1.0).Within(0.005));
+            Assert.That(c.Outlet.GetMassFlow(), Is.EqualTo(1.0).Within(0.005));
+        }
+
+        // With the outlet shut the line packs: it gains the mass that comes in, and the pressure follows the density.
+        [Test]
+        public void AGasLinePacksBehindAShutValve()
+        {
+            var c = Build("Methane", flow: 0.1, p: 20e5, di: 4.0, length: 100.0, valveDrop: 5e5, increments: 10);
+            Run(c, 0.5, 2.0);
+            double m0 = Holdup(c), p0 = c.Outlet.GetPressure();
+            c.Downstream.OpeningPct = 0.0;
+            var steps = 0;
+            Run(c, 0.5, 20.0, t => steps++);
+            Print("dynamic, shut", c);
+            var gained = 0.1 * 0.5 * steps;
+            Assert.That(Holdup(c) - m0, Is.EqualTo(gained).Within(0.002 * gained));
+            // an adiabatic filling raises the pressure faster than the mass, by no more than cp/cv
+            Assert.That(c.Outlet.GetPressure() / p0 - 1.0, Is.GreaterThan(gained / m0 * 0.95).And.LessThan(1.5 * gained / m0));
+
+            c.Downstream.OpeningPct = 100.0;
+            Run(c, 10.0, 1200.0);
+            Print("dynamic, open again", c);
+            Assert.That(c.Outlet.GetPressure(), Is.EqualTo(p0).Within(0.01 * p0));
+        }
+
+        [TestCase(1), TestCase(3)]
+        public void AGasFeedOnPressureGivesTheSteadyFlow(int pipes)
+        {
+            var c = Build("Methane", flow: 1.0, p: 20e5, di: 4.0, length: 50.0, valveDrop: 5e5, pipes: pipes);
+            c.Feed.DynamicsSpec = DynamicsSpecType.Pressure;
+            c.Feed.SetMassFlow(0.3);
+            double pin = c.Feed.GetPressure(), pout = c.Outlet.GetPressure();
+            Print("steady", c);
+            Run(c, 1.0, 30.0);
+            Print("dynamic", c);
+            Assert.That(c.Feed.GetPressure(), Is.EqualTo(pin).Within(1e-6 * pin));
+            Assert.That(c.Feed.GetMassFlow(), Is.EqualTo(1.0).Within(0.01));
+            Assert.That(c.Product.GetMassFlow(), Is.EqualTo(1.0).Within(0.01));
+            Assert.That(c.Outlet.GetPressure(), Is.EqualTo(pout).Within(0.005 * pout));
+        }
+
+        [Test]
+        public void AGasLineBetweenTwoValvesSettlesOnOneFlow()
+        {
+            var c = Build("Methane", flow: 1.0, p: 25e5, di: 4.0, length: 20.0, valveDrop: 5e5, upstreamValve: true);
+            c.Feed.DynamicsSpec = DynamicsSpecType.Pressure;
+            var pin = c.Inlet.GetPressure();
+            Run(c, 1.0, 30.0);
+            Print("dynamic, open", c);
+            Assert.That(c.Inlet.GetPressure(), Is.EqualTo(pin).Within(0.005 * pin));
+            Assert.That(c.Product.GetMassFlow(), Is.EqualTo(1.0).Within(0.005));
+            c.Downstream.OpeningPct = 50.0;
+            Run(c, 1.0, 30.0);
+            Print("dynamic, half open", c);
+            var w = c.Product.GetMassFlow();
+            Assert.That(w, Is.LessThan(0.95).And.GreaterThan(0.3));
+            Assert.That(c.Inlet.GetMassFlow(), Is.EqualTo(w).Within(0.005 * w));
+            c.Downstream.OpeningPct = 0.0;
+            Run(c, 1.0, 30.0);
+            Print("dynamic, shut", c);
+            Assert.That(c.Inlet.GetMassFlow(), Is.EqualTo(0.0).Within(0.005));
+            Assert.That(c.Outlet.GetPressure(), Is.EqualTo(25e5).Within(0.02 * 25e5));
+        }
+
+        // Both flows are given and the line loses mass: the pressure falls with it.
+        [Test]
+        public void AGasLineThatLosesMassLosesPressure()
+        {
+            var c = Build("Methane", flow: 1.0, p: 20e5, di: 4.0, length: 100.0, valveDrop: 5e5, increments: 10);
+            c.Product.DynamicsSpec = DynamicsSpecType.Flow;
+            Run(c, 0.5, 5.0);
+            double m0 = Holdup(c), p0 = c.Outlet.GetPressure();
+            c.Product.SetMassFlow(1.1);
+            var steps = 0;
+            Run(c, 0.5, 10.0, t => steps++);
+            Print("dynamic", c);
+            var lost = m0 - Holdup(c);
+            Assert.That(lost, Is.EqualTo(0.1 * 0.5 * steps).Within(0.055));
+            Assert.That(1.0 - c.Outlet.GetPressure() / p0, Is.GreaterThan(0.95 * lost / m0).And.LessThan(1.4 * lost / m0));
+        }
+
+        [Test]
+        public void AGasPipelineEquationStaysAtItsSteadyState()
+        {
+            var c = Build("Methane", flow: 1.0, p: 20e5, di: 4.0, length: 500.0, valveDrop: 5e5, method: FlowPackage.Weymouth);
+            double pin = c.Inlet.GetPressure(), pout = c.Outlet.GetPressure();
+            Print("steady", c);
+            Run(c, 1.0, 20.0);
+            Print("dynamic", c);
+            Assert.That(pin - pout, Is.GreaterThan(1e4));
+            Assert.That(c.Inlet.GetPressure() - c.Outlet.GetPressure(), Is.EqualTo(pin - pout).Within(0.03 * (pin - pout)));
+        }
+
+        // The feed changes from gas to liquid and back: the line fills, and then the gas pushes the liquid out.
+        [Test]
+        public void ALineTakesLiquidAfterGasAndGasAfterLiquid()
+        {
+            var c = Build("Methane", flow: 1.0, p: 20e5, di: 4.0, length: 50.0, valveDrop: 5e5, second: "N-octane", secondFraction: 1e-4);
+            void Feed(double octane, double flow)
+            {
+                c.Feed.SetOverallComposition(new[] { 1.0 - octane, octane });
+                c.Feed.SetTemperature(298.15);
+                c.Feed.SetMassFlow(flow);
+                c.Feed.SpecType = DWSIM.Interfaces.Enums.StreamSpec.Temperature_and_Pressure;
+                c.Feed.PropertyPackage.CurrentMaterialStream = c.Feed;
+                c.Feed.Calculate();
+            }
+            var octaneFull = c.Volume * 690.0;
+            Run(c, 1.0, 10.0);
+            Feed(0.9999, 3.0);
+            Run(c, 5.0, 200.0);
+            Print("dynamic, liquid", c);
+            Assert.That(Holdup(c), Is.EqualTo(octaneFull).Within(0.05 * octaneFull));
+            Assert.That(c.Product.GetMassFlow(), Is.EqualTo(3.0).Within(0.05));
+            Feed(1e-4, 1.0);
+            Run(c, 10.0, 1200.0);
+            Print("dynamic, gas", c);
+            Assert.That(Holdup(c), Is.LessThan(0.1 * octaneFull));
+            Assert.That(c.Product.GetMassFlow(), Is.EqualTo(1.0).Within(0.05));
+        }
+
+        [Test]
+        public void ATwoPhaseLineStaysNearItsSteadyState()
+        {
+            var c = Build("Methane", flow: 3.0, p: 20e5, di: 4.0, length: 50.0, valveDrop: 5e5, second: "N-octane", secondFraction: 0.2);
+            double pin = c.Inlet.GetPressure(), pout = c.Outlet.GetPressure();
+            Print("steady", c);
+            Run(c, 1.0, 60.0);
+            Print("dynamic", c);
+            Assert.That(c.Product.GetMassFlow(), Is.EqualTo(3.0).Within(0.03));
             Assert.That(c.Inlet.GetPressure(), Is.EqualTo(pin).Within(0.02 * pin));
             Assert.That(c.Outlet.GetPressure(), Is.EqualTo(pout).Within(0.02 * pout));
         }
