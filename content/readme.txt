@@ -102,6 +102,7 @@ Version 11.1.0
 - [NEW] Administrator policies: an IT department can lock the updates, the AI Assistant and its options, the online data, the scripts, the plugins and the network servers for every user of a computer
 - [NEW] Membership levels: every Plus tool opens and runs, and every Plus block calculates, below its level; only saving, exports and reports need the level
 - [NEW] User Guide and Tutorials: the control room, the access, relief and drainage, the plant systems, the colour mode, the fire and gas mapping, the spacing and maintenance, the measuring and export, the integrity study, the construction sequence, virtual reality, the DisperSim models, the Compound Creator, the Compound Subset package and the cause-and-effect matrices
+- [NEW] AI Assistant: asks for your permission before it sends data to a cloud provider, once for each provider
 - [CHG] Classic interface: the cause-and-effect matrices list their items in the grid, and the copy buttons work
 - [CHG] Pipe Network: the editors, designers, dialogs, tabs and result values follow the interface language, with 1,647 new texts in the eight languages
 - [CHG] Pipe Network: a pipe network that solves with the Newton solver or in the dynamic mode needs level 3 to be saved
@@ -113,6 +114,9 @@ Version 11.1.0
 - [CHG] Installers: the Organization Policies page is in every installer language
 - [CHG] Chemical Dosing: a note with the amount when the dose forms a precipitate whose compound isn't in the flowsheet
 - [CHG] Regression examples: both interfaces open the old binary case files, and the examples are JSON files now
+- [CHG] AI Assistant: the sharing of the chat log starts off each time the Assistant starts
+- [CHG] AI Assistant: the pages carry their fonts and libraries, so they work without internet access and don't contact Google or jsDelivr
+- [CHG] AI Assistant: the user guide texts that it searches have their equations, and an index that points to the Petrobras supplier portal takes the place of the summaries of Petrobras standards
 - [FIX] Nested Loops flash: near the bubble point of mixtures such as water and ethanol on NRTL, the flash stopped before the phase compositions settled, so a heater that added 50 kW changed the enthalpy by 48.70 kW
 - [FIX] Automatic flash choice: mixtures of water with esters, ketones and ethers above 70 g/mol, such as water and n-butyl acetate, were solved with a single liquid phase
 - [FIX] NRTL, UNIQUAC and Wilson: for the pairs that the databases have twice, such as acetone and ethanol, the models took one parameter from each set
