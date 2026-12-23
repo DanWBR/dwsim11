@@ -9358,11 +9358,11 @@ Final3:
 
             IObj?.Paragraphs.Add("where")
 
-            IObj?.Paragraphs.Add("<mi>\sigma</mi> Surface tension (N/m)")
+            IObj?.Paragraphs.Add("<mi>\sigma</mi> Surface tension (mN/m)")
 
             IObj?.Paragraphs.Add("<mi>T_{c}</mi> Critical temperature (K)")
 
-            IObj?.Paragraphs.Add("<mi>P_{c}</mi> Critical pressure (Pa)")
+            IObj?.Paragraphs.Add("<mi>P_{c}</mi> Critical pressure (bar)")
 
             IObj?.Paragraphs.Add("<mi>T_{br}</mi> Reduced normal boiling point, <mi>T_{b}/T_{c}</mi>")
 
@@ -9412,11 +9412,11 @@ Final3:
 
             IObj?.Paragraphs.Add("where")
 
-            IObj?.Paragraphs.Add("<mi>\sigma</mi> Surface tension (N/m)")
+            IObj?.Paragraphs.Add("<mi>\sigma</mi> Surface tension (mN/m)")
 
             IObj?.Paragraphs.Add("<mi>T_{c}</mi> Critical temperature (K)")
 
-            IObj?.Paragraphs.Add("<mi>P_{c}</mi> Critical pressure (Pa)")
+            IObj?.Paragraphs.Add("<mi>P_{c}</mi> Critical pressure (bar)")
 
             IObj?.Paragraphs.Add("<mi>T_{br}</mi> Reduced normal boiling point, <mi>T_{b}/T_{c}</mi>")
 
@@ -9659,9 +9659,9 @@ Final3:
                                 experimental data is not available, the temperature dependence is 
                                 given by the Lucas equation,")
 
-            IObj?.Paragraphs.Add("<m>\eta\xi=[0,.807T_{r}^{0,618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018]</m>")
+            IObj?.Paragraphs.Add("<m>\eta\xi=[0.807T_{r}^{0.618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018]</m>")
 
-            IObj?.Paragraphs.Add("<m>\xi=0,176(\frac{T_{c}}{MM^{3}P_{c}^{4}})^{1/6},</m>")
+            IObj?.Paragraphs.Add("<m>\xi=0.176(\frac{T_{c}}{MM^{3}P_{c}^{4}})^{1/6},</m>")
 
             IObj?.Paragraphs.Add("where")
 
@@ -9947,7 +9947,7 @@ Final3:
             IObj?.Paragraphs.Add("If <mi>Z_{RA}</mi> isn't available, it is calculated from the component 
                                 acentric factor,")
 
-            IObj?.Paragraphs.Add("<mi>Z_{RA}=0.2956-0.08775\omega,</mi>")
+            IObj?.Paragraphs.Add("<mi>Z_{RA}=0.29056-0.08775\omega,</mi>")
 
             IObj?.Paragraphs.Add("If the component (or mixture) isn't saturated, a correction is 
                                 applied in order to account for the effect of pressure in the volume,")
@@ -9956,7 +9956,7 @@ Final3:
 
             IObj?.Paragraphs.Add("with")
 
-            IObj?.Paragraphs.Add("<mi>\frac{\beta}{P}	=	-1-9.070217(1-T_{r})^{1/3}+62.45326(1-T_{r})^{2/3}-135.1102(1-T_{r})+
+            IObj?.Paragraphs.Add("<mi>\frac{\beta}{P_{c}}	=	-1-9.070217(1-T_{r})^{1/3}+62.45326(1-T_{r})^{2/3}-135.1102(1-T_{r})+
 		                        +\exp(4.79594+0.250047\omega+1.14188\omega^{2})(1-T_{r})^{4/3},</mi>")
 
             IObj?.Paragraphs.Add("where:")
@@ -9978,7 +9978,7 @@ Final3:
 
             IObj?.Paragraphs.Add("<mi>V</mi> Specific volume of the fluid (m³/mol)")
 
-            IObj?.Paragraphs.Add("<mi>MM</mi> Liquid phase molecular volume (kg/kmol)")
+            IObj?.Paragraphs.Add("<mi>MM</mi> Liquid phase molecular weight (kg/kmol)")
 
             IObj?.Paragraphs.Add("<h2>Calculations</h2>")
 
