@@ -8,7 +8,7 @@ namespace DWSIM.Validation.Tests
     /// <remarks>
     /// The cases are the console runner's: each sets up a small simulation and throws when the
     /// answer moves away from its published reference. This shell only names them for the test
-    /// host, and is generated from Program.cs so the two cannot drift apart.
+    /// host, and is generated from CoreCases.cs so the two cannot drift apart.
     ///
     /// To see the comparison table for one case, run it through the runner instead:
     ///     dotnet run --project tests/DWSIM.Validation.Tests -- t01

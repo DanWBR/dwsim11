@@ -63,6 +63,7 @@ namespace DWSIM.Validation.Tests.Framework
                         r.Unit,
                         pass ? "PASS" : "FAIL"));
                 }
+                ResultLog.Add(_title, r.Name, r.IsRange, r.Expected, r.Low, r.High, r.Actual, r.RelTol, r.Unit, pass);
                 if (!pass)
                 {
                     failures++;

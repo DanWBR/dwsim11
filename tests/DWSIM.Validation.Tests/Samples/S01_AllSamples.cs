@@ -67,7 +67,8 @@ namespace DWSIM.Validation.Tests.Samples
                         dt += sw.Elapsed.TotalSeconds;
                         totalSec += dt;
                         status = "SOLVE-EX";
-                        detail = ex.GetType().Name + ": " + Truncate(ex.Message, 80);
+                        detail = ex.GetType().Name + ": " + Truncate(ex.Message, 160);
+                        ResultLog.AddSample(Path.GetFileName(path), status, dt, detail);
                         Console.WriteLine($"  {name,-78} {status,-12} {dt,9:F2}s  {detail}");
                         continue;
                     }
@@ -85,7 +86,7 @@ namespace DWSIM.Validation.Tests.Samples
                     {
                         solveFail++;
                         status = "SOLVE-FAIL";
-                        detail = $"{errs.Count} solver errors; first: " + Truncate(errs[0].Message, 60);
+                        detail = $"{errs.Count} solver errors; first: " + Truncate(errs[0].Message, 160);
                     }
                 }
                 catch (Exception ex)
@@ -95,9 +96,10 @@ namespace DWSIM.Validation.Tests.Samples
                     totalSec += dt;
                     loadFail++;
                     status = "LOAD-FAIL";
-                    detail = ex.GetType().Name + ": " + Truncate(ex.Message, 80);
+                    detail = ex.GetType().Name + ": " + Truncate(ex.Message, 160);
                 }
 
+                ResultLog.AddSample(Path.GetFileName(path), status, dt, detail);
                 Console.WriteLine($"  {name,-78} {status,-12} {dt,9:F2}s  {detail}");
             }
 
@@ -105,15 +107,15 @@ namespace DWSIM.Validation.Tests.Samples
             Console.WriteLine($"  Totals: {files.Count} sample(s)  |  Loaded: {loaded}  |  Solved: {solved}  "
                             + $"|  Load-fail: {loadFail}  |  Solve-fail: {solveFail}  |  Wall: {totalSec:F1}s");
 
-            // Thresholds: many samples are Plus-only / dynamic / external-script. Loading should mostly
-            // work; full solve is harder. Calibrated so the routine passes on a clean free-edition headless build.
+            // The samples that need another program (Python with Cantera) and the dynamic ones, which need the
+            // integrator, may fail to solve here; every sample has to load.
             double loadRate = files.Count > 0 ? (double)loaded / files.Count : 0;
             double solveRate = files.Count > 0 ? (double)solved / files.Count : 0;
 
             new ResultTable("S01 - Sample suite load+solve report")
                 .RowInRange("Samples discovered > 20", 20, 1000, files.Count, "")
-                .RowInRange("Load success rate >= 60 %", 0.60, 1.0, loadRate, "")
-                .RowInRange("Solve success rate >= 20 %", 0.20, 1.0, solveRate, "")
+                .RowInRange("Every sample loads", 1.0, 1.0, loadRate, "")
+                .RowInRange("Solve success rate >= 90 %", 0.90, 1.0, solveRate, "")
                 .PrintAndThrowIfFailed();
         }
 
