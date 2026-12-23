@@ -154,26 +154,6 @@ Public Class Manager
             Return model
         End If
 
-        i = 0
-        For Each item In integrator.MonitoredVariables
-            Dim axis As New LinearAxis() With {
-                .MajorGridlineStyle = LineStyle.Dash,
-                .MinorGridlineStyle = LineStyle.Dot,
-                .Position = AxisPosition.Left,
-                .FontSize = 10,
-                .Key = item.ID,
-                .Title = integrator.MonitoredVariables(i).Description + If(item.PropertyUnits <> "", " (" + item.PropertyUnits + ")", ""),
-                .PositionTier = i,
-                .AxislineStyle = LineStyle.Solid
-            }
-            If item.MinimumChartAxisValue <> 0.0 Or item.MaximumChartAxisValue <> 0.0 Then
-                axis.Minimum = item.MinimumChartAxisValue
-                axis.Maximum = item.MaximumChartAxisValue
-            End If
-            model.Axes.Add(axis)
-            i += 1
-        Next
-
         Dim values As New List(Of List(Of Double))
         Dim names As New List(Of String)
         For Each var In integrator.MonitoredVariables
@@ -188,18 +168,22 @@ Public Class Manager
         For Each item In integrator.MonitoredVariableValues
             i = 0
             For Each var In item.Value
-                values(i).Add(var.PropertyValue.ToDoubleFromInvariant)
+                values(i).Add(MonitoredVariablePanes.ValueOf(var))
                 i += 1
             Next
         Next
+
+        Dim axiskeys = MonitoredVariablePanes.AddAxes(model, integrator.MonitoredVariables, values, 10)
 
         i = 0
         For Each l In values
             model.AddLineSeries(xavals, l, names(i))
             DirectCast(model.Series(model.Series.Count - 1), LineSeries).Tag = integrator.MonitoredVariables(i).ID
-            DirectCast(model.Series(model.Series.Count - 1), LineSeries).YAxisKey = integrator.MonitoredVariables(i).ID
+            DirectCast(model.Series(model.Series.Count - 1), LineSeries).YAxisKey = axiskeys(i)
             i += 1
         Next
+
+        MonitoredVariablePanes.SetLineStyles(model)
 
         Return model
 

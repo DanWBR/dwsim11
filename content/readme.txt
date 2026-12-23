@@ -157,6 +157,7 @@ Version 11.1.0
 - [FIX] Fluid Characterization: the classic C7+ window saved the boiling point of an assay in the units of the screen and read it back as kelvin
 - [FIX] Classic interface: the second property package that an extension or a script added failed with "An item with the same key has already been added"
 - [FIX] Cross-Platform interface: the Connect tool couldn't link two unit operations; it now adds a stream between them
+- [FIX] Dynamic simulation: the chart of an integrator with many monitored variables didn't show any curve; it is now a stack of plots, one for each unit
 
 Version 11.0.1
 
