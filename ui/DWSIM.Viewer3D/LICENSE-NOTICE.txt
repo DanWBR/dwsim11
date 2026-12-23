@@ -11,3 +11,8 @@ engine includes are in GODOT-COPYRIGHT.txt.
 
 The icons of the bars (assets/icons) are Tabler Icons, which are MIT licensed:
 Copyright (c) 2020-2026 Pawel Kuna. The license is in TABLER-ICONS-LICENSE.txt.
+
+The cat of the site is a modified version of "Rigged and animated Cat" by JonasDichelle, Blend Swap 86110,
+https://www.blendswap.com/blends/view/86110, licensed under the Creative Commons Attribution 3.0 license
+(https://creativecommons.org/licenses/by/3.0/). It was exported to glTF without the particle fur, its materials were
+converted, and an idle animation was added.
