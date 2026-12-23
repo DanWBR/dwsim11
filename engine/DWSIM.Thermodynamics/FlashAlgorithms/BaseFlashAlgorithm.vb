@@ -1987,6 +1987,14 @@ will converge to this solution.")
 
 #Region "Phases and Compounds Heuristics Check"
 
+        ''' <summary>True for the names of esters, ketones and ethers, the way the compound databases write them.</summary>
+        Private Shared Function IsPartlyMiscibleWithWater(name As String) As Boolean
+            If name.EndsWith("ketone") OrElse name.EndsWith("anone") OrElse name.EndsWith("ether") Then Return True
+            'an ester has an alkyl group in its name (ethyl acetate); a salt doesn't (sodium acetate, calcium carbonate)
+            Static acids As String() = {"acetate", "formate", "propionate", "propanoate", "butyrate", "butanoate", "acrylate", "benzoate", "carbonate", "phthalate"}
+            Return name.Contains("yl ") AndAlso acids.Any(Function(a) name.EndsWith(a))
+        End Function
+
         Public Function PerformHeuristicsTest(Vz As Double(), T As Double, P As Double, pp As PropertyPackage) As HeuristicsTestResult
 
             Dim hres As New HeuristicsTestResult
@@ -2095,6 +2103,21 @@ will converge to this solution.")
                     Dim alcohols = names.Where(Function(x) x.EndsWith("ol")).ToList()
                     For Each alcohol In alcohols
                         If Vz(names.IndexOf(alcohol)) > 0.000001 And Vz(names.IndexOf(alcohol)) < 1.0 And props(names.IndexOf(alcohol)).Molar_Weight > 70 Then
+                            hres.LiquidPhaseSplit = True
+                            Exit For
+                        End If
+                    Next
+                End If
+            End If
+
+            If Not hres.LiquidPhaseSplit AndAlso names.Contains("water") Then
+                'Water + Esters, Ketones or Ethers with four carbons or so and up, which are only partly miscible with it.
+                'The liquid-split flash gives the vapour-liquid answer when the mixture turns out to be miscible.
+                Dim zw = Vz(names.IndexOf("water"))
+                If zw > 0.01 And zw < 1.0 Then
+                    For i = 0 To n - 1
+                        If Vz(i) > 0.000001 AndAlso props(i).Molar_Weight > 70 AndAlso props(i).Critical_Temperature > T AndAlso
+                            Not props(i).IsSalt AndAlso Not props(i).IsIon AndAlso Not props(i).IsHydratedSalt AndAlso IsPartlyMiscibleWithWater(names(i)) Then
                             hres.LiquidPhaseSplit = True
                             Exit For
                         End If

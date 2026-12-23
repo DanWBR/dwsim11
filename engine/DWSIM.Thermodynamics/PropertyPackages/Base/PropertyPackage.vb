@@ -15510,6 +15510,7 @@ Final3:
                                 End If
                             End If
                         Next
+                        pp.m_uni.RemoveSecondDatabaseSets()
 
                     Catch ex As Exception
 
@@ -15565,6 +15566,7 @@ Final3:
                                 End If
                             End If
                         Next
+                        pp.m_uni.RemoveSecondDatabaseSets()
 
                     Catch ex As Exception
 
@@ -15617,6 +15619,7 @@ Final3:
                                 End If
                             End If
                         Next
+                        pp.WilsonM.RemoveSecondDatabaseSets()
 
                     Catch ex As Exception
 

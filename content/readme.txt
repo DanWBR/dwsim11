@@ -114,6 +114,9 @@ Version 11.1.0
 - [CHG] Chemical Dosing: a note with the amount when the dose forms a precipitate whose compound isn't in the flowsheet
 - [CHG] Regression examples: both interfaces open the old binary case files, and the examples are JSON files now
 - [FIX] Nested Loops flash: near the bubble point of mixtures such as water and ethanol on NRTL, the flash stopped before the phase compositions settled, so a heater that added 50 kW changed the enthalpy by 48.70 kW
+- [FIX] Automatic flash choice: mixtures of water with esters, ketones and ethers above 70 g/mol, such as water and n-butyl acetate, were solved with a single liquid phase
+- [FIX] NRTL, UNIQUAC and Wilson: for the pairs that the databases have twice, such as acetone and ethanol, the models took one parameter from each set
+- [FIX] NRTL: water with ethyl acetate and with methyl ethyl ketone has parameters that follow the measured solubilities of both liquids
 - [FIX] Black Oil package: the gas took a molar weight of 29.97 times its gravity in place of 28.97
 - [FIX] Black Oil package: the phase masses didn't add up to the stream, mixtures didn't add their enthalpies, and the liquid enthalpy divided the heat of vaporization by the wrong molar weight
 - [FIX] Beggs and Brill: the liquid holdup could fall below 0 in slow downhill flow and rise above 1 in slow uphill flow

@@ -112,6 +112,9 @@ Namespace PropertyPackages.Auxiliary
 
             Dim csdb As New ChemSepHelper.ChemSepIDConverter
 
+            uniquacipc = OneSetPerPair(uniquacipc, Function(d) (d.ID1, d.ID2),
+                                       Sub(d) RememberDropped(d, {csdb.GetDWSIMName(d.ID1), csdb.GetCSName(d.ID1)}, {csdb.GetDWSIMName(d.ID2), csdb.GetCSName(d.ID2)})).ToArray()
+
             'load UNIQUAC.DAT database interactions
             For Each uniquacip In uniquacipc
                 If Me.InteractionParameters.ContainsKey(csdb.GetDWSIMName(uniquacip.ID1)) Then
@@ -225,7 +228,8 @@ Namespace PropertyPackages.Auxiliary
 
             Dim pars = New ChemSepIPDReader().ReadUNIQUACIPD()
 
-            For Each IP In pars
+            For Each IP In OneSetPerPair(pars, Function(d) (d.Name1, d.Name2), Sub(d) RememberDropped(d, {d.Name1}, {d.Name2}))
+                If HasPair(IP.Name2, IP.Name1) Then Continue For
                 If Not Me.InteractionParameters.ContainsKey(IP.Name1) Then
                     Me.InteractionParameters.Add(IP.Name1, New Dictionary(Of String, UNIQUAC_IPData))
                     Me.InteractionParameters(IP.Name1).Add(IP.Name2, IP)
@@ -234,6 +238,36 @@ Namespace PropertyPackages.Auxiliary
                 End If
             Next
 
+        End Sub
+
+        ''' <summary>The database sets that were left out because the table has another one for the same pair in the other order.</summary>
+        Private ReadOnly _dropped As New List(Of (Comp1 As String, Comp2 As String, A12 As Double, A21 As Double))
+
+        Private Sub RememberDropped(d As UNIQUAC_IPData, names1 As String(), names2 As String())
+            For Each n1 In names1.Distinct()
+                For Each n2 In names2.Distinct()
+                    _dropped.Add((n1, n2, d.A12, d.A21))
+                Next
+            Next
+        End Sub
+
+        Private Function HasPair(comp1 As String, comp2 As String) As Boolean
+            Return InteractionParameters.ContainsKey(comp1) AndAlso InteractionParameters(comp1).ContainsKey(comp2)
+        End Function
+
+        ''' <summary>
+        ''' Earlier versions saved the two sets of a pair that the database has in both orders, and the model took one
+        ''' value from each. Removes the second set when it still has the values of the database; one that the user
+        ''' changed stays.
+        ''' </summary>
+        Public Sub RemoveSecondDatabaseSets()
+            For Each d In _dropped
+                If Not HasPair(d.Comp1, d.Comp2) OrElse Not HasPair(d.Comp2, d.Comp1) Then Continue For
+                Dim ip = InteractionParameters(d.Comp1)(d.Comp2)
+                If ip.A12 = d.A12 AndAlso ip.A21 = d.A21 AndAlso ip.B12 = 0.0 AndAlso ip.B21 = 0.0 AndAlso ip.C12 = 0.0 AndAlso ip.C21 = 0.0 Then
+                    InteractionParameters(d.Comp1).Remove(d.Comp2)
+                End If
+            Next
         End Sub
 
         Function GAMMA(ByVal T As Double, ByVal Vx As Double(), ByVal Vids As String(), ByVal VQ As Double(), ByVal VR As Double(), ByVal index As Integer)

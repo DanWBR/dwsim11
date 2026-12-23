@@ -32,6 +32,11 @@ Public Class WilsonModel
             Dim cas2 = line.Split(";")(1)
             Dim A12 = Double.Parse(line.Split(";")(2), System.Globalization.CultureInfo.InvariantCulture)
             Dim A21 = Double.Parse(line.Split(";")(3), System.Globalization.CultureInfo.InvariantCulture)
+            If BIPs.ContainsKey(cas2) AndAlso BIPs(cas2).ContainsKey(cas1) Then
+                'the table has another set for the pair in the other order: GetBIPs would take one value from each
+                _dropped.Add((cas1, cas2, A12, A21))
+                Continue For
+            End If
             If BIPs.ContainsKey(cas1) Then
                 If BIPs(cas1).ContainsKey(cas2) Then
                     BIPs(cas1)(cas2) = New Double() {A12, A21}
@@ -44,6 +49,22 @@ Public Class WilsonModel
             End If
         Next
 
+    End Sub
+
+    ''' <summary>The database sets that were left out because the table has another one for the same pair in the other order.</summary>
+    Private ReadOnly _dropped As New List(Of (CAS1 As String, CAS2 As String, A12 As Double, A21 As Double))
+
+    ''' <summary>
+    ''' Earlier versions saved the two sets of a pair that the database has in both orders, and the model took one value
+    ''' from each. Removes the second set when it still has the values of the database; one that the user changed stays.
+    ''' </summary>
+    Public Sub RemoveSecondDatabaseSets()
+        For Each d In _dropped
+            If Not BIPs.ContainsKey(d.CAS1) OrElse Not BIPs(d.CAS1).ContainsKey(d.CAS2) Then Continue For
+            If Not BIPs.ContainsKey(d.CAS2) OrElse Not BIPs(d.CAS2).ContainsKey(d.CAS1) Then Continue For
+            Dim ip = BIPs(d.CAS1)(d.CAS2)
+            If ip(0) = d.A12 AndAlso ip(1) = d.A21 Then BIPs(d.CAS1).Remove(d.CAS2)
+        Next
     End Sub
 
     Public Function GetBIPs(cas1 As String, cas2 As String) As Double

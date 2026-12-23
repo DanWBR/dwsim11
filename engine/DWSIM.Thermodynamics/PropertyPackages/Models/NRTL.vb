@@ -108,6 +108,9 @@ Namespace PropertyPackages.Auxiliary
 
             Dim csdb As New ChemSepHelper.ChemSepIDConverter
 
+            nrtlipc = OneSetPerPair(nrtlipc, Function(d) (d.ID1, d.ID2),
+                                    Sub(d) RememberDropped(d, {csdb.GetDWSIMName(d.ID1), csdb.GetCSName(d.ID1)}, {csdb.GetDWSIMName(d.ID2), csdb.GetCSName(d.ID2)})).ToArray()
+
             'load ChemSep database interactions
             For Each nrtlip In nrtlipc
                 If Me.InteractionParameters.ContainsKey(csdb.GetDWSIMName(nrtlip.ID1)) Then
@@ -142,6 +145,8 @@ Namespace PropertyPackages.Auxiliary
                     End If
                 End If
             Next
+
+            LoadSetsFittedToSolubility(csdb)
 
             'load user database interactions
             If Not GlobalSettings.Settings.UserInteractionsDatabases Is Nothing Then
@@ -202,7 +207,8 @@ Namespace PropertyPackages.Auxiliary
 
             Dim pars = New ChemSepIPDReader().ReadNRTLIPD()
 
-            For Each nrtlip In pars
+            For Each nrtlip In OneSetPerPair(pars, Function(d) (d.ID1, d.ID2), Sub(d) RememberDropped(d, {CStr(d.ID1)}, {CStr(d.ID2)}))
+                If HasPair(nrtlip.ID2, nrtlip.ID1) Then Continue For
                 If Not Me.InteractionParameters.ContainsKey(nrtlip.ID1) Then
                     Me.InteractionParameters.Add(nrtlip.ID1, New Dictionary(Of String, NRTL_IPData))
                     Me.InteractionParameters(nrtlip.ID1).Add(nrtlip.ID2, nrtlip)
@@ -211,6 +217,69 @@ Namespace PropertyPackages.Auxiliary
                 End If
             Next
 
+        End Sub
+
+        ''' <summary>
+        ''' Sets that replace the one of the ChemSep table for pairs that split into two liquids. The sets of the table were
+        ''' fitted to vapour-liquid data alone, and for these pairs they miss the mutual solubility of the liquids.
+        ''' </summary>
+        Private Sub LoadSetsFittedToSolubility(csdb As ChemSepHelper.ChemSepIDConverter)
+
+            'Ethyl acetate and water. Fitted to the recommended solubilities of both liquids from 273 to 343 K (Hefter, IUPAC
+            'Solubility Data Series vol. 48, 1989, tables 2 and 3) and to the boiling temperature of the two liquids at 1 atm,
+            '70.40 C (Skrzecz and Maczynska, Pol. J. Chem. 54, 1980, 2383, as cited on page 108 of that volume).
+            'At 298.15 K it gives 0.0164 mole fraction of ester in the water (recommended: 0.0161) and 0.142 of water in the
+            'ester (0.138). The set of the table gives 0.077 and 0.507.
+            ReplaceSet(csdb, New NRTL_IPData With {.ID1 = "1313", .ID2 = "1921", .A12 = 1747.2747, .B12 = -2.2133, .A21 = -1377.2875, .B21 = 11.5238, .alpha12 = 0.3655,
+                                                   .comment = "Ethyl acetate/Water, solubility 273-343 K and boiling temperature of the two liquids at 1 atm"})
+
+            'Methyl ethyl ketone and water. Fitted to the solubilities of both liquids at 293 to 313 K (Wang et al., J. Chem.
+            'Thermodyn. 102, 2016, 147) and to the two liquids that boil at 346.73 K and 101.3 kPa (Brits et al., J. Chem. Eng.
+            'Data 62, 2017, 1767); it stays inside the uncertainty of the data, 0.03 and 0.02 in mole fraction.
+            'At 298.15 K it gives 0.079 mole fraction of ketone in the water (measured: 0.077) and 0.317 of water in the
+            'ketone (0.316). The set of the table gives 0.032 and 0.265.
+            ReplaceSet(csdb, New NRTL_IPData With {.ID1 = "1052", .ID2 = "1921", .A12 = 1522.903, .B12 = -2.0952, .A21 = -1747.622, .B21 = 10.8382, .alpha12 = 0.4061,
+                                                   .comment = "2-Butanone/Water, solubility 293-313 K and boiling temperature of the two liquids at 1 atm"})
+
+        End Sub
+
+        ''' <summary>Puts a set in the place of the one that the table has for the same pair, under every name of the compounds.</summary>
+        Private Sub ReplaceSet(csdb As ChemSepHelper.ChemSepIDConverter, ip As NRTL_IPData)
+            For Each n1 In {csdb.GetDWSIMName(ip.ID1), csdb.GetCSName(ip.ID1)}.Distinct()
+                For Each n2 In {csdb.GetDWSIMName(ip.ID2), csdb.GetCSName(ip.ID2)}.Distinct()
+                    If HasPair(n1, n2) Then InteractionParameters(n1)(n2) = ip.Clone()
+                Next
+            Next
+        End Sub
+
+        ''' <summary>The database sets that were left out because the table has another one for the same pair in the other order.</summary>
+        Private ReadOnly _dropped As New List(Of (Comp1 As String, Comp2 As String, A12 As Double, A21 As Double, Alpha As Double))
+
+        Private Sub RememberDropped(d As NRTL_IPData, names1 As String(), names2 As String())
+            For Each n1 In names1.Distinct()
+                For Each n2 In names2.Distinct()
+                    _dropped.Add((n1, n2, d.A12, d.A21, d.alpha12))
+                Next
+            Next
+        End Sub
+
+        Private Function HasPair(comp1 As String, comp2 As String) As Boolean
+            Return InteractionParameters.ContainsKey(comp1) AndAlso InteractionParameters(comp1).ContainsKey(comp2)
+        End Function
+
+        ''' <summary>
+        ''' Earlier versions saved the two sets of a pair that the database has in both orders, and the model took one
+        ''' value from each. Removes the second set when it still has the values of the database; one that the user
+        ''' changed stays.
+        ''' </summary>
+        Public Sub RemoveSecondDatabaseSets()
+            For Each d In _dropped
+                If Not HasPair(d.Comp1, d.Comp2) OrElse Not HasPair(d.Comp2, d.Comp1) Then Continue For
+                Dim ip = InteractionParameters(d.Comp1)(d.Comp2)
+                If ip.A12 = d.A12 AndAlso ip.A21 = d.A21 AndAlso ip.alpha12 = d.Alpha AndAlso ip.B12 = 0.0 AndAlso ip.B21 = 0.0 AndAlso ip.C12 = 0.0 AndAlso ip.C21 = 0.0 Then
+                    InteractionParameters(d.Comp1).Remove(d.Comp2)
+                End If
+            Next
         End Sub
 
         Function GAMMA(ByVal T As Double, ByVal Vx As Array, ByVal Vids As Array, ByVal index As Integer) As Double
