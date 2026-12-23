@@ -125,6 +125,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             { "advanced/05-ethanol-plant.html", "avancado/05-planta-etanol.html" },
             { "advanced/07-methanol-synthesis.html", "avancado/07-sintese-metanol.html" },
             { "features/index.html", "funcionalidades/index.html" },
+            { "features/dwsim-3d.html", "funcionalidades/dwsim-3d.html" },
             { "fundamentals/index.html", "fundamentos/index.html" },
             { "fundamentals/01-streams-state-and-balances.html", "fundamentos/01-correntes-estado-balancos.html" },
             { "fundamentals/02-degrees-of-freedom.html", "fundamentos/02-graus-de-liberdade.html" },
