@@ -28711,6 +28711,11 @@ msgstr "定義管段溫度循環收斂的容差。"
 msgid "Includes the Joule-Thomson effect in the calculation of the fluid temperature as it flows through the pipe."
 msgstr "在計算流體流經管道時的溫度時計入焦耳-湯姆遜效應。"
 
+#: engine/DWSIM.UnitOperations/UnitOperations/PipeLiquidDynamics.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#, csharp-format
+msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
+msgstr "閥門 {0} 在任何入口壓力下都無法通過其入口物流 {1} 指定的流量（{2:G4} kg/s）。"
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
 #, csharp-format
 msgid "{0}: a performance curve set was stored without a valid speed and was not loaded."
@@ -29624,11 +29629,6 @@ msgstr "無法計算出口壓力。"
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "P2 did not converge in 10000 iterations."
 msgstr "P2在10000次迭代內未收斂。"
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-#, csharp-format
-msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
-msgstr "閥門 {0} 在任何入口壓力下都無法通過其入口物流 {1} 指定的流量（{2:G4} kg/s）。"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 #, csharp-format

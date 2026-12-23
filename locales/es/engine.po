@@ -28748,6 +28748,11 @@ msgstr "Define la tolerancia para la convergencia del lazo de temperatura de un 
 msgid "Includes the Joule-Thomson effect in the calculation of the fluid temperature as it flows through the pipe."
 msgstr "Incluye el efecto Joule-Thomson en el cálculo de la temperatura del fluido a medida que circula por la tubería."
 
+#: engine/DWSIM.UnitOperations/UnitOperations/PipeLiquidDynamics.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#, csharp-format
+msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
+msgstr "La válvula {0} no puede pasar el caudal que especifica su corriente de entrada {1} ({2:G4} kg/s) a ninguna presión de entrada."
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
 #, csharp-format
 msgid "{0}: a performance curve set was stored without a valid speed and was not loaded."
@@ -29661,11 +29666,6 @@ msgstr "No se pudo calcular la presión de salida."
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "P2 did not converge in 10000 iterations."
 msgstr "P2 no convergió en 10000 iteraciones."
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-#, csharp-format
-msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
-msgstr "La válvula {0} no puede pasar el caudal que especifica su corriente de entrada {1} ({2:G4} kg/s) a ninguna presión de entrada."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 #, csharp-format

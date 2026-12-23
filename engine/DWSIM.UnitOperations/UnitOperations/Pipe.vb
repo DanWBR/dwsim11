@@ -594,27 +594,18 @@ Namespace UnitOperations
 
             Dim NumberOfSections As Integer
 
-            'Build the flat cell -> section map in physical (concatenated) order:
-            'all increments of section 1 (times Quantidade), then section 2, etc.
-            'This is the single source of truth for the number of accumulation cells
-            'and mirrors the steady-state Calculate layout (section -> quantity -> increment).
-            Dim cellSections As New List(Of PipeSection)
-            For Each seg In Profile.Sections.Values
-                For iq As Integer = 1 To seg.Quantidade
-                    For inc As Integer = 1 To seg.Incrementos
-                        cellSections.Add(seg)
-                    Next
-                Next
-            Next
+            'The flat cell -> section map in physical (concatenated) order: all increments of section 1 (times
+            'Quantidade), then section 2, etc. This is the single source of truth for the number of accumulation
+            'cells and mirrors the steady-state Calculate layout (section -> quantity -> increment).
+            Dim cellSections = DynamicCells()
             NumberOfSections = cellSections.Count
 
-            If AccumulationStreams.Count <> NumberOfSections Then
+            Dim newContent = AccumulationStreams.Count <> NumberOfSections
+
+            If newContent Then
                 'Count mismatch (never initialized, or geometry changed): rebuild a
                 'fresh holdup with exactly one accumulation stream per cell.
-                AccumulationStreams = New List(Of MaterialStream)
-                For i As Integer = 0 To NumberOfSections - 1
-                    AccumulationStreams.Add(ims1.CloneXML())
-                Next
+                AccumulationStreams = CreateDynamicContent(ims1, oms1, cellSections)
             Else
                 For Each astr In AccumulationStreams
                     If astr.GetMassFlow() <= 0.0 Then astr.SetMassFlow(0.0)
@@ -629,7 +620,12 @@ Namespace UnitOperations
                 Next
             End If
 
-            Dim A, U, Cp_m, DQ, DQmax, dText_dL, Text, Tout, Tpe, Tin, Qvin, Qlin, Qsin, eta_phi, eta_r,
+            If RunsAsLiquidLine(ims1) Then
+                RunLiquidLine(ims1, oms1, es, cellSections, timestep, Math.Max(1, Convert.ToInt32(timestep_discretization)), newContent)
+                Exit Sub
+            End If
+
+            Dim Tin, Qvin, Qlin, Qsin, eta_phi, eta_r,
                 rho_l, rho_v, Cp_l, Cp_v, K_l, K_v, eta_l, eta_v, tens, w_v, w_l, w, z As Double
 
             'Calcular DP
@@ -702,12 +698,12 @@ Namespace UnitOperations
 
                         current_as = AccumulationStreams(k2)
 
-                        If k2 = 0 Then
+                        If k2 = n_inc Then
+                            ms_out = oms1
+                            ms_in = If(k2 = 0, ims1, AccumulationStreams(k2 - 1))
+                        ElseIf k2 = 0 Then
                             ms_out = AccumulationStreams(k2 + 1)
                             ms_in = ims1
-                        ElseIf k2 = n_inc Then
-                            ms_out = oms1
-                            ms_in = AccumulationStreams(k2 - 1)
                         Else
                             ms_out = AccumulationStreams(k2 + 1)
                             ms_in = AccumulationStreams(k2 - 1)
@@ -900,109 +896,9 @@ Namespace UnitOperations
 
                         segmento.Results.Add(results)
 
-                        'calculate temperature balance
+                        'exchange heat with the surroundings
 
-                        If CalculateHeatBalance Then
-
-                            If ThermalProfile.TipoPerfil = ThermalEditorDefinitions.ThermalProfileType.Definir_CGTC Then
-                                If ThermalProfile.UseUserDefinedU Then
-                                    Text = MathNet.Numerics.Interpolate.Linear(ThermalProfile.UserDefinedU_Length,
-                                                                                            ThermalProfile.UserDefinedU_Temp).Interpolate(currL)
-                                    dText_dL = 0.0
-                                Else
-                                    Text = ThermalProfile.Temp_amb_definir
-                                    dText_dL = ThermalProfile.AmbientTemperatureGradient
-                                End If
-                            Else
-                                Text = ThermalProfile.Temp_amb_estimar
-                                dText_dL = ThermalProfile.AmbientTemperatureGradient_EstimateHTC
-                            End If
-
-                            If Text > Tin Then
-                                Tout = Tin * 1.005
-                            Else
-                                Tout = Tin / 1.005
-                            End If
-
-                            If Tin < Text And Tout > Text Then Tout = Text * 0.98 + dText_dL * currL
-                            If Tin > Text And Tout < Text Then Tout = Text * 1.02 + dText_dL * currL
-
-                            With segmento
-
-                                If UseGlobalWeather Then
-                                    results.External_Temperature = FlowSheet.FlowsheetOptions.CurrentWeather.Temperature_C + 273.15
-                                Else
-                                    results.External_Temperature = Text + dText_dL * currL
-                                End If
-
-                                Cp_m = holdup * Cp_l + (1 - holdup) * Cp_v
-
-                                If Not ThermalProfile.TipoPerfil = ThermalEditorDefinitions.ThermalProfileType.Definir_Q Then
-                                    If ThermalProfile.TipoPerfil = ThermalEditorDefinitions.ThermalProfileType.Definir_CGTC Then
-                                        If ThermalProfile.UseUserDefinedU Then
-                                            U = MathNet.Numerics.Interpolate.Step(ThermalProfile.UserDefinedU_Length,
-                                                                                                ThermalProfile.UserDefinedU_U).Interpolate(currL)
-                                        Else
-                                            U = ThermalProfile.CGTC_Definido
-                                        End If
-                                        A = Math.PI * (.DE * 0.0254) * Lcell
-                                    ElseIf ThermalProfile.TipoPerfil = ThermalEditorDefinitions.ThermalProfileType.Estimar_CGTC Then
-                                        A = Math.PI * (.DE * 0.0254) * Lcell
-                                        Tpe = Tin + (Tout - Tin) / 2
-                                        Dim resultU As Double() = CalcOverallHeatTransferCoefficient(segmento, .Material, holdup, Lcell,
-                                                                                        .DI * 0.0254, .DE * 0.0254, GetRugosity(.Material, segmento), Tpe, results.External_Temperature,
-                                                                                        results.VapVel, results.LiqVel, results.Cpl, results.Cpv, results.Kl, results.Kv,
-                                                                                        results.MUl, results.MUv, results.RHOl, results.RHOv,
-                                                                                        ThermalProfile.Incluir_cti, ThermalProfile.Incluir_isolamento,
-                                                                                        ThermalProfile.Incluir_paredes, ThermalProfile.Incluir_cte)
-                                        U = resultU(0)
-                                        With results
-                                            .HTC_internal = resultU(1)
-                                            .HTC_pipewall = resultU(2)
-                                            .HTC_insulation = resultU(3)
-                                            .HTC_external = resultU(4)
-                                        End With
-                                    End If
-                                    If U > 0 Then
-                                        DQ = LogMeanDeltaT(Tin, Tout, results.External_Temperature) * U / 1000 * A
-                                        DQmax = (results.External_Temperature - Tin) * Cp_m * (current_as.GetMassFlow() * substep_multpl / timestep)
-                                        Dim SR, Qrad As Double
-                                        If ThermalProfile.IncludeSolarRadiation Then
-                                            If ThermalProfile.UseGlobalSolarRadiation Then
-                                                SR = ThermalProfile.SolarRadiationAbsorptionEfficiency * FlowSheet.FlowsheetOptions.CurrentWeather.SolarIrradiation_kWh_m2
-                                            Else
-                                                SR = ThermalProfile.SolarRadiationAbsorptionEfficiency * ThermalProfile.SolarRadiationValue_kWh_m2
-                                            End If
-                                            ' the irradiance (kW/m2) on the increment's projected area, as the vessel takes it
-                                            Qrad = SR * (.DE * 0.0254) * Lcell
-                                            DQ += Qrad
-                                            DQmax += Qrad
-                                            results.Absorbed_Radiation = Qrad
-                                        End If
-                                        If Double.IsNaN(DQ) Then DQ = 0.0#
-                                        If Math.Abs(DQ) > Math.Abs(DQmax) Then DQ = DQmax
-
-                                        results.Internal_Temperature = DQ / (current_as.GetMassFlow() * substep_multpl / timestep * Cp_m) + Tin
-                                        results.Wall_Temperature = results.Internal_Temperature + DQ / (results.HTC_pipewall * Math.PI * (Math.Log(.DE / .DI) * .DI * 0.0254) * Lcell)
-                                        results.Insulation_Temperature = results.Wall_Temperature + DQ / (results.HTC_insulation * Math.PI * (Math.Log((.DE + ThermalProfile.Espessura / 0.0254) / .DE) * .DE * 0.0254) * Lcell)
-
-                                    Else
-                                        DQ = 0.0#
-                                        DQmax = 0.0#
-                                    End If
-                                Else
-                                    DQ = ThermalProfile.Calor_trocado * substep_multpl / timestep
-                                    Tout = DQ / (current_as.GetMassFlow() * substep_multpl / timestep * Cp_m) + Tin
-                                    results.Internal_Temperature = Tout
-                                    A = Math.PI * (.DE * 0.0254) * Lcell
-                                    U = DQ / (A * (Tout - Tin)) * 1000
-                                End If
-
-                            End With
-
-                            current_as.SetTemperature(results.Internal_Temperature)
-
-                        End If
+                        ExchangeCellHeat(current_as, segmento, results, holdup, currL, NumberOfSections, timestep * substep_multpl)
 
                         'update next accumulation stream
 
@@ -1025,12 +921,12 @@ Namespace UnitOperations
 
                         ms_transition = TransitionStreams(k2)
 
-                        If k2 = 0 Then
+                        If k2 = n_inc Then
+                            ms_out = oms1
+                            ms_in = If(k2 = 0, ims1, AccumulationStreams(k2 - 1))
+                        ElseIf k2 = 0 Then
                             ms_out = AccumulationStreams(k2 + 1)
                             ms_in = ims1
-                        ElseIf k2 = n_inc Then
-                            ms_out = oms1
-                            ms_in = AccumulationStreams(k2 - 1)
                         Else
                             ms_out = AccumulationStreams(k2 + 1)
                             ms_in = AccumulationStreams(k2 - 1)

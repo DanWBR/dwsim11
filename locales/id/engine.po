@@ -28711,6 +28711,11 @@ msgstr "Menetapkan toleransi konvergensi loop suhu pada suatu segmen."
 msgid "Includes the Joule-Thomson effect in the calculation of the fluid temperature as it flows through the pipe."
 msgstr "Menyertakan efek Joule-Thomson dalam perhitungan suhu fluida saat mengalir melalui pipa."
 
+#: engine/DWSIM.UnitOperations/UnitOperations/PipeLiquidDynamics.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#, csharp-format
+msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
+msgstr "Katup {0} tidak dapat melewatkan laju alir yang ditetapkan oleh aliran masuknya {1} ({2:G4} kg/s) pada tekanan masuk berapa pun."
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
 #, csharp-format
 msgid "{0}: a performance curve set was stored without a valid speed and was not loaded."
@@ -29624,11 +29629,6 @@ msgstr "Tidak dapat menghitung tekanan keluaran."
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "P2 did not converge in 10000 iterations."
 msgstr "P2 tidak konvergen dalam 10000 iterasi."
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-#, csharp-format
-msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
-msgstr "Katup {0} tidak dapat melewatkan laju alir yang ditetapkan oleh aliran masuknya {1} ({2:G4} kg/s) pada tekanan masuk berapa pun."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 #, csharp-format

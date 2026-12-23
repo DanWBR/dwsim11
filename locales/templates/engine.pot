@@ -28690,6 +28690,11 @@ msgstr ""
 msgid "Includes the Joule-Thomson effect in the calculation of the fluid temperature as it flows through the pipe."
 msgstr ""
 
+#: engine/DWSIM.UnitOperations/UnitOperations/PipeLiquidDynamics.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#, csharp-format
+msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
+msgstr ""
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
 #, csharp-format
 msgid "{0}: a performance curve set was stored without a valid speed and was not loaded."
@@ -29602,11 +29607,6 @@ msgstr ""
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "P2 did not converge in 10000 iterations."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-#, csharp-format
-msgid "The valve {0} can't pass the flow that its inlet stream {1} specifies ({2:G4} kg/s) at any inlet pressure."
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
