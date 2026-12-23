@@ -554,7 +554,7 @@ The “Export CSV...” button exports the complete analysis to a semicolon-sepa
 
 ##### Simulation Report
 
-When the flowsheet has a saved techno-economic study and the subscription is Premium+, the Report window of the Results menu offers the section **Techno-Economic Analysis**. It writes the economic indicators, the equipment, material and utility tables, the capital and operating costs, the discounted cash flow with its chart, the sensitivity analysis and the Monte Carlo distribution of the net present value. The options of the section leave out the parts that you don’t want. The section computes the study again from the saved case and leaves the flowsheet as it was.
+When the flowsheet has a saved techno-economic study, the Report window of the Results menu offers the section **Techno-Economic Analysis**; below Premium+ the section only says which level it needs. It writes the economic indicators, the equipment, material and utility tables, the capital and operating costs, the discounted cash flow with its chart, the sensitivity analysis and the Monte Carlo distribution of the net present value. The options of the section leave out the parts that you don’t want. The section computes the study again from the saved case and leaves the flowsheet as it was.
 
 ##### Cross-Platform Interface
 

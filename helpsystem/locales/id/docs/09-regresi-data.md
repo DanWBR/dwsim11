@@ -69,7 +69,7 @@ Ada lima cara untuk mengisi tabel:
 
 - **Menempel dari spreadsheet:** salin satu blok sel di spreadsheet, klik sel pertama tabel, lalu tekan Ctrl+V. Blok tersebut mengisi tabel mulai dari sel itu, dan tabel mendapat baris baru jika blok melewati baris terakhir. **Tempel dari Papan Klip** (*Paste From the Clipboard*) melakukan hal yang sama untuk seluruh tabel.
 
-- **Mengimpor berkas:** pilih workbook XLSX (wisaya membaca lembar pertamanya) atau berkas CSV, TSV atau TXT pada **Impor titik-titik dari berkas** (*Import the points from a file*). Jika baris pertama memiliki judul seperti T, P, x1, y1 (x1 dan x2 untuk LLE; x1, Liquidus T dan Solidus T untuk SLE), wisaya menempatkan setiap kolom berdasarkan judulnya, dan wisaya membaca satuan dari judul seperti `T (K)` atau `P / kPa`. Jika berkas tidak memiliki judul, kolom-kolom mengikuti urutan tabel. Jika **Impor akan menggantikan titik-titik pada tabel** (*An import replaces the points of the table*) dicentang, hasil impor menggantikan titik-titik yang sebelumnya ada di tabel.
+- **Import a file:** pick an XLSX workbook (the wizard reads its first sheet) or a CSV, TSV or TXT file in **Import the points from a file**. When the first row has titles such as T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE, T, g1 and g2 for activity coefficients at infinite dilution), the wizard places each column by its title, and it reads the unit of a title such as `T (K)` or `P / kPa`. When the file doesn’t have titles, the columns go in the order of the table. With **An import replaces the points of the table** ticked, the import takes the place of the points that the table had.
 
 - **Cari di KDB (*Search the KDB*):** mengunduh data VLE pasangan tersebut dari Korean Thermophysical Properties Data Bank.
 
@@ -80,6 +80,14 @@ Jika suatu titik VLE memiliki komposisi dan suhu atau tekanan, **Hitung Nilai ya
 Di bawah tabel, wisaya memeriksa data saat Anda mengetik: wisaya menandai fraksi mol di luar rentang 0 sampai 1, nilai kosong yang diperlukan data, titik yang mengulang titik sebelumnya, dan tabel yang jumlah titiknya lebih sedikit daripada jumlah parameter model. Grafik menampilkan titik-titik tersebut.
 
 Untuk data T-x-y dan P-x-y, wisaya juga menjalankan uji luas Herington. Uji ini menghitung koefisien aktivitas dari data dengan uap ideal dan tekanan uap senyawa, lalu membandingkan luas $\ln(\gamma_{1}/\gamma_{2})$ di atas dan di bawah nol sebagai fungsi $x_{1}$ . D adalah luas bersih dibagi luas total, dalam persen. Data isobarik lolos uji jika $D-J<10$ , dengan $J=150\,(T_{max}-T_{min})/T_{min}$ , dan data isotermal lolos jika $D<10$ . Data jarang mencakup x1 dari 0 sampai 1, jadi gunakan uji ini sebagai panduan. Jika data tidak lolos uji, periksa komposisi uap, atau cocokkan hanya suhu atau tekanannya.
+
+The regression can fit more than one table at once. **Add a Data Set** adds a table of another kind: T-x-y, P-x-y or T-P-x-y VLE, LLE, activity coefficients at infinite dilution, or azeotropes. Each set has its own table, its own constant temperature or pressure, and its own weight, and **Data set in the table** picks the set that the table shows. **Remove This Data Set** deletes the set in the table. The main data, whose kind the Compounds step picks, always stays.
+
+- **Activity coefficients at infinite dilution:** each point has the temperature and the activity coefficient at infinite dilution of the first compound in the second (g1), of the second in the first (g2), or both. The model calculates them at a mole fraction of 1E-8, and they need an activity model (NRTL, UNIQUAC or Wilson).
+
+- **Azeotropes:** each point has the temperature, the pressure and the mole fraction of the first compound in the azeotrope. The model calculates the bubble point of that liquid at that pressure, and the regression compares the bubble temperature with the measured one and the composition of the vapor with that of the liquid, since both are the same at an azeotrope.
+
+With more than one data set, the objective adds the mean of the squared deviations of each set times its weight. So that sets of different kinds can be added, the deviations of temperatures and pressures are divided by the measured values, those of mole fractions are taken as they are, and those of activity coefficients are taken on a log scale, all in percent. A weight of 0 leaves a set out of the fit, and the results still show how the model predicts it.
 
 #### Model
 
@@ -102,7 +110,7 @@ Tabel parameter memuat nilai awal dan batas setiap parameter. Centang **Tetap** 
 
 - **Atur Ulang Parameter (*Reset the Parameters*):** mengembalikan parameter ke nilai dan batas bawaan model.
 
-Jika **Uap ideal** (*Ideal vapor*) dicentang, koefisien fugasitas uap bernilai 1 dan seluruh ketidakidealan berada di fasa cair; jika tidak dicentang, Peng-Robinson menghitung fasa uap. Gunakan parameter tersebut dalam simulasi dengan pilihan yang sama. Untuk UNIQUAC dan NRTL serta data pada lebih dari satu suhu, **Cocokkan parameter yang bergantung pada suhu** (*Fit temperature-dependent parameters*) mencocokkan parameter pada setiap suhu, lalu mencocokkan parabola $A+B\,T+C\,T^{2}$ terhadap parameter tersebut, dengan T dalam K. Hasilnya memuat A, B dan C dari kedua parameter.
+With **Ideal vapor** ticked, the fugacity coefficients of the vapor are 1 and all the non-ideality sits in the liquid; unticked, Peng-Robinson calculates the vapor. Use the parameters in the simulation with the same choice. For UNIQUAC and NRTL and data at more than one temperature, **Temperature dependence of A12 and A21** fits A12 and A21 as $A+B\,T$ or $A+B\,T+C\,T^{2}$ , with T in K, to all the points of all the data sets at once, and alpha12 stays constant. When the data are a single table, the wizard first fits the parameters at each temperature and passes a line or a parabola through them, and the fit of all the points starts from there. When there are several data sets, $A+B\,T+C\,T^{2}$ starts from $A+B\,T$ . The result has A, B and C of both parameters. If parameters fitted to activity coefficients at infinite dilution predict two liquids where the data don’t have them, a free alpha12 may help.
 
 #### Opsi Regresi
 
@@ -115,7 +123,7 @@ Jika **Uap ideal** (*Ideal vapor*) dicentang, koefisien fugasitas uap bernilai 1
 
 
 
-Regresi meminimalkan jumlah kuadrat deviasi antara nilai yang dihitung model dan nilai terukur. Untuk data VLE, regresi dapat meminimalkan deviasi suhu atau tekanan gelembung dan fraksi mol uap (direkomendasikan), deviasi suhu atau tekanan saja, atau deviasi komposisi uap saja. Untuk data LLE, regresi meminimalkan deviasi komposisi kedua fasa cair, dan untuk data SLE, deviasi suhu liquidus dan solidus. Jika **Deviasi relatif** (*Relative deviations*) dicentang, setiap deviasi dibagi dengan nilai terukur, sehingga nilai kecil memiliki bobot yang sama dengan nilai besar.
+The regression minimizes the sum of the squared deviations between the values that the model calculates and the measured ones. For VLE data, it can minimize the deviations of the bubble temperature or pressure and of the vapor mole fraction (recommended), of the temperature or pressure only, or of the vapor composition only. For LLE data, it minimizes the deviations of the compositions of both liquids, and for SLE data, those of the liquidus and solidus temperatures. With **Relative deviations** ticked, each deviation is divided by the measured value, so that small values weigh as much as large ones. With more than one data set, the wizard doesn’t show **Relative deviations**, because the deviations of temperatures and pressures are always relative then.
 
 Nilai bawaan sesuai untuk sebagian besar data: IPOPT sebagai pengoptimasi, toleransi 1E-5 dan 250 iterasi. Jika IPOPT tidak bergerak dari nilai awal, wisaya melanjutkan dengan Limited Memory BFGS dari nilai tersebut dan menyebutkannya di hasil. Daftar pengoptimasi juga memuat Truncated Newton, Nelder-Mead Simplex Downhill dan metode stokastik dari pustaka SwarmOps.
 
@@ -146,6 +154,8 @@ Jika Anda mengubah data, model atau opsi setelah regresi dijalankan, wisaya memi
 
 
 Ringkasan mencantumkan parameter, dan untuk setiap besaran terukur, deviasi absolut rata-rata (AAD), deviasi relatif absolut rata-rata (AARD, dalam persen, dengan suhu dalam K) dan deviasi terbesar beserta titiknya. Ringkasan juga memberi peringatan jika suatu parameter berakhir pada salah satu batasnya, jika pengoptimasi menggunakan seluruh iterasinya, jika model tidak dapat menghitung beberapa titik, dan jika suatu deviasi besar.
+
+With more than one data set, the summary lists the deviations of each set, and **Data set** picks the set that the chart and the table show. For activity coefficients at infinite dilution, the chart shows them against the temperature. For azeotropes, it shows the measured temperatures and the bubble temperatures that the model calculates at the composition and the pressure of each azeotrope.
 
 Grafik menampilkan diagram fasa dengan titik terukur dan kurva model, nilai yang dihitung model terhadap nilai terukur, atau deviasi relatif setiap titik. Untuk data T-x-y, P-x-y dan SLE, kurva diagram fasa mencakup seluruh rentang komposisi. Tabel di bawah grafik mencantumkan nilai terukur dan nilai terhitung setiap titik.
 

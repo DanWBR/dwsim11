@@ -56,7 +56,7 @@ When you click a card, DWSIM opens a short wizard. The wizard asks for the few t
 
 - **Compounds and Data:** You create compounds and solids, regress interaction parameters and manage the compound databases.
 
-If a card needs a membership level, it shows the level as a badge (L2 or L3). When your level is lower than the one the card needs, the card also shows a lock, and a click on it opens the comparison of the levels.
+If a card needs a membership level, it shows the level as a badge (L2 or L3). When your level is lower than the one the card needs, the card still opens its wizard, and the badge reminds you which level saves the work.
 
 The following items are displayed on DWSIM’s main window:
 

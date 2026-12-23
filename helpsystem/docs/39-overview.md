@@ -2,7 +2,7 @@
 
 The simulation importer reads a case made in another process simulator and builds the same flowsheet in DWSIM: the compounds, the property package, the streams with their conditions, the unit operations with their specifications and the connections between them. It then solves the flowsheet and, when the source file carries results, compares the two solutions stream by stream.
 
-The importer is part of the Patreon edition and is open to every membership level. It is the item **Import files from other process simulators** of the **File** menu, in the Classic and in the Cross-Platform interfaces. In the Cross-Platform interface the menu belongs to the simulation window, so the item shows once a flowsheet is open.
+The importer is part of the Patreon edition and works for every user of that edition, members or not. It is the item **Import files from other process simulators** of the **File** menu, in the Classic and in the Cross-Platform interfaces. In the Cross-Platform interface the menu belongs to the simulation window, so the item shows once a flowsheet is open.
 
 The importer reads the files themselves. It was built without the programming interface (API) of any of the other programs, and it needs none of them installed on the computer. The names of the simulators are trademarks of their owners.
 

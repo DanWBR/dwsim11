@@ -56,7 +56,7 @@ Ketika Anda mengeklik sebuah kartu, DWSIM membuka wizard singkat. Wizard tersebu
 
 - **Senyawa dan Data (*Compounds and Data*):** Anda membuat senyawa dan padatan, meregresi parameter interaksi, dan mengelola basis data senyawa.
 
-Jika sebuah kartu memerlukan tingkat keanggotaan, kartu tersebut menampilkan tingkatnya sebagai lencana (L2 atau L3). Ketika tingkat Anda lebih rendah daripada yang diperlukan kartu, kartu juga menampilkan gembok, dan mengeklik gembok tersebut membuka perbandingan tingkat.
+Jika sebuah kartu memerlukan level keanggotaan, kartu tersebut menampilkan levelnya sebagai lencana (L2 atau L3). Ketika level Anda lebih rendah daripada yang diperlukan kartu, kartu tetap membuka wizard-nya, dan lencana mengingatkan Anda level mana yang menyimpan hasil kerja.
 
 Item berikut ditampilkan pada jendela utama DWSIM:
 

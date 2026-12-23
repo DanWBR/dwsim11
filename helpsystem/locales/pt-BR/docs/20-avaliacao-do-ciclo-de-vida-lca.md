@@ -321,7 +321,7 @@ O botão “Exportar CSV...” (*Export CSV...*) exporta a análise completa par
 
 ##### Relatório da simulação
 
-Quando o fluxograma tem uma avaliação do ciclo de vida salva e a assinatura é Premium+, a janela Relatório (*Report*) do menu Resultados (*Results*) oferece a seção **Avaliação do Ciclo de Vida** (*Life Cycle Assessment*). Ela escreve as categorias de impacto por unidade funcional e por ano, a contribuição de cada operação unitária para uma categoria que você escolher, com o seu gráfico, os pontos críticos, o inventário do ciclo de vida e a normalização e ponderação. As opções da seção omitem as partes que você não quer. A seção calcula a avaliação novamente a partir do caso salvo e deixa o fluxograma como estava.
+Quando o fluxograma tem uma avaliação do ciclo de vida salva, a janela Relatório (*Report*) do menu Resultados (*Results*) oferece a seção **Avaliação do Ciclo de Vida** (*Life Cycle Assessment*); abaixo do Premium+, a seção diz apenas de qual nível ela precisa. Ela escreve as categorias de impacto por unidade funcional e por ano, a contribuição de cada operação unitária para uma categoria que você escolher, com o seu gráfico, os pontos críticos, o inventário do ciclo de vida e a normalização e ponderação. As opções da seção omitem as partes que você não quer. A seção calcula a avaliação novamente a partir do caso salvo e deixa o fluxograma como estava.
 
 ##### Interface multiplataforma
 

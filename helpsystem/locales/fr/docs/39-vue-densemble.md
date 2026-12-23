@@ -2,7 +2,7 @@
 
 L’importateur de simulations lit un cas réalisé dans un autre simulateur de procédés et construit le même schéma de procédé dans DWSIM: les constituants, le paquet de propriétés, les courants avec leurs conditions, les opérations unitaires avec leurs spécifications et les connexions entre elles. Il résout ensuite le schéma de procédé et, quand le fichier source contient des résultats, compare les deux solutions courant par courant.
 
-L’importateur fait partie de la Patreon Edition et est ouvert à tous les niveaux d’adhésion. Il s’agit de l’élément **Importer des fichiers d’autres simulateurs de procédés** du menu **Fichier**, dans les interfaces classique et multiplateforme. Dans l’interface multiplateforme, le menu appartient à la fenêtre de simulation, de sorte que l’élément apparaît dès qu’un schéma de procédé est ouvert.
+L’importateur fait partie de la Patreon Edition et fonctionne pour tous les utilisateurs de cette édition, membres ou non. Il s’agit de l’élément **Importer des fichiers d’autres simulateurs de procédés** du menu **Fichier**, dans les interfaces classique et multiplateforme. Dans l’interface multiplateforme, le menu appartient à la fenêtre de simulation, de sorte que l’élément apparaît dès qu’un schéma de procédé est ouvert.
 
 L’importateur lit les fichiers eux-mêmes. Il a été conçu sans l’interface de programmation (API) d’aucun des autres programmes, et il n’a besoin d’aucun d’eux installé sur l’ordinateur. Les noms des simulateurs sont des marques déposées de leurs propriétaires.
 

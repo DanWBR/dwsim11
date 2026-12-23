@@ -56,7 +56,7 @@ Wenn Sie auf eine Karte klicken, öffnet DWSIM einen kurzen Assistenten. Der Ass
 
 - **Komponenten und Daten (*Compounds and Data*):** Sie erstellen Komponenten und Feststoffe, regressieren Wechselwirkungsparameter und verwalten die Komponentendatenbanken.
 
-Wenn eine Karte eine Mitgliedschaftsstufe benötigt, zeigt sie die Stufe als Abzeichen an (L2 oder L3). Wenn Ihre Stufe niedriger ist als die Stufe, die die Karte benötigt, zeigt die Karte zusätzlich ein Schloss an, und ein Klick darauf öffnet den Vergleich der Stufen.
+Wenn eine Karte eine Mitgliedschaftsstufe benötigt, zeigt sie die Stufe als Abzeichen an (L2 oder L3). Wenn Ihre Stufe niedriger ist als die Stufe, die die Karte benötigt, öffnet die Karte trotzdem ihren Assistenten, und das Abzeichen erinnert Sie daran, mit welcher Stufe die Arbeit gespeichert wird.
 
 Im Hauptfenster von DWSIM werden die folgenden Elemente angezeigt:
 

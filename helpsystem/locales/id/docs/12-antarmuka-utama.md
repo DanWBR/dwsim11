@@ -8,6 +8,8 @@ Layar ini sama dengan layar selamat datang pada Antarmuka Klasik (Bagian [§](05
 
 Pada edisi sumber terbuka DWSIM, bilah di sebelah kiri hanya menampilkan nama DWSIM, dan kartu yang memerlukan Edisi Patreon menampilkan label “Edisi Patreon”. Ketika Anda mengeklik salah satu kartu tersebut, DWSIM membuka halaman Edisi Patreon.
 
+Di Edisi Patreon, kartu atau alat yang memerlukan level keanggotaan di atas level Anda menampilkan level tersebut. Anda tetap dapat membukanya dan menggunakannya, sehingga Anda dapat mencobanya sebelum bergabung atau menaikkan level. Di bawah level tersebut, DWSIM tidak menyimpan hasil kerja alat itu di file simulasi, dan juga tidak mengekspornya atau memasukkannya ke laporan. Blok di atas level Anda tetap menghitung seperti biasa, tetapi simulasi yang memuatnya hanya dapat disimpan dengan level tersebut. Saat Anda membuka alat seperti itu atau menambahkan blok seperti itu, DWSIM memberi tahu Anda dalam pesan yang memiliki kotak "Jangan tampilkan pesan ini lagi".
+
 
 
 <a id="fig:welcome-crossplatform"></a>

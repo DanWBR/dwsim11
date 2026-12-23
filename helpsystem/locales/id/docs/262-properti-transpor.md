@@ -101,7 +101,7 @@ Jika $Z_{RA}$ tidak tersedia, nilainya dihitung dari faktor asentrik komponen,
 
 
 \[
-Z_{RA}=0.2956-0.08775\omega,
+Z_{RA}=0.29056-0.08775\omega,
 \]
 
 
@@ -128,7 +128,7 @@ dengan
 
 \[
 \begin{eqnarray}
-\frac{\beta}{P} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
+\frac{\beta}{P_{c}} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
  &  & +\exp\left(4.79594+0.250047\omega+1.14188\omega^{2}\right)\left(1-T_{r}\right)^{4/3},
 \end{eqnarray}
 \]
@@ -171,7 +171,7 @@ $\rho$ Densitas (kg/m³)
 
 $V$ Volume spesifik fluida (m³/mol)
 
-$MM$ Volume molekul fasa cair (kg/kmol)
+$MM$ Bobot molekul fasa cair (kg/kmol)
 
 
 
@@ -271,14 +271,14 @@ Viskositas fasa uap dihitung dalam dua langkah. Pertama, jika data eksperimen ti
 
 
 \[
-\eta\xi=\left[0,.807T_{r}^{0,618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
+\eta\xi=\left[0.807T_{r}^{0.618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
 \]
 
 
 
 
 \[
-\xi=0,176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
+\xi=0.176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
 \]
 
 
@@ -324,7 +324,7 @@ $\eta,\eta_{0}$ Viskositas terkoreksi / viskositas hasil perhitungan metode Luca
 
 $T_{c},P_{c}$ Properti kritis komponen
 
-$\rho_{r}$ Densitas tereduksi, $\rho/\rho_{c}=V/V_{c}$
+$\rho_{r}$ Densitas tereduksi, $\rho/\rho_{c}=V_{c}/V$
 
 $MM$ Bobot molekul (kg/kmol)
 
@@ -358,11 +358,11 @@ Jika data eksperimen tidak tersedia, tegangan permukaan fasa cair dihitung denga
 
 dengan
 
-$\sigma$ Tegangan permukaan (N/m)
+$\sigma$ Tegangan permukaan (mN/m)
 
 $T_{c}$ Suhu kritis (K)
 
-$P_{c}$ Tekanan kritis (Pa)
+$P_{c}$ Tekanan kritis (bar)
 
 $T_{br}$ Titik didih normal tereduksi, $T_{b}/T_{c}$
 

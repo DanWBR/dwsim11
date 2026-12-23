@@ -80,7 +80,7 @@ Der Assistent hat die folgenden Schritte:
 
 1.  **Hauptprozess** (*Main Process*) bietet an, zuerst die Vorschläge von DWSIM anzuwenden, damit die Objekte, die DWSIM erkennt, den Hauptprozess verlassen;
 
-2.  **Systeme** (*Systems*) listet die Systeme, die der Assistent hinzufügen kann, jeweils mit einer kurzen Beschreibung auf. Wenn ein System diesem Fließbild nicht hinzugefügt werden kann, erscheint es als nicht verfügbar mit dem Grund, und wenn ein System eine höhere Stufe von DWSIM Patreon benötigt, zeigt es die Stufe an und bleibt gesperrt;
+2.  **Systeme** (*Systems*) listet die Systeme, die der Assistent hinzufügen kann, jeweils mit einer kurzen Beschreibung auf. Wenn ein System diesem Fließbild nicht hinzugefügt werden kann, erscheint es als nicht verfügbar mit dem Grund, und wenn ein System eine höhere Stufe von DWSIM Patreon benötigt, zeigt es die Stufe an. Sie können das System trotzdem hinzufügen und ausprobieren, aber eine Simulation, die es enthält, kann nur mit dieser Stufe gespeichert werden;
 
 3.  ein Schritt für jedes gewählte System, mit seiner Grundlage und einer Vorschau dessen, was es hinzufügen wird;
 

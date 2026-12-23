@@ -56,7 +56,7 @@ Quando você clica em um cartão, o DWSIM abre um assistente curto. O assistente
 
 - **Componentes e Dados (*Compounds and Data*):** Você cria componentes e sólidos, regride parâmetros de interação e gerencia os bancos de dados de componentes.
 
-Se um cartão precisa de um nível de apoio, ele mostra o nível em um selo (L2 ou L3). Quando o seu nível é menor do que o nível de que o cartão precisa, o cartão mostra também um cadeado, e um clique nele abre a comparação dos níveis.
+Se um cartão precisa de um nível de apoio, ele mostra o nível em um selo (L2 ou L3). Quando o seu nível é menor do que o nível de que o cartão precisa, o cartão ainda abre o assistente dele, e o selo lembra qual nível salva o trabalho.
 
 Os seguintes itens são exibidos na janela principal do DWSIM:
 

@@ -2,7 +2,7 @@
 
 Der Simulationsimport liest einen Fall, der in einem anderen Prozesssimulator erstellt wurde, und baut in DWSIM dasselbe Fließbild auf: die Komponenten, das Stoffdatenpaket, die Ströme mit ihren Bedingungen, die Grundoperationen mit ihren Spezifikationen und die Verbindungen zwischen ihnen. Danach löst er das Fließbild und vergleicht, wenn die Quelldatei Ergebnisse enthält, die beiden Lösungen Strom für Strom.
 
-Der Import gehört zur Patreon-Edition und steht jeder Mitgliedschaftsstufe offen. Er ist der Eintrag **Dateien aus anderen Prozesssimulatoren importieren** (*Import files from other process simulators*) im Menü **Datei** (*File*), sowohl in der klassischen als auch in der plattformübergreifenden Oberfläche. In der plattformübergreifenden Oberfläche gehört das Menü zum Simulationsfenster, sodass der Eintrag erscheint, sobald ein Fließbild geöffnet ist.
+Der Import gehört zur Patreon-Edition und steht allen Benutzern dieser Edition offen, ob Mitglied oder nicht. Er ist der Eintrag **Dateien aus anderen Prozesssimulatoren importieren** (*Import files from other process simulators*) im Menü **Datei** (*File*), sowohl in der klassischen als auch in der plattformübergreifenden Oberfläche. In der plattformübergreifenden Oberfläche gehört das Menü zum Simulationsfenster, sodass der Eintrag erscheint, sobald ein Fließbild geöffnet ist.
 
 Der Import liest die Dateien selbst. Er wurde ohne die Programmierschnittstelle (API) eines der anderen Programme gebaut und braucht keines von ihnen auf dem Rechner installiert. Die Namen der Simulatoren sind Marken ihrer Eigentümer.
 

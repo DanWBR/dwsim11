@@ -4,7 +4,7 @@
 
 過程模擬器回答的問題是*裝置會怎麼做？*操作員培訓模擬器提出的是另一個問題：*操作員會怎麼做？*操作員培訓模擬器（OTS）將 DWSIM 動態流程圖變成一個培訓平臺。教員以選定的速度執行裝置，講解時將其凍結，注入故障併為學員評分。學員通過控制室畫面（包括儀表面板、報警、趨勢和聯鎖）操作裝置，始終看不到流程圖。這類培訓模擬器是過程工業的標準做法，使用它們的理由（更安全的開車、更少的停車、操作員在異常情況發生之前就已經見過它）已有充分的文獻記載。
 
-OTS 是 DWSIM Patreon 第 3 級（Premium+）的一部分，在兩種介面中都可以使用：Windows 上的經典介面，以及 Windows、Linux 和 macOS 上的跨平臺介面。訂閱生效後，主選單欄上會出現 **OTS**（*Operator Training*）選單，其中包含五個選單項：**教員站**（*Instructor Station*）、**操作員面板**（*Operator Panel*）、**操作員畫面**（*Operator Screens*）、**操作員畫面設計器**（*Operator Screens Designer*）和**操作員站（遠端）**（*Operator Station (Remote)*）。兩種介面中的檔案、場景和畫面都相同，因此使用其中一種介面的教員可以將案例交給使用另一種介面的學員。
+OTS 是 DWSIM Patreon 第 3 級（Premium+）的一部分，在兩種介面中都可以使用：Windows 上的經典介面，以及 Windows、Linux 和 macOS 上的跨平臺介面。主選單欄上的 **操作員培訓**（Operator Training）選單在所有會員級別下都能開啟；低於 3 級時，DWSIM 不會把培訓設定儲存到模擬檔案中，也不會匯出它。該選單包含五個選單項：**教員站**（Instructor Station）、**操作員面板**（Operator Panel）、**操作員畫面**（Operator Screens）、**操作員畫面設計器**（Operator Screens Designer）和**操作員站（遠端）**（Operator Station (Remote)）。兩種介面中的檔案、場景和畫面都相同，因此使用其中一種介面的教員可以將案例交給使用另一種介面的學員。
 
 該系統由六個部分組成，它們都建立在本章前面介紹的動態流程圖之上：
 

@@ -6,7 +6,7 @@ A hazard and operability study (HAZOP) goes through a plant one part at a time a
 
 A HAZOP team spends much of its time copying information that already sits in the simulation: the operating conditions of each line, the loops, the alarm limits, the interlocks and the relief valves. The HAZOP study of DWSIM starts from that information. DWSIM proposes the nodes, writes the causes it can find in the flowsheet with their safeguards, and gives each cause its numbers from the steady model and, when the flowsheet has a dynamic setup, from a dynamic run. The team reads, corrects and completes the worksheet, ranks the risks and writes the recommendations. Whatever the program or the AI assistant proposes stays a draft until the team accepts it.
 
-The HAZOP study is part of DWSIM Patreon, level 2 (Premium), in the Classic interface and in the cross-platform interface. Once the subscription is active, a **Process Safety** menu appears on the main menu bar with the **HAZOP Study** entry. The studies are kept inside the simulation file, so they travel with the flowsheet, and a flowsheet can hold several studies. The grey line at the foot of the window says where the study stands: the nodes, the deviations without a cause, the drafts to review, the causes without a rank and the open actions.
+The HAZOP study is part of DWSIM Patreon, level 2 (Premium), in the Classic interface and in the cross-platform interface. The **Process Safety** menu of the main menu bar has the **HAZOP Study** entry at every membership level; below level 2 the study runs, but DWSIM doesn’t save it in the simulation file, export it or add it to reports. The studies are kept inside the simulation file, so they travel with the flowsheet, and a flowsheet can hold several studies. The grey line at the foot of the window says where the study stands: the nodes, the deviations without a cause, the drafts to review, the causes without a rank and the open actions.
 
 #### The study and its template
 
@@ -138,7 +138,7 @@ Each cause has a severity and a likelihood before the recommendations and again 
 
 **Export report** writes, into a folder, the report in Word and in PDF, the Excel workbook with the study, a sheet per node and the action list, the action list on its own, and the P&IDs with the nodes in their colours (one with every node, and one per node). The report has the study details, the team and sessions, the template, a picture of the flowsheet with the nodes, one worksheet per node with the numbers of the model, the scenarios of the dynamic runs grouped by fault with their trends, the risk matrix and the action list. When the AI assistant brought items to the study, the report ends with them and with the team’s answer to each (section [Hints and reviews](#sec:hazop_hints)). **Document form...** chooses the form of the report, Petrobras N-381 or ISO 7200, and fills in its fields (section [Document forms](248-drawings-with-cadcraft.md#sec:document_forms)).
 
-The HAZOP studies also go to the simulation report. When the flowsheet has a HAZOP study and the subscription is Premium, the Report window of the Results menu offers the section **HAZOP Study**, in which you tick the studies that the report brings. The section is written with the other sections of the report, as PDF, Word, Excel or HTML.
+The HAZOP studies also go to the simulation report. When the flowsheet has a HAZOP study, the Report window of the Results menu offers the section **HAZOP Study**, in which you tick the studies that the report brings; below Premium the section only says which level it needs. The section is written with the other sections of the report, as PDF, Word, Excel or HTML.
 
 #### The AI assistant
 
@@ -174,7 +174,7 @@ The buttons **Review this node**, **What’s missing?** and **Challenge this ran
 
 The depth of the review follows the AI model. A model on the user’s computer with fewer than 30 billion parameters reviews at the basic depth: it explains DWSIM’s findings in the chat and writes at most two hints, without proposals. A larger local model or a hosted model (Claude, GPT, Gemini) reviews at the full depth: it also reads the node’s alarms and model results, searches its knowledge base for the checklist of the equipment, the criteria of independent protection layers and the human error and maintenance causes, and writes hints with proposals. The assistant’s settings page has the option **Safety review depth** to fix the depth.
 
-For the cause “LV-100 fails closed” of the example, a full review by claude-opus-5-5 wrote four hints (figure [7](#fig:hazop_hints)). The first says that the manual bypass of LV-100 can’t count as an independent protection layer, because an alarm doesn’t call the operator to it in the dynamic run. The second says that the consequences leave out the 37.1 bar g of the run. The third proposes the ranks 4D before and 4B after a high-high level trip and a relief valve. The fourth says that LIC-100 and the level alarms read the same transmitter.
+For the cause “LV-100 fails closed” of the example, a full review by claude-opus-5-5 wrote four hints (figure [7](#fig:hazop_hints)). The first says that the manual bypass of LV-100 can’t count as an independent protection layer, because an alarm doesn’t call the operator to it in the dynamic run. The second says that the consequences leave out the 37.1 barg of the run. The third proposes the ranks 4D before and 4B after a high-high level trip and a relief valve. The fourth says that LIC-100 and the level alarms read the same transmitter.
 
 
 
@@ -207,8 +207,8 @@ DWSIM proposed two nodes, V-100 and V-200, and the team made a third one out of 
 
 | **Cause** | **What the model gives** |
 |:---|:---|
-| PV-100 fails closed | V-100 can reach 44 bar g, above its design 31.9 bar g (estimated); a relief load of 1.13 t/h needs 0.07 in$^2$ (API 520, orifice D). PIT-100 reaches H at 02:25 and HH at 03:40 of the run, and the high pressure trip acts at 03:45: 1.3 min for the operator. |
-| LV-100 fails open | 2.62 t/h of gas blow by into V-200, 3.9 times its normal gas flow; V-200 would need 0.596 in$^2$ (orifice H) at 8 bar g. LIT-100 reaches L at 04:45 and LL at 06:55, and the low level trip acts at 07:00. |
+| PV-100 fails closed | V-100 can reach 44 barg, above its design 31.9 barg (estimated); a relief load of 1.13 t/h needs 0.07 in$^2$ (API 520, orifice D). PIT-100 reaches H at 02:25 and HH at 03:40 of the run, and the high pressure trip acts at 03:45: 1.3 min for the operator. |
+| LV-100 fails open | 2.62 t/h of gas blow by into V-200, 3.9 times its normal gas flow; V-200 would need 0.596 in$^2$ (orifice H) at 8 barg. LIT-100 reaches L at 04:45 and LL at 06:55, and the low level trip acts at 07:00. |
 | LV-100 stuck | LIT-100 reaches H at 17:05 and HH at 27:00: 9.9 min, less than the 10 min of the operator’s response. The field operator opens the LV-100 bypass in about 2.6 min (the timed walk plus 1 min). |
 | LV-100 fails closed | The level of V-100 reaches the top in about 15 min (4.2 m$^3$ free at 16.3 m$^3$/h). |
 | Pool fire under V-100 | 8.3 m$^2$ wetted take 245 kW; a relief load of 2.8 t/h needs 0.158 in$^2$ (API 521 and API 520, orifice E). |

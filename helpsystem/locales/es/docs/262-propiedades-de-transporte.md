@@ -101,7 +101,7 @@ Si $Z_{RA}$ no está disponible, se calcula a partir del factor acéntrico del c
 
 
 \[
-Z_{RA}=0.2956-0.08775\omega,
+Z_{RA}=0.29056-0.08775\omega,
 \]
 
 
@@ -128,7 +128,7 @@ con
 
 \[
 \begin{eqnarray}
-\frac{\beta}{P} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
+\frac{\beta}{P_{c}} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
  &  & +\exp\left(4.79594+0.250047\omega+1.14188\omega^{2}\right)\left(1-T_{r}\right)^{4/3},
 \end{eqnarray}
 \]
@@ -271,14 +271,14 @@ La viscosidad de la fase vapor se calcula en dos pasos. Primero, cuando no hay d
 
 
 \[
-\eta\xi=\left[0,.807T_{r}^{0,618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
+\eta\xi=\left[0.807T_{r}^{0.618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
 \]
 
 
 
 
 \[
-\xi=0,176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
+\xi=0.176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
 \]
 
 
@@ -324,7 +324,7 @@ $\eta,\eta_{0}$ Viscosidad corregida / viscosidad calculada con el método de Lu
 
 $T_{c},P_{c}$ Propiedades críticas del componente
 
-$\rho_{r}$ Densidad reducida, $\rho/\rho_{c}=V/V_{c}$
+$\rho_{r}$ Densidad reducida, $\rho/\rho_{c}=V_{c}/V$
 
 $MM$ Peso molecular (kg/kmol)
 
@@ -358,11 +358,11 @@ Cuando no hay datos experimentales disponibles, la tensión superficial de la fa
 
 donde
 
-$\sigma$ Tensión superficial (N/m)
+$\sigma$ Tensión superficial (mN/m)
 
 $T_{c}$ Temperatura crítica (K)
 
-$P_{c}$ Presión crítica (Pa)
+$P_{c}$ Presión crítica (bar)
 
 $T_{br}$ Punto de ebullición normal reducido, $T_{b}/T_{c}$
 

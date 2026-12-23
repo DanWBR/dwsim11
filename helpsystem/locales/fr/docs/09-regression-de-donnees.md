@@ -69,7 +69,7 @@ Il existe cinq façons de remplir le tableau :
 
 - **Coller depuis un tableur :** copiez un bloc de cellules dans un tableur, cliquez sur la première cellule du tableau et appuyez sur Ctrl+V. Le bloc remplit le tableau à partir de cette cellule, et le tableau reçoit de nouvelles lignes lorsque le bloc dépasse la dernière. **Coller depuis le presse-papiers** (*Paste From the Clipboard*) fait de même avec le tableau entier.
 
-- **Importer un fichier :** choisissez un classeur XLSX (l’assistant lit sa première feuille) ou un fichier CSV, TSV ou TXT dans **Importer les points depuis un fichier** (*Import the points from a file*). Lorsque la première ligne contient des titres tels que T, P, x1, y1 (x1 et x2 pour l’ELL, x1, T liquidus (*Liquidus T*) et T solidus (*Solidus T*) pour l’ESL), l’assistant place chaque colonne d’après son titre, et il lit l’unité d’un titre tel que `T (K)` ou `P / kPa`. Lorsque le fichier n’a pas de titres, les colonnes suivent l’ordre du tableau. Si **Une importation remplace les points du tableau** (*An import replaces the points of the table*) est coché, l’importation remplace les points que le tableau contenait.
+- **Import a file:** pick an XLSX workbook (the wizard reads its first sheet) or a CSV, TSV or TXT file in **Import the points from a file**. When the first row has titles such as T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE, T, g1 and g2 for activity coefficients at infinite dilution), the wizard places each column by its title, and it reads the unit of a title such as `T (K)` or `P / kPa`. When the file doesn’t have titles, the columns go in the order of the table. With **An import replaces the points of the table** ticked, the import takes the place of the points that the table had.
 
 - **Rechercher dans la KDB** (*Search the KDB*) : télécharge les données ELV du couple depuis la Korean Thermophysical Properties Data Bank.
 
@@ -80,6 +80,14 @@ Lorsqu’un point ELV a une composition et une température ou une pression, **C
 Sous le tableau, l’assistant vérifie les données au fur et à mesure de la saisie : il signale les fractions molaires hors de l’intervalle 0 à 1, les valeurs vides dont les données ont besoin, les points qui répètent un point précédent, et un tableau qui contient moins de points que le modèle n’a de paramètres. Le graphique affiche les points.
 
 Pour les données T-x-y et P-x-y, l’assistant effectue aussi le test des aires de Herington. Il calcule les coefficients d’activité à partir des données avec une vapeur idéale et les pressions de vapeur des constituants, et il compare les aires de $\ln(\gamma_{1}/\gamma_{2})$ au-dessus et au-dessous de zéro en fonction de $x_{1}$ . D est l’aire nette rapportée à l’aire totale, en pourcentage. Les données isobares réussissent le test lorsque $D-J<10$ , où $J=150\,(T_{max}-T_{min})/T_{min}$ , et les données isothermes le réussissent lorsque $D<10$ . Les données couvrent rarement x1 de 0 à 1, donc considérez le test comme une indication. Si les données échouent au test, vérifiez les compositions de la vapeur, ou ajustez uniquement les températures ou les pressions.
+
+The regression can fit more than one table at once. **Add a Data Set** adds a table of another kind: T-x-y, P-x-y or T-P-x-y VLE, LLE, activity coefficients at infinite dilution, or azeotropes. Each set has its own table, its own constant temperature or pressure, and its own weight, and **Data set in the table** picks the set that the table shows. **Remove This Data Set** deletes the set in the table. The main data, whose kind the Compounds step picks, always stays.
+
+- **Activity coefficients at infinite dilution:** each point has the temperature and the activity coefficient at infinite dilution of the first compound in the second (g1), of the second in the first (g2), or both. The model calculates them at a mole fraction of 1E-8, and they need an activity model (NRTL, UNIQUAC or Wilson).
+
+- **Azeotropes:** each point has the temperature, the pressure and the mole fraction of the first compound in the azeotrope. The model calculates the bubble point of that liquid at that pressure, and the regression compares the bubble temperature with the measured one and the composition of the vapor with that of the liquid, since both are the same at an azeotrope.
+
+With more than one data set, the objective adds the mean of the squared deviations of each set times its weight. So that sets of different kinds can be added, the deviations of temperatures and pressures are divided by the measured values, those of mole fractions are taken as they are, and those of activity coefficients are taken on a log scale, all in percent. A weight of 0 leaves a set out of the fit, and the results still show how the model predicts it.
 
 #### Modèle
 
@@ -102,7 +110,7 @@ Le tableau des paramètres contient la valeur initiale et les limites de chaque 
 
 - **Réinitialiser les paramètres** (*Reset the Parameters*) : revient aux valeurs par défaut et aux limites du modèle.
 
-Si **Vapeur idéale** (*Ideal vapor*) est coché, les coefficients de fugacité de la vapeur valent 1 et toute la non-idéalité se trouve dans le liquide ; si cette option est décochée, Peng-Robinson calcule la vapeur. Utilisez les paramètres dans la simulation avec le même choix. Pour UNIQUAC et NRTL et des données à plusieurs températures, **Ajuster des paramètres dépendant de la température** (*Fit temperature-dependent parameters*) ajuste les paramètres à chaque température, puis leur ajuste une parabole $A+B\,T+C\,T^{2}$ , avec T en K. Le résultat contient A, B et C des deux paramètres.
+With **Ideal vapor** ticked, the fugacity coefficients of the vapor are 1 and all the non-ideality sits in the liquid; unticked, Peng-Robinson calculates the vapor. Use the parameters in the simulation with the same choice. For UNIQUAC and NRTL and data at more than one temperature, **Temperature dependence of A12 and A21** fits A12 and A21 as $A+B\,T$ or $A+B\,T+C\,T^{2}$ , with T in K, to all the points of all the data sets at once, and alpha12 stays constant. When the data are a single table, the wizard first fits the parameters at each temperature and passes a line or a parabola through them, and the fit of all the points starts from there. When there are several data sets, $A+B\,T+C\,T^{2}$ starts from $A+B\,T$ . The result has A, B and C of both parameters. If parameters fitted to activity coefficients at infinite dilution predict two liquids where the data don’t have them, a free alpha12 may help.
 
 #### Options de la régression
 
@@ -115,7 +123,7 @@ Si **Vapeur idéale** (*Ideal vapor*) est coché, les coefficients de fugacité 
 
 
 
-La régression minimise la somme des carrés des écarts entre les valeurs que calcule le modèle et les valeurs mesurées. Pour les données ELV, elle peut minimiser les écarts de la température ou de la pression de bulle et de la fraction molaire de la vapeur (recommandé), de la température ou de la pression seulement, ou de la composition de la vapeur seulement. Pour les données ELL, elle minimise les écarts des compositions des deux liquides, et pour les données ESL, ceux des températures du liquidus et du solidus. Si **Écarts relatifs** (*Relative deviations*) est coché, chaque écart est divisé par la valeur mesurée, afin que les petites valeurs pèsent autant que les grandes.
+The regression minimizes the sum of the squared deviations between the values that the model calculates and the measured ones. For VLE data, it can minimize the deviations of the bubble temperature or pressure and of the vapor mole fraction (recommended), of the temperature or pressure only, or of the vapor composition only. For LLE data, it minimizes the deviations of the compositions of both liquids, and for SLE data, those of the liquidus and solidus temperatures. With **Relative deviations** ticked, each deviation is divided by the measured value, so that small values weigh as much as large ones. With more than one data set, the wizard doesn’t show **Relative deviations**, because the deviations of temperatures and pressures are always relative then.
 
 Les valeurs par défaut conviennent à la plupart des données : IPOPT comme optimiseur, une tolérance de 1E-5 et 250 itérations. Si IPOPT ne s’éloigne pas des valeurs initiales, l’assistant poursuit avec Limited Memory BFGS à partir de celles-ci et l’indique dans les résultats. La liste des optimiseurs comprend aussi Truncated Newton, Nelder-Mead Simplex Downhill et les méthodes stochastiques de la bibliothèque SwarmOps.
 
@@ -146,6 +154,8 @@ Si vous modifiez les données, le modèle ou les options après une exécution, 
 
 
 Le résumé liste les paramètres et, pour chaque grandeur mesurée, l’écart absolu moyen (AAD), l’écart relatif absolu moyen (AARD, en pourcentage, avec les températures en K) et le plus grand écart avec son point. Il avertit aussi lorsqu’un paramètre a abouti sur l’une de ses limites, lorsque l’optimiseur a utilisé toutes ses itérations, lorsque le modèle n’a pas pu calculer certains points, et lorsqu’un écart est important.
+
+With more than one data set, the summary lists the deviations of each set, and **Data set** picks the set that the chart and the table show. For activity coefficients at infinite dilution, the chart shows them against the temperature. For azeotropes, it shows the measured temperatures and the bubble temperatures that the model calculates at the composition and the pressure of each azeotrope.
 
 Le graphique affiche le diagramme de phases avec les points mesurés et les courbes du modèle, les valeurs que calcule le modèle en fonction des valeurs mesurées, ou l’écart relatif de chaque point. Pour les données T-x-y, P-x-y et ESL, les courbes du diagramme de phases couvrent toute la plage de composition. Le tableau sous le graphique liste les valeurs mesurées et calculées de chaque point.
 

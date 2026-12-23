@@ -56,7 +56,7 @@ Cuando usted hace clic en una tarjeta, DWSIM abre un asistente corto. El asisten
 
 - **Compuestos y datos (*Compounds and Data*):** Usted crea compuestos y sólidos, regresa parámetros de interacción y gestiona las bases de datos de compuestos.
 
-Si una tarjeta necesita un nivel de membresía, muestra el nivel en una insignia (L2 o L3). Cuando su nivel es menor que el que la tarjeta necesita, la tarjeta también muestra un candado, y un clic en ella abre la comparación de los niveles.
+Si una tarjeta necesita un nivel de membresía, muestra el nivel en una insignia (L2 o L3). Cuando su nivel es menor que el que la tarjeta necesita, la tarjeta igualmente abre su asistente, y la insignia le recuerda qué nivel guarda el trabajo.
 
 En la ventana principal de DWSIM se muestran los siguientes elementos:
 

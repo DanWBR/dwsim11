@@ -56,7 +56,7 @@ Lorsque vous cliquez sur une carte, DWSIM ouvre un court assistant. L’assistan
 
 - **Constituants et données (*Compounds and Data*):** Vous créez des constituants et des solides, vous régressez des paramètres d’interaction et vous gérez les bases de données de constituants.
 
-Si une carte nécessite un niveau d’adhésion, elle l’indique par un badge (L2 ou L3). Lorsque votre niveau est inférieur à celui qu’exige la carte, celle-ci affiche aussi un cadenas, et un clic sur celui-ci ouvre la comparaison des niveaux.
+Si une carte nécessite un niveau d’adhésion, elle l’indique par un badge (L2 ou L3). Lorsque votre niveau est inférieur à celui qu’exige la carte, celle-ci ouvre quand même son assistant, et le badge vous rappelle avec quel niveau le travail est enregistré.
 
 Les éléments suivants sont affichés dans la fenêtre principale de DWSIM:
 

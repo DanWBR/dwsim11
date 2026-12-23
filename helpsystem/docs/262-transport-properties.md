@@ -33,7 +33,7 @@ $T_{r}$ Reduced temperature
 
 $Z_{RA}$ Rackett constant of the component (or the mixture)
 
-$R$ Ideal Gas constant (8,314 J/\[mol.K\])
+$R$ Ideal Gas constant (8.314 J/\[mol.K\])
 
 
 
@@ -101,7 +101,7 @@ If $Z_{RA}$ isn’t available, it is calculated from the component acentric fact
 
 
 \[
-Z_{RA}=0.2956-0.08775\omega,
+Z_{RA}=0.29056-0.08775\omega,
 \]
 
 
@@ -128,7 +128,7 @@ with
 
 \[
 \begin{eqnarray}
-\frac{\beta}{P} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
+\frac{\beta}{P_{c}} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
  &  & +\exp\left(4.79594+0.250047\omega+1.14188\omega^{2}\right)\left(1-T_{r}\right)^{4/3},
 \end{eqnarray}
 \]
@@ -171,7 +171,7 @@ $\rho$ Density (kg/m³)
 
 $V$ Specific volume of the fluid (m³/mol)
 
-$MM$ Liquid phase molecular volume (kg/kmol)
+$MM$ Liquid phase molecular weight (kg/kmol)
 
 
 
@@ -207,7 +207,7 @@ $P$ Pressure (Pa)
 
 $Z$ Vapor phase compressibility factor
 
-$R$ Ideal Gas constant (8,314 J/\[mol.K\])
+$R$ Ideal Gas constant (8.314 J/\[mol.K\])
 
 $T$ Temperature (K)
 
@@ -271,14 +271,14 @@ Vapor phase viscosity is calculated in two steps. First, when experimental data 
 
 
 \[
-\eta\xi=\left[0,.807T_{r}^{0,618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
+\eta\xi=\left[0.807T_{r}^{0.618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
 \]
 
 
 
 
 \[
-\xi=0,176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
+\xi=0.176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
 \]
 
 
@@ -324,7 +324,7 @@ $\eta,\eta_{0}$ Corrected viscosity / Lucas method calculated viscosity ( $\mu P
 
 $T_{c},P_{c}$ Component critical properties
 
-$\rho_{r}$ Reduced density, $\rho/\rho_{c}=V/V_{c}$
+$\rho_{r}$ Reduced density, $\rho/\rho_{c}=V_{c}/V$
 
 $MM$ Molecular weight (kg/kmol)
 
@@ -358,11 +358,11 @@ When experimental data is not available, the liquid phase surface tension is cal
 
 where
 
-$\sigma$ Surface tension (N/m)
+$\sigma$ Surface tension (mN/m)
 
 $T_{c}$ Critical temperature (K)
 
-$P_{c}$ Critical pressure (Pa)
+$P_{c}$ Critical pressure (bar)
 
 $T_{br}$ Reduced normal boiling point, $T_{b}/T_{c}$
 

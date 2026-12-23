@@ -101,7 +101,7 @@ Si $Z_{RA}$ n’est pas disponible, il est calculé à partir du facteur acentri
 
 
 \[
-Z_{RA}=0.2956-0.08775\omega,
+Z_{RA}=0.29056-0.08775\omega,
 \]
 
 
@@ -128,7 +128,7 @@ avec
 
 \[
 \begin{eqnarray}
-\frac{\beta}{P} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
+\frac{\beta}{P_{c}} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
  &  & +\exp\left(4.79594+0.250047\omega+1.14188\omega^{2}\right)\left(1-T_{r}\right)^{4/3},
 \end{eqnarray}
 \]
@@ -271,14 +271,14 @@ La viscosité de la phase vapeur est calculée en deux étapes. D’abord, lorsq
 
 
 \[
-\eta\xi=\left[0,.807T_{r}^{0,618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
+\eta\xi=\left[0.807T_{r}^{0.618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
 \]
 
 
 
 
 \[
-\xi=0,176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
+\xi=0.176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
 \]
 
 
@@ -324,7 +324,7 @@ $\eta,\eta_{0}$ Viscosité corrigée / viscosité calculée par la méthode de L
 
 $T_{c},P_{c}$ Propriétés critiques du composant
 
-$\rho_{r}$ Masse volumique réduite, $\rho/\rho_{c}=V/V_{c}$
+$\rho_{r}$ Masse volumique réduite, $\rho/\rho_{c}=V_{c}/V$
 
 $MM$ Masse molaire (kg/kmol)
 
@@ -358,11 +358,11 @@ Lorsque des données expérimentales ne sont pas disponibles, la tension superfi
 
 où
 
-$\sigma$ Tension superficielle (N/m)
+$\sigma$ Tension superficielle (mN/m)
 
 $T_{c}$ Température critique (K)
 
-$P_{c}$ Pression critique (Pa)
+$P_{c}$ Pression critique (bar)
 
 $T_{br}$ Point d’ébullition normal réduit, $T_{b}/T_{c}$
 

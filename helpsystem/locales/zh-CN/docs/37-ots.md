@@ -4,7 +4,7 @@
 
 过程模拟器回答的问题是*装置会怎么做？*操作员培训模拟器提出的是另一个问题：*操作员会怎么做？*操作员培训模拟器（OTS）将 DWSIM 动态流程图变成一个培训平台。教员以选定的速度运行装置，讲解时将其冻结，注入故障并为学员评分。学员通过控制室画面（包括仪表面板、报警、趋势和联锁）操作装置，始终看不到流程图。这类培训模拟器是过程工业的标准做法，使用它们的理由（更安全的开车、更少的停车、操作员在异常情况发生之前就已经见过它）已有充分的文献记载。
 
-OTS 是 DWSIM Patreon 第 3 级（Premium+）的一部分，在两种界面中都可以使用：Windows 上的经典界面，以及 Windows、Linux 和 macOS 上的跨平台界面。订阅生效后，主菜单栏上会出现 **OTS**（*Operator Training*）菜单，其中包含五个菜单项：**教员站**（*Instructor Station*）、**操作员面板**（*Operator Panel*）、**操作员画面**（*Operator Screens*）、**操作员画面设计器**（*Operator Screens Designer*）和**操作员站（远程）**（*Operator Station (Remote)*）。两种界面中的文件、场景和画面都相同，因此使用其中一种界面的教员可以将案例交给使用另一种界面的学员。
+OTS 是 DWSIM Patreon 第 3 级（Premium+）的一部分，在两种界面中都可以使用：Windows 上的经典界面，以及 Windows、Linux 和 macOS 上的跨平台界面。主菜单栏上的 **操作员培训**（Operator Training）菜单在所有会员级别下都能打开；低于 3 级时，DWSIM 不会把培训设置保存到模拟文件中，也不会导出它。该菜单包含五个菜单项：**教员站**（Instructor Station）、**操作员面板**（Operator Panel）、**操作员画面**（Operator Screens）、**操作员画面设计器**（Operator Screens Designer）和**操作员站（远程）**（Operator Station (Remote)）。两种界面中的文件、场景和画面都相同，因此使用其中一种界面的教员可以将案例交给使用另一种界面的学员。
 
 该系统由六个部分组成，它们都建立在本章前面介绍的动态流程图之上：
 

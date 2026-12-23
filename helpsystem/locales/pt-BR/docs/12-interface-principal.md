@@ -8,6 +8,8 @@ O DWSIM abre em uma tela de boas-vindas, que fica na mesma janela das simulaçõ
 
 Na edição de código aberto do DWSIM, a barra à esquerda mostra só o nome DWSIM, e os cartões que precisam da Patreon Edition mostram o rótulo "Patreon Edition". Quando você clica em um desses cartões, o DWSIM abre a página da Patreon Edition.
 
+Na Edição Patreon, um cartão ou uma ferramenta que precisa de um nível de apoio acima do seu mostra esse nível. Você ainda pode abri-lo e usá-lo, para experimentá-lo antes de apoiar o projeto ou subir de nível. Abaixo do nível, o DWSIM não salva o trabalho da ferramenta no arquivo da simulação, e também não o exporta nem o coloca em relatórios. Um bloco acima do seu nível calcula normalmente, mas uma simulação que o contém só pode ser salva com esse nível. Quando você abre uma dessas ferramentas ou adiciona um desses blocos, o DWSIM avisa com uma mensagem que tem a caixa "Não mostrar esta mensagem novamente".
+
 
 
 <a id="fig:welcome-crossplatform"></a>

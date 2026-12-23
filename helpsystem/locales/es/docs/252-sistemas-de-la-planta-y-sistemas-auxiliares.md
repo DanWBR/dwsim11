@@ -80,7 +80,7 @@ El asistente tiene estos pasos:
 
 1.  **Proceso Principal** (*Main Process*) ofrece aplicar primero las propuestas de DWSIM, para que los objetos que reconoce salgan del proceso principal;
 
-2.  **Sistemas** (*Systems*) lista los sistemas que el asistente puede agregar, con una breve descripción de cada uno. Si un sistema no se puede agregar a este diagrama de flujo, aparece como no disponible con el motivo, y si un sistema requiere un nivel más alto de DWSIM Patreon, muestra el nivel y permanece bloqueado;
+2.  **Sistemas** (*Systems*) lista los sistemas que el asistente puede agregar, con una breve descripción de cada uno. Si un sistema no se puede agregar a este diagrama de flujo, aparece como no disponible con el motivo, y si un sistema requiere un nivel más alto de DWSIM Patreon, muestra el nivel. Aun así puede agregar el sistema y probarlo, pero una simulación que lo contiene solo se puede guardar con ese nivel;
 
 3.  un paso para cada sistema elegido, con su base y una vista previa de lo que va a agregar;
 

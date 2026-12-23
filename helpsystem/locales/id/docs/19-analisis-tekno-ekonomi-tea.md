@@ -554,7 +554,7 @@ Tombol “Ekspor CSV...” mengekspor seluruh analisis ke berkas yang dipisahkan
 
 ##### Laporan Simulasi
 
-Jika diagram alir memiliki studi tekno-ekonomi tersimpan dan langganannya adalah Premium+, jendela Laporan pada menu Hasil menawarkan bagian **Analisis Tekno-Ekonomi**. Bagian ini menuliskan indikator ekonomi, tabel peralatan, material dan utilitas, biaya modal dan operasi, arus kas terdiskonto beserta grafiknya, analisis sensitivitas dan distribusi Monte Carlo dari nilai sekarang bersih. Opsi bagian ini menghilangkan bagian yang tidak Anda inginkan. Bagian ini menghitung studi lagi dari kasus yang tersimpan dan membiarkan diagram alir seperti semula.
+Jika diagram alir memiliki studi tekno-ekonomi tersimpan, jendela Laporan pada menu Hasil menawarkan bagian **Analisis Tekno-Ekonomi**; di bawah Premium+, bagian ini hanya menyebutkan level yang diperlukannya. Bagian ini menuliskan indikator ekonomi, tabel peralatan, material dan utilitas, biaya modal dan operasi, arus kas terdiskonto beserta grafiknya, analisis sensitivitas dan distribusi Monte Carlo dari nilai sekarang bersih. Opsi bagian ini menghilangkan bagian yang tidak Anda inginkan. Bagian ini menghitung studi lagi dari kasus yang tersimpan dan membiarkan diagram alir seperti semula.
 
 ##### Antarmuka Lintas Platform
 

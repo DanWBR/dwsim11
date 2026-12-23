@@ -321,7 +321,7 @@ The “Export CSV...” button exports the complete analysis to a semicolon-sepa
 
 ##### Simulation Report
 
-When the flowsheet has a saved life cycle assessment and the subscription is Premium+, the Report window of the Results menu offers the section **Life Cycle Assessment**. It writes the impact categories per functional unit and per year, the contribution of each unit operation to a category that you choose, with its chart, the hotspots, the life cycle inventory and the normalization and weighting. The options of the section leave out the parts that you don’t want. The section computes the assessment again from the saved case and leaves the flowsheet as it was.
+When the flowsheet has a saved life cycle assessment, the Report window of the Results menu offers the section **Life Cycle Assessment**; below Premium+ the section only says which level it needs. It writes the impact categories per functional unit and per year, the contribution of each unit operation to a category that you choose, with its chart, the hotspots, the life cycle inventory and the normalization and weighting. The options of the section leave out the parts that you don’t want. The section computes the assessment again from the saved case and leaves the flowsheet as it was.
 
 ##### Cross-Platform Interface
 

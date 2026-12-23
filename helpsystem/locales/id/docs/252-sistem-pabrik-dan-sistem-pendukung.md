@@ -80,7 +80,7 @@ Wisaya ini memiliki langkah-langkah berikut:
 
 1.  **Proses Utama** (*Main Process*) menawarkan untuk menerapkan usulan DWSIM terlebih dahulu, sehingga objek-objek yang dikenalinya keluar dari proses utama;
 
-2.  **Sistem** (*Systems*) mencantumkan sistem-sistem yang dapat ditambahkan oleh wisaya, masing-masing dengan deskripsi singkat. Jika sebuah sistem tidak dapat ditambahkan ke diagram alir ini, sistem tersebut ditampilkan sebagai tidak tersedia beserta alasannya, dan jika sebuah sistem memerlukan level DWSIM Patreon yang lebih tinggi, sistem tersebut menampilkan levelnya dan tetap terkunci;
+2.  **Sistem** (*Systems*) mencantumkan sistem-sistem yang dapat ditambahkan oleh wisaya, masing-masing dengan deskripsi singkat. Jika sebuah sistem tidak dapat ditambahkan ke diagram alir ini, sistem tersebut ditampilkan sebagai tidak tersedia beserta alasannya, dan jika sebuah sistem memerlukan level DWSIM Patreon yang lebih tinggi, sistem tersebut menampilkan levelnya. Anda tetap dapat menambahkan sistem itu dan mencobanya, tetapi simulasi yang memuatnya hanya dapat disimpan dengan level tersebut;
 
 3.  satu langkah untuk setiap sistem yang dipilih, dengan basis desainnya dan pratinjau dari apa yang akan ditambahkannya;
 

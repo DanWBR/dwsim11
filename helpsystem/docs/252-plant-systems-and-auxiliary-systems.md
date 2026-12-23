@@ -80,7 +80,7 @@ The wizard has these steps:
 
 1.  **Main Process** offers to apply the proposals of DWSIM first, so that the objects it recognises leave the main process;
 
-2.  **Systems** lists the systems the wizard can add, with a short description each. If a system can’t be added to this flowsheet, it shows as unavailable with the reason, and if a system needs a higher level of DWSIM Patreon, it shows the level and stays locked;
+2.  **Systems** lists the systems the wizard can add, with a short description each. If a system can’t be added to this flowsheet, it shows as unavailable with the reason, and if a system needs a higher level of DWSIM Patreon, it shows the level. You can still add the system and try it, but a simulation that contains it can only be saved with that level;
 
 3.  one step for each chosen system, with its basis and a preview of what it will add;
 

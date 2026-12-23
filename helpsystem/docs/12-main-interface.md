@@ -8,6 +8,8 @@ It is the same welcome screen as the one of the Classic UI (Section [§](05-welc
 
 In the open source edition of DWSIM, the bar on the left shows only the name DWSIM, and the cards that need the Patreon Edition show the label "Patreon Edition". When you click one of those cards, DWSIM opens the page of the Patreon Edition.
 
+In the Patreon Edition, a card or a tool that needs a membership level above yours shows that level. You can still open it and use it, so that you can try it before you join or upgrade. Below the level, DWSIM doesn’t save the work of the tool in the simulation file, and it doesn’t export it or add it to reports. A block above your level calculates as usual, but a simulation that contains it can only be saved with that level. When you open such a tool or add such a block, DWSIM tells you so in a message that has the box "Don’t show this message again".
+
 
 
 <a id="fig:welcome-crossplatform"></a>

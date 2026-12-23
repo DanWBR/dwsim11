@@ -554,7 +554,7 @@ Le bouton « Exporter en CSV... » exporte l’analyse complète dans un fichier
 
 ##### Rapport de simulation
 
-Lorsque le schéma de procédé contient une étude technico-économique enregistrée et que l’abonnement est Premium+, la fenêtre Rapport du menu Résultats propose la section **Analyse technico-économique**. Elle écrit les indicateurs économiques, les tableaux des équipements, des matériaux et des utilités, les coûts d’investissement et d’exploitation, les flux de trésorerie actualisés avec leur graphique, l’analyse de sensibilité et la distribution de Monte-Carlo de la valeur actuelle nette. Les options de la section permettent d’omettre les parties dont vous n’avez pas besoin. La section recalcule l’étude à partir du cas enregistré et laisse le schéma de procédé tel qu’il était.
+Lorsque le schéma de procédé contient une étude technico-économique enregistrée, la fenêtre Rapport du menu Résultats propose la section **Analyse technico-économique** ; en dessous de Premium+, la section indique seulement le niveau dont elle a besoin. Elle écrit les indicateurs économiques, les tableaux des équipements, des matériaux et des utilités, les coûts d’investissement et d’exploitation, les flux de trésorerie actualisés avec leur graphique, l’analyse de sensibilité et la distribution de Monte-Carlo de la valeur actuelle nette. Les options de la section permettent d’omettre les parties dont vous n’avez pas besoin. La section recalcule l’étude à partir du cas enregistré et laisse le schéma de procédé tel qu’il était.
 
 ##### Interface multiplateforme
 

@@ -321,7 +321,7 @@ Le bouton « Exporter en CSV... » exporte l’analyse complète dans un fichier
 
 ##### Rapport de simulation
 
-Lorsque le schéma de procédé contient une analyse du cycle de vie enregistrée et que l’abonnement est Premium+, la fenêtre Rapport du menu Résultats propose la section **Analyse du cycle de vie**. Elle écrit les catégories d’impact par unité fonctionnelle et par an, la contribution de chaque opération unitaire à une catégorie que vous choisissez, avec son graphique, les points critiques, l’inventaire du cycle de vie et la normalisation et la pondération. Les options de la section permettent d’omettre les parties dont vous n’avez pas besoin. La section recalcule l’évaluation à partir du cas enregistré et laisse le schéma de procédé tel qu’il était.
+Lorsque le schéma de procédé contient une analyse du cycle de vie enregistrée, la fenêtre Rapport du menu Résultats propose la section **Analyse du cycle de vie** ; en dessous de Premium+, la section indique seulement le niveau dont elle a besoin. Elle écrit les catégories d’impact par unité fonctionnelle et par an, la contribution de chaque opération unitaire à une catégorie que vous choisissez, avec son graphique, les points critiques, l’inventaire du cycle de vie et la normalisation et la pondération. Les options de la section permettent d’omettre les parties dont vous n’avez pas besoin. La section recalcule l’évaluation à partir du cas enregistré et laisse le schéma de procédé tel qu’il était.
 
 ##### Interface multiplateforme
 

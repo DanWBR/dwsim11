@@ -321,7 +321,7 @@ Die Schaltfläche “CSV exportieren...” (*Export CSV...*) exportiert die voll
 
 ##### Simulationsbericht
 
-Wenn das Fließbild eine gespeicherte Ökobilanz enthält und das Abonnement Premium+ ist, bietet das Berichtsfenster des Menüs Ergebnisse den Abschnitt **Ökobilanz** an. Er schreibt die Wirkungskategorien je funktioneller Einheit und je Jahr, den Beitrag jeder Grundoperation zu einer von Ihnen gewählten Kategorie mit dem zugehörigen Diagramm, die Hotspots, die Sachbilanz sowie die Normierung und Gewichtung. Mit den Optionen des Abschnitts lassen sich die Teile weglassen, die Sie nicht möchten. Der Abschnitt berechnet die Bewertung aus dem gespeicherten Fall neu und lässt das Fließbild unverändert.
+Wenn das Fließbild eine gespeicherte Ökobilanz enthält, bietet das Berichtsfenster des Menüs Ergebnisse den Abschnitt **Ökobilanz** an; unterhalb von Premium+ gibt der Abschnitt nur an, welche Stufe er benötigt. Er schreibt die Wirkungskategorien je funktioneller Einheit und je Jahr, den Beitrag jeder Grundoperation zu einer von Ihnen gewählten Kategorie mit dem zugehörigen Diagramm, die Hotspots, die Sachbilanz sowie die Normierung und Gewichtung. Mit den Optionen des Abschnitts lassen sich die Teile weglassen, die Sie nicht möchten. Der Abschnitt berechnet die Bewertung aus dem gespeicherten Fall neu und lässt das Fließbild unverändert.
 
 ##### Plattformübergreifende Oberfläche
 

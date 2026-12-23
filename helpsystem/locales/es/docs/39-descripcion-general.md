@@ -2,7 +2,7 @@
 
 El importador de simulaciones lee un caso creado en otro simulador de procesos y construye el mismo diagrama de flujo en DWSIM: los compuestos, el paquete de propiedades, las corrientes con sus condiciones, las operaciones unitarias con sus especificaciones y las conexiones entre ellas. Luego resuelve el diagrama de flujo y, cuando el archivo de origen contiene resultados, compara las dos soluciones corriente por corriente.
 
-El importador forma parte de la edición Patreon y está disponible para todos los niveles de membresía. Es el elemento **Importar archivos de otros simuladores de procesos** (*Import files from other process simulators*) del menú **Archivo** (*File*), en las interfaces clásica y multiplataforma. En la interfaz multiplataforma, el menú pertenece a la ventana de la simulación, de modo que el elemento aparece cuando hay un diagrama de flujo abierto.
+El importador forma parte de la edición Patreon y funciona para todos los usuarios de esa edición, sean miembros o no. Es el elemento **Importar archivos de otros simuladores de procesos** (*Import files from other process simulators*) del menú **Archivo** (*File*), en las interfaces clásica y multiplataforma. En la interfaz multiplataforma, el menú pertenece a la ventana de la simulación, de modo que el elemento aparece cuando hay un diagrama de flujo abierto.
 
 El importador lee los archivos directamente. Se desarrolló sin la interfaz de programación (API) de ninguno de los otros programas, y no necesita que ninguno de ellos esté instalado en la computadora. Los nombres de los simuladores son marcas registradas de sus propietarios.
 

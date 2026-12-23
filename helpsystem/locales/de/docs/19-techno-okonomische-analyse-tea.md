@@ -554,7 +554,7 @@ Die Schaltfläche “CSV exportieren...” (*Export CSV...*) exportiert die voll
 
 ##### Simulationsbericht
 
-Wenn das Fließbild eine gespeicherte techno-ökonomische Studie enthält und das Abonnement Premium+ ist, bietet das Berichtsfenster des Menüs Ergebnisse den Abschnitt **Techno-ökonomische Analyse** an. Er schreibt die wirtschaftlichen Kennzahlen, die Tabellen der Apparate, Werkstoffe und Betriebsmittel, die Kapital- und Betriebskosten, den diskontierten Zahlungsstrom mit seinem Diagramm, die Sensitivitätsanalyse und die Monte-Carlo-Verteilung des Kapitalwerts. Mit den Optionen des Abschnitts lassen sich die Teile weglassen, die Sie nicht möchten. Der Abschnitt berechnet die Studie aus dem gespeicherten Fall neu und lässt das Fließbild unverändert.
+Wenn das Fließbild eine gespeicherte techno-ökonomische Studie enthält, bietet das Berichtsfenster des Menüs Ergebnisse den Abschnitt **Techno-ökonomische Analyse** an; unterhalb von Premium+ gibt der Abschnitt nur an, welche Stufe er benötigt. Er schreibt die wirtschaftlichen Kennzahlen, die Tabellen der Apparate, Werkstoffe und Betriebsmittel, die Kapital- und Betriebskosten, den diskontierten Zahlungsstrom mit seinem Diagramm, die Sensitivitätsanalyse und die Monte-Carlo-Verteilung des Kapitalwerts. Mit den Optionen des Abschnitts lassen sich die Teile weglassen, die Sie nicht möchten. Der Abschnitt berechnet die Studie aus dem gespeicherten Fall neu und lässt das Fließbild unverändert.
 
 ##### Plattformübergreifende Oberfläche
 

@@ -554,7 +554,7 @@ El botón “Exportar CSV...” (*Export CSV...*) exporta el análisis completo 
 
 ##### Informe de la simulación
 
-Cuando el diagrama de flujo tiene un estudio tecnoeconómico guardado y la suscripción es Premium+, la ventana Informe (*Report*) del menú Resultados (*Results*) ofrece la sección **Análisis tecnoeconómico** (*Techno-Economic Analysis*). La sección escribe los indicadores económicos, las tablas de equipos, materiales y servicios auxiliares, los costos de capital y de operación, el flujo de caja descontado con su gráfico, el análisis de sensibilidad y la distribución de Monte Carlo del valor presente neto. Las opciones de la sección excluyen las partes que usted no desee. La sección vuelve a calcular el estudio a partir del caso guardado y deja el diagrama de flujo como estaba.
+Cuando el diagrama de flujo tiene un estudio tecnoeconómico guardado, la ventana Informe (*Report*) del menú Resultados (*Results*) ofrece la sección **Análisis tecnoeconómico** (*Techno-Economic Analysis*); por debajo de Premium+, la sección solo indica qué nivel necesita. La sección escribe los indicadores económicos, las tablas de equipos, materiales y servicios auxiliares, los costos de capital y de operación, el flujo de caja descontado con su gráfico, el análisis de sensibilidad y la distribución de Monte Carlo del valor presente neto. Las opciones de la sección excluyen las partes que usted no desee. La sección vuelve a calcular el estudio a partir del caso guardado y deja el diagrama de flujo como estaba.
 
 ##### Interfaz multiplataforma
 

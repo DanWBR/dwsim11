@@ -8,6 +8,8 @@ C’est le même écran d’accueil que celui de l’interface classique (*Class
 
 Dans l’édition open source de DWSIM, la barre de gauche n’affiche que le nom DWSIM, et les cartes qui nécessitent l’édition Patreon portent l’étiquette « Édition Patreon ». Lorsque vous cliquez sur l’une de ces cartes, DWSIM ouvre la page de l’édition Patreon.
 
+Dans la Patreon Edition, une carte ou un outil qui nécessite un niveau d’adhésion supérieur au vôtre affiche ce niveau. Vous pouvez quand même l’ouvrir et l’utiliser, pour l’essayer avant d’adhérer ou de passer à un niveau supérieur. En dessous du niveau, DWSIM n’enregistre pas le travail de l’outil dans le fichier de la simulation, et il ne l’exporte pas et ne l’ajoute pas aux rapports. Un bloc au-dessus de votre niveau calcule normalement, mais une simulation qui le contient ne peut être enregistrée qu’avec ce niveau. Quand vous ouvrez un tel outil ou ajoutez un tel bloc, DWSIM vous le signale dans un message qui comporte la case "Ne plus afficher ce message".
+
 
 
 <a id="fig:welcome-crossplatform"></a>

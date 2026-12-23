@@ -101,7 +101,7 @@ Wenn $Z_{RA}$ nicht verfügbar ist, wird es aus dem azentrischen Faktor der Komp
 
 
 \[
-Z_{RA}=0.2956-0.08775\omega,
+Z_{RA}=0.29056-0.08775\omega,
 \]
 
 
@@ -128,7 +128,7 @@ mit
 
 \[
 \begin{eqnarray}
-\frac{\beta}{P} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
+\frac{\beta}{P_{c}} & = & -1-9.070217\left(1-T_{r}\right)^{1/3}+62.45326\left(1-T_{r}\right)^{2/3}-135.1102\left(1-T_{r}\right)+ \\
  &  & +\exp\left(4.79594+0.250047\omega+1.14188\omega^{2}\right)\left(1-T_{r}\right)^{4/3},
 \end{eqnarray}
 \]
@@ -171,7 +171,7 @@ $\rho$ Dichte (kg/m³)
 
 $V$ spezifisches Volumen des Fluids (m³/mol)
 
-$MM$ Molekülvolumen der Flüssigphase (kg/kmol)
+$MM$ Molmasse der Flüssigphase (kg/kmol)
 
 
 
@@ -271,14 +271,14 @@ Die Viskosität der Dampfphase wird in zwei Schritten berechnet. Zuerst, wenn ke
 
 
 \[
-\eta\xi=\left[0,.807T_{r}^{0,618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
+\eta\xi=\left[0.807T_{r}^{0.618}-0.357\exp(-0.449T_{r})+0.34\exp(-4.058T_{r})+0.018\right]
 \]
 
 
 
 
 \[
-\xi=0,176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
+\xi=0.176\left(\frac{T_{c}}{MM^{3}P_{c}^{4}}\right)^{1/6},
 \]
 
 
@@ -324,7 +324,7 @@ $\eta,\eta_{0}$ korrigierte Viskosität / mit dem Lucas-Verfahren berechnete Vis
 
 $T_{c},P_{c}$ kritische Eigenschaften der Komponente
 
-$\rho_{r}$ reduzierte Dichte, $\rho/\rho_{c}=V/V_{c}$
+$\rho_{r}$ reduzierte Dichte, $\rho/\rho_{c}=V_{c}/V$
 
 $MM$ Molmasse (kg/kmol)
 
@@ -358,11 +358,11 @@ Wenn keine experimentellen Daten vorliegen, wird die Oberflächenspannung der Fl
 
 wobei
 
-$\sigma$ Oberflächenspannung (N/m)
+$\sigma$ Oberflächenspannung (mN/m)
 
 $T_{c}$ kritische Temperatur (K)
 
-$P_{c}$ kritischer Druck (Pa)
+$P_{c}$ kritischer Druck (bar)
 
 $T_{br}$ reduzierter Normalsiedepunkt, $T_{b}/T_{c}$
 

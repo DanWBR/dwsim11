@@ -69,7 +69,7 @@ Há cinco maneiras de preencher a tabela:
 
 - **Colar de uma planilha:** copie um bloco de células em uma planilha, clique na primeira célula da tabela e pressione Ctrl+V. O bloco preenche a tabela a partir dessa célula, e a tabela ganha novas linhas quando o bloco ultrapassa a última. **Colar da Área de Transferência** (*Paste From the Clipboard*) faz o mesmo com a tabela inteira.
 
-- **Importar um arquivo:** escolha uma pasta de trabalho XLSX (o assistente lê a sua primeira planilha) ou um arquivo CSV, TSV ou TXT em **Importar os pontos de um arquivo** (*Import the points from a file*). Quando a primeira linha tem títulos como T, P, x1, y1 (x1 e x2 para LLE, x1, T liquidus (*Liquidus T*) e T solidus (*Solidus T*) para SLE), o assistente posiciona cada coluna pelo seu título, e lê a unidade de um título como `T (K)` ou `P / kPa`. Quando o arquivo não tem títulos, as colunas seguem a ordem da tabela. Com **Uma importação substitui os pontos da tabela** (*An import replaces the points of the table*) marcada, a importação toma o lugar dos pontos que a tabela tinha.
+- **Import a file:** pick an XLSX workbook (the wizard reads its first sheet) or a CSV, TSV or TXT file in **Import the points from a file**. When the first row has titles such as T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE, T, g1 and g2 for activity coefficients at infinite dilution), the wizard places each column by its title, and it reads the unit of a title such as `T (K)` or `P / kPa`. When the file doesn’t have titles, the columns go in the order of the table. With **An import replaces the points of the table** ticked, the import takes the place of the points that the table had.
 
 - **Buscar no KDB** (*Search the KDB*): baixa dados de VLE do par do Korean Thermophysical Properties Data Bank.
 
@@ -80,6 +80,14 @@ Quando um ponto de VLE tem uma composição e uma temperatura ou uma pressão, *
 Abaixo da tabela, o assistente verifica os dados enquanto você digita: ele aponta frações molares fora do intervalo de 0 a 1, valores vazios de que os dados precisam, pontos que repetem um ponto anterior e uma tabela com menos pontos do que o modelo tem parâmetros. O gráfico mostra os pontos.
 
 Para dados T-x-y e P-x-y, o assistente também executa o teste de áreas de Herington. Ele calcula os coeficientes de atividade a partir dos dados com vapor ideal e as pressões de vapor dos componentes, e compara as áreas de $\ln(\gamma_{1}/\gamma_{2})$ acima e abaixo de zero em função de $x_{1}$ . D é a área líquida sobre a área total, em porcentagem. Os dados isobáricos passam no teste quando $D-J<10$ , onde $J=150\,(T_{max}-T_{min})/T_{min}$ , e os dados isotérmicos passam quando $D<10$ . Os dados raramente cobrem x1 de 0 a 1, então tome o teste como uma orientação. Se os dados forem reprovados, verifique as composições do vapor, ou ajuste apenas as temperaturas ou as pressões.
+
+The regression can fit more than one table at once. **Add a Data Set** adds a table of another kind: T-x-y, P-x-y or T-P-x-y VLE, LLE, activity coefficients at infinite dilution, or azeotropes. Each set has its own table, its own constant temperature or pressure, and its own weight, and **Data set in the table** picks the set that the table shows. **Remove This Data Set** deletes the set in the table. The main data, whose kind the Compounds step picks, always stays.
+
+- **Activity coefficients at infinite dilution:** each point has the temperature and the activity coefficient at infinite dilution of the first compound in the second (g1), of the second in the first (g2), or both. The model calculates them at a mole fraction of 1E-8, and they need an activity model (NRTL, UNIQUAC or Wilson).
+
+- **Azeotropes:** each point has the temperature, the pressure and the mole fraction of the first compound in the azeotrope. The model calculates the bubble point of that liquid at that pressure, and the regression compares the bubble temperature with the measured one and the composition of the vapor with that of the liquid, since both are the same at an azeotrope.
+
+With more than one data set, the objective adds the mean of the squared deviations of each set times its weight. So that sets of different kinds can be added, the deviations of temperatures and pressures are divided by the measured values, those of mole fractions are taken as they are, and those of activity coefficients are taken on a log scale, all in percent. A weight of 0 leaves a set out of the fit, and the results still show how the model predicts it.
 
 #### Modelo
 
@@ -102,7 +110,7 @@ A tabela de parâmetros tem o valor inicial e os limites de cada parâmetro. Mar
 
 - **Redefinir os Parâmetros** (*Reset the Parameters*): volta aos valores padrão e aos limites do modelo.
 
-Com **Vapor ideal** (*Ideal vapor*) marcado, os coeficientes de fugacidade do vapor são 1 e toda a não idealidade fica no líquido; desmarcado, o Peng-Robinson calcula o vapor. Use os parâmetros na simulação com a mesma escolha. Para UNIQUAC e NRTL e dados a mais de uma temperatura, **Ajustar parâmetros dependentes da temperatura** (*Fit temperature-dependent parameters*) ajusta os parâmetros em cada temperatura e, em seguida, uma parábola $A+B\,T+C\,T^{2}$ a eles, com T em K. O resultado tem A, B e C dos dois parâmetros.
+With **Ideal vapor** ticked, the fugacity coefficients of the vapor are 1 and all the non-ideality sits in the liquid; unticked, Peng-Robinson calculates the vapor. Use the parameters in the simulation with the same choice. For UNIQUAC and NRTL and data at more than one temperature, **Temperature dependence of A12 and A21** fits A12 and A21 as $A+B\,T$ or $A+B\,T+C\,T^{2}$ , with T in K, to all the points of all the data sets at once, and alpha12 stays constant. When the data are a single table, the wizard first fits the parameters at each temperature and passes a line or a parabola through them, and the fit of all the points starts from there. When there are several data sets, $A+B\,T+C\,T^{2}$ starts from $A+B\,T$ . The result has A, B and C of both parameters. If parameters fitted to activity coefficients at infinite dilution predict two liquids where the data don’t have them, a free alpha12 may help.
 
 #### Opções da regressão
 
@@ -115,7 +123,7 @@ Com **Vapor ideal** (*Ideal vapor*) marcado, os coeficientes de fugacidade do va
 
 
 
-A regressão minimiza a soma dos quadrados dos desvios entre os valores que o modelo calcula e os medidos. Para dados de VLE, ela pode minimizar os desvios da temperatura ou da pressão de bolha e da fração molar do vapor (recomendado), apenas da temperatura ou da pressão, ou apenas da composição do vapor. Para dados de LLE, ela minimiza os desvios das composições dos dois líquidos e, para dados de SLE, os das temperaturas liquidus e solidus. Com **Desvios relativos** (*Relative deviations*) marcado, cada desvio é dividido pelo valor medido, para que os valores pequenos pesem tanto quanto os grandes.
+The regression minimizes the sum of the squared deviations between the values that the model calculates and the measured ones. For VLE data, it can minimize the deviations of the bubble temperature or pressure and of the vapor mole fraction (recommended), of the temperature or pressure only, or of the vapor composition only. For LLE data, it minimizes the deviations of the compositions of both liquids, and for SLE data, those of the liquidus and solidus temperatures. With **Relative deviations** ticked, each deviation is divided by the measured value, so that small values weigh as much as large ones. With more than one data set, the wizard doesn’t show **Relative deviations**, because the deviations of temperatures and pressures are always relative then.
 
 Os valores padrão servem para a maioria dos dados: IPOPT como otimizador, uma tolerância de 1E-5 e 250 iterações. Se o IPOPT não se afastar dos valores iniciais, o assistente continua com Limited Memory BFGS a partir deles e informa isso nos resultados. A lista de otimizadores também tem Truncated Newton, Nelder-Mead Simplex Downhill e os métodos estocásticos da biblioteca SwarmOps.
 
@@ -146,6 +154,8 @@ Se você alterar os dados, o modelo ou as opções depois de uma execução, o a
 
 
 O resumo lista os parâmetros e, para cada grandeza medida, o desvio absoluto médio (AAD), o desvio relativo absoluto médio (AARD, em porcentagem, com as temperaturas em K) e o maior desvio com o seu ponto. Ele também avisa quando um parâmetro terminou em um dos seus limites, quando o otimizador usou todas as suas iterações, quando o modelo não conseguiu calcular alguns pontos e quando um desvio é grande.
+
+With more than one data set, the summary lists the deviations of each set, and **Data set** picks the set that the chart and the table show. For activity coefficients at infinite dilution, the chart shows them against the temperature. For azeotropes, it shows the measured temperatures and the bubble temperatures that the model calculates at the composition and the pressure of each azeotrope.
 
 O gráfico mostra o diagrama de fases com os pontos medidos e as curvas do modelo, os valores que o modelo calcula contra os medidos, ou o desvio relativo de cada ponto. Para dados T-x-y, P-x-y e SLE, as curvas do diagrama de fases cobrem toda a faixa de composição. A tabela abaixo do gráfico lista os valores medidos e os calculados de cada ponto.
 

@@ -321,7 +321,7 @@ El botón “Exportar CSV...” (*Export CSV...*) exporta el análisis completo 
 
 ##### Informe de la simulación
 
-Cuando el diagrama de flujo tiene una evaluación del ciclo de vida guardada y la suscripción es Premium+, la ventana Informe (*Report*) del menú Resultados (*Results*) ofrece la sección **Evaluación del ciclo de vida** (*Life Cycle Assessment*). La sección escribe las categorías de impacto por unidad funcional y por año, la contribución de cada operación unitaria a una categoría que usted elija, con su gráfico, los puntos críticos, el inventario del ciclo de vida y la normalización y ponderación. Las opciones de la sección excluyen las partes que usted no desee. La sección vuelve a calcular la evaluación a partir del caso guardado y deja el diagrama de flujo como estaba.
+Cuando el diagrama de flujo tiene una evaluación del ciclo de vida guardada, la ventana Informe (*Report*) del menú Resultados (*Results*) ofrece la sección **Evaluación del ciclo de vida** (*Life Cycle Assessment*); por debajo de Premium+, la sección solo indica qué nivel necesita. La sección escribe las categorías de impacto por unidad funcional y por año, la contribución de cada operación unitaria a una categoría que usted elija, con su gráfico, los puntos críticos, el inventario del ciclo de vida y la normalización y ponderación. Las opciones de la sección excluyen las partes que usted no desee. La sección vuelve a calcular la evaluación a partir del caso guardado y deja el diagrama de flujo como estaba.
 
 ##### Interfaz multiplataforma
 

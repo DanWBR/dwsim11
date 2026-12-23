@@ -321,7 +321,7 @@ Tombol “Ekspor CSV...” mengekspor seluruh analisis ke berkas yang dipisahkan
 
 ##### Laporan Simulasi
 
-Jika diagram alir memiliki penilaian siklus hidup tersimpan dan langganannya adalah Premium+, jendela Laporan pada menu Hasil menawarkan bagian **Penilaian Siklus Hidup**. Bagian ini menuliskan kategori dampak per unit fungsional dan per tahun, kontribusi setiap operasi unit pada kategori yang Anda pilih, beserta grafiknya, titik kritis, inventaris siklus hidup, serta normalisasi dan pembobotan. Opsi bagian ini menghilangkan bagian yang tidak Anda inginkan. Bagian ini menghitung penilaian lagi dari kasus yang tersimpan dan membiarkan diagram alir seperti semula.
+Jika diagram alir memiliki penilaian siklus hidup tersimpan, jendela Laporan pada menu Hasil menawarkan bagian **Penilaian Siklus Hidup**; di bawah Premium+, bagian ini hanya menyebutkan level yang diperlukannya. Bagian ini menuliskan kategori dampak per unit fungsional dan per tahun, kontribusi setiap operasi unit pada kategori yang Anda pilih, beserta grafiknya, titik kritis, inventaris siklus hidup, serta normalisasi dan pembobotan. Opsi bagian ini menghilangkan bagian yang tidak Anda inginkan. Bagian ini menghitung penilaian lagi dari kasus yang tersimpan dan membiarkan diagram alir seperti semula.
 
 ##### Antarmuka Lintas Platform
 

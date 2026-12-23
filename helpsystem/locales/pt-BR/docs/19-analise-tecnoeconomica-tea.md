@@ -554,7 +554,7 @@ O botão “Exportar CSV...” (*Export CSV...*) exporta a análise completa par
 
 ##### Relatório da simulação
 
-Quando o fluxograma tem um estudo tecnoeconômico salvo e a assinatura é Premium+, a janela Relatório (*Report*) do menu Resultados (*Results*) oferece a seção **Análise Tecnoeconômica** (*Techno-Economic Analysis*). Ela escreve os indicadores econômicos, as tabelas de equipamentos, materiais e utilidades, os custos de capital e operacionais, o fluxo de caixa descontado com o seu gráfico, a análise de sensibilidade e a distribuição de Monte Carlo do valor presente líquido. As opções da seção omitem as partes que você não quer. A seção calcula o estudo novamente a partir do caso salvo e deixa o fluxograma como estava.
+Quando o fluxograma tem um estudo tecnoeconômico salvo, a janela Relatório (*Report*) do menu Resultados (*Results*) oferece a seção **Análise Tecnoeconômica** (*Techno-Economic Analysis*); abaixo do Premium+, a seção diz apenas de qual nível ela precisa. Ela escreve os indicadores econômicos, as tabelas de equipamentos, materiais e utilidades, os custos de capital e operacionais, o fluxo de caixa descontado com o seu gráfico, a análise de sensibilidade e a distribuição de Monte Carlo do valor presente líquido. As opções da seção omitem as partes que você não quer. A seção calcula o estudo novamente a partir do caso salvo e deixa o fluxograma como estava.
 
 ##### Interface multiplataforma
 

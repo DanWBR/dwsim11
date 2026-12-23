@@ -2,7 +2,7 @@
 
 Pengimpor simulasi membaca kasus yang dibuat di simulator proses lain dan membangun diagram alir yang sama di DWSIM: komponen, paket properti, aliran beserta kondisinya, operasi unit beserta spesifikasinya, dan sambungan di antaranya. Setelah itu ia menyelesaikan diagram alir dan, bila berkas sumber membawa hasil, membandingkan kedua solusi aliran demi aliran.
 
-Pengimpor adalah bagian dari edisi Patreon dan terbuka untuk setiap tingkat keanggotaan. Ia adalah butir **Impor berkas dari simulator proses lain** pada menu **Berkas**, di antarmuka Klasik dan Lintas Platform. Di antarmuka Lintas Platform menu tersebut milik jendela simulasi, sehingga butir ini muncul setelah diagram alir dibuka.
+Pengimpor adalah bagian dari edisi Patreon dan dapat digunakan oleh setiap pengguna edisi tersebut, baik anggota maupun bukan. Ia adalah butir **Impor berkas dari simulator proses lain** pada menu **Berkas**, di antarmuka Klasik dan Lintas Platform. Di antarmuka Lintas Platform menu tersebut milik jendela simulasi, sehingga butir ini muncul setelah diagram alir dibuka.
 
 Pengimpor membaca berkasnya secara langsung. Ia dibangun tanpa antarmuka pemrograman (API) dari program lain mana pun, dan tidak membutuhkan satu pun dari program tersebut terpasang di komputer. Nama simulator adalah merek dagang pemiliknya.
 

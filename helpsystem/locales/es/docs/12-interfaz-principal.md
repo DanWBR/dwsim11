@@ -8,6 +8,8 @@ Es la misma pantalla de bienvenida de la Interfaz clásica (*Classic UI*) (Secci
 
 En la edición de código abierto de DWSIM, la barra de la izquierda muestra solo el nombre DWSIM, y las tarjetas que necesitan la Patreon Edition muestran la etiqueta "Patreon Edition". Cuando usted hace clic en una de esas tarjetas, DWSIM abre la página de la Patreon Edition.
 
+En la Edición Patreon, una tarjeta o una herramienta que necesita un nivel de membresía superior al suyo muestra ese nivel. Aun así puede abrirla y usarla, para probarla antes de unirse o de subir de nivel. Por debajo del nivel, DWSIM no guarda el trabajo de la herramienta en el archivo de la simulación, y tampoco lo exporta ni lo incluye en informes. Un bloque por encima de su nivel calcula como siempre, pero una simulación que lo contiene solo se puede guardar con ese nivel. Cuando abre una de esas herramientas o agrega uno de esos bloques, DWSIM se lo indica con un mensaje que tiene la casilla "No volver a mostrar este mensaje".
+
 
 
 <a id="fig:welcome-crossplatform"></a>
