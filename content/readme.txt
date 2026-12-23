@@ -134,6 +134,7 @@ Version 11.1.0
 - [FIX] Pipe Network: the liquid draw of a separator lagged behind its feed, and gas that ran back into a separator didn't count against its feed
 - [FIX] Pipe Network: the branch above a gas lift injection took its inlet fluid from the wrong mixture
 - [FIX] Pipe Network: the Newton solver could stall on a branch with almost zero flow, a pipe that failed below its feasible rate lost its whole inlet pressure, and the solver trace changed the solution
+- [FIX] Pipe Network: the equipment palette and the properties panel of the cross-platform network designer kept their width when their splitter was dragged
 - [FIX] Activated Sludge Bioreactor with ASM1: from the second tank on, the model read the last state of the tank before it as acetate when the water didn't carry acetate
 - [FIX] PrHA: the flame detector ranges were compared with a total heat release of 450 kW, so the proposal asked for too many flame detectors
 - [FIX] PrHA: the fire and gas proposal could put a point gas detector right beside a vessel
