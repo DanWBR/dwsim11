@@ -34,6 +34,7 @@
 - [NEW] DAF: optional removals of the soluble COD and of the orthophosphate with a coagulant, and the total phosphorus removal in the results
 - [NEW] Operator Training: training sessions in the control room of DWSIM 3D, with the operator screens, faceplates, alarm beacon, horn, acknowledge and emergency buttons on the desks
 - [NEW] Operator Training: the interlocks are the items of the cause-and-effect matrix that the schedule runs
+- [NEW] Operator Training: ten themes for the operator screens, one for each session or station, with custom themes and equipment symbols that show the state of the equipment
 - [NEW] PrHA: the occupational study checks the work at height, the radiation of the flare and the manual drains
 - [NEW] PrHA: fire and gas mapping of point gas, open path and flame detectors against the releases of the plant, after ISA TR84.00.07
 - [NEW] PrHA: the fire and gas mapping follows ISA TR84.00.07 for the design cloud by confinement, the toxic cloud, grade A*, the alarm fire and the FGS effectiveness
@@ -60,6 +61,7 @@
 - [NEW] Fluid Characterization: one engine for both interfaces, the FluentAPI and the scripts
 - [NEW] Administrator policies: an IT department can lock the updates, the AI Assistant and its options, the online data, the scripts, the plugins and the network servers for every user of a computer
 - [NEW] Membership levels: every Plus tool opens and runs, and every Plus block calculates, below its level; only saving, exports and reports need the level
+- [NEW] Membership levels: a simulation above your level can be saved as a protected copy (.dwxmz.locked), which opens once the license key has the level
 - [NEW] User Guide and Tutorials: the control room, the access, relief and drainage, the plant systems, the colour mode, the fire and gas mapping, the spacing and maintenance, the measuring and export, the integrity study, the construction sequence, virtual reality, the DisperSim models, the Compound Creator, the Compound Subset package and the cause-and-effect matrices
 - [NEW] AI Assistant: asks for your permission before it sends data to a cloud provider, once for each provider
 - [CHG] Classic interface: the cause-and-effect matrices list their items in the grid, and the copy buttons work
