@@ -44,7 +44,7 @@ namespace DWSIM.Validation.Tests.Framework
             Cases.Add(s.ToString());
         }
 
-        /// <summary>One sample flowsheet: OK, LOAD-FAIL, SOLVE-FAIL or SOLVE-EX, with the first message.</summary>
+        /// <summary>One sample flowsheet: OK, LOAD-FAIL, SOLVE-FAIL, SOLVE-EX or SKIPPED, with the first message or the reason.</summary>
         public static void AddSample(string file, string status, double seconds, string detail)
         {
             var s = new StringBuilder("{");

@@ -16,6 +16,14 @@ namespace DWSIM.Validation.Tests.Samples
     /// a recoverable message rather than crash the suite.</summary>
     internal static class S01_AllSamples
     {
+        /// <summary>Samples that need a plug-in that DWSIM doesn't install. The test doesn't open them, and the
+        /// report lists them with the reason.</summary>
+        private static readonly System.Collections.Generic.Dictionary<string, string> NotTested =
+            new System.Collections.Generic.Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "Air Separation Unit (AI4Tech Multi-Stream Exchanger).dwxmz", "needs the AI4Tech multi-stream exchanger plug-in" },
+            };
+
         public static void Run()
         {
             var baseDir = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
@@ -39,6 +47,14 @@ namespace DWSIM.Validation.Tests.Samples
             Console.WriteLine();
             Console.WriteLine($"  {"File",-78} {"Status",-12} {"Time",10}  Detail");
             Console.WriteLine($"  {new string('-', 78)} {new string('-', 12)} {new string('-', 10)}  {new string('-', 50)}");
+
+            foreach (var path in files.Where(f => NotTested.ContainsKey(Path.GetFileName(f))).ToList())
+            {
+                var file = Path.GetFileName(path);
+                ResultLog.AddSample(file, "SKIPPED", 0, NotTested[file]);
+                Console.WriteLine($"  [SKIP] {file}: {NotTested[file]}");
+                files.Remove(path);
+            }
 
             foreach (var path in files)
             {
