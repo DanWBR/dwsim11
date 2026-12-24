@@ -106,6 +106,13 @@ Version 11.1.0
 - [NEW] User Guide and Tutorials: the control room, the access, relief and drainage, the plant systems, the colour mode, the fire and gas mapping, the spacing and maintenance, the measuring and export, the integrity study, the construction sequence, virtual reality, the DisperSim models, the Compound Creator, the Compound Subset package and the cause-and-effect matrices
 - [NEW] AI Assistant: asks for your permission before it sends data to a cloud provider, once for each provider
 - [NEW] Cross-platform interface: Auto-Connect option in the drawing toolbar (No, Yes, Smart), so that a block dropped from the palette gets new streams on its main ports or takes the free streams nearby
+- [NEW] Pipes: seven flow correlations for wells (Hagedorn and Brown, Duns and Ros, Gray, Aziz et al., Orkiszewski, Mukherjee and Brill, Ansari et al.), with a horizontal correlation for the flatter increments
+- [NEW] Pipes: friction and holdup factors for the well and the horizontal correlations
+- [NEW] Black Oil: Lasater solution gas, oil viscosity correlations (Beggs and Robinson, Glaso, Chew and Connally, Vasquez and Beggs) and the oil-water emulsion rule
+- [NEW] Process Safety: wizards in the HAZOP, LOPA, Management of Change and PrHA windows that fill the study in the order of the meeting
+- [NEW] Data Regression: several data sets in one case, with activity coefficients at infinite dilution and azeotropes
+- [NEW] Membership levels: Remove Key button in the license key panel
+- [NEW] Samples: air separation unit with AI4Tech multi-stream exchangers
 - [CHG] Classic interface: the cause-and-effect matrices list their items in the grid, and the copy buttons work
 - [CHG] Pipe Network: the editors, designers, dialogs, tabs and result values follow the interface language, with 1,647 new texts in the eight languages
 - [CHG] Pipe Network: a pipe network that solves with the Newton solver or in the dynamic mode needs level 3 to be saved
@@ -121,6 +128,14 @@ Version 11.1.0
 - [CHG] AI Assistant: the pages carry their fonts and libraries, so they work without internet access and don't contact Google or jsDelivr
 - [CHG] AI Assistant: the user guide texts that it searches have their equations, and an index that points to the Petrobras supplier portal takes the place of the summaries of Petrobras standards
 - [CHG] Auto connect of new blocks: every block gets a stream on each main port, and the ports marked (Optional) stay free; before, only 26 built-in block types got streams
+- [CHG] Pipe Network: the PIPESIM import takes the flow correlations with their friction and holdup factors, and the solution gas, oil viscosity and emulsion of each fluid
+- [CHG] Pipe Network: a shut-in well leaves the solve with the lines that only it fed
+- [CHG] Pipe Network: a drag on an empty spot of the designer moves the view
+- [CHG] Pipe Network: the outer loop tolerances of flow and composition default to 1e-5
+- [CHG] Pipe Network: the pipes of a Black Oil network are evaluated on several threads
+- [CHG] Pipe Network: the fire water wizard places its network, so DWSIM 3D draws it
+- [CHG] Classic interface: taller drop-down lists in the wizards, and action buttons that wrap onto more rows
+- [CHG] Plus blocks that are switched off are drawn faded and in grey
 - [FIX] Nested Loops flash: near the bubble point of mixtures such as water and ethanol on NRTL, the flash stopped before the phase compositions settled, so a heater that added 50 kW changed the enthalpy by 48.70 kW
 - [FIX] Automatic flash choice: mixtures of water with esters, ketones and ethers above 70 g/mol, such as water and n-butyl acetate, were solved with a single liquid phase
 - [FIX] NRTL, UNIQUAC and Wilson: for the pairs that the databases have twice, such as acetone and ethanol, the models took one parameter from each set
@@ -163,6 +178,14 @@ Version 11.1.0
 - [FIX] Classic interface: the second property package that an extension or a script added failed with "An item with the same key has already been added"
 - [FIX] Cross-Platform interface: the Connect tool couldn't link two unit operations; it now adds a stream between them
 - [FIX] Dynamic simulation: the chart of an integrator with many monitored variables didn't show any curve; it is now a stack of plots, one for each unit
+- [FIX] SRK: the nitrogen-oxygen, nitrogen-argon and oxygen-argon pairs didn't have interaction parameters
+- [FIX] Property packages: the overall liquid viscosity took the thermal conductivity of the third liquid phase in the place of its viscosity
+- [FIX] Pipes in dynamic mode: liquid-full lines, the initial content of the cells and the heat exchanged with the surroundings
+- [FIX] Pipes in dynamic mode: gas lines solve the pressures, the flows and the valves next to them together at each step
+- [FIX] Pipe Network: pipe sections ignored a roughness other than the catalog one of their material
+- [FIX] Pipe Network: a pipe kept its pressure-drop curve when the fluid at its ends changed
+- [FIX] Data Regression: the numerical gradient moved the fixed parameters and could step outside the limits
+- [FIX] Classic interface: the main window and the flowsheets showed in the taskbar without the DWSIM icon
 
 Version 11.0.1
 
