@@ -207,9 +207,13 @@ Utilisez le paquet de propriétés PRSV2. Vérifiez qu’il dispose des paramèt
 
 Vous pouvez utiliser le modèle de Chao-Seader, de Grayson-Streed ou de Lee-Kesler-Plöcker. Le modèle LKP est très lent, mais il peut être plus fiable selon le système. Le modèle LKP est très sensible aux valeurs des paramètres d’interaction utilisées. LKP attribue à l’hydrogène les constantes critiques effectives de Gunn, Chueh et Prausnitz, avec lesquelles les paramètres d’interaction de l’hydrogène de sa table ont été ajustés, et il estime le paramètre d’une paire absente de la table lorsque l’un des constituants est un hydrocarbure ou une fraction pétrolière et que l’autre est l’hydrogène, un hydrocarbure plus léger, l’azote, le monoxyde de carbone, le dioxyde de carbone ou le sulfure d’hydrogène. Les hydrocarbures dont les températures critiques sont dans un rapport de 1.3, ainsi que toutes les autres paires, prennent la valeur 1. L’éditeur de paramètres affiche les estimations; les valeurs de la table et celles saisies par l’utilisateur sont conservées.
 
-###### Séparation de l’air / systèmes de réfrigération {#séparation-de-lair-systèmes-de-réfrigération}
+###### Séparation de l’air
 
-Utilisez le paquet de propriétés CoolProp.
+Utilisez le paquet de propriétés GERG-2008. Il couvre l’azote, l’oxygène, l’argon, l’eau, le dioxyde de carbone, le monoxyde de carbone, l’hydrogène et l’hélium, et il a des paramètres ajustés pour les paires azote-oxygène, azote-argon et oxygène-argon. Si le mélange contient un constituant que GERG-2008 ne couvre pas, comme le néon, le krypton ou le xénon, utilisez Peng-Robinson, dont la table a des paramètres d’interaction pour ces trois mêmes paires. Pour l’air sec à 1 atm et à 5.5 bar, GERG-2008 donne les températures de bulle et de rosée à moins de 0.05 K des valeurs de Lemmon et al. (2000), Peng-Robinson à moins de 0.1 K et Soave-Redlich-Kwong à moins de 0.25 K. N’utilisez pas CoolProp pour l’air ni pour d’autres mélanges : il applique la loi de Raoult à l’équilibre de phases et fait la moyenne des propriétés des fluides purs, si bien qu’à 5.5 bar l’écart entre les températures de rosée et de bulle de l’air est environ 30 % plus grand que dans la référence.
+
+###### Systèmes de réfrigération
+
+Utilisez le paquet de propriétés CoolProp lorsque le frigorigène est un fluide pur ou l’un des mélanges pseudo-purs de sa liste (R-404A, R-407C, R-410A, R-507A).
 
 ###### Simulations vapeur/eau
 

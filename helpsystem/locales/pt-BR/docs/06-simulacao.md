@@ -207,9 +207,13 @@ Use o pacote de propriedades PRSV2. Verifique se ele tem os parâmetros necessá
 
 Você pode usar o modelo Chao-Seader, Grayson-Streed ou Lee-Kesler-Plöcker. O modelo LKP é muito lento, mas pode ser mais confiável dependendo do sistema. O modelo LKP é muito sensível aos valores dos parâmetros de interação usados. O LKP atribui ao hidrogênio as constantes críticas efetivas de Gunn, Chueh e Prausnitz, com as quais os parâmetros de interação do hidrogênio da sua tabela foram ajustados, e estima o parâmetro de um par que não está na tabela quando um componente é um hidrocarboneto ou uma fração de petróleo e o outro é hidrogênio, um hidrocarboneto mais leve, nitrogênio, monóxido de carbono, dióxido de carbono ou sulfeto de hidrogênio. Os hidrocarbonetos cujas temperaturas críticas estão dentro de um fator de 1.3, e todos os outros pares, recebem o valor 1. O editor de parâmetros mostra as estimativas; os valores da tabela e os valores informados pelo usuário são mantidos.
 
-###### Sistemas de separação de ar / refrigeração {#sistemas-de-separação-de-ar-refrigeração}
+###### Separação de ar
 
-Use o pacote de propriedades CoolProp.
+Use o pacote de propriedades GERG-2008. Ele cobre nitrogênio, oxigênio, argônio, água, dióxido de carbono, monóxido de carbono, hidrogênio e hélio, e tem parâmetros ajustados para os pares nitrogênio-oxigênio, nitrogênio-argônio e oxigênio-argônio. Se a mistura tiver um composto que o GERG-2008 não cobre, como neônio, criptônio ou xenônio, use o Peng-Robinson, cuja tabela tem parâmetros de interação para os mesmos três pares. Para o ar seco a 1 atm e a 5.5 bar, o GERG-2008 dá as temperaturas de bolha e de orvalho a menos de 0.05 K dos valores de Lemmon et al. (2000), o Peng-Robinson a menos de 0.1 K e o Soave-Redlich-Kwong a menos de 0.25 K. Não use o CoolProp para o ar nem para outras misturas: ele aplica a lei de Raoult ao equilíbrio de fases e faz a média das propriedades dos fluidos puros, de modo que, a 5.5 bar, a diferença entre as temperaturas de orvalho e de bolha do ar fica cerca de 30 % maior que a da referência.
+
+###### Sistemas de refrigeração
+
+Use o pacote de propriedades CoolProp quando o refrigerante for um fluido puro ou uma das misturas pseudopuras da sua lista (R-404A, R-407C, R-410A, R-507A).
 
 ###### Simulações de vapor/água
 

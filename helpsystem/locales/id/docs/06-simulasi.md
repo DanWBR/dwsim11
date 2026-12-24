@@ -207,9 +207,13 @@ Gunakan Paket Properti PRSV2. Periksa apakah paket ini memiliki parameter yang d
 
 Anda dapat menggunakan model Chao-Seader, Grayson-Streed, atau Lee-Kesler-Plöcker. Model LKP sangat lambat tetapi dapat lebih andal bergantung pada sistemnya. Model LKP sangat sensitif terhadap nilai parameter interaksi yang digunakan. LKP memberikan konstanta kritis efektif Gunn, Chueh, dan Prausnitz kepada hidrogen, yang menjadi dasar pencocokan parameter interaksi hidrogen pada tabelnya, dan LKP memperkirakan parameter untuk pasangan yang tidak ada dalam tabel jika salah satu senyawanya adalah hidrokarbon atau fraksi minyak bumi dan senyawa lainnya adalah hidrogen, hidrokarbon yang lebih ringan, nitrogen, karbon monoksida, karbon dioksida, atau hidrogen sulfida. Hidrokarbon yang suhu kritisnya berada dalam faktor 1.3, serta semua pasangan lainnya, mengambil nilai 1. Editor parameter menampilkan perkiraan tersebut; nilai tabel dan nilai yang dimasukkan pengguna tetap dipertahankan.
 
-###### Sistem Pemisahan Udara / Refrigerasi {#sistem-pemisahan-udara-refrigerasi}
+###### Pemisahan udara
 
-Gunakan Paket Properti CoolProp.
+Gunakan Paket Properti GERG-2008. Paket ini mencakup nitrogen, oksigen, argon, air, karbon dioksida, karbon monoksida, hidrogen, dan helium, serta memiliki parameter hasil pencocokan untuk pasangan nitrogen-oksigen, nitrogen-argon, dan oksigen-argon. Jika campuran mengandung senyawa yang tidak dicakup oleh GERG-2008, seperti neon, kripton, atau xenon, gunakan Peng-Robinson, yang tabelnya memiliki parameter interaksi untuk ketiga pasangan yang sama. Untuk udara kering pada 1 atm dan 5.5 bar, GERG-2008 memberikan suhu titik gelembung dan titik embun dengan selisih kurang dari 0.05 K terhadap nilai Lemmon dkk. (2000), Peng-Robinson kurang dari 0.1 K, dan Soave-Redlich-Kwong kurang dari 0.25 K. Jangan gunakan CoolProp untuk udara atau campuran lain: paket ini menerapkan hukum Raoult pada kesetimbangan fasa dan merata-ratakan sifat fluida murni, sehingga pada 5.5 bar selisih antara suhu titik embun dan titik gelembung udara sekitar 30 % lebih besar daripada nilai referensi.
+
+###### Sistem refrigerasi
+
+Gunakan Paket Properti CoolProp jika refrigeran berupa fluida tunggal atau salah satu campuran pseudo-murni dalam daftarnya (R-404A, R-407C, R-410A, R-507A).
 
 ###### Simulasi Uap/Air
 

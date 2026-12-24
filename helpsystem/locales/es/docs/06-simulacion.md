@@ -207,9 +207,13 @@ Use el paquete de propiedades PRSV2. Compruebe si tiene los parámetros necesari
 
 Puede usar el modelo de Chao-Seader, el de Grayson-Streed o el de Lee-Kesler-Plöcker. El modelo LKP es muy lento, pero puede ser más fiable según el sistema. El modelo LKP es muy sensible a los valores de los parámetros de interacción que se usan. LKP asigna al hidrógeno las constantes críticas efectivas de Gunn, Chueh y Prausnitz, con las que se ajustaron los parámetros de interacción del hidrógeno de su tabla, y estima el parámetro de un par que falta en la tabla cuando un compuesto es un hidrocarburo o una fracción de petróleo y el otro es hidrógeno, un hidrocarburo más ligero, nitrógeno, monóxido de carbono, dióxido de carbono o sulfuro de hidrógeno. Los hidrocarburos cuyas temperaturas críticas están dentro de un factor de 1.3, y todos los demás pares, toman el valor 1. El editor de parámetros muestra las estimaciones, y se conservan los valores de la tabla y los valores introducidos por el usuario.
 
-###### Sistemas de separación de aire / refrigeración {#sistemas-de-separación-de-aire-refrigeración}
+###### Separación de aire
 
-Use el paquete de propiedades CoolProp.
+Use el paquete de propiedades GERG-2008. Cubre nitrógeno, oxígeno, argón, agua, dióxido de carbono, monóxido de carbono, hidrógeno y helio, y tiene parámetros ajustados para los pares nitrógeno-oxígeno, nitrógeno-argón y oxígeno-argón. Si la mezcla tiene un compuesto que GERG-2008 no cubre, como neón, criptón o xenón, use Peng-Robinson, cuya tabla tiene parámetros de interacción para los mismos tres pares. Para el aire seco a 1 atm y a 5.5 bar, GERG-2008 da las temperaturas de burbuja y de rocío a menos de 0.05 K de los valores de Lemmon et al. (2000), Peng-Robinson a menos de 0.1 K y Soave-Redlich-Kwong a menos de 0.25 K. No use CoolProp para el aire ni para otras mezclas: aplica la ley de Raoult al equilibrio de fases y promedia las propiedades de los fluidos puros, de modo que a 5.5 bar la diferencia entre las temperaturas de rocío y de burbuja del aire resulta alrededor de un 30 % mayor que la de la referencia.
+
+###### Sistemas de refrigeración
+
+Use el paquete de propiedades CoolProp cuando el refrigerante sea un fluido puro o una de las mezclas pseudopuras de su lista (R-404A, R-407C, R-410A, R-507A).
 
 ###### Simulaciones de vapor de agua/agua
 

@@ -207,9 +207,13 @@ Use the PRSV2 Property Package. Check if it has the required parameters for your
 
 You can use the Chao-Seader, Grayson-Streed or Lee-Kesler-Plöcker model. The LKP model is very slow but can be more reliable depending on the system. The LKP model is very sensitive to the interaction parameter values being used. LKP gives hydrogen the effective critical constants of Gunn, Chueh and Prausnitz, which the hydrogen interaction parameters of its table were fitted with, and estimates the parameter of a pair missing from the table when one compound is a hydrocarbon or a petroleum fraction and the other is hydrogen, a lighter hydrocarbon, nitrogen, carbon monoxide, carbon dioxide or hydrogen sulfide. Hydrocarbons whose critical temperatures are within a factor of 1.3, and all other pairs, take 1. The parameter editor shows the estimates; table values and values entered by the user are kept.
 
-###### Air Separation / Refrigeration systems {#air-separation-refrigeration-systems}
+###### Air separation
 
-Use the CoolProp Property Package.
+Use the GERG-2008 Property Package. It covers nitrogen, oxygen, argon, water, carbon dioxide, carbon monoxide, hydrogen and helium, and it has fitted parameters for the nitrogen-oxygen, nitrogen-argon and oxygen-argon pairs. If the mixture has a compound that GERG-2008 doesn’t cover, such as neon, krypton or xenon, use Peng-Robinson, whose table has interaction parameters for the same three pairs. For dry air at 1 atm and 5.5 bar, GERG-2008 gives the bubble and dew temperatures within 0.05 K of the values of Lemmon et al. (2000), Peng-Robinson within 0.1 K and Soave-Redlich-Kwong within 0.25 K. Don’t use CoolProp for air or other mixtures: it applies Raoult’s law to the phase equilibrium and averages the properties of the pure fluids, so at 5.5 bar the difference between the dew and bubble temperatures of air comes out about 30 % larger than in the reference.
+
+###### Refrigeration systems
+
+Use the CoolProp Property Package when the refrigerant is a single fluid or one of the pseudo-pure blends of its list (R-404A, R-407C, R-410A, R-507A).
 
 ###### Steam/Water simulations
 

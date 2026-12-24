@@ -207,9 +207,13 @@ Verwenden Sie das Stoffdatenpaket PRSV2. Prüfen Sie, ob es die erforderlichen P
 
 Sie können das Modell von Chao-Seader, Grayson-Streed oder Lee-Kesler-Plöcker verwenden. Das LKP-Modell ist sehr langsam, kann aber je nach System zuverlässiger sein. Das LKP-Modell reagiert sehr empfindlich auf die verwendeten Werte der Wechselwirkungsparameter. LKP gibt Wasserstoff die effektiven kritischen Konstanten von Gunn, Chueh und Prausnitz, mit denen die Wasserstoff-Wechselwirkungsparameter seiner Tabelle angepasst wurden, und schätzt den Parameter eines Paares, das in der Tabelle fehlt, wenn die eine Komponente ein Kohlenwasserstoff oder eine Erdölfraktion ist und die andere Wasserstoff, ein leichterer Kohlenwasserstoff, Stickstoff, Kohlenmonoxid, Kohlendioxid oder Schwefelwasserstoff. Kohlenwasserstoffe, deren kritische Temperaturen innerhalb des Faktors 1.3 liegen, und alle anderen Paare erhalten den Wert 1. Der Parametereditor zeigt die Schätzwerte an; Tabellenwerte und vom Benutzer eingegebene Werte bleiben erhalten.
 
-###### Luftzerlegung / Kälteanlagen {#luftzerlegung-kälteanlagen}
+###### Luftzerlegung
 
-Verwenden Sie das Stoffdatenpaket CoolProp.
+Verwenden Sie das Stoffdatenpaket GERG-2008. Es umfasst Stickstoff, Sauerstoff, Argon, Wasser, Kohlendioxid, Kohlenmonoxid, Wasserstoff und Helium und hat angepasste Parameter für die Paare Stickstoff-Sauerstoff, Stickstoff-Argon und Sauerstoff-Argon. Wenn das Gemisch eine Komponente enthält, die GERG-2008 nicht abdeckt, etwa Neon, Krypton oder Xenon, verwenden Sie Peng-Robinson, dessen Tabelle Wechselwirkungsparameter für dieselben drei Paare enthält. Für trockene Luft bei 1 atm und 5.5 bar liefert GERG-2008 die Siede- und Taupunkttemperaturen auf 0.05 K genau gegenüber den Werten von Lemmon et al. (2000), Peng-Robinson auf 0.1 K und Soave-Redlich-Kwong auf 0.25 K. Verwenden Sie CoolProp nicht für Luft oder andere Gemische: Es wendet das Raoultsche Gesetz auf das Phasengleichgewicht an und mittelt die Eigenschaften der reinen Fluide, sodass bei 5.5 bar der Unterschied zwischen Taupunkt- und Siedetemperatur der Luft etwa 30 % größer ausfällt als in der Referenz.
+
+###### Kälteanlagen
+
+Verwenden Sie das Stoffdatenpaket CoolProp, wenn das Kältemittel ein reiner Stoff oder eines der pseudoreinen Gemische seiner Liste ist (R-404A, R-407C, R-410A, R-507A).
 
 ###### Dampf-/Wassersimulationen
 
