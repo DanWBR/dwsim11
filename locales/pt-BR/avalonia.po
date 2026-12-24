@@ -4285,6 +4285,14 @@ msgid "Multi-Select"
 msgstr "Seleção Múltipla"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
+msgid "Auto-Connect:"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
+msgid "When you add an object from the palette, Yes puts a new stream on each of its main ports, and Smart connects the free streams and blocks nearby first. Saved with the flowsheet."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Align:"
 msgstr "Alinhar:"
 
@@ -4508,6 +4516,10 @@ msgstr "O estado do fluxograma '{0}' foi restaurado."
 #, csharp-format
 msgid "Removed the flowsheet state '{0}'."
 msgstr "O estado do fluxograma '{0}' foi removido."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+msgid "Smart"
+msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Layout locked: objects cannot be moved."

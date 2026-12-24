@@ -770,7 +770,18 @@ public partial class FlowsheetView : UserControl
         if (_flowsheet == null) return;
         // a block above the user's membership level can be used, but it keeps the simulation from being saved: say so
         var before = new HashSet<string>(_flowsheet.SimulationObjects.Keys);
-        try { AddPaletteObjectCore(name, x, y); }
+        try
+        {
+            AddPaletteObjectCore(name, x, y);
+            // connect the new object to the streams around it, as the option in the drawing toolbar says
+            var created = _flowsheet.SimulationObjects.Where(kv => !before.Contains(kv.Key)).Select(kv => kv.Value).ToList();
+            if (created.Count == 1 && _flowsheet.FlowsheetOptions.AddObjectsWithStreams > 0)
+            {
+                _flowsheet.AutoConnect(created[0]);
+                Canvas.Refresh();
+                UpdateResultsPanel();
+            }
+        }
         finally
         {
             var added = _flowsheet.SimulationObjects.Where(kv => !before.Contains(kv.Key)).Select(kv => (object)kv.Value).ToList();
@@ -1526,6 +1537,7 @@ public partial class FlowsheetView : UserControl
         surface.SnapToGrid = opts?.FlowsheetSnapToGrid ?? false;
         ChkDrawGrid.IsChecked = surface.ShowGrid;
         ChkSnapToGrid.IsChecked = surface.SnapToGrid;
+        CbAutoConnect.SelectedIndex = Math.Clamp(opts?.AddObjectsWithStreams ?? 2, 0, 2);
 
         WheelCallback = (delta, px, py, cw, ch) =>
         {
@@ -2057,6 +2069,14 @@ public partial class FlowsheetView : UserControl
             var on = ChkSnapToGrid.IsChecked.GetValueOrDefault();
             if (_surface != null) _surface.SnapToGrid = on;
             if (_flowsheet != null) _flowsheet.FlowsheetOptions.FlowsheetSnapToGrid = on;
+        };
+
+        // stored in the flowsheet options, so it is saved with the file
+        CbAutoConnect.ItemsSource = new[] { L10n.T("No"), L10n.T("Yes"), L10n.T("Smart") };
+        CbAutoConnect.SelectionChanged += (_, _) =>
+        {
+            if (_flowsheet != null && CbAutoConnect.SelectedIndex >= 0)
+                _flowsheet.FlowsheetOptions.AddObjectsWithStreams = CbAutoConnect.SelectedIndex;
         };
 
         ChkMultiSelect.IsCheckedChanged += (_, _) =>

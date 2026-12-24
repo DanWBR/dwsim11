@@ -229,6 +229,10 @@
                     ToolTip.Tip="Keep every object where it is: dragging, aligning, snapping and the automatic layouts don't move anything. Panning and zooming still work. Saved with the flowsheet." />
           <CheckBox Name="ChkMultiSelect" Content="Multi-Select" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSmall}" />
           <Border Classes="vdivider" />
+          <TextBlock Text="Auto-Connect:" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSmall}" Margin="4,0,2,0" />
+          <ComboBox Name="CbAutoConnect" FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center"
+                    ToolTip.Tip="When you add an object from the palette, Yes puts a new stream on each of its main ports, and Smart connects the free streams and blocks nearby first. Saved with the flowsheet." />
+          <Border Classes="vdivider" />
           <TextBlock Text="Align:" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSmall}" Margin="4,0,2,0" />
           <Button Name="BtnAlignLeft"   Classes="subtoolbar" ToolTip.Tip="Align Lefts"   Content="⇤" />
           <Button Name="BtnAlignCenter" Classes="subtoolbar" ToolTip.Tip="Align Centers" Content="⇔" />
