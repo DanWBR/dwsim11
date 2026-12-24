@@ -64,6 +64,7 @@
 - [NEW] Membership levels: a simulation above your level can be saved as a protected copy (.dwxmz.locked), which opens once the license key has the level
 - [NEW] User Guide and Tutorials: the control room, the access, relief and drainage, the plant systems, the colour mode, the fire and gas mapping, the spacing and maintenance, the measuring and export, the integrity study, the construction sequence, virtual reality, the DisperSim models, the Compound Creator, the Compound Subset package and the cause-and-effect matrices
 - [NEW] AI Assistant: asks for your permission before it sends data to a cloud provider, once for each provider
+- [NEW] Cross-platform interface: Auto-Connect option in the drawing toolbar (No, Yes, Smart), so that a block dropped from the palette gets new streams on its main ports or takes the free streams nearby
 - [CHG] Classic interface: the cause-and-effect matrices list their items in the grid, and the copy buttons work
 - [CHG] Pipe Network: the editors, designers, dialogs, tabs and result values follow the interface language, with 1,647 new texts in the eight languages
 - [CHG] Pipe Network: a pipe network that solves with the Newton solver or in the dynamic mode needs level 3 to be saved
@@ -78,6 +79,7 @@
 - [CHG] AI Assistant: the sharing of the chat log starts off each time the Assistant starts
 - [CHG] AI Assistant: the pages carry their fonts and libraries, so they work without internet access and don't contact Google or jsDelivr
 - [CHG] AI Assistant: the user guide texts that it searches have their equations, and an index that points to the Petrobras supplier portal takes the place of the summaries of Petrobras standards
+- [CHG] Auto connect of new blocks: every block gets a stream on each main port, and the ports marked (Optional) stay free; before, only 26 built-in block types got streams
 - [FIX] Nested Loops flash: near the bubble point of mixtures such as water and ethanol on NRTL, the flash stopped before the phase compositions settled, so a heater that added 50 kW changed the enthalpy by 48.70 kW
 - [FIX] Automatic flash choice: mixtures of water with esters, ketones and ethers above 70 g/mol, such as water and n-butyl acetate, were solved with a single liquid phase
 - [FIX] NRTL, UNIQUAC and Wilson: for the pairs that the databases have twice, such as acetone and ethanol, the models took one parameter from each set
