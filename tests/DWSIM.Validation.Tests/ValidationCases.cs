@@ -117,6 +117,7 @@ namespace DWSIM.Validation.Tests
         [Test] public void T35_NRTL_FusionEnthalpyEntropy() => Thermodynamics.T35_NRTL_FusionEnthalpyEntropy.Run();
         [Test] public void T36_NRTL_CrystallizerPackageSolubility() => Thermodynamics.T36_NRTL_CrystallizerPackageSolubility.Run();
         [Test] public void T37_NRTL_SolidForms() => Thermodynamics.T37_NRTL_SolidForms.Run();
+        [Test] public void T38_Air_BubbleDew_Lemmon2000() => Thermodynamics.T38_Air_BubbleDew_Lemmon2000.Run();
 
         // UnitOpsAdvanced
         [Test] public void A01_Distillation_EthanolWater() => UnitOpsAdvanced.A01_Distillation_EthanolWater.Run();

@@ -50,6 +50,7 @@ namespace DWSIM.Validation.Tests
             { "t35", Thermodynamics.T35_NRTL_FusionEnthalpyEntropy.Run },
             { "t36", Thermodynamics.T36_NRTL_CrystallizerPackageSolubility.Run },
             { "t37", Thermodynamics.T37_NRTL_SolidForms.Run },
+            { "t38", Thermodynamics.T38_Air_BubbleDew_Lemmon2000.Run },
             // Unit ops basic
             { "u01", UnitOpsBasic.U01_Heater_WaterDuty.Run },
             { "u02", UnitOpsBasic.U02_Cooler_WaterDuty.Run },
