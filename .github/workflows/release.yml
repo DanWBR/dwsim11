@@ -8,7 +8,7 @@ on:
       version:
         description: Version to stamp on the packages
         required: true
-        default: 11.0.1
+        default: 11.1.0
 
 env:
   DOTNET_VERSION: '10.0.x'
