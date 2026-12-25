@@ -19,6 +19,7 @@ using System;
 using System.IO;
 using System.Linq;
 using DWSIM.Automation.FluentAPI;
+using DWSIM.Drawing.SkiaSharp;
 using DWSIM.FlowsheetBase;
 using DWSIM.Interfaces;
 using DWSIM.Interfaces.Enums.GraphicObjects;
@@ -63,6 +64,21 @@ namespace DWSIM.Engine.SmokeTests
         private static T Add<T>(FluentFlowsheet flowsheet, ObjectType type, string tag)
             where T : class =>
             (T)flowsheet.AddUnitOperation(type, tag).Object;
+
+        /// <summary>A flowsheet with one Input object, and the surface the pointer events go to.</summary>
+        private static (GraphicsSurface Surface, Input Input, IGraphicObject Graphic) SurfaceWithInput(
+            string title)
+        {
+            var flowsheet = NewFlowsheet(title);
+            var input = Add<Input>(flowsheet, ObjectType.Input, "IN-1");
+            var surface = (GraphicsSurface)flowsheet.Inner.GetSurface();
+            surface.Zoom = 1.0f;
+            surface.SnapToGrid = false;
+            return (surface, input, input.GraphicObject);
+        }
+
+        private static (int X, int Y) Centre(IGraphicObject graphic) =>
+            ((int)(graphic.X + graphic.Width / 2), (int)(graphic.Y + graphic.Height / 2));
 
         [Test]
         public void CreatingAnInputObjectDoesNotOpenItsEditor()
@@ -112,6 +128,76 @@ namespace DWSIM.Engine.SmokeTests
 
             Assert.That(opened, Is.EqualTo(1), "the click asks for the controller's editor once");
             Assert.That(openedFor, Is.SameAs(pid));
+        }
+
+        [Test]
+        public void ClickingAnInputOnTheSurfaceOpensItsEditor()
+        {
+            var opened = 0;
+            GraphicObjectControlPanelModeEditors.InputEditor = (graphic, obj) => opened++;
+
+            var (surface, _, graphic) = SurfaceWithInput("input-surface-click");
+            var (x, y) = Centre(graphic);
+
+            surface.InputPress(x, y);
+
+            Assert.That(surface.SelectedObject, Is.SameAs(graphic), "the press did not hit the Input");
+
+            surface.InputRelease();
+
+            Assert.That(opened, Is.EqualTo(1), "a click on the canvas opens the value box");
+        }
+
+        [Test]
+        public void DraggingAnInputOnTheSurfaceDoesNotOpenItsEditor()
+        {
+            var opened = 0;
+            GraphicObjectControlPanelModeEditors.InputEditor = (graphic, obj) => opened++;
+
+            var (surface, _, graphic) = SurfaceWithInput("input-surface-drag");
+            var (x, y) = Centre(graphic);
+            var x0 = graphic.X;
+            var y0 = graphic.Y;
+
+            surface.InputPress(x, y);
+            surface.InputMove(x + 40, y + 25);
+            surface.InputRelease();
+
+            Assert.That(graphic.X, Is.EqualTo(x0 + 40).Within(0.01), "the drag moved the object");
+            Assert.That(graphic.Y, Is.EqualTo(y0 + 25).Within(0.01));
+            Assert.That(opened, Is.Zero, "moving the Input on the canvas must not open its value box");
+        }
+
+        [Test]
+        public void AReleaseThatOnlyFinalizesTheSelectionDoesNotOpenTheEditor()
+        {
+            var opened = 0;
+            GraphicObjectControlPanelModeEditors.InputEditor = (graphic, obj) => opened++;
+
+            var (surface, _, graphic) = SurfaceWithInput("input-surface-right");
+            var (x, y) = Centre(graphic);
+
+            surface.InputPress(x, y);
+            // the Avalonia canvas finalizes the selection on a right-button press this way
+            surface.InputRelease(false);
+
+            Assert.That(opened, Is.Zero, "the right-button press must not open the value box");
+        }
+
+        [Test]
+        public void AClickWithOnePixelOfTravelStillOpensTheEditor()
+        {
+            var opened = 0;
+            GraphicObjectControlPanelModeEditors.InputEditor = (graphic, obj) => opened++;
+
+            var (surface, _, graphic) = SurfaceWithInput("input-surface-wobble");
+            var (x, y) = Centre(graphic);
+
+            surface.InputPress(x, y);
+            surface.InputMove(x + 1, y + 1);
+            surface.InputRelease();
+
+            Assert.That(opened, Is.EqualTo(1), "one pixel of travel is a click, not a drag");
         }
 
         [Test]
