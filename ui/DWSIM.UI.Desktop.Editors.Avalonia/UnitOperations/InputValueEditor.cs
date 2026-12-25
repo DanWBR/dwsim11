@@ -26,8 +26,10 @@ namespace DWSIM.UI.Desktop.Editors
     /// The engine asks the UI host for this dialog through
     /// <see cref="DWSIM.FlowsheetBase.GraphicObjectControlPanelModeEditors.InputEditor"/>; the host
     /// assigns that delegate at startup. The value goes through
-    /// <see cref="Input.SetPropertyValue"/> with the value converted to SI, which is the same path
-    /// a script uses, so the target object ends up with exactly the number the user typed.
+    /// <see cref="Input.SetPropertyValue"/> converted to the unit the target's setter reads - SI,
+    /// except for the dimensions whose SI unit set names another unit (a diameter is in mm) - which
+    /// is the same path a script uses, so the target object ends up with exactly the number the
+    /// user typed.
     /// </summary>
     public static class InputValueEditor
     {
@@ -172,8 +174,9 @@ namespace DWSIM.UI.Desktop.Editors
         {
             try
             {
-                var si = Convert.ToDouble(input.GetPropertyValue("Value"), CultureInfo.InvariantCulture);
-                if (double.IsNaN(si) || double.IsInfinity(si)) return double.NaN;
+                var reported = Convert.ToDouble(input.GetPropertyValue("Value"), CultureInfo.InvariantCulture);
+                if (double.IsNaN(reported) || double.IsInfinity(reported)) return double.NaN;
+                var si = cv.ConvertForPropertyRead(input, "Value", reported);
                 return string.IsNullOrEmpty(unit) ? si : cv.ConvertFromSI(unit, si);
             }
             catch (Exception)
@@ -206,10 +209,12 @@ namespace DWSIM.UI.Desktop.Editors
                 .FirstOrDefault(x => x.Name == input.SelectedObjectID);
             if (target == null) return false;
 
-            double si;
+            double value;
             try
             {
-                si = string.IsNullOrEmpty(unit) ? typed : cv.ConvertToSI(unit, typed);
+                // the target reads the value in the unit its setter uses: SI, except for the
+                // dimensions whose SI unit set names another unit (a diameter is in mm)
+                value = cv.ConvertForPropertyWrite(input, "Value", unit, typed);
             }
             catch (Exception)
             {
@@ -218,8 +223,7 @@ namespace DWSIM.UI.Desktop.Editors
 
             try
             {
-                // with no unit system the target takes SI, which is what was converted above
-                return input.SetPropertyValue("Value", si);
+                return input.SetPropertyValue("Value", value);
             }
             catch (Exception)
             {

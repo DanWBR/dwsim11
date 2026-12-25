@@ -22,11 +22,13 @@ using DWSIM.Automation.FluentAPI;
 using DWSIM.Drawing.SkiaSharp;
 using DWSIM.FlowsheetBase;
 using DWSIM.Interfaces;
+using DWSIM.Interfaces.Enums;
 using DWSIM.Interfaces.Enums.GraphicObjects;
 using DWSIM.UnitOperations.SpecialOps;
 using DWSIM.UnitOperations.UnitOperations;
 using NUnit.Framework;
 using FluentFlowsheet = DWSIM.Automation.FluentAPI.Flowsheet;
+using Converter = DWSIM.SharedClasses.SystemsOfUnits.Converter;
 
 namespace DWSIM.Engine.SmokeTests
 {
@@ -198,6 +200,50 @@ namespace DWSIM.Engine.SmokeTests
             surface.InputRelease();
 
             Assert.That(opened, Is.EqualTo(1), "one pixel of travel is a click, not a drag");
+        }
+
+        [Test]
+        public void APropertyMeasuredInMillimetresIsReadInBaseSI()
+        {
+            var flowsheet = NewFlowsheet("input-mm-read");
+            var reactor = flowsheet.AddCSTR("R-01").Object;
+            reactor.Diameter = 1.25;
+
+            var reported = Convert.ToDouble(reactor.GetPropertyValue("PROP_CS_21"));
+
+            Assert.That(reported, Is.EqualTo(1250.0).Within(1e-9),
+                "a read with no unit system reports a diameter in mm");
+            Assert.That(Converter.ConvertForPropertyRead(reactor, "PROP_CS_21", reported),
+                Is.EqualTo(1.25).Within(1e-12), "the same read in base SI is 1.25 m");
+        }
+
+        [Test]
+        public void AnInputWritingMillimetresStoresMetres()
+        {
+            var flowsheet = NewFlowsheet("input-mm-write");
+            var reactor = flowsheet.AddCSTR("R-01").Object;
+            reactor.Diameter = 1.25;
+
+            var input = Add<Input>(flowsheet, ObjectType.Input, "IN-1");
+            input.SelectedObjectID = reactor.Name;
+            input.SelectedProperty = "PROP_CS_21";
+            input.SelectedPropertyType = UnitOfMeasure.diameter;
+            input.SelectedPropertyUnits = "mm";
+
+            // the Input reports the target value in the default SI set, which is mm for a diameter
+            var reported = Convert.ToDouble(input.GetPropertyValue("Value"));
+            Assert.That(reported, Is.EqualTo(1250.0).Within(1e-9));
+            // the value box converts through that unit before showing its own: 1250 mm, not 1.25e6
+            var si = Converter.ConvertForPropertyRead(input, "Value", reported);
+            Assert.That(Converter.ConvertFromSI("mm", si), Is.EqualTo(1250.0).Within(1e-9));
+
+            // and a value typed in the box, 32 mm, reaches the reactor as 0.032 m
+            var written = Converter.ConvertForPropertyWrite(input, "Value", "mm", 32.0);
+            Assert.That(input.SetPropertyValue("Value", written), Is.True);
+            Assert.That(reactor.Diameter, Is.EqualTo(0.032).Within(1e-12),
+                "32 mm written through the box must be 0.032 m");
+            Assert.That(Convert.ToDouble(reactor.GetPropertyValue("PROP_CS_21")),
+                Is.EqualTo(32.0).Within(1e-9));
         }
 
         [Test]
