@@ -636,6 +636,43 @@ Namespace UnitOperations
 
                         Wi = CalculateDynamicMassFlow(P1, P2)
 
+                        'a vessel on either side moves its pressure with the mass that the valve takes from it or gives to it over
+                        'the step, and with what its other streams bring in and take out. The pressure that the flow sees is moved by a
+                        'part theta of that response, theta = 1 - 1 / k, where k is how far the flow moves the vessel pressure against how
+                        'strongly the flow follows the pressure: zero for k <= 1, where the step at the pressures of its start doesn't
+                        'overshoot, and growing to one for a large valve on a small vessel, which otherwise takes more than the vessel
+                        'holds in one step so that the two swing between full and empty
+                        Dim up = Vessel.EndOfStepPressure(TryCast(ConnectedObjectOf(ims, False), Vessel), ims, timestep)
+                        Dim down = Vessel.EndOfStepPressure(TryCast(ConnectedObjectOf(oms, True), Vessel), oms, timestep)
+                        If up.Response > 0.0 OrElse down.Response > 0.0 Then
+                            Dim fullIn = If(up.Response > 0.0, up.Hold, P1), fullOut = If(down.Response > 0.0, down.Hold, P2)
+                            Dim W0 = If(fullIn > fullOut, Math.Max(CalculateDynamicMassFlow(fullIn, fullOut), 0.0), 0.0)
+                            Dim theta = 0.0
+                            If W0 > 0.0 Then
+                                Dim dP = 0.001 * Math.Max(fullIn - fullOut, 1.0)
+                                Dim sUp = Math.Max(W0 - CalculateDynamicMassFlow(fullIn - dP, fullOut), 0.0) / dP
+                                Dim sDn = Math.Max(W0 - CalculateDynamicMassFlow(fullIn, fullOut + dP), 0.0) / dP
+                                Dim stiffness = up.Response * sUp + down.Response * sDn
+                                theta = If(stiffness > 1.0, 1.0 - 1.0 / stiffness, 0.0)
+                            ElseIf Not Wi > 0.0 Then
+                                theta = 1.0
+                            End If
+                            If theta > 0.0 Then
+                                Dim rIn = theta * up.Response, rOut = theta * down.Response
+                                Dim hIn = P1 + theta * (fullIn - P1), hOut = P2 + theta * (fullOut - P2)
+                                Wi = If(hIn > hOut, Math.Max(CalculateDynamicMassFlow(hIn, hOut), 0.0), 0.0)
+                                Dim wLo = 0.0, wHi = Wi
+                                For iter = 1 To 60
+                                    If Not wHi > 0.0 Then Exit For
+                                    Dim mid = 0.5 * (wLo + wHi)
+                                    Dim pu = hIn - rIn * mid, pd = hOut + rOut * mid
+                                    If pu <= pd OrElse DynamicMassFlow(ims, Kvc, pu, pd, P1) < mid Then wHi = mid Else wLo = mid
+                                    If wHi - wLo < 0.000001 * Wi Then Exit For
+                                Next
+                                Wi = 0.5 * (wLo + wHi)
+                            End If
+                        End If
+
                         'the inlet may carry a limit set by the holdup upstream (a drum or sump that is nearly empty): the
                         'flow written below, and the compositions after the Select, must carry the capped value
                         If ims.MaximumAllowableDynamicMassFlowRate.HasValue AndAlso Wi > ims.MaximumAllowableDynamicMassFlowRate.Value Then
@@ -985,6 +1022,16 @@ Namespace UnitOperations
         ''' (Pa), from the inlet stream's current state and the current opening. Nothing on the
         ''' streams changes, so a pressure-flow network solver can call it repeatedly.
         ''' </summary>
+        ''' <summary>The block on the other side of a stream of the valve: upstream of its inlet or downstream of its outlet.</summary>
+        Private Function ConnectedObjectOf(stream As MaterialStream, downstream As Boolean) As Interfaces.ISimulationObject
+            If stream Is Nothing OrElse stream.GraphicObject Is Nothing Then Return Nothing
+            Dim c = If(downstream, stream.GraphicObject.OutputConnectors(0), stream.GraphicObject.InputConnectors(0))
+            If Not c.IsAttached OrElse c.AttachedConnector Is Nothing Then Return Nothing
+            Dim g = If(downstream, c.AttachedConnector.AttachedTo, c.AttachedConnector.AttachedFrom)
+            If g Is Nothing OrElse Not FlowSheet.SimulationObjects.ContainsKey(g.Name) Then Return Nothing
+            Return FlowSheet.SimulationObjects(g.Name)
+        End Function
+
         Public Function CalculateDynamicMassFlow(P1 As Double, P2 As Double) As Double
             Return DynamicMassFlow(Me.GetInletMaterialStream(0), GetEffectiveKv(), P1, P2)
         End Function

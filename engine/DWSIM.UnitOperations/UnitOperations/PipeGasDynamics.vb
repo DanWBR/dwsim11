@@ -184,12 +184,15 @@ Namespace UnitOperations
         End Function
 
         ''' <summary>What the inlet stream of the line does with the flow.</summary>
-        Private Function DescribeInlet(ims As MaterialStream) As LineEnd
+        Private Function DescribeInlet(ims As MaterialStream, timestep As Double) As LineEnd
 
             Dim W = ims.GetMassFlow()
             If Double.IsNaN(W) OrElse W < 0.0 Then W = 0.0
 
-            If Not FlowComesFromUpstream(ims) Then Return New LineEnd With {.Flow = W, .Hold = ims.GetPressure()}
+            If Not FlowComesFromUpstream(ims) Then
+                Dim vessel = VesselEnd(ims, False, timestep)
+                Return New LineEnd With {.Flow = W, .Hold = vessel.Hold, .Response = vessel.Response}
+            End If
 
             Dim valve = TryCast(ConnectedObject(ims, False), Valve)
             Dim source = valve?.GetInletMaterialStream(0)
@@ -233,8 +236,22 @@ Namespace UnitOperations
                 End If
             End If
 
-            Return New LineEnd With {.Flow = W, .Hold = oms.GetPressure()}
+            Dim vesselOut = VesselEnd(oms, True, timestep)
+            Return New LineEnd With {.Flow = W, .Hold = vesselOut.Hold, .Response = vesselOut.Response}
 
+        End Function
+
+        ''' <summary>
+        ''' The pressure that an end of the line faces: the pressure of the stream, or, when the stream comes from or goes to a
+        ''' vessel, the pressure that the vessel reaches at the end of the step with the flow of the line (see
+        ''' <see cref="Vessel.EndOfStepPressure"/>). Without it the line saw the vessel at a pressure that held for the whole
+        ''' step, and a line larger than the vessel took in one step more than the vessel had, so the two swung between full
+        ''' and empty.
+        ''' </summary>
+        Private Function VesselEnd(stream As MaterialStream, downstream As Boolean, timestep As Double) As (Hold As Double, Response As Double)
+            Dim vessel = TryCast(ConnectedObject(stream, downstream), Vessel)
+            If vessel Is Nothing Then Return (stream.GetPressure(), 0.0)
+            Return Vessel.EndOfStepPressure(vessel, stream, timestep)
         End Function
 
         ''' <summary>The inlet pressure (Pa) that a gas line reaches if W comes in during the step, or -1 when it has no content yet or runs as a liquid line.</summary>
@@ -256,7 +273,7 @@ Namespace UnitOperations
             Dim n = segs.Count - 1
             Dim dt = timestep / substeps
 
-            Dim inlet = DescribeInlet(ims)
+            Dim inlet = DescribeInlet(ims, timestep)
             Dim solution As LineSolution = Nothing
             Dim taken = 0.0, sent = 0.0
             Dim results(n) As PipeResults

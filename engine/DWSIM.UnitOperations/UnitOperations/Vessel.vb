@@ -2306,6 +2306,44 @@ Namespace UnitOperations
         End Function
 
         ''' <summary>
+        ''' The pressure the vessel reaches at the end of a dynamic step, as seen by a pipe or a valve on one of its streams:
+        ''' Hold + Response x W for the stream that brings W into the vessel, and Hold - Response x W for the one that takes W
+        ''' out. The gas space holds the vapour mass m at the pressure P, and a stream of density rho that brings in or takes out
+        ''' the mass dm changes the volume of the gas by dm / rho, so the pressure moves by about P (rhoG / rho) dm / m: Response
+        ''' is P (rhoG / rho) dt / m (Pa per kg/s), and Hold is P moved by what the other streams of the vessel bring in and take
+        ''' out over the step. The block uses it to take its flow at the pressure the vessel ends the step with, so that it can't
+        ''' draw in one step more than the vessel holds. Response is zero without a vessel or vapour.
+        ''' </summary>
+        Public Shared Function EndOfStepPressure(drum As Vessel, through As MaterialStream, timestep As Double) As (Hold As Double, Response As Double)
+            Dim content = drum?.AccumulationStream
+            If content Is Nothing OrElse through Is Nothing Then Return (If(through?.GetPressure(), 0.0), 0.0)
+            Dim vapour = content.GetMassFlow() * content.Phases(2).Properties.massfraction.GetValueOrDefault()
+            Dim rhoG = content.Phases(2).Properties.density.GetValueOrDefault()
+            Dim P = content.GetPressure()
+            If Not vapour > 0.0 OrElse Not rhoG > 0.0 OrElse Not P > 0.0 OrElse Not timestep > 0.0 Then Return (through.GetPressure(), 0.0)
+            Dim perKg = P / vapour * timestep
+            'the share of a kg of the stream that moves the gas: one for a gas stream, rhoG / rhoL for a liquid one
+            Dim share = Function(stream As MaterialStream)
+                            Dim rho = stream.Phases(0).Properties.density.GetValueOrDefault()
+                            Return If(rho > rhoG, rhoG / rho, 1.0)
+                        End Function
+            Dim others = 0.0
+            For Each conn In drum.GraphicObject.InputConnectors
+                If conn.IsAttached AndAlso conn.AttachedConnector IsNot Nothing AndAlso conn.AttachedConnector.AttachedFrom IsNot Nothing AndAlso conn.AttachedConnector.AttachedFrom.Name <> through.Name Then
+                    Dim linked = TryCast(drum.FlowSheet.SimulationObjects(conn.AttachedConnector.AttachedFrom.Name), MaterialStream)
+                    If linked IsNot Nothing Then others += Math.Max(linked.GetMassFlow(), 0.0) * share(linked)
+                End If
+            Next
+            For Each conn In drum.GraphicObject.OutputConnectors
+                If conn.IsAttached AndAlso conn.AttachedConnector IsNot Nothing AndAlso conn.AttachedConnector.AttachedTo IsNot Nothing AndAlso conn.AttachedConnector.AttachedTo.Name <> through.Name Then
+                    Dim linked = TryCast(drum.FlowSheet.SimulationObjects(conn.AttachedConnector.AttachedTo.Name), MaterialStream)
+                    If linked IsNot Nothing Then others -= Math.Max(linked.GetMassFlow(), 0.0) * share(linked)
+                End If
+            Next
+            Return (P + perKg * others, perKg * share(through))
+        End Function
+
+        ''' <summary>
         ''' Calculates the heat transfer coefficient between the wall and the surrounding air, combining the wall
         ''' conduction resistance, the optional insulation layer (from <see cref="ThermalProperties"/>) and forced
         ''' convection to air at 101325 Pa at the velocity set in <see cref="ThermalProperties"/> (Holman correlation).
