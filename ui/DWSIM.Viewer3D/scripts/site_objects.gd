@@ -207,6 +207,11 @@ const AREA_LIFT := {"grass": 0.014, "woods": 0.016, "gravel": 0.018, "concrete":
 static var _scenes := {}
 ## The relief of the ground (terrain.gd); the objects sit on it. Null while there is none.
 static var terrain = null
+## The kinds of line that close off a place: they stop at the walls of a control room.
+const BARRIERS := ["fence", "wall", "hedge"]
+## The footprints (x, z) of the control rooms in the world. A control room grows with its desks, so a fence drawn
+## round a smaller one may run through it: the fences, walls and hedges leave out the parts inside these.
+static var clear_of: Array = []
 static var _mats := {}
 static var _catalog := {}
 ## The models of the user's props, loaded once per file and copied for each object.
@@ -1102,6 +1107,60 @@ static func _strip(parent: Node3D, a: Vector3, b: Vector3, w: float, h: float, l
 	return mi
 
 
+## The parts of the runs (in the node's frame) that lie outside the control rooms.
+static func _open(node: Node3D, segs: Array) -> Array:
+	if clear_of.is_empty():
+		return segs
+	var out := []
+	for s in segs:
+		var a: Vector3 = s[0]
+		var b: Vector3 = s[1]
+		for span in open_spans(Vector2(node.position.x + a.x, node.position.z + a.z), Vector2(node.position.x + b.x, node.position.z + b.z)):
+			out.append([a.lerp(b, span.x), a.lerp(b, span.y)])
+	return out
+
+
+## The parts [t0, t1] of the run from a to b (x, z in the world) that lie outside every footprint of clear_of.
+static func open_spans(a: Vector2, b: Vector2) -> Array:
+	var spans := [Vector2(0.0, 1.0)]
+	var d := b - a
+	for r in clear_of:
+		var rect := r as Rect2
+		# the part of the run inside the rectangle (Liang-Barsky)
+		var t0 := 0.0
+		var t1 := 1.0
+		var inside := true
+		for k in 4:
+			var p: float = [-d.x, d.x, -d.y, d.y][k]
+			var q: float = [a.x - rect.position.x, rect.end.x - a.x, a.y - rect.position.y, rect.end.y - a.y][k]
+			if absf(p) < 1e-12:
+				if q < 0.0:
+					inside = false
+					break
+			elif p < 0.0:
+				t0 = maxf(t0, q / p)
+			else:
+				t1 = minf(t1, q / p)
+		if not inside or t0 >= t1:
+			continue
+		var cut := []
+		for s in spans:
+			var v := s as Vector2
+			if t1 <= v.x or t0 >= v.y:
+				cut.append(v)
+				continue
+			if t0 > v.x:
+				cut.append(Vector2(v.x, t0))
+			if t1 < v.y:
+				cut.append(Vector2(t1, v.y))
+		spans = cut
+	var out := []
+	for s in spans:
+		if (s as Vector2).y - (s as Vector2).x > 1e-6:
+			out.append(s)
+	return out
+
+
 static func _line(node: Node3D, kind: String, pts: PackedVector3Array, it: Dictionary) -> void:
 	var e := entry(kind)
 	var w := float(e.get("w", 1.0))
@@ -1142,15 +1201,15 @@ static func _line(node: Node3D, kind: String, pts: PackedVector3Array, it: Dicti
 						q.y = ground_at(node.position.x + q.x, node.position.z + q.z) if corners != pts else q.y
 						_strip(node, p, q, 0.15, 0.005, lift + 0.02, _mat("white"))
 		"fence":
-			for s in segs:
+			for s in _open(node, segs):
 				_fence(node, s[0], s[1], 2.2)
 		"powerline":
 			_power_line(node, corners)
 		"wall":
-			for s in segs:
+			for s in _open(node, segs):
 				_strip(node, s[0], s[1], w, 2.5, 0.0, _mat("wall"))
 		"hedge":
-			for s in segs:
+			for s in _open(node, segs):
 				_strip(node, s[0], s[1], w, 1.2, 0.0, _mat("hedge"))
 		"treerow":
 			var spots := PackedVector3Array()

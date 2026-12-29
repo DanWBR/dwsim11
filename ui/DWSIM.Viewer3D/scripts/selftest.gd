@@ -4001,6 +4001,7 @@ func _run_room() -> void:
 	var inf: Dictionary = b.get_meta("room")
 	res["seats"] = (inf["seats"] as Array).size()
 	res["size"] = [ControlRoomModel.size().x, ControlRoomModel.size().y]
+	res["barriers_inside"] = _barriers_inside_rooms()
 	res["outside_ms"] = await _frames(2.0)
 	await _close_up(b.global_position, 30.0, 0.6, "room_0_outside")
 	# the side with the windows, by day and, glowing, at night
@@ -4168,6 +4169,27 @@ func _run_room() -> void:
 	res["left"] = not fm.active
 	_save_json("selftest_room.json", res)
 	get_tree().quit()
+
+
+## The pieces of fences, walls and hedges of the site that stand inside a control room the user placed.
+func _barriers_inside_rooms() -> int:
+	var rooms := []
+	for id in main.entries.keys():
+		var e: Dictionary = main.entries[id]
+		if str(e["data"].get("site", "")) == "controlroom" and is_instance_valid(e["node"]):
+			rooms.append(main.props.building_rect(e["data"], e["node"]).grow(-0.3))
+	var n := 0
+	for id in main.entries.keys():
+		var e: Dictionary = main.entries[id]
+		if not str(e["data"].get("site", "")) in ["fence", "wall", "hedge"] or not is_instance_valid(e["node"]):
+			continue
+		for m in (e["node"] as Node3D).find_children("*", "MeshInstance3D", true, false):
+			var c: Vector3 = ((m as MeshInstance3D).global_transform * (m as MeshInstance3D).get_aabb()).get_center()
+			for r in rooms:
+				if (r as Rect2).has_point(Vector2(c.x, c.z)):
+					n += 1
+					break
+	return n
 
 
 ## The monitors of the control room ("--selftest-item=screens", with DWSIM on the other side): the

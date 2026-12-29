@@ -75,6 +75,7 @@ Version 11.1.1
 - [FIX] Dynamic mode: a compressor or a pump alone between two vessels kept the flow of the start of the run and didn't follow its curve
 - [FIX] DWSIM 3D: the fence, the woods, the lawns and the roads of the site could cross the buildings
 - [FIX] DWSIM 3D: the lights of the control room didn't cast shadows
+- [FIX] DWSIM 3D: a fence of the site could run through a control room that grew with its desks, as in the samples
 - [FIX] Pipe Network: the rating of a flare network changed the relief streams and the inputs of the devices
 - [FIX] Pipe Network: the relief scenarios and the flare reports showed in English in every language
 - [FIX] OPC UA client: an unknown server certificate was trusted without asking

@@ -432,9 +432,19 @@ func _wall(node: Node3D, data: Dictionary, kind: String) -> void:
 		return
 	var thick := maxf(float(e.get("w", 0.1)), 0.2)
 	var pts := SiteObjects.local_points(data)
+	var runs := []
 	for i in range(1, pts.size()):
-		var a: Vector3 = node.global_transform * pts[i - 1]
-		var b: Vector3 = node.global_transform * pts[i]
+		var p0: Vector3 = node.global_transform * pts[i - 1]
+		var p1: Vector3 = node.global_transform * pts[i]
+		if kind in SiteObjects.BARRIERS:
+			# the parts inside a control room are left out, as they are in the drawing
+			for span in SiteObjects.open_spans(Vector2(p0.x, p0.z), Vector2(p1.x, p1.z)):
+				runs.append([p0.lerp(p1, span.x), p0.lerp(p1, span.y)])
+		else:
+			runs.append([p0, p1])
+	for run in runs:
+		var a: Vector3 = run[0]
+		var b: Vector3 = run[1]
 		var along := Vector2(b.x - a.x, b.z - a.z)
 		if along.length() < 0.05:
 			continue

@@ -73,6 +73,7 @@ func refresh() -> void:
 		else:
 			c.queue_free()
 	doors.clear()
+	_clear_barriers_of_rooms()
 	_foundations_and_ladders()
 	if not main.site_adopted:
 		for it in auto_items():
@@ -355,6 +356,34 @@ func auto_items(campus := false) -> Array:
 				kept.append(it)
 		out = kept
 	return out
+
+
+## The fences, walls and hedges of the site stop at the walls of the control rooms that the user placed. A control
+## room grows with its desks, so a line drawn round a smaller one, or one baked with an older building, may now
+## run through it: the lines that cross the rooms, now or before, are drawn again.
+func _clear_barriers_of_rooms() -> void:
+	var rects := []
+	for id in main.entries.keys():
+		var e: Dictionary = main.entries[id]
+		if str(e["data"].get("site", "")) == "controlroom" and is_instance_valid(e["node"]):
+			rects.append(building_rect(e["data"], e["node"]).grow(0.05))
+	if str(rects) == str(SiteObjects.clear_of):
+		return
+	var before: Array = SiteObjects.clear_of
+	SiteObjects.clear_of = rects
+	var again := []
+	for id in main.entries.keys():
+		var e: Dictionary = main.entries[id]
+		var d: Dictionary = e["data"]
+		if e["kind"] != "item" or not str(d.get("site", "")) in SiteObjects.BARRIERS:
+			continue
+		var it := {"kind": d["site"], "points": d.get("points", [])}
+		if _covers(it, rects) or _covers(it, before):
+			again.append(id)
+	for id in again:
+		var d: Dictionary = main.entries[id]["data"]
+		main._remove_entry(id)
+		main._add_item(d)
 
 
 ## The footprints (x, z) of the control rooms that the user placed, with 0.6 m round each.
