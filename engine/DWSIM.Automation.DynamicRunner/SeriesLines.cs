@@ -38,7 +38,10 @@ namespace DWSIM.Automation.DynamicRunner
     /// inlet to the pressure at its outlet, and writes that flow and the pressures between the elements to the streams
     /// inside the line. The elements then calculate the same flow on the step. A line ends where a stream isn't between
     /// two of these elements: a boundary stream, or a stream of a vessel, a tank, a pipe or another unit with a holdup.
-    /// When the end of a line holds its flow, the solver keeps that flow and finds the pressures instead.
+    /// When the end of a line holds its flow, the solver keeps that flow and finds the pressures instead. A machine
+    /// alone between two streams that hold their pressure is a line too, because nothing else gives it a flow.
+    /// When a line ends at a vessel, the flow is taken at the pressure the vessel reaches at the end of the step, as a
+    /// valve next to a vessel does.
     /// </remarks>
     public static class SeriesLines
     {
@@ -105,7 +108,7 @@ namespace DWSIM.Automation.DynamicRunner
         {
             foreach (var line in FindLines(flowsheet))
             {
-                try { SolveLine(Prepare(line, timestep)); }
+                try { SolveLine(flowsheet, Prepare(line, timestep), timestep); }
                 catch (Exception)
                 {
                     // the elements still run on the step as they did before this solver existed
@@ -152,11 +155,26 @@ namespace DWSIM.Automation.DynamicRunner
                     line.Add(next);
                     current = next;
                 }
-                if (line.Count < 2) continue;
+                if (line.Count < 2 && !IsLoneMachine(flowsheet, obj)) continue;
                 foreach (var e in line) used.Add(e.Name);
                 lines.Add(line);
             }
             return lines;
+        }
+
+        /// <summary>
+        /// True when <paramref name="obj"/> is a machine that passes the flow through, with streams on both sides that hold
+        /// their pressure. Each step it gave its outlet the inlet pressure plus its rise and kept the flow it was given, so
+        /// between two vessels the flow stayed at the value of the start of the run and the vessel downstream overwrote the
+        /// pressure of the outlet. A valve alone calculates its own flow.
+        /// </summary>
+        private static bool IsLoneMachine(IFlowsheet flowsheet, ISimulationObject obj)
+        {
+            if (obj is Valve) return false;
+            var inlet = InletStream(flowsheet, obj);
+            var outlet = OutletStream(flowsheet, obj);
+            return inlet != null && outlet != null && inlet != outlet &&
+                   inlet.DynamicsSpec == DynEnums.DynamicsSpecType.Pressure && outlet.DynamicsSpec == DynEnums.DynamicsSpecType.Pressure;
         }
 
         /// <summary>
@@ -258,7 +276,7 @@ namespace DWSIM.Automation.DynamicRunner
             return p;
         }
 
-        private static void SolveLine(List<Element> line)
+        private static void SolveLine(IFlowsheet flowsheet, List<Element> line, double timestep)
         {
             var first = line[0].Inlet;
             var last = line[line.Count - 1].Outlet;
@@ -268,8 +286,12 @@ namespace DWSIM.Automation.DynamicRunner
 
             if (inletHoldsFlow && outletHoldsFlow) return;
 
-            double p0 = first.GetPressure();
-            double pn = last.GetPressure();
+            // at a vessel the line starts or ends at the pressure of the vessel: a machine writes its own outlet pressure
+            // to the stream it shares with the vessel downstream, after the vessel has written its pressure there
+            var upVessel = Upstream(flowsheet, first) as Vessel;
+            var downVessel = Downstream(flowsheet, last) as Vessel;
+            double p0 = VesselPressure(upVessel, first);
+            double pn = VesselPressure(downVessel, last);
             double W;
             double[] p;
 
@@ -297,17 +319,63 @@ namespace DWSIM.Automation.DynamicRunner
             else
             {
                 if (!(p0 > 0.0) || !(pn > 0.0)) return;
-                // the flow that takes the line from the pressure at its inlet to the pressure at its outlet
-                Func<double, double> g = x =>
-                {
-                    var q = March(line, p0, x);
-                    return q == null ? double.NegativeInfinity : q[q.Length - 1] - pn;
-                };
                 double guess = Math.Max(line[0].Outlet.GetMassFlow(), 1.0E-6);
+                bool lone = line.Count == 1;
                 double root;
-                if (!Bracket(g, guess, false, out root)) root = 0.0;
-                W = root;
-                p = W > 0.0 ? March(line, p0, W) : null;
+                bool found = FlowBetween(line, p0, pn, 0.0, 0.0, guess, out root);
+                W = found ? root : 0.0;
+                double pIn = p0;
+
+                // a vessel at either end moves its pressure with the mass that the line takes from it or gives to it over
+                // the step. The flow sees a part theta of that response, theta = 1 - 1 / k, where k is how far the flow
+                // moves the vessel pressures against how strongly the flow follows them, as for a valve next to a vessel.
+                // A machine whose map ends before the pressures meet doesn't limit the flow, and then the vessels do
+                var up = Vessel.EndOfStepPressure(upVessel, first, timestep);
+                var down = Vessel.EndOfStepPressure(downVessel, last, timestep);
+                bool coupled = false;
+                if (up.Response > 0.0 || down.Response > 0.0)
+                {
+                    double fullIn = up.Response > 0.0 ? up.Hold : p0, fullOut = down.Response > 0.0 ? down.Hold : pn;
+                    double W0 = 0.0;
+                    double theta = 1.0;
+                    bool atFull = found && fullIn > 0.0 && fullOut > 0.0 && FlowBetween(line, fullIn, fullOut, 0.0, 0.0, Math.Max(W, 1.0E-6), out W0);
+                    if (atFull && W0 > 0.0)
+                    {
+                        double dP = 0.001 * Math.Max(Math.Abs(fullIn - fullOut), 1.0);
+                        double wUp, wDn;
+                        double sUp = FlowBetween(line, fullIn - dP, fullOut, 0.0, 0.0, W0, out wUp) ? Math.Max(W0 - wUp, 0.0) / dP : 0.0;
+                        double sDn = FlowBetween(line, fullIn, fullOut + dP, 0.0, 0.0, W0, out wDn) ? Math.Max(W0 - wDn, 0.0) / dP : 0.0;
+                        double stiffness = up.Response * sUp + down.Response * sDn;
+                        theta = stiffness > 1.0 ? 1.0 - 1.0 / stiffness : 0.0;
+                    }
+                    else if (atFull && W > 0.0)
+                        // nothing would flow at the pressures the vessels reach without the line, while something flows at
+                        // the pressures of the start of the step: the step at those pressures doesn't overshoot
+                        theta = 0.0;
+                    if (theta > 0.0)
+                    {
+                        double hIn = p0 + theta * (fullIn - p0), hOut = pn + theta * (fullOut - pn);
+                        double rIn = theta * up.Response, rOut = theta * down.Response;
+                        double w;
+                        if (FlowBetween(line, hIn, hOut, rIn, rOut, Math.Max(found ? W : guess, 1.0E-6), out w))
+                        {
+                            W = w;
+                            pIn = hIn - rIn * W;
+                            coupled = true;
+                            found = true;
+                        }
+                    }
+                }
+                if (!found)
+                {
+                    // a machine alone that can't reach the outlet pressure passes nothing; one whose map ends before the
+                    // pressures meet, with nothing to limit the flow, keeps the flow it has
+                    var q = March(line, p0, 1.0E-9);
+                    if (lone && q != null && q[q.Length - 1] >= pn) return;
+                    W = 0.0;
+                }
+                if (!coupled) pIn = p0;
+                p = W > 0.0 ? March(line, pIn, W) : null;
                 if (p == null)
                 {
                     // nothing flows forward: the line stands at the pressure of its inlet up to the first element that
@@ -327,6 +395,29 @@ namespace DWSIM.Automation.DynamicRunner
                 s.SetPressure(p[i]);
                 s.SetMassFlow(W);
             }
+        }
+
+        /// <summary>The pressure (Pa) of the content of <paramref name="drum"/>, or of <paramref name="stream"/> when there isn't a vessel with content.</summary>
+        private static double VesselPressure(Vessel drum, MaterialStream stream)
+        {
+            double p = drum?.AccumulationStream?.GetPressure() ?? 0.0;
+            return p > 0.0 && !double.IsNaN(p) && !double.IsInfinity(p) ? p : stream.GetPressure();
+        }
+
+        /// <summary>
+        /// The flow (kg/s) that takes the line from an inlet at <paramref name="hIn"/> - <paramref name="rIn"/> W to an outlet
+        /// at <paramref name="hOut"/> + <paramref name="rOut"/> W, in Pa. False when the search doesn't find it.
+        /// </summary>
+        private static bool FlowBetween(List<Element> line, double hIn, double hOut, double rIn, double rOut, double guess, out double W)
+        {
+            Func<double, double> g = x =>
+            {
+                double pin = hIn - rIn * x;
+                if (!(pin > 0.0)) return double.NegativeInfinity;
+                var q = March(line, pin, x);
+                return q == null ? double.NegativeInfinity : q[q.Length - 1] - (hOut + rOut * x);
+            };
+            return Bracket(g, guess, false, out W);
         }
 
         /// <summary>

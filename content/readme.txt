@@ -72,6 +72,7 @@ Version 11.1.1
 - [FIX] PFR: in counter-current mode, the coolant also gained the heat that the process absorbed
 - [FIX] Dynamic mode: valves and machines in series could carry different flows
 - [FIX] Dynamic mode: a pipe or a valve next to a small gas vessel drew more than the vessel held in one step, and the vessel swung between full and empty
+- [FIX] Dynamic mode: a compressor or a pump alone between two vessels kept the flow of the start of the run and didn't follow its curve
 - [FIX] DWSIM 3D: the fence, the woods, the lawns and the roads of the site could cross the buildings
 - [FIX] DWSIM 3D: the lights of the control room didn't cast shadows
 - [FIX] Pipe Network: the rating of a flare network changed the relief streams and the inputs of the devices
