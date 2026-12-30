@@ -90,6 +90,9 @@ namespace DWSIM.Validation.Tests
             { "x02", Exergy.X02_Kotas_COAirMixture.Run },
             { "x03", Exergy.X03_Kotas_AirTurbine.Run },
             { "x04", Exergy.X04_Kotas_R12Condenser.Run },
+            { "x05", Exergy.X05_Hinderink_WaterCondensation.Run },
+            { "x06", Exergy.X06_Hinderink_CombustionGas.Run },
+            { "x07", Exergy.X07_Kotas_StandardChemicalExergy.Run },
             // Property package configuration
             { "p01", PropertyPackageConfig.P01_PR_KijEffect.Run },
             { "p02", PropertyPackageConfig.P02_NRTL_BinaryEffect.Run },

@@ -1,0 +1,59 @@
+# Standard chemical exergy and standard enthalpy of devaluation of the elements.
+# Source: T.J. Kotas, The Exergy Method of Thermal Plant Analysis, Krieger, Malabar, 1995 reprint
+# (first edition Butterworths, London, 1985), Table A.2 (p. 240-241), reproduced there from
+# J. Szargut, Thermodynamic and Economic Analysis in Power Generation Industry (in Polish), WNT,
+# Warsaw, 1983. Conditions: T = 298.15 K, P = 1.01325 bar.
+# Columns: symbol of the atom; the species as the table lists it; atoms of the element in that
+# species; standard chemical exergy of the species in kJ/mol; standard enthalpy of devaluation of
+# the species in kJ/mol, empty where the table gives none. The table prints both in kJ/kmol; the
+# values here are the printed ones divided by 1000.
+Ag;Ag;1;73.700;46.260
+Al;Al;1;887.890;927.800
+Ar;Ar;1;11.690;0
+As;As;1;477.040;
+Au;Au;1;18.900;0
+B;B;1;615.920;
+Ba;Ba;1;760.050;741.640
+Bi;Bi;1;271.370;288.680
+Br;Br2;2;91.770;
+C;C;1;410.820;393.780
+Ca;Ca;1;717.400;813.910
+Cd;Cd;1;290.920;354.410
+Cl;Cl2;2;117.520;161.710
+Co;Co;1;260.520;293.080
+Cr;Cr;1;538.610;564.590
+Cs;Cs;1;408.530;352.480
+Cu;Cu;1;134.400;201.590
+D;D2;2;266.220;249.370
+F;F2;2;448.820;401.500
+Fe;Fe;1;377.740;411.350
+H;H2;2;238.490;242.000
+He;He;1;30.290;0
+Hg;Hg;1;122.700;68.560
+I;I2;2;184.190;
+K;K;1;371.520;355.330
+Kr;Kr;1;34.280;0
+Li;Li;1;396.170;328.200
+Mg;Mg;1;626.710;719.920
+Mn;Mn;1;483.240;521.260
+Mo;Mo;1;715.540;755.010
+N;N2;2;0.720;0
+Na;Na;1;343.830;330.410
+Ne;Ne;1;27.120;0
+Ni;Ni;1;252.800;244.510
+O;O2;2;3.970;0
+P;P;1;859.600;843.640
+Pb;Pb;1;226.940;306.680
+Rb;Rb;1;398.800;349.970
+S;S;1;598.850;724.580
+Sb;Sb;1;359.190;490.690
+Se;Se;1;326.960;
+Si;Si;1;803.010;859.970
+Sn;Sn;1;542.660;581.130
+Sr;Sr;1;737.650;825.430
+Ti;Ti;1;876.000;912.720
+U;U;1;1224.180;1264.400
+V;V;1;725.880;780.840
+W;W;1;799.680;840.880
+Xe;Xe;1;40.250;0
+Zn;Zn;1;353.160;419.310

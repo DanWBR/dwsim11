@@ -21684,6 +21684,46 @@ msgstr ""
 msgid "Stream {0} doesn't have a property package, so its exergy can't be calculated."
 msgstr ""
 
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "{0}: the chemical exergy of {1} is left out, because DWSIM doesn't calculate the chemical exergy of ions."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "{0}: the chemical exergy of {1} is left out, because the compound doesn't have a formula that DWSIM can read."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "{0}: the chemical exergy of {1} is left out, because the compound doesn't have a Gibbs energy of formation."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "{0}: the chemical exergy of {1} is left out, because the element table doesn't list {2}."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "{0}: the stream has a solid phase at T0 and P0, and its chemical exergy is left out."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "{0}: the standard chemical exergy of {1} stays at 298.15 K, because the element table doesn't give the enthalpy of devaluation of {2}."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "{0}: the chemical exergy of {1} is left out, because the property package didn't return its fugacity at T0 and P0."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "{0}: T0 differs from 298.15 K, so the standard chemical exergies were corrected with eq. A.14 of Kotas, which is exact only for an ideal gas."
+msgstr ""
+
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/BaseFlashAlgorithm.vb
 msgid "Flash specification set not supported."
 msgstr "Набор спецификаций флэш-расчета не поддерживается."

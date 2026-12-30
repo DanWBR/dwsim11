@@ -40,6 +40,12 @@ Namespace Exergy
         ''' <summary>Pressure of the environment, P0, in Pa.</summary>
         Public Property Pressure As Double = StandardPressure
 
+        ''' <summary>The table of standard chemical exergy of the elements.</summary>
+        Public Property ElementTable As ElementExergyTableSource = ElementExergyTableSource.RiveroGarfias2006
+
+        ''' <summary>When False, only the physical exergy of the streams is calculated.</summary>
+        Public Property IncludeChemicalExergy As Boolean = True
+
         Public Sub New()
         End Sub
 

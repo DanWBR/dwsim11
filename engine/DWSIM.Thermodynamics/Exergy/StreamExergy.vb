@@ -85,6 +85,44 @@ Namespace Exergy
             End Get
         End Property
 
+        ''' <summary>True when the chemical exergy was calculated.</summary>
+        Public Property ChemicalIncluded As Boolean
+
+        ''' <summary>Chemical exergy of the stream at (T0, P0), which includes its exergy of mixing, in kJ/mol.</summary>
+        Public Property MolarChemical As Double
+
+        ''' <summary>Chemical exergy flow, in kW.</summary>
+        Public ReadOnly Property ChemicalRate As Double
+            Get
+                Return MolarFlow * MolarChemical
+            End Get
+        End Property
+
+        ''' <summary>Specific chemical exergy, in kJ/kg.</summary>
+        Public ReadOnly Property SpecificChemical As Double
+            Get
+                If MolecularWeight <= 0.0 Then Return 0.0
+                Return MolarChemical * 1000.0 / MolecularWeight
+            End Get
+        End Property
+
+        ''' <summary>Specific total exergy, physical plus chemical, in kJ/kg.</summary>
+        Public ReadOnly Property SpecificTotal As Double
+            Get
+                Return SpecificPhysical + SpecificChemical
+            End Get
+        End Property
+
+        ''' <summary>Total exergy flow, physical plus chemical, in kW.</summary>
+        Public ReadOnly Property TotalRate As Double
+            Get
+                Return PhysicalRate + ChemicalRate
+            End Get
+        End Property
+
+        ''' <summary>The compounds whose chemical exergy was left out, with the reason.</summary>
+        Public ReadOnly Property ExcludedCompounds As New List(Of CompoundChemicalExergy)
+
         ''' <summary>Problems found while the exergy was calculated, as texts for the user.</summary>
         Public ReadOnly Property Warnings As New List(Of String)
 

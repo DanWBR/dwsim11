@@ -1,0 +1,94 @@
+# Standard chemical exergy of the elements.
+# Source: R. Rivero, M. Garfias, "Standard chemical exergy of elements updated", Energy 31 (2006)
+# 3310-3326, doi:10.1016/j.energy.2006.03.020, Table 3 (p. 3322-3323), column "As determined in this
+# work". Conditions: 298.15 K, 101.325 kPa, relative humidity 0.7, 345 ppm of CO2 by volume and a
+# seawater salinity of 35 per mil.
+# Columns: symbol of the atom; the species as the table lists it; atoms of the element in that
+# species; standard chemical exergy of the species in kJ/mol, as printed; standard enthalpy of
+# devaluation in kJ/mol (the table does not give it, so the column is empty).
+Ag;Ag;1;99.3;
+Al;Al;1;795.7;
+Ar;Ar;1;11.64;
+As;As;1;492.6;
+Au;Au;1;50.6;
+B;B;1;628.1;
+Ba;Ba;1;775.4;
+Be;Be;1;604.3;
+Bi;Bi;1;274.8;
+Br;Br2;2;101.0;
+C;C;1;410.27;
+Ca;Ca;1;729.1;
+Cd;Cd;1;298.4;
+Ce;Ce;1;1054.7;
+Cl;Cl2;2;123.7;
+Co;Co;1;313.4;
+Cr;Cr;1;584.4;
+Cs;Cs;1;404.6;
+Cu;Cu;1;132.6;
+D;D2;2;263.9;
+Dy;Dy;1;976.0;
+Er;Er;1;972.8;
+Eu;Eu;1;1003.8;
+F;F2;2;505.8;
+Fe;Fe;1;374.3;
+Ga;Ga;1;515.0;
+Gd;Gd;1;969.0;
+Ge;Ge;1;557.7;
+H;H2;2;236.12;
+He;He;1;30.31;
+Hf;Hf;1;1063.1;
+Hg;Hg;1;107.9;
+Ho;Ho;1;978.7;
+I;I2;2;175.7;
+In;In;1;436.9;
+Ir;Ir;1;247.0;
+K;K;1;366.7;
+Kr;Kr;1;34.30;
+La;La;1;994.7;
+Li;Li;1;392.7;
+Lu;Lu;1;945.8;
+Mg;Mg;1;626.9;
+Mn;Mn;1;487.7;
+Mo;Mo;1;731.3;
+N;N2;2;0.67;
+Na;Na;1;336.7;
+Nb;Nb;1;899.7;
+Nd;Nd;1;970.1;
+Ne;Ne;1;27.14;
+Ni;Ni;1;242.6;
+O;O2;2;3.92;
+Os;Os;1;368.4;
+P;P;1;861.3;
+Pb;Pb;1;249.2;
+Pd;Pd;1;138.7;
+Pr;Pr;1;963.9;
+Pt;Pt;1;141.2;
+Pu;Pu;1;1100.1;
+Ra;Ra;1;824.2;
+Rb;Rb;1;388.7;
+Re;Re;1;559.6;
+Rh;Rh;1;179.7;
+Ru;Ru;1;318.6;
+S;S;1;609.3;
+Sb;Sb;1;438.2;
+Sc;Sc;1;925.3;
+Se;Se;1;347.5;
+Si;Si;1;855.0;
+Sm;Sm;1;993.7;
+Sn;Sn;1;551.8;
+Sr;Sr;1;749.8;
+Ta;Ta;1;974.1;
+Tb;Tb;1;998.5;
+Te;Te;1;329.3;
+Th;Th;1;1202.7;
+Ti;Ti;1;907.2;
+Tl;Tl;1;194.9;
+Tm;Tm;1;951.8;
+U;U;1;1196.6;
+V;V;1;721.3;
+W;W;1;828.5;
+Xe;Xe;1;40.27;
+Y;Y;1;965.6;
+Yb;Yb;1;944.3;
+Zn;Zn;1;344.7;
+Zr;Zr;1;1083.0;

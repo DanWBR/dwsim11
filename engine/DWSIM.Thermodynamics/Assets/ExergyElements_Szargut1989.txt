@@ -1,0 +1,95 @@
+# Standard chemical exergy of the elements of J. Szargut, "Chemical exergies of the elements",
+# Applied Energy 32 (1989) 269-286, as listed next to the revised values in R. Rivero, M. Garfias,
+# "Standard chemical exergy of elements updated", Energy 31 (2006) 3310-3326,
+# doi:10.1016/j.energy.2006.03.020, Table 3 (p. 3322-3323), column "Szargut [3]".
+# Conditions: 298.15 K and 101.325 kPa. These are the values behind the reference environment of
+# Szargut et al. (1988) that Hinderink et al. (1996) and Ghannadzadeh et al. (2012) use.
+# Columns: symbol of the atom; the species as the table lists it; atoms of the element in that
+# species; standard chemical exergy of the species in kJ/mol, as printed; standard enthalpy of
+# devaluation in kJ/mol (the table does not give it, so the column is empty).
+Ag;Ag;1;99.4;
+Al;Al;1;888.2;
+Ar;Ar;1;11.69;
+As;As;1;494.6;
+Au;Au;1;50.5;
+B;B;1;628.5;
+Ba;Ba;1;775.1;
+Be;Be;1;604.4;
+Bi;Bi;1;274.5;
+Br;Br2;2;101.2;
+C;C;1;410.26;
+Ca;Ca;1;729.1;
+Cd;Cd;1;298.2;
+Ce;Ce;1;1054.6;
+Cl;Cl2;2;123.6;
+Co;Co;1;312.0;
+Cr;Cr;1;584.3;
+Cs;Cs;1;404.4;
+Cu;Cu;1;132.5;
+D;D2;2;263.8;
+Dy;Dy;1;975.9;
+Er;Er;1;972.8;
+Eu;Eu;1;1003.8;
+F;F2;2;504.9;
+Fe;Fe;1;374.3;
+Ga;Ga;1;514.9;
+Gd;Gd;1;969.0;
+Ge;Ge;1;557.6;
+H;H2;2;236.09;
+He;He;1;30.37;
+Hf;Hf;1;1062.9;
+Hg;Hg;1;108.0;
+Ho;Ho;1;978.6;
+I;I2;2;174.7;
+In;In;1;436.8;
+Ir;Ir;1;246.8;
+K;K;1;366.6;
+Kr;Kr;1;34.36;
+La;La;1;994.6;
+Li;Li;1;393.0;
+Lu;Lu;1;945.7;
+Mg;Mg;1;626.1;
+Mn;Mn;1;482.0;
+Mo;Mo;1;730.3;
+N;N2;2;0.72;
+Na;Na;1;336.6;
+Nb;Nb;1;899.7;
+Nd;Nd;1;970.1;
+Ne;Ne;1;27.19;
+Ni;Ni;1;242.5;
+O;O2;2;3.97;
+Os;Os;1;368.1;
+P;P;1;861.4;
+Pb;Pb;1;249.3;
+Pd;Pd;1;138.6;
+Pr;Pr;1;963.8;
+Pt;Pt;1;141.0;
+Pu;Pu;1;1100.0;
+Ra;Ra;1;823.9;
+Rb;Rb;1;388.6;
+Re;Re;1;559.5;
+Rh;Rh;1;179.7;
+Ru;Ru;1;318.6;
+S;S;1;609.6;
+Sb;Sb;1;438.1;
+Sc;Sc;1;925.2;
+Se;Se;1;346.5;
+Si;Si;1;854.9;
+Sm;Sm;1;993.6;
+Sn;Sn;1;551.9;
+Sr;Sr;1;749.8;
+Ta;Ta;1;974.0;
+Tb;Tb;1;998.4;
+Te;Te;1;329.2;
+Th;Th;1;1202.6;
+Ti;Ti;1;907.2;
+Tl;Tl;1;194.9;
+Tm;Tm;1;951.7;
+U;U;1;1196.6;
+V;V;1;720.4;
+W;W;1;827.5;
+Xe;Xe;1;40.33;
+Y;Y;1;965.5;
+Yb;Yb;1;944.3;
+Zn;Zn;1;344.7;
+Zr;Zr;1;1083.4;
