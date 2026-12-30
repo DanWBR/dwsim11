@@ -135,7 +135,7 @@ A CHEMCAD simulation is saved with its results, so the streams of the imported f
 
 #### Property packages
 
-The property method of the source is translated to the DWSIM package that stands for it. Peng-Robinson, Soave-Redlich-Kwong, NRTL, UNIQUAC, Wilson, UNIFAC, Chao-Seader, Grayson-Streed and the steam tables go to the package of the same name. A variant of a method (a modified alpha function, a mixing rule of its own, a different vapour phase model) goes to the standard package and is marked as approximate. Amine and acid gas packages go to the CO2 Capture package, sour water methods to Sour Water, glycol packages to Glycol (NRTL) and electrolyte methods to Electrolyte NRTL. These packages need the membership level that includes them.
+The property method of the source is translated to the DWSIM package that stands for it. Peng-Robinson, Soave-Redlich-Kwong, NRTL, UNIQUAC, Wilson, UNIFAC, Chao-Seader, Grayson-Streed and the steam tables go to the package of the same name. A variant of a method (a modified alpha function, a mixing rule of its own, a different vapor phase model) goes to the standard package and is marked as approximate. Amine and acid gas packages go to the CO2 Capture package, sour water methods to Sour Water, glycol packages to Glycol (NRTL) and electrolyte methods to Electrolyte NRTL. These packages need the membership level that includes them.
 
 Interaction parameters are left out: DWSIM uses the values of its own databases, and the Build page says how many parameters the source file had. Check the binary parameters of the pairs that matter to the process after the import.
 

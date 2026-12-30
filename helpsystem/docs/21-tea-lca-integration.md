@@ -36,11 +36,11 @@ The following keys are updated after each solve when TEA auto-run is enabled (se
 
 | **Key**                          | **Typical Use**                    |
 |:---------------------------------|:-----------------------------------|
-| `TEA_NPV_USD`                    | Objective function (maximise)      |
-| `TEA_IRR`                        | Objective function (maximise)      |
-| `TEA_PaybackPeriod_Years`        | Constraint (minimise)              |
-| `TEA_ROI`                        | Objective function (maximise)      |
-| `TEA_ProductionCost_PerKg`       | Objective function (minimise)      |
+| `TEA_NPV_USD`                    | Objective function (maximize)      |
+| `TEA_IRR`                        | Objective function (maximize)      |
+| `TEA_PaybackPeriod_Years`        | Constraint (minimize)              |
+| `TEA_ROI`                        | Objective function (maximize)      |
+| `TEA_ProductionCost_PerKg`       | Objective function (minimize)      |
 | `TEA_TotalCapitalInvestment_USD` | Constraint (budget limit)          |
 | `TEA_AnnualOperatingCosts_USD`   | Constraint or sensitivity variable |
 | `TEA_AnnualRevenue_USD`          | Sensitivity variable               |
@@ -59,27 +59,27 @@ The following keys are updated after each solve when LCA auto-run is enabled (se
 
 | **Key**          | **Typical Use**                             |
 |:-----------------|:--------------------------------------------|
-| `LCA_GWP_PerFU`  | Objective function (minimise) or constraint |
+| `LCA_GWP_PerFU`  | Objective function (minimize) or constraint |
 | `LCA_GWP_Annual` | Constraint (emission cap)                   |
-| `LCA_AP_PerFU`   | Multi-objective optimisation                |
-| `LCA_EP_PerFU`   | Multi-objective optimisation                |
+| `LCA_AP_PerFU`   | Multi-objective optimization                |
+| `LCA_EP_PerFU`   | Multi-objective optimization                |
 | `LCA_ADP_PerFU`  | Energy efficiency metric                    |
 
 
 
 ###### Usage in DWSIM optimization
 
-In the DWSIM Sensitivity Analysis or Optimization tools, these `ExtraProperties` keys can be referenced as objective variables. For example, to minimise production cost while varying a reactor temperature:
+In the DWSIM Sensitivity Analysis or Optimization tools, these `ExtraProperties` keys can be referenced as objective variables. For example, to minimize production cost while varying a reactor temperature:
 
 1.  Enable TEA auto-run in the Integration Settings.
 
-2.  In the DWSIM Optimization tool, set the objective to minimise `TEA_ProductionCost_PerKg`.
+2.  In the DWSIM Optimization tool, set the objective to minimize `TEA_ProductionCost_PerKg`.
 
 3.  Add decision variables (e.g., reactor temperature, pressure).
 
-4.  Each optimisation iteration solves the flowsheet, which triggers auto-run TEA, updating the KPIs before the optimiser reads them.
+4.  Each optimization iteration solves the flowsheet, which triggers auto-run TEA, updating the KPIs before the optimizer reads them.
 
-Multi-objective studies can combine TEA and LCA KPIs: minimising both `TEA_ProductionCost_PerKg` and `LCA_GWP_PerFU` to find Pareto-optimal designs.
+Multi-objective studies can combine TEA and LCA KPIs: minimizing both `TEA_ProductionCost_PerKg` and `LCA_GWP_PerFU` to find Pareto-optimal designs.
 
 #### TEA–LCA Interoperation {#sec:tea_lca_interop}
 

@@ -1,6 +1,6 @@
 # Bioprocess Operations
 
-This section groups the bioprocess-oriented unit operations added to DWSIM in support of biorefinery, fermentation, and biologics workflows. Together they enable end-to-end modelling of three representative process trains: (i) second-generation ethanol / sustainable aviation fuel (Pretreatment → Enzymatic Hydrolysis → Fermentation → Centrifuge → UF/DF → Distillation); (ii) recombinant-protein and enzyme manufacturing (Fermentation → Centrifuge → Lysis → UF/DF → Chromatography → Crystallization); and (iii) renewable natural gas (Anaerobic Digester → Biogas Upgrader). The reactive units share a common Thermal Balance model (Isothermal / Adiabatic / Defined-Outlet-Temperature) and publish the net heat duty to the attached Heat Duty energy stream.
+This section groups the bioprocess-oriented unit operations added to DWSIM in support of biorefinery, fermentation, and biologics workflows. Together they enable end-to-end modeling of three representative process trains: (i) second-generation ethanol / sustainable aviation fuel (Pretreatment → Enzymatic Hydrolysis → Fermentation → Centrifuge → UF/DF → Distillation); (ii) recombinant-protein and enzyme manufacturing (Fermentation → Centrifuge → Lysis → UF/DF → Chromatography → Crystallization); and (iii) renewable natural gas (Anaerobic Digester → Biogas Upgrader). The reactive units share a common Thermal Balance model (Isothermal / Adiabatic / Defined-Outlet-Temperature) and publish the net heat duty to the attached Heat Duty energy stream.
 
 #### Biomass Pretreatment
 
@@ -28,7 +28,7 @@ The Pretreatment block converts a lignocellulosic slurry (cellulose + hemicellul
 
 - **Pretreated Slurry (outlet)**: sugars, inhibitors, residual solids and soluble lignin.
 
-###### Input Parameters {#input-parameters-14-.unnumbered}
+###### Input Parameters {#input-parameters-15-.unnumbered}
 
 - **General**: Technology, Severity log R $_{0}$ , Residence Time, Solids Loading, optional Outlet Temperature.
 
@@ -42,7 +42,7 @@ The Pretreatment block converts a lignocellulosic slurry (cellulose + hemicellul
 
 ###### Practical Notes {#practical-notes-.unnumbered}
 
-- Pretreatment conversion fractions are keyed to the selected Technology; the Alkaline and Organosolv presets favour lignin removal over sugar release, while Dilute Acid maximises xylose recovery (at the cost of higher furfural).
+- Pretreatment conversion fractions are keyed to the selected Technology; the Alkaline and Organosolv presets favor lignin removal over sugar release, while Dilute Acid maximizes xylose recovery (at the cost of higher furfural).
 
 - A low HMF/furfural yield is desirable because these inhibitors suppress microbial growth downstream; they are reported explicitly so that the fermentor model can account for them (e.g. via a UserScript kinetic expression in the Bioreactor).
 
@@ -115,7 +115,7 @@ where $X$ , $S$ and $P$ are biomass, substrate and product concentrations (g/L),
 
 ###### Aerobic Operation and Gas Exchange {#aerobic-operation-and-gas-exchange-.unnumbered}
 
-When the **Aerobic** flag is enabled, the Bioreactor automatically closes the elemental balance (C/H/O/N) of the growth stoichiometry using the assigned biomass, substrate, oxygen, carbon-dioxide, nitrogen-source and water compound formulas. The growth reaction is written in the generalised form
+When the **Aerobic** flag is enabled, the Bioreactor automatically closes the elemental balance (C/H/O/N) of the growth stoichiometry using the assigned biomass, substrate, oxygen, carbon-dioxide, nitrogen-source and water compound formulas. The growth reaction is written in the generalized form
 
 
 
@@ -136,7 +136,7 @@ The volumetric oxygen transfer coefficient $k_{L}a$ (1/h) is used to check that 
 
 ###### Anaerobic Operation {#anaerobic-operation-.unnumbered}
 
-When the **Aerobic** flag is disabled, oxygen consumption is forced to zero and the elemental balance is solved in fermentative form: with $a=0$ , the oxygen balance closes via the water coefficient $d$ , which may turn negative when the substrate is more oxidised than is needed to deliver the assumed CO $_{2}$ , biomass and product slate (i.e. water is net-consumed, Buswell-style). The hydrogen balance is no longer enforced strictly, since hydrogen leaves the reactor implicitly as un-modelled reduced products (H $_{2}$ , volatile fatty acids, alcohols); to keep the balance closed, the user should configure the **Product** compound and the **Y $_{p/s}$** yield consistently with the intended fermentation (e.g. ethanol with Y $_{p/s}\approx0.51$ g/g for glucose). In anaerobic mode the metabolic heat term is set to zero, since most of the combustion enthalpy is carried out by the reduced products.
+When the **Aerobic** flag is disabled, oxygen consumption is forced to zero and the elemental balance is solved in fermentative form: with $a=0$ , the oxygen balance closes via the water coefficient $d$ , which may turn negative when the substrate is more oxidized than is needed to deliver the assumed CO $_{2}$ , biomass and product slate (i.e. water is net-consumed, Buswell-style). The hydrogen balance is no longer enforced strictly, since hydrogen leaves the reactor implicitly as un-modeled reduced products (H $_{2}$ , volatile fatty acids, alcohols); to keep the balance closed, the user should configure the **Product** compound and the **Y $_{p/s}$** yield consistently with the intended fermentation (e.g. ethanol with Y $_{p/s}\approx0.51$ g/g for glucose). In anaerobic mode the metabolic heat term is set to zero, since most of the combustion enthalpy is carried out by the reduced products.
 
 ###### Outlet Streams {#outlet-streams-.unnumbered}
 
@@ -185,11 +185,11 @@ The Bioreactor exposes two inlet and two outlet streams:
 
 - **Broth Outlet**: liquid outlet containing residual substrate, biomass and products.
 
-- **Offgas Outlet**: gas outlet carrying CO $_{2}$ , unreacted O $_{2}$ and water vapour.
+- **Offgas Outlet**: gas outlet carrying CO $_{2}$ , unreacted O $_{2}$ and water vapor.
 
 - **Heat Duty** (energy stream): publishes the net thermal duty $\dot{Q}_{duty}$ (kW, positive = heating, negative = cooling) required to satisfy the selected thermal mode.
 
-###### Input Parameters {#input-parameters-15-.unnumbered}
+###### Input Parameters {#input-parameters-16-.unnumbered}
 
 The editor is organized in four tabs (Connections, Parameters, Results, Annotations). Input parameters are:
 
@@ -245,11 +245,11 @@ The Circulating Fluidized Bed (CFB) Fast Pyrolysis Reactor models a dilute-riser
 
 ###### Kinetic scheme {#kinetic-scheme-.unnumbered}
 
-The reactor uses a reduced version of the Ranzi et al. multi-step lignocellulose pyrolysis scheme. Cellulose, hemicellulose and lignin each first activate to an intermediate solid (CELLA, HCEA, LIGA) and then decompose along parallel branches to primary vapors (bio-oil lump), non-condensable gas, and char, with a secondary vapor-cracking step BIO_OIL $\rightarrow$ GAS that becomes significant for vapor residence times above 2 s. Each elementary step is first-order in the corresponding solid or vapor mass fraction and follows an Arrhenius form $k=A\exp(-E_{a}/RT)$ . The default pre-exponential factors and activation energies reproduce the 65–75 wt % bio-oil yield envelope reported for pine and hardwood at 773–823 K and vapor residence times below 2 s, and degrade gracefully back to the classical Shafizadeh three-lump behaviour when the intermediate-species activation rates are large. Char properties use the correlations of Debiagi et al..
+The reactor uses a reduced version of the Ranzi et al. multi-step lignocellulose pyrolysis scheme. Cellulose, hemicellulose and lignin each first activate to an intermediate solid (CELLA, HCEA, LIGA) and then decompose along parallel branches to primary vapors (bio-oil lump), non-condensable gas, and char, with a secondary vapor-cracking step BIO_OIL $\rightarrow$ GAS that becomes significant for vapor residence times above 2 s. Each elementary step is first-order in the corresponding solid or vapor mass fraction and follows an Arrhenius form $k=A\exp(-E_{a}/RT)$ . The default pre-exponential factors and activation energies reproduce the 65–75 wt % bio-oil yield envelope reported for pine and hardwood at 773–823 K and vapor residence times below 2 s, and degrade gracefully back to the classical Shafizadeh three-lump behavior when the intermediate-species activation rates are large. Char properties use the correlations of Debiagi et al..
 
 ###### Hydrodynamics and energy balance {#hydrodynamics-and-energy-balance-.unnumbered}
 
-The riser is discretised into*NumAxialCells* (default 50) one-dimensional PFR cells of length $\Delta z=H/N$ . Each cell is solved with an RK2 sub-stepper for the coupled species mass balances and a cell-by-cell energy balance between the solids (biomass + intermediates + char) and the lifted carrier gas plus sand. Solids hold-up is taken as a user-set dilute-riser value (default 0.05, Geldart-A sand). The hot-sand stream enters at*SandInletTemperature_K* with a sand-to-biomass mass ratio*SandToBiomassRatio* (default 15 kg/kg) and is cooled adiabatically (minus a*HeatLossFraction*) as it supplies the $\Delta H_{pyr}\approx250$ kJ/kg endotherm. The per-cell gas velocity is inflated with the cumulative vapor generated upstream, so the effective vapor residence time reported at the outlet self-corrects for the mass inflation from primary devolatilisation.
+The riser is discretized into*NumAxialCells* (default 50) one-dimensional PFR cells of length $\Delta z=H/N$ . Each cell is solved with an RK2 sub-stepper for the coupled species mass balances and a cell-by-cell energy balance between the solids (biomass + intermediates + char) and the lifted carrier gas plus sand. Solids hold-up is taken as a user-set dilute-riser value (default 0.05, Geldart-A sand). The hot-sand stream enters at*SandInletTemperature_K* with a sand-to-biomass mass ratio*SandToBiomassRatio* (default 15 kg/kg) and is cooled adiabatically (minus a*HeatLossFraction*) as it supplies the $\Delta H_{pyr}\approx250$ kJ/kg endotherm. The per-cell gas velocity is inflated with the cumulative vapor generated upstream, so the effective vapor residence time reported at the outlet self-corrects for the mass inflation from primary devolatilization.
 
 ###### Optional internal char combustor {#optional-internal-char-combustor-.unnumbered}
 
@@ -284,13 +284,13 @@ Sulfur bound in the substrate formula needs no separate treatment here: Buswell 
 
 - **Feed (inlet)**: organic wastewater, sludge or agricultural residue slurry.
 
-- **Effluent (outlet)**: stabilised liquid with residual COD, NH $_{3}$ and biomass (sludge).
+- **Effluent (outlet)**: stabilized liquid with residual COD, NH $_{3}$ and biomass (sludge).
 
 - **Biogas (outlet)**: CH $_{4}$ / CO $_{2}$ mixture, plus H $_{2}$ S if the feed carries sulfur (see Sulfur Balance below), plus any dissolved gas carried in from the feed. With Saturate Biogas with Water on, the biogas also carries water vapor up to its dew point at the outlet temperature.
 
 - **Heat Duty (energy stream)**: net thermal duty required to hold the selected Thermal Mode.
 
-###### Input Parameters {#input-parameters-16-.unnumbered}
+###### Input Parameters {#input-parameters-17-.unnumbered}
 
 - **General**: Working Volume, HRT.
 
@@ -298,17 +298,17 @@ Sulfur bound in the substrate formula needs no separate treatment here: Buswell 
 
 - **Digester Parameters**: COD Removal Efficiency (0–1), Biomass Yield on COD (g VSS / g COD), Methane Mole Fraction Override.
 
-- **Thermal Balance**: Thermal Mode, Heat per g COD Removed (J/g, default -500), Saturate Biogas with Water (off by default). Anaerobic digestion is close to thermoneutral: the heat released is the heat of combustion of the substrate less that of the methane formed, about -700 J/g COD for carbohydrates and close to zero, or slightly endothermic, for fatty acids, lipids and proteins; -200 to -800 J/g COD covers most feeds. When it is on, water moves from the effluent into the biogas until the gas reaches its dew point at the outlet temperature and pressure; the dew point comes from a flash of the dry biogas with excess water in the reactor’s property package. The heat of vaporization of that water is added to the heat duty, or, in adiabatic mode, lowers the outlet temperature. Turn it on when the units downstream (desulfurisation, gas holder, compression) must see the real water load of the biogas; off, the biogas leaves dry, as in earlier versions.
+- **Thermal Balance**: Thermal Mode, Heat per g COD Removed (J/g, default -500), Saturate Biogas with Water (off by default). Anaerobic digestion is close to thermoneutral: the heat released is the heat of combustion of the substrate less that of the methane formed, about -700 J/g COD for carbohydrates and close to zero, or slightly endothermic, for fatty acids, lipids and proteins; -200 to -800 J/g COD covers most feeds. When it is on, water moves from the effluent into the biogas until the gas reaches its dew point at the outlet temperature and pressure; the dew point comes from a flash of the dry biogas with excess water in the reactor’s property package. The heat of vaporization of that water is added to the heat duty, or, in adiabatic mode, lowers the outlet temperature. Turn it on when the units downstream (desulfurization, gas holder, compression) must see the real water load of the biogas; off, the biogas leaves dry, as in earlier versions.
 
 ###### Sulfur Balance {#sulfur-balance-.unnumbered}
 
-Standard ADM1 (Batstone et al. 2002) leaves sulfate reduction out of scope, so none of the four models tracks sulfur on its own. DWSIM adds a sulfur balance on top, available in all four: you declare the sulfur entering the digester, and the model mineralises it to sulfide and splits it between the biogas (as H $_{2}$ S) and the effluent. This matters for biogas because H $_{2}$ S is what sizes the primary desulfurisation stage ahead of any upgrading, and substrates such as pig slurry carry a lot of it.
+Standard ADM1 (Batstone et al. 2002) leaves sulfate reduction out of scope, so none of the four models tracks sulfur on its own. DWSIM adds a sulfur balance on top, available in all four: you declare the sulfur entering the digester, and the model mineralizes it to sulfide and splits it between the biogas (as H $_{2}$ S) and the effluent. This matters for biogas because H $_{2}$ S is what sizes the primary desulfurization stage ahead of any upgrading, and substrates such as pig slurry carry a lot of it.
 
 Sulfate and organic sulfur are declared separately because they behave differently, and the distinction is the whole point:
 
 - **Sulfate sulfur** carries no COD of its own. Reducing it to sulfide takes eight electrons per sulfur, 64 kg COD per kmol S, or 2 g COD per g S, drawn from the very pool that would otherwise have made methane. Expect a real loss of CH $_{4}$ .
 
-- **Organic sulfur** arrives already reduced inside the substrate molecule. Mineralising it is not a redox step, so it makes H $_{2}$ S at no cost in methane.
+- **Organic sulfur** arrives already reduced inside the substrate molecule. Mineralizing it is not a redox step, so it makes H $_{2}$ S at no cost in methane.
 
 - **Inputs**: Influent Sulfate Sulfur (mg S/L, as S rather than as SO $_{4}$ ), Substrate Organic Sulfur (g S/kg substrate), Assumed pH for Sulfide Speciation, and the H $_{2}$ S compound role.
 
@@ -320,7 +320,7 @@ Sulfide already dissolved in the feed joins the same pool rather than passing th
 
 - Feed COD, COD removed, substrate consumed, biogas molar flow, CH $_{4}$ and CO $_{2}$ mass flows, CH $_{4}$ mole fraction, specific CH $_{4}$ yield (Nm³/kg COD), sludge production, metabolic heat, net heat duty, outlet temperature.
 
-- Sulfur: H $_{2}$ S in Biogas (ppmv, dry basis, the number that sizes the desulfurisation stage), H $_{2}$ S mass flow, and Dissolved Sulfide in the effluent (kg S/m³).
+- Sulfur: H $_{2}$ S in Biogas (ppmv, dry basis, the number that sizes the desulfurization stage), H $_{2}$ S mass flow, and Dissolved Sulfide in the effluent (kg S/m³).
 
 ###### Practical Notes {#practical-notes-2-.unnumbered}
 
@@ -328,7 +328,7 @@ Sulfide already dissolved in the feed joins the same pool rather than passing th
 
 ###### ADM1-Lite Model (reduced ADM1) {#adm1-lite-model-reduced-adm1-.unnumbered}
 
-A second fidelity mode (**Digester Model = ADM1Lite**) replaces the Buswell black-box stoichiometry with a reduced version of the IWA Anaerobic Digestion Model No. 1. The reduced model tracks four lumped soluble substrates (sugars S $_{s}$ , volatile fatty acids S $_{VFA}$ , acetate S $_{Ac}$ and hydrogen S $_{H_{2}}$ ) and four microbial populations (hydrolysers/acidogens X $_{hyd}$ , acetogens X $_{ace}$ , acetoclastic methanogens X $_{am}$ , hydrogenotrophic methanogens X $_{hm}$ ). Monod kinetics drive each uptake step, with non-competitive H $_{2}$ inhibition on acetogenesis:
+A second fidelity mode (**Digester Model = ADM1Lite**) replaces the Buswell black-box stoichiometry with a reduced version of the IWA Anaerobic Digestion Model No. 1. The reduced model tracks four lumped soluble substrates (sugars S $_{s}$ , volatile fatty acids S $_{VFA}$ , acetate S $_{Ac}$ and hydrogen S $_{H_{2}}$ ) and four microbial populations (hydrolyzers/acidogens X $_{hyd}$ , acetogens X $_{ace}$ , acetoclastic methanogens X $_{am}$ , hydrogenotrophic methanogens X $_{hm}$ ). Monod kinetics drive each uptake step, with non-competitive H $_{2}$ inhibition on acetogenesis:
 
 
 
@@ -389,7 +389,7 @@ When **Digester Model = ADM1Full** is selected, three buttons appear at the bott
 
 The Results and Export buttons are disabled until a successful calculation has populated a trajectory.
 
-- **ADM1 Regression…**: opens a modal parameter-fitting dialog. The user loads (or pastes) a CSV dataset of measured time-series observations, any combination of pH, biogas flow Q_gas, CH4/CO2/H2 fractions, individual ADM1 states (e.g. S_ac, S_pro, X_ac), or the derived Total_VFA, then selects ADM1 parameters to fit by their dotted reflection path (e.g.`Kinetics.k_m_ac`,`Kinetics.K_S_ac`,`Inhibition.K_I_nh3`,`GasTransfer.k_La`) with lower/upper bounds and an optional log-scale flag. A Nelder-Mead simplex (DotNumerics) minimises the range-normalised weighted sum of squared residuals between the simulated trajectory (linearly interpolated at measurement times) and the observations. Optimisation runs in a background worker with a live logarithmic SSR convergence chart and per-iteration log. When it finishes, the Results tab shows an Initial / Fitted / Ratio table and lets the user overlay measured points against the fitted simulated curve for any observable. Apply writes the fitted values back into the digester’s`ADM1Params` (and its JSON snapshot); Export Report writes a multi-section CSV with the dataset, parameter table, per-series RMSE, full iteration history and fitted trajectory.
+- **ADM1 Regression…**: opens a modal parameter-fitting dialog. The user loads (or pastes) a CSV dataset of measured time-series observations, any combination of pH, biogas flow Q_gas, CH4/CO2/H2 fractions, individual ADM1 states (e.g. S_ac, S_pro, X_ac), or the derived Total_VFA, then selects ADM1 parameters to fit by their dotted reflection path (e.g.`Kinetics.k_m_ac`,`Kinetics.K_S_ac`,`Inhibition.K_I_nh3`,`GasTransfer.k_La`) with lower/upper bounds and an optional log-scale flag. A Nelder-Mead simplex (DotNumerics) minimizes the range-normalized weighted sum of squared residuals between the simulated trajectory (linearly interpolated at measurement times) and the observations. Optimization runs in a background worker with a live logarithmic SSR convergence chart and per-iteration log. When it finishes, the Results tab shows an Initial / Fitted / Ratio table and lets the user overlay measured points against the fitted simulated curve for any observable. Apply writes the fitted values back into the digester’s`ADM1Params` (and its JSON snapshot); Export Report writes a multi-section CSV with the dataset, parameter table, per-series RMSE, full iteration history and fitted trajectory.
 
 ###### Sample Parameter Sets {#sample-parameter-sets-.unnumbered}
 
@@ -426,7 +426,7 @@ CH_{3}COO^{-}+SO_{4}^{2-} & \longrightarrow2\,HCO_{3}^{-}+HS^{-}\\
 \]
 
 
-The propionate and butyrate reducers are incomplete oxidisers: they stop at acetate and pass the remaining electrons on, which is why sulfate can raise the acetate concentration instead of lowering it. Splitting each donor’s COD between the sulfide it becomes and the acetate it leaves behind is the whole of the stoichiometry, and both splits are exact. Of the 112 kg COD per kmol of propionate, 64 leaves as acetate and 48 goes to the sulfate; of the 160 per kmol of butyrate, 128 leaves as acetate and 32 goes to the sulfate. Hydrogen and acetate are oxidised completely, at the 64 kg COD per kmol S that one sulfate accepts.
+The propionate and butyrate reducers are incomplete oxidizers: they stop at acetate and pass the remaining electrons on, which is why sulfate can raise the acetate concentration instead of lowering it. Splitting each donor’s COD between the sulfide it becomes and the acetate it leaves behind is the whole of the stoichiometry, and both splits are exact. Of the 112 kg COD per kmol of propionate, 64 leaves as acetate and 48 goes to the sulfate; of the 160 per kmol of butyrate, 128 leaves as acetate and 32 goes to the sulfate. Hydrogen and acetate are oxidized completely, at the 64 kg COD per kmol S that one sulfate accepts.
 
 ###### Rates and inhibition {#rates-and-inhibition-.unnumbered}
 
@@ -468,7 +468,7 @@ Each compound is split between a Heavy (concentrate) and Light (clarified) outle
 
 - **Light / Clarified (outlet)**: supernatant / centrate.
 
-###### Input Parameters {#input-parameters-17-.unnumbered}
+###### Input Parameters {#input-parameters-18-.unnumbered}
 
 - Technology, Bowl Speed (rpm), Sigma Factor Σ (m²), Default Recovery to Heavy, per-compound Recovery table.
 
@@ -503,7 +503,7 @@ Each compound is routed between a Lysate (cell-free supernatant) and a Debris (u
 
 - **Debris (outlet)**: whole/partial cells plus unreleased material.
 
-###### Input Parameters {#input-parameters-18-.unnumbered}
+###### Input Parameters {#input-parameters-19-.unnumbered}
 
 - Technology (HighPressureHomogenizer / BeadMill / Chemical / Enzymatic / Osmotic / Ultrasound), Number of Passes, Operating Pressure, Hetherington k and α, Biomass Compound, Default Release Fraction, per-compound Release table.
 
@@ -550,7 +550,7 @@ Suggested σ values are keyed to molecular weight: MW \< 200 Da → σ = 1 (free
 
 - **Permeate (outlet)**: membrane-permeated liquid + removed solutes.
 
-###### Input Parameters {#input-parameters-19-.unnumbered}
+###### Input Parameters {#input-parameters-20-.unnumbered}
 
 - Operating Mode, VCF, Diavolumes, Default σ, Permeate Flux (kg/m²/s), Transmembrane Pressure; per-compound σ table.
 
@@ -586,7 +586,7 @@ Each compound is assigned a **RecoveryToProduct** fraction. MW-based defaults fl
 
 - **Waste (outlet)**: flow-through, strip and regeneration fractions lumped.
 
-###### Input Parameters {#input-parameters-20-.unnumbered}
+###### Input Parameters {#input-parameters-21-.unnumbered}
 
 - Operating Mode, Chemistry, Column Volume, Dynamic Binding Capacity, Default Recovery to Product, per-compound Recovery table.
 
@@ -658,7 +658,7 @@ When the solute carries a list of solid forms (polymorphs), entered in the solid
 
 - **Mother Liquor (outlet)**: saturated remainder containing residual solute, solvent and impurities.
 
-###### Input Parameters {#input-parameters-21-.unnumbered}
+###### Input Parameters {#input-parameters-22-.unnumbered}
 
 - Mode, Solubility Source (Correlation or Property Package), Crystal Form, Solute Compound, Solvent Compound, Operating Temperature, Apelblat constants A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
@@ -692,7 +692,7 @@ A two-stage algebraic model splits each compound between an Upgraded-Gas (RNG) a
 
 - **Off-gas (outlet)**: CO $_{2}$ , H $_{2}$ S, water and lost CH $_{4}$ .
 
-###### Input Parameters {#input-parameters-22-.unnumbered}
+###### Input Parameters {#input-parameters-23-.unnumbered}
 
 - Technology, H $_{2}$ S Removal, CO $_{2}$ Removal, CH $_{4}$ Loss, H $_{2}$ O Removal, Target CH $_{4}$ Purity (reporting only), compound roles for CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 

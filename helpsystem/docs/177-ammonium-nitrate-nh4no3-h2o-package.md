@@ -50,11 +50,11 @@ The crystal is the NBS 1982 crystal ($-365.56$ kJ/mol, 151.08 J/(mol K), $c_p$ 1
 
 The melt heat capacity, 146.7 J/(mol K), comes from the fit. The liquid is saturated when $\ln a_{AN} = -(G_l - G_s)/RT$, and the flash then crystallizes AN until the liquid is saturated. Limestone and the other solid compounds stay solid, so a calcium ammonium nitrate mixture keeps its filler.
 
-#### Vapour
+#### Vapor
 
-**Ammonium nitrate:** NH<sub>4</sub>NO<sub>3</sub> leaves the liquid by its dissociation, $\ce{NH4NO3(l) <=> NH3(g) + HNO3(g)}$, with $K$ from the NBS 1982 gases and the melt. The vapour carries the pair as the AN compound. Free ammonia in the liquid lowers the HNO<sub>3</sub> pressure, since $p_{HNO3}(p_{HNO3} + p_{NH3}) = K a_{AN}$.
+**Ammonium nitrate:** NH<sub>4</sub>NO<sub>3</sub> leaves the liquid by its dissociation, $\ce{NH4NO3(l) <=> NH3(g) + HNO3(g)}$, with $K$ from the NBS 1982 gases and the melt. The vapor carries the pair as the AN compound. Free ammonia in the liquid lowers the HNO<sub>3</sub> pressure, since $p_{HNO3}(p_{HNO3} + p_{NH3}) = K a_{AN}$.
 
-**Ammonia:** Free NH<sub>3</sub> follows Henry’s law (Sander, 2015) when it is dilute and its vapour pressure when it is pure, with
+**Ammonia:** Free NH<sub>3</sub> follows Henry’s law (Sander, 2015) when it is dilute and its vapor pressure when it is pure, with
 
 
 \[
@@ -62,7 +62,7 @@ The melt heat capacity, 146.7 J/(mol K), comes from the fit. The liquid is satur
 \]
 
 
-in between, so an ammonia feed stays a gas or a liquid as pure ammonia does. With Henry’s law alone, the gaseous ammonia feed of a neutraliser came out liquid and the loop of US 4,645,656 ran 12 K cold.
+in between, so an ammonia feed stays a gas or a liquid as pure ammonia does. With Henry’s law alone, the gaseous ammonia feed of a neutralizer came out liquid and the loop of US 4,645,656 ran 12 K cold.
 
 **Nitric acid:** HNO<sub>3</sub> doesn’t vaporize in this package. It dilutes the liquid ideally and carries the NBS 1982 heat of dilution of HNO<sub>3</sub> in $n$ H<sub>2</sub>O.
 
@@ -88,7 +88,7 @@ in between, so an ammonia feed stays a gas or a liquid as pure ammonia does. Wit
 
 The Campbell 90 % series and the patent state of 94.1 % at 121 °C don’t agree with each other, and the fit keeps the patent states, which come from a plant.
 
-- **Boiling states:** The BREF neutraliser at 76 % and 180 °C boils at 4.22 bar (BREF 4 bar), and 73.5 % at 169.5 °C at 3.55 bar (BREF 3.5 bar).
+- **Boiling states:** The BREF neutralizer at 76 % and 180 °C boils at 4.22 bar (BREF 4 bar), and 73.5 % at 169.5 °C at 3.55 bar (BREF 3.5 bar).
 
 - **Reaction heats:** NH<sub>3</sub>(g) and HNO<sub>3</sub>(l) to the crystal give -145.56 kJ/mol (NBS -145.35), and with 54 % acid to the solution -104.52 kJ/mol (US 4,645,656: about 104 MJ/kmol).
 
@@ -96,5 +96,5 @@ The Campbell 90 % series and the patent state of 94.1 % at 121 °C don’t agree
 
 - **Melt to prills:** From a 175 °C melt to 30 °C solid, the AN releases 408 kJ/kg (about 420 kJ/kg estimated from the solid heat capacity).
 
-- **Dissociation:** The pure melt holds 99, 161 and 402 Pa of each gas at 170, 180 and 200 °C. Over 97 % AN at 160 °C the vapour carries 1284 ppm (mol) of AN, and 0.1 % of free NH<sub>3</sub> brings that down to 9 ppm.
+- **Dissociation:** The pure melt holds 99, 161 and 402 Pa of each gas at 170, 180 and 200 °C. Over 97 % AN at 160 °C the vapor carries 1284 ppm (mol) of AN, and 0.1 % of free NH<sub>3</sub> brings that down to 9 ppm.
 

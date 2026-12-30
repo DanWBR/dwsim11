@@ -8,7 +8,7 @@ The block takes the first effect condensate of the evaporator and makes the wate
 
 - **Oil compounds:** the terpenes, linalool and the aldehydes are steam distilled. Free oil above its solubility boils with the water, so they leave with the distillate.
 
-- **Specification:** the ethanol of the water phase essence (13 % by default; 12 to 15 % in plants \[11\]) or the fold over the feed. The vapour boil-up sets the stripping and the reflux.
+- **Specification:** the ethanol of the water phase essence (13 % by default; 12 to 15 % in plants \[11\]) or the fold over the feed. The vapor boil-up sets the stripping and the reflux.
 
 - **Chiller and decanter:** the distillate is chilled to 4 °C \[14\], and a decanter separates the water phase essence from the essence oil by the liquid-liquid equilibrium of the package. The oil phase takes part of the ethanol, so the block corrects the column until the water phase essence meets the specification.
 

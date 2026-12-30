@@ -1,6 +1,6 @@
 # Minimum miscibility pressure
 
-The search follows the multiple mixing cell method of Ahmadi and Johns. At one pressure, the injection gas and the oil are mixed and flashed. The liquid then meets fresh gas, upstream, and the vapour meets fresh oil, downstream; each contact that splits in two phases adds a tie line, and a mixture that stays in one phase becomes one more cell. After enough contacts the cells hold the tie lines that control the displacement. The length of the shortest one,
+The search follows the multiple mixing cell method of Ahmadi and Johns. At one pressure, the injection gas and the oil are mixed and flashed. The liquid then meets fresh gas, upstream, and the vapor meets fresh oil, downstream; each contact that splits in two phases adds a tie line, and a mixture that stays in one phase becomes one more cell. After enough contacts the cells hold the tie lines that control the displacement. The length of the shortest one,
 
 
 \[

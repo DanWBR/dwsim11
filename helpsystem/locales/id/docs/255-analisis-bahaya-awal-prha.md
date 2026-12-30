@@ -58,9 +58,15 @@ Tab **Pelepasan** (*Releases*) membuka lubang standar pada setiap item: kebocora
 
 Kolom terakhir adalah frekuensi pelepasan per tahun, dari tabel Purple Book Belanda \[4\]: tabel 3.3 untuk bejana dan tabel 3.7 untuk lini. Purple Book tidak memberikan frekuensi pada lubang sedang dan besar pada bejana, sehingga baris tersebut memiliki frekuensi nol. DWSIM tetap menghitung efeknya, tetapi efek tersebut tidak dihitung dalam risiko dan tidak menjadi baris lembar kerja.
 
+#### Leak points {#sec:pha_leak_points}
+
+A release point leaks from the center of its item, at the release height of the Settings tab and with its jet going up, until you put it on the item. The **Leak points** tab lists the release points of the inventory with their place and the direction of their jet. **Show the leak points in 3D** draws a marker with the arrow of its jet for each point, green when you put it on the item and gray at the item’s center, and the legend lists the points. Pick a point in the legend and click on the shell, a nozzle or a line of the item where it leaks: DWSIM keeps that point and the outward normal of the surface there as the direction of the jet. Drag a marker over the surfaces to move it. When a group of the imported plant model stands for the item, the click takes the surface of the model. In the tab, **Turn the jet** sets the direction of the picked point, in degrees from north and above the horizontal, and **Back to the item’s center** takes the point back. Each change builds the inventory again.
+
+The effects, their 3D pictures, the escalation, the risk contours, the building siting, the fire water coverage and the runs in DisperSim 3D start the release at its point, and a run in DisperSim 3D also takes the direction of the jet. A liquid point on a storage sphere takes the head of the liquid above it, from the height of the point and the level of the sphere. The Yellow Book’s jet fire takes the jet in the vertical plane of the wind, with the angle between the axis of the hole and the horizontal in the direction of the wind (\[5\], eq. 6.44 to 6.48). A jet that isn’t vertical therefore burns with the wind along it, at the angle of its elevation, or against it, at 180 degrees less that angle, and the effects and the escalation take the worse of the two. The pictures of the escalation draw the jet with the wind along it or against it, whichever is nearer the wind that you choose.
+
 #### Efek
 
-Tab **Efek** (*Effects*) mengikuti setiap pelepasan pada setiap kasus cuaca. Penyalaan seketika menghasilkan jet fire (Chamberlain), pool fire, atau fireball (Yellow Book \[5\]). Penyalaan tertunda membakar awan sebagai flash fire hingga batas mudah terbakar bawahnya, dan bagian awan di antara kedua batas meledak (TNO multi-energy). Jika fluida bersifat toksik, awan mencapai batas toksik senyawanya yang terburuk. Tab Pengaturan mendefinisikan kasus cuaca.
+The **Effects** tab follows each release in each weather case. An immediate ignition gives a jet fire (Chamberlain), a pool fire or a fireball (Yellow Book \[5\]). A two-phase jet burns as a vapor jet of the whole release (Yellow Book \[5\], p. 2.46), so DWSIM sizes its flame with the effective source diameter of its mass flow (eq. 6.39). The diameter of the hole (eq. 6.41) holds only for the choked gas flow that the hole carries. A delayed ignition burns the cloud as a flash fire out to its lower flammable limit, and the part of the cloud between the limits explodes (TNO multi-energy). If the fluid is toxic, the cloud reaches the toxic limit of its worst compound. The Settings tab defines the weather cases.
 
 Untuk setiap efek, tabel memberikan model, ukuran nyala, kolam atau fireball, massa yang terlibat, jarak ke level studi (37.5, 12.5, dan 5 kW/m$^{2}$ untuk panas, 0.3, 0.1, dan 0.03 bar untuk over-tekanan, LFL dan setengahnya untuk awan), jarak ke letalitas 1 % dan 50 %, tingkat keparahan, dan frekuensi. Kolom **Catatan** (*Notes*) menjelaskan hasilnya, misalnya mengapa efek memiliki tingkat keparahan tersebut.
 
@@ -73,7 +79,7 @@ Untuk setiap efek, tabel memberikan model, ukuran nyala, kolam atau fireball, ma
 
 
 
-Pilih sebuah baris dan tekan **Tampilkan dalam 3D** (*Show in 3D*), atau klik ganda baris, untuk melihat efeknya pada jendela 3D. Jika jendela 3D tidak terbuka, DWSIM membukanya. Jendela menggambar nyala, kolam, fireball, atau awan pada item yang bocor, menempatkan cincin pada tanah di level studi, dan menuliskan nama efek di atasnya (gambar [3](#fig:pha_3d_fireball)). Efek tetap berada di jendela hingga Anda menampilkan efek lain atau menekan **Bersihkan tampilan 3D** (*Clear the 3D view*). Awan melayang ke arah yang diberikan oleh **Wind toward, in the 3D drawings** pada tab Pengaturan, dalam derajat dari sumbu +X model 3D dan berlawanan arah jarum jam.
+Pick a row and press **Show in 3D**, or double-click the row, to see the effect in the 3D window. If the 3D window isn’t open, DWSIM opens it. The window draws the flame, the pool, the fireball or the cloud at the item that leaks, puts rings on the ground at the levels of the study, and writes the name of the effect above it (figure [3](#fig:pha_3d_fireball)). The effect stays in the window until you show another one or press **Clear the 3D view**. A cloud drifts in the direction that **Wind toward, in the 3D drawings** of the Settings tab gives, in degrees from the +X axis of the 3D model and counterclockwise. The effects move: the jet of the leak follows the release rate, and droplets fall from it when the release is two-phase; a continuous cloud grows from the leak to its extent and starts again; and heat shimmers over the flames of the jet and pool fires. While an effect moves, a bar at the bottom of the window works like the controls of a video: **Restart** takes the animation back to its start, **Pause** and **Play** stop and resume it, the time line moves it to any moment when you drag it, the list sets the speed from a quarter to four times, and **Loop** chooses whether it starts again at its end.
 
 
 
@@ -90,7 +96,7 @@ Efek dapat mengikuti dua set model, yang dipilih melalui **Model dispersi** pada
 
 Dengan model DisperSim, pelepasan kontinu mengikuti model integral terpadu dari Witlox dan Holt \[36\]: satu set persamaan di sepanjang garis tengah awan membawanya dari jet momentum, melalui saat awan menyentuh tanah dan fase gas padat, hingga dispersi pasif. Jet gas keluar melalui sumber terekspansinya, yang membawa momentum jet \[37\], sehingga jet bertekanan tinggi terencerkan sampai batas bawah mudah terbakarnya dalam jarak beberapa ratus diameter dari lubang. Jika cairan menguap kilat di lubang, awan membawa tetesan yang menurut studi tetap melayang di udara, dan tetesan itu menguap saat awan menyerap udara. Tekanan uap dan kalor penguapan cairan berasal dari paket properti aliran. Tumpahan yang hanya meninggalkan genangan menjadi sumber area seukuran genangan tersebut. Pelepasan seketika tetap memakai puff Yellow Book.
 
-Api jet dan api genangan memancarkan radiasi dari nyala yang sama dengan model Yellow Book, tetapi nyala dipotong menjadi panel-panel dan faktor pandang dijumlahkan panel demi panel. Karena itu, sebuah target hanya melihat sisi nyala yang menghadapnya, dan ujung nyala yang condong menambah fluks. Dalam penempatan bangunan, peralatan pabrik 3D menaungi bangunan di belakangnya: jika sebuah kotak pabrik menutupi sebuah panel dari dinding bangunan, panel itu tidak mencapai dinding tersebut, dan angin membelokkan nyala ke arah bangunan pada kasus terburuk. Bola api terlihat seluruhnya atau tidak terlihat sama sekali.
+The jet and pool fires radiate from the same flames as the Yellow Book’s models, but the flame is cut into panels and the view factor is summed panel by panel. A target therefore sees only the side of the flame that faces it, and the tip of a leaning flame adds to the flux. In the building siting, the equipment of the 3D plant shades the buildings behind it: a panel that a box of the plant hides from the wall of a building doesn’t reach it, and the wind turns the flame toward the building in the worst case. A fireball is seen whole or not at all. A point inside the solid flame, such as the ground just beyond a pool under its leaning flame, takes the surface emissive power of the flame, because the panels around it all face away from it.
 
 Flash fire dibakar pada sebuah grid di sekitar itemnya, dengan angin dari gambar 3D. Flash fire dinyalakan di tepi terjauh awan, dan nyala merambat balik melalui bagian awan di atas setengah LFL yang terhubung dengan titik itu, mengitari peralatan pabrik 3D, yang tidak berisi gas. Kolom Catatan memberikan volume yang terbakar, gas yang terbakar, dan waktu yang diperlukan nyala untuk mencapai titik pelepasan, dan jendela 3D menggambar garis tepi awan yang terbakar.
 
@@ -176,6 +182,52 @@ Tabel di tengah memberikan air pemadam setiap kebakaran yang memiliki frekuensi:
 
 PrHA dan jaringan air pemadam pabrik, yang merupakan jaringan pipa DWSIM, berbagi hasilnya melalui diagram alir. **Send to the fire network** menuliskan kebakaran PrHA, outlet yang dibuka setiap kebakaran beserta aliran-alirannya, dan saran ke dalam diagram alir. Pada jendela **Fire Protection** jaringan pipa, **Plant from the 3D Model** menggambar area pabrik model 3D pada denah jaringan, **Add PrHA Suggestions** menambahkan setiap outlet yang disarankan dengan cabang baru dari node terdekat, dan **Import PrHA Fires** mengubah setiap kebakaran PrHA menjadi skenario jaringan, dengan outlet kebakaran tersebut terbuka pada aliran yang diperlukannya. Ketika Anda menyusun inventaris PrHA lagi setelah ini, cakupan menghitung outlet jaringan dan aliran terselesaikannya.
 
+#### Equipment escalation {#sec:pha_escalation}
+
+The **Equipment escalation** tab checks whether a fire of one item can spread to another item of the plant (domino effect). For each jet fire, pool fire and fireball of the PrHA, DWSIM takes every other item of the 3D plant model and finds the point of its shell that receives the most heat radiation from the fire. It turns the flame through the wind directions, so that the flame leans toward the item in the worst wind. With the DisperSim models of the study, the flame is cut into radiating panels, and the other equipment hides the panels behind it. With the Yellow Book models, the flux is the radial flux of the fire at the distance of the nearest point of the shell, so the other equipment doesn’t shade the item. A storage sphere or a vessel more than 0.1 bar above the atmosphere is a pressurized item. A storage sphere with water spray, insulation or fireproofing on its legs is a protected item.
+
+DWSIM compares the flux with the escalation threshold of the item. The defaults are those of Table 21 of Cozzani, Gubinelli and Salzano \[40\] for unprotected vessels: 15 kW/m$^{2}$ on an atmospheric item and 40 kW/m$^{2}$ on a pressurized item for the stationary radiation of a jet fire or a pool fire, and 100 kW/m$^{2}$ on an atmospheric item for a fireball. The same table takes the escalation of a fireball to a pressurized vessel as unlikely. When the flux at a point reaches the surface emissive power of the flame, the point is inside the flame, and DWSIM reports a flame impingement, which can always escalate according to that table. The paper doesn’t give a threshold for a protected item, so the field for it starts empty; when you leave it empty, a protected item takes the threshold of its class. Type other values in the fields above the table and press **Apply** to classify the pairs again.
+
+
+
+<a id="fig:pha_escalation"></a>
+![The Equipment escalation tab of a park of four LPG spheres.](images/screens_pha/pha_09b_escalation.png)
+
+*Gambar 7: The Equipment escalation tab of a park of four LPG spheres.*
+
+
+
+**Show the items in 3D** draws a ring round each item that a fire heats and a label at the worst point of its shell, in red when a fire escalates to it, in green when every fire stays below its threshold, and in gray when it doesn’t have a threshold. A red line joins each fire to each item it escalates to. **Show the picked fire in 3D** takes the fire of the row that you pick in the table and draws it with one wind, which you choose in the list next to the button. The first entry leans the flame toward the item that the fire heats most, and the others take the wind from each of the eight points of the compass, with the plant’s $y$ axis pointing north. The picture shows the flame, its heat radiation on the ground as colored bands, the contours and the isosurfaces of the escalation thresholds, and the surfaces of the items that the fire heats, colored by the flux that each part of the surface receives. DWSIM computes that flux at each vertex of the surface with the orientation of the surface there: the flame is cut into panels whatever models the study uses, each panel that the vertex sees adds its share, and the other equipment hides the panels behind it. A fireball takes the view factor of a sphere on a small surface of the Yellow Book (\[5\], Appendix 6.1, eq. 6.A.2 and 6.A.4). The bands of the surfaces are the escalation thresholds of the study and 1 kW/m$^{2}$, and a label gives the highest flux on each item. When a group of the imported plant model stands for an item, the picture colors the model’s own surface, so a sphere of a CAD model keeps its shape, its stairs and its legs. A fireball much larger than the plant is drawn faint, so that the plant under it shows. The flux on the surfaces is that of one wind, so it can differ from the flux of the table, which is that of the worst wind.
+
+For a jet fire or a pool fire, which last, a switch at the top of the legend goes from the heat flux to the steady temperature of the wall. Above the liquid level the wall reaches the temperature where it re-radiates what it absorbs, $\alpha q = \varepsilon \sigma (T^{4} - T_{\infty}^{4})$, where $q$ is the incident flux (W/m$^{2}$), $\sigma$ the Stefan-Boltzmann constant (5.67$\times$<!-- -->10$^{-8}$ W/m$^{2}$K$^{4}$), $T$ the wall temperature and $T_{\infty}$ the ambient temperature of the study (K). The absorptivity $\alpha$ of the surface equals its emissivity $\varepsilon$ \[42\], so $T = (q/\sigma + T_{\infty}^{4})^{1/4}$. The heat that the wall gives to the vapor and to the air outside is left out, since the heat flow from an unwetted wall to the contained gas is low \[41\], so the temperature is an upper bound. Below the liquid level of a storage sphere the wall takes the liquid temperature, because the liquid cools the wall far better than the vapor does \[43\]; the other items are taken as dry. The bands are 100, 200 and 400 $^{\circ}$C and the **maximum wall temperature** of the field above the table, and the parts above it are purple, with a label that gives the highest temperature on each item. The field starts at 593 $^{\circ}$C, the maximum that API RP 521 recommends for the usual carbon steel plates \[41\]; type another value for a shell of an alloy steel. A fireball lasts too short a time for a wall to reach a steady temperature, so its picture shows only the flux. In both pictures the items that a fire escalates to light up one after the other, the hottest first, and the sequence starts again.
+
+
+
+<a id="fig:pha_3d_walltemp"></a>
+![The steady wall temperature of the spheres under a jet fire of a line, with the part of TK-103 above the maximum of 593 <span class="math inline">\(^{\circ}\)</span>C in purple.](images/screens_pha/pha_3d_walltemp.jpg)
+
+*Gambar 8: The steady wall temperature of the spheres under a jet fire of a line, with the part of TK-103 above the maximum of 593 <span class="math inline">\(^{\circ}\)</span>C in purple.*
+
+
+
+
+
+<a id="fig:pha_3d_surfaces"></a>
+![The heat flux of the fireball of a sphere on the shells of the other three spheres of an imported plant model.](images/screens_pha/pha_3d_surfaces.jpg)
+
+*Gambar 9: The heat flux of the fireball of a sphere on the shells of the other three spheres of an imported plant model.*
+
+
+
+
+
+<a id="fig:pha_3d_escalation"></a>
+![The radiation of a jet fire of a sphere in the 3D window, with the isosurfaces and contours of 15 and 40 kW/m<span class="math inline">\(^{2}\)</span>.](images/screens_pha/pha_3d_escalation.jpg)
+
+*Gambar 10: The radiation of a jet fire of a sphere in the 3D window, with the isosurfaces and contours of 15 and 40 kW/m<span class="math inline">\(^{2}\)</span>.*
+
+
+
 #### Pemetaan api dan gas
 
 Tab **Api dan gas** memetakan detektor gas dan detektor api pabrik terhadap pelepasannya, mengikuti ISA TR84.00.07 \[35\]. **Mulai pemetaan** memberikan zona bertingkat untuk setiap area inventaris yang berisi fluida mudah terbakar atau toksik: garis tepi di sekeliling peralatannya, 3 m di luarnya, pada ketinggian pelepasan. Sebuah zona diberi tingkat A jika salah satu hasilnya katastrofik, B jika salah satunya kritis, dan C untuk selebihnya, dan zona tingkat A atau B memerlukan dua detektor untuk bertindak (2ooN). Anda juga dapat memberi zona tingkat A\* untuk area yang risikonya menuntut lebih dari tingkat A; dalam hal itu, laporan teknis juga meminta analisis risiko kuantitatif. Keterkurungan zona (tinggi, sedang, atau rendah) menentukan ukuran awan gas desainnya, dan keterkurungan itu mengikuti tingkat zona kecuali jika Anda mengaturnya: A dan A\* dianggap berketerkurungan tinggi, B berketerkurungan sedang, dan C terbuka. Ketika Anda mengubah tingkat, voting, ketinggian, keterkurungan, atau awan toksik sebuah zona, zona tersebut tetap seperti yang Anda atur, dan **Kembali ke zona DWSIM** mengusulkannya kembali dari pelepasan.
@@ -195,7 +247,7 @@ DWSIM memberikan dua cakupan untuk setiap zona dan bahaya, dengan voting zona:
 <a id="fig:pha_firegas"></a>
 ![Tab Api dan gas pada contoh setelah usulan diterima: cakupan geografis dan cakupan skenario setiap zona.](images/screens_pha/pha_firegas_tab.png)
 
-*Gambar 7: Tab Api dan gas pada contoh setelah usulan diterima: cakupan geografis dan cakupan skenario setiap zona.*
+*Gambar 11: Tab Api dan gas pada contoh setelah usulan diterima: cakupan geografis dan cakupan skenario setiap zona.*
 
 
 
@@ -206,7 +258,7 @@ Tab **Pelepasan yang tidak terlihat** mencantumkan pelepasan paling sering yang 
 <a id="fig:pha_3d_firegas"></a>
 ![Pemetaan api dan gas di jendela 3D: zona diwarnai menurut cakupan gas, detektor gas dengan bolanya, dan detektor nyala dengan kerucutnya.](images/screens_pha/pha_3d_firegas.jpg)
 
-*Gambar 8: Pemetaan api dan gas di jendela 3D: zona diwarnai menurut cakupan gas, detektor gas dengan bolanya, dan detektor nyala dengan kerucutnya.*
+*Gambar 12: Pemetaan api dan gas di jendela 3D: zona diwarnai menurut cakupan gas, detektor gas dengan bolanya, dan detektor nyala dengan kerucutnya.*
 
 
 
@@ -237,14 +289,14 @@ Tabel 3: Status jalur evakuasi.
 
 
 
-**Tampilkan jalur dalam 3D** (*Show the routes in 3D*) menggambar jalur di atas situs: hijau untuk jalur tanpa bahaya, oranye untuk jalur memutar, dan merah untuk jalur yang melintasi zona atau keluar terlalu terlambat. Tombol **Jalur evakuasi** pada denah tata letak menggambar jalur yang sama dari atas (gambar [9](#fig:pha_escape)).
+**Tampilkan jalur dalam 3D** (*Show the routes in 3D*) menggambar jalur di atas situs: hijau untuk jalur tanpa bahaya, oranye untuk jalur memutar, dan merah untuk jalur yang melintasi zona atau keluar terlalu terlambat. Tombol **Jalur evakuasi** pada denah tata letak menggambar jalur yang sama dari atas (gambar [13](#fig:pha_escape)).
 
 
 
 <a id="fig:pha_escape"></a>
 ![Jalur evakuasi pada contoh di denah tata letak.](images/screens_pha/pha_06_plot_escape.png)
 
-*Gambar 9: Jalur evakuasi pada contoh di denah tata letak.*
+*Gambar 13: Jalur evakuasi pada contoh di denah tata letak.*
 
 
 
@@ -277,7 +329,7 @@ Tabel 4: Kolom lembar kerja PrHA.
 <a id="fig:pha_worksheet"></a>
 ![Lembar kerja PrHA pada contoh.](images/screens_pha/pha_11_worksheet.png)
 
-*Gambar 10: Lembar kerja PrHA pada contoh.*
+*Gambar 14: Lembar kerja PrHA pada contoh.*
 
 
 
@@ -316,18 +368,18 @@ Tabel di sebelah kiri tab memberikan risiko di pagar dan di setiap bangunan: ris
 <a id="fig:pha_risk"></a>
 ![Tab Kontur risiko pada contoh: risiko di pagar dan di bangunan, orang-orang di sekitar pabrik, dan kurva F-N.](images/screens_pha/pha_15_risk.png)
 
-*Gambar 11: Tab Kontur risiko pada contoh: risiko di pagar dan di bangunan, orang-orang di sekitar pabrik, dan kurva F-N.*
+*Gambar 15: Tab Kontur risiko pada contoh: risiko di pagar dan di bangunan, orang-orang di sekitar pabrik, dan kurva F-N.*
 
 
 
-**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar pita setiap dekade dengan garis kontur, pagar, dan tempat-tempat, dan **Tampilkan kontur dalam 3D** (*Show the contours in 3D*) menggambar pita yang sama di permukaan tanah jendela 3D (Gambar [12](#fig:pha_3d_risk)). Pengaturan risiko adalah mawar angin (porsi waktu angin bertiup dari masing-masing dari 8 arah), utara lokasi 3D, sel grid, risiko individu bagi publik ($10^{-5}$ tidak dapat ditoleransi dan $10^{-6}$ dapat diabaikan per tahun secara bawaan), dan garis F-N ($F = 10^{-3}/N^{2}$ dan $F = 10^{-5}/N^{2}$ secara bawaan). Nilai bawaan kriteria adalah nilai dari CETESB P4.261 \[12\] sebagaimana dikutip oleh sumber sekunder, jadi periksa nilai tersebut terhadap edisi yang berlaku untuk pabrik.
+**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar pita setiap dekade dengan garis kontur, pagar, dan tempat-tempat, dan **Tampilkan kontur dalam 3D** (*Show the contours in 3D*) menggambar pita yang sama di permukaan tanah jendela 3D (Gambar [16](#fig:pha_3d_risk)). Pengaturan risiko adalah mawar angin (porsi waktu angin bertiup dari masing-masing dari 8 arah), utara lokasi 3D, sel grid, risiko individu bagi publik ($10^{-5}$ tidak dapat ditoleransi dan $10^{-6}$ dapat diabaikan per tahun secara bawaan), dan garis F-N ($F = 10^{-3}/N^{2}$ dan $F = 10^{-5}/N^{2}$ secara bawaan). Nilai bawaan kriteria adalah nilai dari CETESB P4.261 \[12\] sebagaimana dikutip oleh sumber sekunder, jadi periksa nilai tersebut terhadap edisi yang berlaku untuk pabrik.
 
 
 
 <a id="fig:pha_3d_risk"></a>
 ![Kontur risiko individu pada contoh di jendela 3D.](images/screens_pha/pha_3d_risk.jpg)
 
-*Gambar 12: Kontur risiko individu pada contoh di jendela 3D.*
+*Gambar 16: Kontur risiko individu pada contoh di jendela 3D.*
 
 
 
@@ -352,7 +404,7 @@ Tab **Integritas** adalah inspeksi berbasis risiko untuk pabrik dengan gaya API 
 <a id="fig:pha_integrity"></a>
 ![Titik pengukuran ketebalan pada contoh beserta laju, sisa umur, risiko, dan inspeksi berikutnya, serta pembacaan shell V-100.](images/screens_pha/integrity_points.png)
 
-*Gambar 13: Titik pengukuran ketebalan pada contoh beserta laju, sisa umur, risiko, dan inspeksi berikutnya, serta pembacaan shell V-100.*
+*Gambar 17: Titik pengukuran ketebalan pada contoh beserta laju, sisa umur, risiko, dan inspeksi berikutnya, serta pembacaan shell V-100.*
 
 
 
@@ -397,7 +449,7 @@ Tab **Kebisingan** (*Noise*) menghitung daya bunyi katup kendali pada flowsheet 
 <a id="fig:pha_noise"></a>
 ![Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.](images/screens_pha/pha_17_noise.png)
 
-*Gambar 14: Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.*
+*Gambar 18: Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.*
 
 
 
@@ -414,7 +466,7 @@ Tab **Panas** (*Heat*) menemukan permukaan panas pada model pabrik 3D, yang lebi
 <a id="fig:pha_heat"></a>
 ![Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.](images/screens_pha/pha_19_heat.png)
 
-*Gambar 15: Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.*
+*Gambar 19: Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.*
 
 
 
@@ -441,7 +493,7 @@ Tab **Inventaris risiko** (*Risk inventory*; **Inventaris PGR** pada kerangka Br
 <a id="fig:pha_pgr"></a>
 ![Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.](images/screens_pha/pha_21_pgr.png)
 
-*Gambar 16: Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.*
+*Gambar 20: Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.*
 
 
 
@@ -454,18 +506,18 @@ Peta risiko adalah gambar pabrik dengan lingkaran di setiap tempat orang menghad
 <a id="fig:pha_riskmap"></a>
 ![Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.](images/screens_pha/pha_22_risk_map.png)
 
-*Gambar 17: Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.*
+*Gambar 21: Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.*
 
 
 
-**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar lingkaran di bawah setiap tempat, dan **Tampilkan dalam 3D** (*Show in 3D*) menggambar cincin di permukaan tanah untuk setiap risiko dengan warna kelompoknya (Gambar [18](#fig:pha_3d_riskmap)). **Simpan poster...** (*Save the poster...*) menuliskan peta pada halaman A3 lanskap, sebagai PDF atau PNG, dengan denah dan tabel risiko (Gambar [19](#fig:pha_poster)). **Formulir dokumen...** (*Document form...*), di samping **Ekspor ke Excel...**, memilih formulir buku kerja dan poster, Petrobras N-381 atau ISO 7200, dan mengisi kolom-kolomnya (bagian [Formulir dokumen](248-gambar-dengan-cadcraft.md#sec:document_forms)).
+**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar lingkaran di bawah setiap tempat, dan **Tampilkan dalam 3D** (*Show in 3D*) menggambar cincin di permukaan tanah untuk setiap risiko dengan warna kelompoknya (Gambar [22](#fig:pha_3d_riskmap)). **Simpan poster...** (*Save the poster...*) menuliskan peta pada halaman A3 lanskap, sebagai PDF atau PNG, dengan denah dan tabel risiko (Gambar [23](#fig:pha_poster)). **Formulir dokumen...** (*Document form...*), di samping **Ekspor ke Excel...**, memilih formulir buku kerja dan poster, Petrobras N-381 atau ISO 7200, dan mengisi kolom-kolomnya (bagian [Formulir dokumen](248-gambar-dengan-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![Peta risiko pada contoh di jendela 3D.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Gambar 18: Peta risiko pada contoh di jendela 3D.*
+*Gambar 22: Peta risiko pada contoh di jendela 3D.*
 
 
 
@@ -474,7 +526,7 @@ Peta risiko adalah gambar pabrik dengan lingkaran di setiap tempat orang menghad
 <a id="fig:pha_poster"></a>
 ![Poster peta risiko pada contoh, pada halaman A3.](images/screens_pha/pha_22b_poster.png)
 
-*Gambar 19: Poster peta risiko pada contoh, pada halaman A3.*
+*Gambar 23: Poster peta risiko pada contoh, pada halaman A3.*
 
 
 
@@ -499,7 +551,7 @@ Tombol di bawah panel mengirim permintaan ke asisten AI DWSIM tentang apa yang d
 <a id="fig:pha_hints"></a>
 ![Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.](images/screens_pha/pha_14_hints.png)
 
-*Gambar 20: Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.*
+*Gambar 24: Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.*
 
 
 
@@ -529,37 +581,39 @@ Tabel 7: Beberapa efek pada contoh.
 
 Klasifikasi area berbahaya menemukan 35 sumber pelepasan: 22 di antaranya membentuk Zona 2 yang mencapai hingga 3.6 m, dan 13 memiliki jangkauan yang dapat diabaikan. Pada penempatan bangunan (gambar [5](#fig:pha_siting)), ruang kendali memiliki risiko individu sebesar $1.6\times10^{-5}$ per tahun dan keputusan *Kurangi (ALARP)*; ledakan memberikan 99 % risikonya. Kantor pabrik adalah trailer kayu ringan di dalam zona 1 API RP 753, dan keputusannya adalah *Pindahkan*. Gudang tidak ditempati, dan gedung administrasi memiliki $2.0\times10^{-6}$ per tahun dan *Kurangi (ALARP)*. Potensi kehilangan nyawa seluruh bangunan adalah $4.7\times10^{-4}$ per tahun.
 
-Kedua hidran mencapai V-100 dan V-200, tetapi pool fire V-100 memberikan 139.1 kW/m$^{2}$ pada V-100 dan jet fire V-200 memberikan 149.5 kW/m$^{2}$ pada V-200, sehingga kedua bejana memerlukan pendinginan tetap, dan DWSIM menyarankan sistem semprot pada masing-masing. Kebakaran rancangan adalah fireball dari rupture ruang gas V-100, yang meminta 223 L/menit pendinginan dan 1900 L/menit aliran selang, atau 255 m$^{3}$ air untuk 120 menit kebakaran (gambar [6](#fig:pha_coverage)). Jalur evakuasi memiliki 5 pos, 1 titik kumpul, dan 24 zona bahaya. Flash fire dari rupture lini 8 mencakup satu-satunya titik kumpul pada cuaca F, sehingga titik kumpul kedua di sisi lain pabrik menjadi rekomendasinya.
+Both hydrants reach V-100 and V-200, but the pool fire of V-100 puts 139.1 kW/m$^{2}$ on V-100 and the pool fire of V-200 puts 135.0 kW/m$^{2}$ on V-200, so both vessels need fixed cooling, and DWSIM suggests a spray system on each. The design fire is the fireball of the rupture of the gas space of V-100, which asks for 223 L/min of cooling and 1900 L/min of hose streams, or 255 m$^{3}$ of water for the 120 minutes of the fire (figure [6](#fig:pha_coverage)). The escape routes have 5 posts, 1 muster point and 24 hazard zones. The flash fire of a rupture of line 8 covers the single muster point in the F weather, so a second assembly point on the other side of the plant is the recommendation.
 
-Lembar kerja memiliki 28 hipotesis kecelakaan (gambar [10](#fig:pha_worksheet)): 7 dapat ditoleransi dan 21 sedang, dan matriks tidak memiliki risiko yang tidak dapat ditoleransi. Untuk rupture ruang gas V-100, dengan frekuensi A dan keparahan IV, DWSIM merekomendasikan detektor gas mudah terbakar dengan alarm, katup penutup yang dioperasikan jarak jauh untuk mengisolasi inventaris V-100, proteksi kebakaran pasif dan pendinginan peralatan di dekatnya, peninjauan penempatan ruang kendali, dan analisis risiko kuantitatif atas risiko bagi publik di luar batas situs. Pemeriksaan pada panel petunjuk menemukan bahwa kantor pabrik harus dipindahkan, bahwa flash fire lini 8 mencakup satu-satunya titik kumpul, dan bahwa empat baris dengan keparahan IV tidak memiliki katup penutup yang dioperasikan jarak jauh di antara rekomendasinya.
+Lembar kerja memiliki 28 hipotesis kecelakaan (gambar [14](#fig:pha_worksheet)): 7 dapat ditoleransi dan 21 sedang, dan matriks tidak memiliki risiko yang tidak dapat ditoleransi. Untuk rupture ruang gas V-100, dengan frekuensi A dan keparahan IV, DWSIM merekomendasikan detektor gas mudah terbakar dengan alarm, katup penutup yang dioperasikan jarak jauh untuk mengisolasi inventaris V-100, proteksi kebakaran pasif dan pendinginan peralatan di dekatnya, peninjauan penempatan ruang kendali, dan analisis risiko kuantitatif atas risiko bagi publik di luar batas situs. Pemeriksaan pada panel petunjuk menemukan bahwa kantor pabrik harus dipindahkan, bahwa flash fire lini 8 mencakup satu-satunya titik kumpul, dan bahwa empat baris dengan keparahan IV tidak memiliki katup penutup yang dioperasikan jarak jauh di antara rekomendasinya.
 
-Kontur risiko menghitung 172 skenario yang memiliki frekuensi (Gambar [11](#fig:pha_risk)). Risiko individu tertinggi adalah $1.7\times10^{-4}$ per tahun, di item, dan di pagar risiko mencapai $6.9\times10^{-6}$ per tahun, yang berada dalam pita ALARP kriteria publik. Ruang kendali memiliki risiko lokasi $2.2\times10^{-5}$ dan risiko orang $5.1\times10^{-6}$ per tahun. Kurva F-N naik sampai 6 kematian, dari ledakan akibat pecahnya jalur pada cuaca F, dan tetap berada dalam pita ALARP, dan potensi kehilangan nyawa adalah $1.9\times10^{-4}$ per tahun.
+Kontur risiko menghitung 172 skenario yang memiliki frekuensi (Gambar [15](#fig:pha_risk)). Risiko individu tertinggi adalah $1.7\times10^{-4}$ per tahun, di item, dan di pagar risiko mencapai $6.9\times10^{-6}$ per tahun, yang berada dalam pita ALARP kriteria publik. Ruang kendali memiliki risiko lokasi $2.2\times10^{-5}$ dan risiko orang $5.1\times10^{-6}$ per tahun. Kurva F-N naik sampai 6 kematian, dari ledakan akibat pecahnya jalur pada cuaca F, dan tetap berada dalam pita ALARP, dan potensi kehilangan nyawa adalah $1.9\times10^{-4}$ per tahun.
 
-Ketika DWSIM mengusulkan titik kerja dan kelompok, DWSIM menambahkan 5 titik dan kedua kelompok. Kelima katup kendali adalah satu-satunya sumber kebisingan: PV-200 adalah yang paling bising, dengan daya bunyi 89.7 dB(A), dan level tertinggi pada peta adalah 80.1 dB(A) di dekatnya (Gambar [14](#fig:pha_noise)). Sebanyak 17 titik emisi bocor total 0.632 kg/h, dan kelompok-kelompok menghirup 0.076 dan 0.078 ppm n-heksana terhadap NIOSH REL 50 ppm. V-100 adalah satu-satunya permukaan panas, pada 31.5 °C, dan jam terpanas kedua kelompok memiliki WBGT 22.5 °C terhadap batas 30.8 dan 30.0 °C (Gambar [15](#fig:pha_heat)). Satu-satunya katup manual, FV-100, memiliki roda tangan 2020 mm di atas permukaan tanah, yang berada di luar jangkauan, sehingga katup itu memerlukan platform, roda rantai, atau batang perpanjangan. Inventaris risiko memiliki 17 risiko, dan semuanya rendah kecuali katup manual operator lapangan, yang tinggi (Gambar [16](#fig:pha_pgr)). Peta risiko memiliki 10 risiko di 6 tempat: 2 besar, 5 sedang, dan 3 kecil (Gambar [17](#fig:pha_riskmap)).
+Ketika DWSIM mengusulkan titik kerja dan kelompok, DWSIM menambahkan 5 titik dan kedua kelompok. Kelima katup kendali adalah satu-satunya sumber kebisingan: PV-200 adalah yang paling bising, dengan daya bunyi 89.7 dB(A), dan level tertinggi pada peta adalah 80.1 dB(A) di dekatnya (Gambar [18](#fig:pha_noise)). Sebanyak 17 titik emisi bocor total 0.632 kg/h, dan kelompok-kelompok menghirup 0.076 dan 0.078 ppm n-heksana terhadap NIOSH REL 50 ppm. V-100 adalah satu-satunya permukaan panas, pada 31.5 °C, dan jam terpanas kedua kelompok memiliki WBGT 22.5 °C terhadap batas 30.8 dan 30.0 °C (Gambar [19](#fig:pha_heat)). Satu-satunya katup manual, FV-100, memiliki roda tangan 2020 mm di atas permukaan tanah, yang berada di luar jangkauan, sehingga katup itu memerlukan platform, roda rantai, atau batang perpanjangan. Inventaris risiko memiliki 17 risiko, dan semuanya rendah kecuali katup manual operator lapangan, yang tinggi (Gambar [20](#fig:pha_pgr)). Peta risiko memiliki 10 risiko di 6 tempat: 2 besar, 5 sedang, dan 3 kecil (Gambar [21](#fig:pha_riskmap)).
 
 #### Keterbatasan
 
-- Frekuensinya adalah frekuensi generik dari Purple Book. Lubang sedang dan besar pada bejana tidak memiliki frekuensi di sana, sehingga tidak menjadi baris lembar kerja.
+- The frequencies are the generic ones of the Purple Book. The medium and large holes of a vessel don’t have a frequency there, so they don’t become lines of the worksheet.
 
-- Model efeknya adalah model penapisan di atas tanah datar. Awan mengikuti plume Gauss dari Yellow Book atau model integral DisperSim 3D, dan kedua model itu tidak melihat peralatan, sedangkan ledakan mengikuti metode multi-energi TNO dengan satu kekuatan ledakan untuk seluruh pabrik. Simulasi di DisperSim 3D melihat pabrik, dan simulasi itu mencakup satu efek pada satu arah angin.
+- The effect models are screening models over flat ground. The clouds follow the Gaussian plume of the Yellow Book or the integral model of DisperSim 3D, neither of which sees the equipment, and the explosions follow the TNO multi-energy method with one blast strength for the whole plant. A run in DisperSim 3D sees the plant, and it covers one effect in one wind.
 
-- Dengan model DisperSim, awan dua fase memperlakukan cairan yang terlepas sebagai satu pseudo-senyawa, dan air dari udara tidak mengembun di dalamnya.
+- With the DisperSim models, the two-phase cloud takes the released liquid as one pseudo-compound, and the water of the air doesn’t condense in it.
 
-- Posisi berasal dari model pabrik 3D dan dari lokasi jendela 3D. Volume atau panjang yang diperkirakan DWSIM dari tata letak diberi tanda bintang.
+- The positions come from the 3D plant model and from the site of the 3D window. A volume or a length that DWSIM estimates from the layout carries an asterisk.
 
-- Klasifikasi area berbahaya adalah usulan awal, dan tim memeriksanya terhadap standar sebelum masuk ke gambar.
+- The hazardous area classification is a first proposal, and the team checks it against the standard before it goes to the drawings.
 
-- DWSIM tidak tahu seberapa besar sebuah rekomendasi menurunkan frekuensi atau keparahan, sehingga tim menetapkan kategori setelah rekomendasi.
+- DWSIM doesn’t know how much a recommendation lowers the frequency or the severity, so the team sets the categories after the recommendations.
 
-- Lembar kerja PrHA diekspor ke buku kerja Excel. Jendela Laporan memiliki bagian untuk risiko kuantitatif, studi kesehatan kerja, dan peta risiko, dan tidak memiliki bagian untuk lembar kerja.
+- The worksheet of the PrHA exports to an Excel workbook. The Report window has sections for the quantitative risk, the occupational health study and the risk map, and it doesn’t have one for the worksheet.
 
-- Risiko individu dihitung untuk orang di luar ruangan yang tidak menyelamatkan diri, dari model penapisan di atas tanah datar, sehingga kontur merupakan perkiraan awal untuk penentuan lokasi dan perencanaan penggunaan lahan.
+- The individual risk is computed for a person outdoors who doesn’t escape, from the screening models over flat ground, so the contours are a first estimate for the siting and the land use planning.
 
-- Paparan kerja adalah perkiraan dari model untuk pabrik dalam operasi normal. Faktor emisi menggambarkan pabrik tanpa program deteksi dan perbaikan kebocoran, tab panas memakai satu set kondisi cuaca, dan torsi sebuah katup adalah perkiraan penapisan. Tim memeriksa risiko tinggi dan kritis dengan pengukuran sebelum bertindak berdasarkan risiko tersebut.
+- The occupational exposures are estimates from models for a plant in normal operation. The emission factors describe a plant without a leak detection and repair program, the heat tab takes one set of weather conditions, and the torque of a valve is a screening estimate. The team checks the high and critical risks with measurements before it acts on them.
 
-- Inventaris risiko dan peta risiko mencakup agen yang dapat ditemukan DWSIM dalam studi, model pabrik 3D, dan lokasi. Getaran, radiasi, ruang terbatas, kontak kulit, dan risiko pekerjaan tidak termasuk di dalamnya, sehingga tim menambahkannya.
+- The risk inventory and the risk map cover the agents that DWSIM can find in the study, the 3D plant model and the site. Vibration, radiation, confined spaces, skin contact and the risks of the tasks aren’t in them, so the team adds them.
 
-- Pemetaan api dan gas mengambil awan dari model penapisan pada ketinggian pelepasan dalam pengaturan, tanpa penghalang atau keterkurungan, dan jangkauan detektor api dari akar kuadrat pelepasan kalor. Target dan api desainnya adalah nilai bawaan yang ditetapkan oleh tim.
+- The escalation check takes the stationary radiation of the fires on the shell of the items, with the thresholds of unprotected vessels by default. It doesn’t model the heating of the wall in time, the fragments of a vessel that bursts or the blast of an explosion on the other items. The wall temperature of the pictures is the steady one, without the heat that the dry wall gives to the vapor and to the air, so it is an upper bound that a short fire doesn’t reach.
+
+- The fire and gas mapping takes the clouds of the screening models at the release height of the settings, without obstacles or confinement, and a flame detector’s range from the square root of the heat release. Its targets and design fires are defaults that the team sets.
 
 #### Referensi
 
@@ -640,4 +694,12 @@ A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Com
 S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
 
 D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
+
+V. Cozzani, G. Gubinelli, E. Salzano, Escalation thresholds in the assessment of domino accidental events, Journal of Hazardous Materials A129 (2006) 1-21, doi:10.1016/j.jhazmat.2005.08.012.
+
+API Recommended Practice 521, Guide for Pressure-Relieving and Depressuring Systems, 4th ed., American Petroleum Institute, Washington, 1997, sections 3.15.1.2 and 3.15.2.
+
+P. Salater, S.J. Overaa, E. Kjensjord, Size depressurization and relief devices for pressurized segments exposed to fire, Chemical Engineering Progress, September 2002, 38-45.
+
+G.V. Beynon, L.T. Cowley, L.M. Small, I. Williams, Fire engulfment of LPG tanks: HEATUP, a predictive model, Journal of Hazardous Materials 20 (1988) 227-238.
 

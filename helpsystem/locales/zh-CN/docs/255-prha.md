@@ -58,9 +58,15 @@ PrHA 是 DWSIM Patreon 2 级（Premium）的一部分，在经典界面和跨平
 
 最后一列是泄放的年频率，取自荷兰紫皮书 \[4\] 的 表格：容器采用表 3.3，管线采用 表 3.7。紫皮书没有给出容器中孔和大孔的频率， 因此这些行的频率为零。DWSIM 仍会计算 它们的影响，但它们不计入风险，也不会成为 工作表中的行。
 
+#### Leak points {#sec:pha_leak_points}
+
+A release point leaks from the center of its item, at the release height of the Settings tab and with its jet going up, until you put it on the item. The **Leak points** tab lists the release points of the inventory with their place and the direction of their jet. **Show the leak points in 3D** draws a marker with the arrow of its jet for each point, green when you put it on the item and gray at the item’s center, and the legend lists the points. Pick a point in the legend and click on the shell, a nozzle or a line of the item where it leaks: DWSIM keeps that point and the outward normal of the surface there as the direction of the jet. Drag a marker over the surfaces to move it. When a group of the imported plant model stands for the item, the click takes the surface of the model. In the tab, **Turn the jet** sets the direction of the picked point, in degrees from north and above the horizontal, and **Back to the item’s center** takes the point back. Each change builds the inventory again.
+
+The effects, their 3D pictures, the escalation, the risk contours, the building siting, the fire water coverage and the runs in DisperSim 3D start the release at its point, and a run in DisperSim 3D also takes the direction of the jet. A liquid point on a storage sphere takes the head of the liquid above it, from the height of the point and the level of the sphere. The Yellow Book’s jet fire takes the jet in the vertical plane of the wind, with the angle between the axis of the hole and the horizontal in the direction of the wind (\[5\], eq. 6.44 to 6.48). A jet that isn’t vertical therefore burns with the wind along it, at the angle of its elevation, or against it, at 180 degrees less that angle, and the effects and the escalation take the worse of the two. The pictures of the escalation draw the jet with the wind along it or against it, whichever is nearer the wind that you choose.
+
 #### 影响
 
-**影响**（*Effects*）选项卡在每种气象条件下跟踪每次泄放。立即 点火会产生喷射火 (Chamberlain)、池火或火球 （黄皮书 \[5\]）。延迟点火时，云团以闪火形式燃烧至 其燃烧下限，而云团中处于上下限之间的部分会 爆炸（TNO 多能法）。如果流体有毒，云团会扩展到其最毒化合物的 毒性限值。“设置”选项卡定义各种气象 条件。
+The **Effects** tab follows each release in each weather case. An immediate ignition gives a jet fire (Chamberlain), a pool fire or a fireball (Yellow Book \[5\]). A two-phase jet burns as a vapor jet of the whole release (Yellow Book \[5\], p. 2.46), so DWSIM sizes its flame with the effective source diameter of its mass flow (eq. 6.39). The diameter of the hole (eq. 6.41) holds only for the choked gas flow that the hole carries. A delayed ignition burns the cloud as a flash fire out to its lower flammable limit, and the part of the cloud between the limits explodes (TNO multi-energy). If the fluid is toxic, the cloud reaches the toxic limit of its worst compound. The Settings tab defines the weather cases.
 
 对于每种影响，表格给出所用模型、火焰、液池 或火球的尺寸、参与的质量、到研究所设各水平的距离 （热辐射为 37.5、12.5 和 5 kW/m$^{2}$，超压为 0.3、0.1 和 0.03 bar， 云团为 LFL 及其一半）、到 1 % 和 50 % 致死率的距离、严重度和频率。**备注**（*Notes*） 列对结果进行解释，例如说明该影响为何具有该严重度。
 
@@ -73,7 +79,7 @@ PrHA 是 DWSIM Patreon 2 级（Premium）的一部分，在经典界面和跨平
 
 
 
-选择一行并单击 **在 3D 中显示**（*Show in 3D*），或双击该行，即可在 3D 窗口中查看该影响。如果 3D 窗口未打开，DWSIM 会将其打开。该 窗口在泄漏的设备项处绘制火焰、液池、火球或云团， 在地面上按研究所设的各水平绘制圆环，并在其上方标注 影响的名称（图 [3](#fig:pha_3d_fireball)）。该影响 会一直显示在窗口中，直到显示另一个影响或单击 **清除 3D 视图**（*Clear the 3D view*）。云团沿“设置”选项卡中 **风向，3D 图中**（*Wind toward, in the 3D drawings*）给出的方向漂移，该方向以自 3D 模型 +X 轴起、逆时针计的角度表示。
+Pick a row and press **Show in 3D**, or double-click the row, to see the effect in the 3D window. If the 3D window isn’t open, DWSIM opens it. The window draws the flame, the pool, the fireball or the cloud at the item that leaks, puts rings on the ground at the levels of the study, and writes the name of the effect above it (figure [3](#fig:pha_3d_fireball)). The effect stays in the window until you show another one or press **Clear the 3D view**. A cloud drifts in the direction that **Wind toward, in the 3D drawings** of the Settings tab gives, in degrees from the +X axis of the 3D model and counterclockwise. The effects move: the jet of the leak follows the release rate, and droplets fall from it when the release is two-phase; a continuous cloud grows from the leak to its extent and starts again; and heat shimmers over the flames of the jet and pool fires. While an effect moves, a bar at the bottom of the window works like the controls of a video: **Restart** takes the animation back to its start, **Pause** and **Play** stop and resume it, the time line moves it to any moment when you drag it, the list sets the speed from a quarter to four times, and **Loop** chooses whether it starts again at its end.
 
 
 
@@ -90,7 +96,7 @@ PrHA 是 DWSIM Patreon 2 级（Premium）的一部分，在经典界面和跨平
 
 采用 DisperSim 模型时，连续泄漏遵循 Witlox 和 Holt \[36\] 的统一积分模型：沿气云中心线的一组方程将气云从动量射流经过触地和重气阶段一直带到被动扩散。气体射流从其膨胀源离开，膨胀源携带射流的动量 \[37\]，因此高压射流在距泄漏孔几百倍孔径的范围内就会稀释到其爆炸下限。如果液体在泄漏孔处闪蒸，气云会携带研究中保持悬浮的液滴，这些液滴随着气云卷吸空气而蒸发。液体的蒸气压和汽化热来自物流的物性包。只形成液池的泄漏被视为与液池大小相同的面源。瞬时泄漏保留 Yellow Book 的烟团模型。
 
-喷射火和池火的火焰与 Yellow Book 模型的火焰相同，但火焰被切分为若干面元，视角系数逐个面元求和。因此，目标只能看到火焰朝向它的一侧，倾斜火焰的顶端也会增加热通量。在建筑物选址中，3D 装置中的设备会遮挡其后方的建筑物：如果装置中的某个箱体挡在某个面元与建筑物墙面之间，该面元的辐射就不会到达这面墙，并且风会按最不利情况将火焰吹向建筑物。火球要么整体可见，要么完全不可见。
+The jet and pool fires radiate from the same flames as the Yellow Book’s models, but the flame is cut into panels and the view factor is summed panel by panel. A target therefore sees only the side of the flame that faces it, and the tip of a leaning flame adds to the flux. In the building siting, the equipment of the 3D plant shades the buildings behind it: a panel that a box of the plant hides from the wall of a building doesn’t reach it, and the wind turns the flame toward the building in the worst case. A fireball is seen whole or not at all. A point inside the solid flame, such as the ground just beyond a pool under its leaning flame, takes the surface emissive power of the flame, because the panels around it all face away from it.
 
 闪火在其设备周围的网格上燃烧，采用 3D 图形中的风向。闪火在气云的远端被点燃，火焰沿着气云中浓度高于 LFL 一半且与该点相连的部分回燃，并绕过 3D 装置中的设备，因为设备内不含气体。备注列给出燃烧体积、燃烧的气体量以及火焰回燃到泄漏点所需的时间，3D 窗口会绘制已燃气云的轮廓。
 
@@ -176,6 +182,52 @@ PrHA 借助 DWSIM 根据流程图建立的 3D 装置模型，将各种影响 定
 
 PrHA 与装置的消防水管网（DWSIM 中的一个管网） 通过流程图共享结果。**发送到消防管网**（*Send to the fire network*）将 PrHA 的火灾、每个火灾开启的出水口及其 流量以及各项建议写入流程图。在管网的 **消防**（*Fire Protection*）窗口中，**Plant from the 3D Model** 在管网平面图中绘制 3D 模型的装置区域， **Add PrHA Suggestions** 从最近的节点引出新支路，添加每个建议的出水口， **Import PrHA Fires** 将 PrHA 的每个火灾转换为管网的一个情景， 该火灾的出水口按其所需流量 开启。此后再次建立 PrHA 的物料清单时， 覆盖范围计算会统计管网的出水口及其求解得到的流量。
 
+#### Equipment escalation {#sec:pha_escalation}
+
+The **Equipment escalation** tab checks whether a fire of one item can spread to another item of the plant (domino effect). For each jet fire, pool fire and fireball of the PrHA, DWSIM takes every other item of the 3D plant model and finds the point of its shell that receives the most heat radiation from the fire. It turns the flame through the wind directions, so that the flame leans toward the item in the worst wind. With the DisperSim models of the study, the flame is cut into radiating panels, and the other equipment hides the panels behind it. With the Yellow Book models, the flux is the radial flux of the fire at the distance of the nearest point of the shell, so the other equipment doesn’t shade the item. A storage sphere or a vessel more than 0.1 bar above the atmosphere is a pressurized item. A storage sphere with water spray, insulation or fireproofing on its legs is a protected item.
+
+DWSIM compares the flux with the escalation threshold of the item. The defaults are those of Table 21 of Cozzani, Gubinelli and Salzano \[40\] for unprotected vessels: 15 kW/m$^{2}$ on an atmospheric item and 40 kW/m$^{2}$ on a pressurized item for the stationary radiation of a jet fire or a pool fire, and 100 kW/m$^{2}$ on an atmospheric item for a fireball. The same table takes the escalation of a fireball to a pressurized vessel as unlikely. When the flux at a point reaches the surface emissive power of the flame, the point is inside the flame, and DWSIM reports a flame impingement, which can always escalate according to that table. The paper doesn’t give a threshold for a protected item, so the field for it starts empty; when you leave it empty, a protected item takes the threshold of its class. Type other values in the fields above the table and press **Apply** to classify the pairs again.
+
+
+
+<a id="fig:pha_escalation"></a>
+![The Equipment escalation tab of a park of four LPG spheres.](images/screens_pha/pha_09b_escalation.png)
+
+*图 7: The Equipment escalation tab of a park of four LPG spheres.*
+
+
+
+**Show the items in 3D** draws a ring round each item that a fire heats and a label at the worst point of its shell, in red when a fire escalates to it, in green when every fire stays below its threshold, and in gray when it doesn’t have a threshold. A red line joins each fire to each item it escalates to. **Show the picked fire in 3D** takes the fire of the row that you pick in the table and draws it with one wind, which you choose in the list next to the button. The first entry leans the flame toward the item that the fire heats most, and the others take the wind from each of the eight points of the compass, with the plant’s $y$ axis pointing north. The picture shows the flame, its heat radiation on the ground as colored bands, the contours and the isosurfaces of the escalation thresholds, and the surfaces of the items that the fire heats, colored by the flux that each part of the surface receives. DWSIM computes that flux at each vertex of the surface with the orientation of the surface there: the flame is cut into panels whatever models the study uses, each panel that the vertex sees adds its share, and the other equipment hides the panels behind it. A fireball takes the view factor of a sphere on a small surface of the Yellow Book (\[5\], Appendix 6.1, eq. 6.A.2 and 6.A.4). The bands of the surfaces are the escalation thresholds of the study and 1 kW/m$^{2}$, and a label gives the highest flux on each item. When a group of the imported plant model stands for an item, the picture colors the model’s own surface, so a sphere of a CAD model keeps its shape, its stairs and its legs. A fireball much larger than the plant is drawn faint, so that the plant under it shows. The flux on the surfaces is that of one wind, so it can differ from the flux of the table, which is that of the worst wind.
+
+For a jet fire or a pool fire, which last, a switch at the top of the legend goes from the heat flux to the steady temperature of the wall. Above the liquid level the wall reaches the temperature where it re-radiates what it absorbs, $\alpha q = \varepsilon \sigma (T^{4} - T_{\infty}^{4})$, where $q$ is the incident flux (W/m$^{2}$), $\sigma$ the Stefan-Boltzmann constant (5.67$\times$<!-- -->10$^{-8}$ W/m$^{2}$K$^{4}$), $T$ the wall temperature and $T_{\infty}$ the ambient temperature of the study (K). The absorptivity $\alpha$ of the surface equals its emissivity $\varepsilon$ \[42\], so $T = (q/\sigma + T_{\infty}^{4})^{1/4}$. The heat that the wall gives to the vapor and to the air outside is left out, since the heat flow from an unwetted wall to the contained gas is low \[41\], so the temperature is an upper bound. Below the liquid level of a storage sphere the wall takes the liquid temperature, because the liquid cools the wall far better than the vapor does \[43\]; the other items are taken as dry. The bands are 100, 200 and 400 $^{\circ}$C and the **maximum wall temperature** of the field above the table, and the parts above it are purple, with a label that gives the highest temperature on each item. The field starts at 593 $^{\circ}$C, the maximum that API RP 521 recommends for the usual carbon steel plates \[41\]; type another value for a shell of an alloy steel. A fireball lasts too short a time for a wall to reach a steady temperature, so its picture shows only the flux. In both pictures the items that a fire escalates to light up one after the other, the hottest first, and the sequence starts again.
+
+
+
+<a id="fig:pha_3d_walltemp"></a>
+![The steady wall temperature of the spheres under a jet fire of a line, with the part of TK-103 above the maximum of 593 <span class="math inline">\(^{\circ}\)</span>C in purple.](images/screens_pha/pha_3d_walltemp.jpg)
+
+*图 8: The steady wall temperature of the spheres under a jet fire of a line, with the part of TK-103 above the maximum of 593 <span class="math inline">\(^{\circ}\)</span>C in purple.*
+
+
+
+
+
+<a id="fig:pha_3d_surfaces"></a>
+![The heat flux of the fireball of a sphere on the shells of the other three spheres of an imported plant model.](images/screens_pha/pha_3d_surfaces.jpg)
+
+*图 9: The heat flux of the fireball of a sphere on the shells of the other three spheres of an imported plant model.*
+
+
+
+
+
+<a id="fig:pha_3d_escalation"></a>
+![The radiation of a jet fire of a sphere in the 3D window, with the isosurfaces and contours of 15 and 40 kW/m<span class="math inline">\(^{2}\)</span>.](images/screens_pha/pha_3d_escalation.jpg)
+
+*图 10: The radiation of a jet fire of a sphere in the 3D window, with the isosurfaces and contours of 15 and 40 kW/m<span class="math inline">\(^{2}\)</span>.*
+
+
+
 #### 火气系统测绘
 
 **火灾与气体**（*Fire and gas*）选项卡依据 ISA TR84.00.07 \[35\]，将工厂的气体探测器和火焰探测器与其泄放源对应起来。**开始测绘**（*Start the mapping*）会为库存中每个含有易燃或有毒流体的区域给出一个分级分区：即设备周围的轮廓线，向外延伸 3 m，高度取泄放高度。如果分区的某个后果为灾难性，则分区为 A 级；如果某个后果为严重，则为 B 级；其余情况为 C 级。A 级或 B 级分区需要两个探测器动作（2ooN）。如果某些区域的风险要求高于 A 级，您还可以将分区设为 A\* 级；此时该技术报告还要求进行定量风险分析。分区的受限程度（高、中等或低）决定其设计气云的大小；除非您自行设置，否则受限程度跟随等级：A 级和 A\* 级视为高受限，B 级视为中等受限，C 级视为开敞。当您更改某个分区的等级、表决方式、高度、受限程度或有毒气云时，该分区会保持您设置的值，而**返回 DWSIM 的分区**（*Go back to DWSIM’s zones*）会根据泄放源重新提出分区建议。
@@ -195,7 +247,7 @@ DWSIM 为每个分区和每种危险给出两种覆盖率，并带有该分区�
 <a id="fig:pha_firegas"></a>
 ![接受建议之后示例中的火灾与气体选项卡：每个分区的地理覆盖率和场景覆盖率。](images/screens_pha/pha_firegas_tab.png)
 
-*图 7: 接受建议之后示例中的火灾与气体选项卡：每个分区的地理覆盖率和场景覆盖率。*
+*图 11: 接受建议之后示例中的火灾与气体选项卡：每个分区的地理覆盖率和场景覆盖率。*
 
 
 
@@ -206,7 +258,7 @@ DWSIM 为每个分区和每种危险给出两种覆盖率，并带有该分区�
 <a id="fig:pha_3d_firegas"></a>
 ![3D 窗口中的火气系统测绘：按气体覆盖率着色的分区、带球体的气体探测器以及带视锥的火焰探测器。](images/screens_pha/pha_3d_firegas.jpg)
 
-*图 8: 3D 窗口中的火气系统测绘：按气体覆盖率着色的分区、带球体的气体探测器以及带视锥的火焰探测器。*
+*图 12: 3D 窗口中的火气系统测绘：按气体覆盖率着色的分区、带球体的气体探测器以及带视锥的火焰探测器。*
 
 
 
@@ -237,14 +289,14 @@ DWSIM 为每个分区和每种危险给出两种覆盖率，并带有该分区�
 
 
 
-**在 3D 中显示路线**（*Show the routes in 3D*）在场地上绘制路线：不受危险影响的 路线为绿色，绕行路线为橙色，穿越危险区或 撤离太晚的路线为红色。总平面布置图的 **逃生路线**（*Escape routes*）按钮 从上方绘制同样的路线（图 [9](#fig:pha_escape)）。
+**在 3D 中显示路线**（*Show the routes in 3D*）在场地上绘制路线：不受危险影响的 路线为绿色，绕行路线为橙色，穿越危险区或 撤离太晚的路线为红色。总平面布置图的 **逃生路线**（*Escape routes*）按钮 从上方绘制同样的路线（图 [13](#fig:pha_escape)）。
 
 
 
 <a id="fig:pha_escape"></a>
 ![总平面布置图上示例的逃生路线。](images/screens_pha/pha_06_plot_escape.png)
 
-*图 9: 总平面布置图上示例的逃生路线。*
+*图 13: 总平面布置图上示例的逃生路线。*
 
 
 
@@ -277,7 +329,7 @@ DWSIM 为每个分区和每种危险给出两种覆盖率，并带有该分区�
 <a id="fig:pha_worksheet"></a>
 ![示例的 PrHA 工作表。](images/screens_pha/pha_11_worksheet.png)
 
-*图 10: 示例的 PrHA 工作表。*
+*图 14: 示例的 PrHA 工作表。*
 
 
 
@@ -316,18 +368,18 @@ DWSIM 无法知道每项建议能使频率或严重程度降低多少， 因此�
 <a id="fig:pha_risk"></a>
 ![示例的风险等值线（<em>Risk contours</em>）选项卡：围栏处和建筑物处的风险、装置周围的人员以及 F-N 曲线。](images/screens_pha/pha_15_risk.png)
 
-*图 11: 示例的风险等值线（<em>Risk contours</em>）选项卡：围栏处和建筑物处的风险、装置周围的人员以及 F-N 曲线。*
+*图 15: 示例的风险等值线（<em>Risk contours</em>）选项卡：围栏处和建筑物处的风险、装置周围的人员以及 F-N 曲线。*
 
 
 
-**在总平面布置图上显示**（*Show on the plot plan*）会绘制每个数量级的色带以及 等值线、围栏和地点，**在 3D 中显示等值线**（*Show the contours in 3D*） 会在 3D 窗口的地面上绘制相同的色带 （图 [12](#fig:pha_3d_risk)）。风险的设置包括风玫瑰图 （风从 8 个方向中每个方向吹来的时间比例）、 3D 场地的北向、网格单元、公众个人风险 （默认每年 $10^{-5}$ 为不可容许，$10^{-6}$ 为可忽略）以及 F-N 线（默认为 $F = 10^{-3}/N^{2}$ 和 $F = 10^{-5}/N^{2}$）。准则的 默认值是二手资料所引用的 CETESB P4.261 \[12\] 中的数值， 所以请对照适用于该装置的版本核对这些数值。
+**在总平面布置图上显示**（*Show on the plot plan*）会绘制每个数量级的色带以及 等值线、围栏和地点，**在 3D 中显示等值线**（*Show the contours in 3D*） 会在 3D 窗口的地面上绘制相同的色带 （图 [16](#fig:pha_3d_risk)）。风险的设置包括风玫瑰图 （风从 8 个方向中每个方向吹来的时间比例）、 3D 场地的北向、网格单元、公众个人风险 （默认每年 $10^{-5}$ 为不可容许，$10^{-6}$ 为可忽略）以及 F-N 线（默认为 $F = 10^{-3}/N^{2}$ 和 $F = 10^{-5}/N^{2}$）。准则的 默认值是二手资料所引用的 CETESB P4.261 \[12\] 中的数值， 所以请对照适用于该装置的版本核对这些数值。
 
 
 
 <a id="fig:pha_3d_risk"></a>
 ![3D 窗口中示例的个人风险等值线。](images/screens_pha/pha_3d_risk.jpg)
 
-*图 12: 3D 窗口中示例的个人风险等值线。*
+*图 16: 3D 窗口中示例的个人风险等值线。*
 
 
 
@@ -352,7 +404,7 @@ DWSIM 无法知道每项建议能使频率或严重程度降低多少， 因此�
 <a id="fig:pha_integrity"></a>
 ![示例中的测厚点及其速率、剩余寿命、风险和下次检验日期，以及 V-100 壳体的读数。](images/screens_pha/integrity_points.png)
 
-*图 13: 示例中的测厚点及其速率、剩余寿命、风险和下次检验日期，以及 V-100 壳体的读数。*
+*图 17: 示例中的测厚点及其速率、剩余寿命、风险和下次检验日期，以及 V-100 壳体的读数。*
 
 
 
@@ -397,7 +449,7 @@ DWSIM 无法知道每项建议能使频率或严重程度降低多少， 因此�
 <a id="fig:pha_noise"></a>
 ![示例的噪声（<em>Noise</em>）选项卡：声源、各组的每日剂量以及工作点处的声级。](images/screens_pha/pha_17_noise.png)
 
-*图 14: 示例的噪声（<em>Noise</em>）选项卡：声源、各组的每日剂量以及工作点处的声级。*
+*图 18: 示例的噪声（<em>Noise</em>）选项卡：声源、各组的每日剂量以及工作点处的声级。*
 
 
 
@@ -414,7 +466,7 @@ DWSIM 无法知道每项建议能使频率或严重程度降低多少， 因此�
 <a id="fig:pha_heat"></a>
 ![示例的热量（<em>Heat</em>）选项卡：热表面、各组最热的一小时以及工作点处的热环境。](images/screens_pha/pha_19_heat.png)
 
-*图 15: 示例的热量（<em>Heat</em>）选项卡：热表面、各组最热的一小时以及工作点处的热环境。*
+*图 19: 示例的热量（<em>Heat</em>）选项卡：热表面、各组最热的一小时以及工作点处的热环境。*
 
 
 
@@ -441,7 +493,7 @@ DWSIM 无法知道每项建议能使频率或严重程度降低多少， 因此�
 <a id="fig:pha_pgr"></a>
 ![示例的风险清单及其概率和严重度矩阵。](images/screens_pha/pha_21_pgr.png)
 
-*图 16: 示例的风险清单及其概率和严重度矩阵。*
+*图 20: 示例的风险清单及其概率和严重度矩阵。*
 
 
 
@@ -454,18 +506,18 @@ DWSIM 无法知道每项建议能使频率或严重程度降低多少， 因此�
 <a id="fig:pha_riskmap"></a>
 ![示例的风险图（<em>Risk map</em>）选项卡：DWSIM 在 6 个地点提出的 10 项风险。](images/screens_pha/pha_22_risk_map.png)
 
-*图 17: 示例的风险图（<em>Risk map</em>）选项卡：DWSIM 在 6 个地点提出的 10 项风险。*
+*图 21: 示例的风险图（<em>Risk map</em>）选项卡：DWSIM 在 6 个地点提出的 10 项风险。*
 
 
 
-**在总平面布置图上显示**（*Show on the plot plan*）会在每个地点下方绘制圆圈， **在 3D 中显示**（*Show in 3D*）会为每项风险在地面上绘制一个圆环，颜色为 其所属组的颜色（图 [18](#fig:pha_3d_riskmap)）。**保存海报...**（*Save the poster...*）会将 风险图写到 A3 横向页面上，格式为 PDF 或 PNG，其中包含平面图和 风险表（图 [19](#fig:pha_poster)）。**文档格式...** (*Document form...*) 位于 **导出到 Excel...** 旁边，用于选择工作簿和海报的格式（Petrobras N-381 或 ISO 7200），并填写其字段（第 [文档格式](248-cadcraft.md#sec:document_forms) 节）。
+**在总平面布置图上显示**（*Show on the plot plan*）会在每个地点下方绘制圆圈， **在 3D 中显示**（*Show in 3D*）会为每项风险在地面上绘制一个圆环，颜色为 其所属组的颜色（图 [22](#fig:pha_3d_riskmap)）。**保存海报...**（*Save the poster...*）会将 风险图写到 A3 横向页面上，格式为 PDF 或 PNG，其中包含平面图和 风险表（图 [23](#fig:pha_poster)）。**文档格式...** (*Document form...*) 位于 **导出到 Excel...** 旁边，用于选择工作簿和海报的格式（Petrobras N-381 或 ISO 7200），并填写其字段（第 [文档格式](248-cadcraft.md#sec:document_forms) 节）。
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![3D 窗口中示例的风险图。](images/screens_pha/pha_3d_risk_map.jpg)
 
-*图 18: 3D 窗口中示例的风险图。*
+*图 22: 3D 窗口中示例的风险图。*
 
 
 
@@ -474,7 +526,7 @@ DWSIM 无法知道每项建议能使频率或严重程度降低多少， 因此�
 <a id="fig:pha_poster"></a>
 ![A3 页面上示例的风险图海报。](images/screens_pha/pha_22b_poster.png)
 
-*图 19: A3 页面上示例的风险图海报。*
+*图 23: A3 页面上示例的风险图海报。*
 
 
 
@@ -499,7 +551,7 @@ DWSIM 的检查能发现以下问题：选址要求加固或迁移、但工作�
 <a id="fig:pha_hints"></a>
 ![示例中事故假设 3 的提示：一个严重程度为 IV 的行没有隔离存量的建议。](images/screens_pha/pha_14_hints.png)
 
-*图 20: 示例中事故假设 3 的提示：一个严重程度为 IV 的行没有隔离存量的建议。*
+*图 24: 示例中事故假设 3 的提示：一个严重程度为 IV 的行没有隔离存量的建议。*
 
 
 
@@ -529,37 +581,39 @@ DWSIM 的检查能发现以下问题：选址要求加固或迁移、但工作�
 
 危险区域划分找到 35 个释放源：其中 22 个 形成最远达 3.6 m 的 2 区，13 个的范围可以忽略。在 建筑物选址中（图 [5](#fig:pha_siting)），控制室的 个人风险为每年 $1.6\times10^{-5}$，决策为 *降低（ALARP）*（*Reduce (ALARP)*）；爆炸占其风险的 99 %。装置办公室是位于 API RP 753 的 1 区内的轻型 木制拖车，其决策为 *迁移*（*Relocate*）。仓库无人，行政 楼的个人风险为每年 $2.0\times10^{-6}$，决策为 *降低（ALARP）*。所有建筑物的 潜在生命损失为每年 $4.7\times10^{-4}$。
 
-两个消火栓都能到达 V-100 和 V-200，但 V-100 的池火对 V-100 造成 139.1 kW/m$^{2}$ 的热辐射，V-200 的喷射火对 V-200 造成 149.5 kW/m$^{2}$ 的热辐射， 因此两个容器都需要固定冷却，DWSIM 建议在每个容器上设置 喷淋系统。设计火灾是 V-100 气相空间破裂产生的火球， 它需要 223 L/min 的冷却水和 1900 L/min 的水枪水流，即在火灾持续的 120 分钟内需要 255 m$^{3}$ 的水 （图 [6](#fig:pha_coverage)）。逃生路线涉及 5 个岗位、1 个集合 点和 24 个危险区。在 F 类气象条件下，管线 8 破裂产生的闪火会覆盖 唯一的集合点，因此建议在装置的另一侧增设 第二个紧急集合点。
+Both hydrants reach V-100 and V-200, but the pool fire of V-100 puts 139.1 kW/m$^{2}$ on V-100 and the pool fire of V-200 puts 135.0 kW/m$^{2}$ on V-200, so both vessels need fixed cooling, and DWSIM suggests a spray system on each. The design fire is the fireball of the rupture of the gas space of V-100, which asks for 223 L/min of cooling and 1900 L/min of hose streams, or 255 m$^{3}$ of water for the 120 minutes of the fire (figure [6](#fig:pha_coverage)). The escape routes have 5 posts, 1 muster point and 24 hazard zones. The flash fire of a rupture of line 8 covers the single muster point in the F weather, so a second assembly point on the other side of the plant is the recommendation.
 
-工作表中有 28 个事故假设（图 [10](#fig:pha_worksheet)）：7 个 为可容许，21 个为中等，矩阵中没有 不可容许的风险。对于频率为 A、严重程度为 IV 的 V-100 气相空间破裂， DWSIM 建议设置带报警的可燃气体探测器、用于隔离 V-100 存量的 远程操作切断阀、被动 防火保护和邻近设备的冷却、对控制室 选址的复核，以及对场地边界以外公众风险的 定量风险分析。提示面板的检查发现： 装置办公室必须迁移，管线 8 的闪火覆盖了 唯一的集合点，并且四个严重程度为 IV 的行的建议中没有远程 操作切断阀。
+工作表中有 28 个事故假设（图 [14](#fig:pha_worksheet)）：7 个 为可容许，21 个为中等，矩阵中没有 不可容许的风险。对于频率为 A、严重程度为 IV 的 V-100 气相空间破裂， DWSIM 建议设置带报警的可燃气体探测器、用于隔离 V-100 存量的 远程操作切断阀、被动 防火保护和邻近设备的冷却、对控制室 选址的复核，以及对场地边界以外公众风险的 定量风险分析。提示面板的检查发现： 装置办公室必须迁移，管线 8 的闪火覆盖了 唯一的集合点，并且四个严重程度为 IV 的行的建议中没有远程 操作切断阀。
 
-风险等值线统计了 172 个具有频率的情景 （图 [11](#fig:pha_risk)）。最高的个人风险为每年 $1.7\times10^{-4}$，出现在设备项处，围栏处达到每年 $6.9\times10^{-6}$，处于公众准则的 ALARP 区间内。控制室的位置风险为每年 $2.2\times10^{-5}$， 人员风险为每年 $5.1\times10^{-6}$。F-N 曲线最高到 6 人死亡，这来自 F 类气象条件下管线破裂引起的爆炸， 并且曲线始终处于 ALARP 区间内，潜在生命损失为每年 $1.9\times10^{-4}$。
+风险等值线统计了 172 个具有频率的情景 （图 [15](#fig:pha_risk)）。最高的个人风险为每年 $1.7\times10^{-4}$，出现在设备项处，围栏处达到每年 $6.9\times10^{-6}$，处于公众准则的 ALARP 区间内。控制室的位置风险为每年 $2.2\times10^{-5}$， 人员风险为每年 $5.1\times10^{-6}$。F-N 曲线最高到 6 人死亡，这来自 F 类气象条件下管线破裂引起的爆炸， 并且曲线始终处于 ALARP 区间内，潜在生命损失为每年 $1.9\times10^{-4}$。
 
-当 DWSIM 提出工作点和组时，它添加了 5 个点和两个 组。五个调节阀是仅有的噪声源：PV-200 是 最响的，声功率为 89.7 dB(A)，地图上的最高声级为 80.1 dB(A)，位于其旁边（图 [14](#fig:pha_noise)）。17 个排放点 总共泄漏 0.632 kg/h，两个组吸入的正己烷分别为 0.076 和 0.078 ppm， 而 NIOSH REL 为 50 ppm。V-100 是唯一的热表面，温度为 31.5 °C，两个组最热的一小时的 WBGT 都为 22.5 °C，而限值分别为 30.8 和 30.0 °C （图 [15](#fig:pha_heat)）。唯一的手动阀门 FV-100 的手轮位于 地面以上 2020 mm，这个高度够不着，所以它需要一个平台、一个 链轮或一根加长阀杆。风险清单有 17 项风险， 除了现场操作员的手动阀门风险为高以外，其余都为低 （图 [16](#fig:pha_pgr)）。风险图在 6 个地点有 10 项风险：2 项为大， 5 项为中，3 项为小（图 [17](#fig:pha_riskmap)）。
+当 DWSIM 提出工作点和组时，它添加了 5 个点和两个 组。五个调节阀是仅有的噪声源：PV-200 是 最响的，声功率为 89.7 dB(A)，地图上的最高声级为 80.1 dB(A)，位于其旁边（图 [18](#fig:pha_noise)）。17 个排放点 总共泄漏 0.632 kg/h，两个组吸入的正己烷分别为 0.076 和 0.078 ppm， 而 NIOSH REL 为 50 ppm。V-100 是唯一的热表面，温度为 31.5 °C，两个组最热的一小时的 WBGT 都为 22.5 °C，而限值分别为 30.8 和 30.0 °C （图 [19](#fig:pha_heat)）。唯一的手动阀门 FV-100 的手轮位于 地面以上 2020 mm，这个高度够不着，所以它需要一个平台、一个 链轮或一根加长阀杆。风险清单有 17 项风险， 除了现场操作员的手动阀门风险为高以外，其余都为低 （图 [20](#fig:pha_pgr)）。风险图在 6 个地点有 10 项风险：2 项为大， 5 项为中，3 项为小（图 [21](#fig:pha_riskmap)）。
 
 #### 限制
 
-- 频率采用《紫皮书》（Purple Book）中的通用值。容器的中孔和大孔在其中没有频率，因此不会成为工作表的行。
+- The frequencies are the generic ones of the Purple Book. The medium and large holes of a vessel don’t have a frequency there, so they don’t become lines of the worksheet.
 
-- 后果模型是针对平坦地面的筛选模型。气云遵循 Yellow Book 的高斯烟羽或 DisperSim 3D 的积分模型，二者都看不到设备；爆炸遵循 TNO 多能法，全厂采用同一个爆炸强度。在 DisperSim 3D 中运行的计算能看到装置，但只涵盖一个风向下的一个影响。
+- The effect models are screening models over flat ground. The clouds follow the Gaussian plume of the Yellow Book or the integral model of DisperSim 3D, neither of which sees the equipment, and the explosions follow the TNO multi-energy method with one blast strength for the whole plant. A run in DisperSim 3D sees the plant, and it covers one effect in one wind.
 
-- 采用 DisperSim 模型时，两相气云将泄漏的液体视为一种拟组分，空气中的水分不会在其中冷凝。
+- With the DisperSim models, the two-phase cloud takes the released liquid as one pseudo-compound, and the water of the air doesn’t condense in it.
 
-- 位置来自 3D 工厂模型和 3D 窗口的场地。DWSIM 根据布局估算的体积或长度带有星号。
+- The positions come from the 3D plant model and from the site of the 3D window. A volume or a length that DWSIM estimates from the layout carries an asterisk.
 
-- 危险区域划分是第一版建议，团队在其进入图纸之前会对照标准进行核查。
+- The hazardous area classification is a first proposal, and the team checks it against the standard before it goes to the drawings.
 
-- DWSIM 不知道一条建议能把频率或严重程度降低多少，因此团队在建议之后设定类别。
+- DWSIM doesn’t know how much a recommendation lowers the frequency or the severity, so the team sets the categories after the recommendations.
 
-- PrHA 的工作表可以导出为 Excel 工作簿。报告窗口中有定量风险、职业健康研究和风险地图的部分，但没有工作表的部分。
+- The worksheet of the PrHA exports to an Excel workbook. The Report window has sections for the quantitative risk, the occupational health study and the risk map, and it doesn’t have one for the worksheet.
 
-- 个人风险是按室外且不逃离的人员，根据针对平坦地面的筛选模型计算的，因此等值线只是用于选址和土地利用规划的第一版估计。
+- The individual risk is computed for a person outdoors who doesn’t escape, from the screening models over flat ground, so the contours are a first estimate for the siting and the land use planning.
 
-- 职业暴露是根据正常运行工厂的模型得出的估计。排放因子描述的是没有泄漏检测与修复计划的工厂，热量选项卡只采用一组天气条件，而阀门的扭矩是一个筛选估计。团队在对高风险和严重风险采取行动之前，会用测量结果加以核实。
+- The occupational exposures are estimates from models for a plant in normal operation. The emission factors describe a plant without a leak detection and repair program, the heat tab takes one set of weather conditions, and the torque of a valve is a screening estimate. The team checks the high and critical risks with measurements before it acts on them.
 
-- 风险清单和风险地图涵盖 DWSIM 能在研究、3D 工厂模型和场地中找到的因素。振动、辐射、受限空间、皮肤接触以及作业任务的风险不在其中，因此团队需要自行补充。
+- The risk inventory and the risk map cover the agents that DWSIM can find in the study, the 3D plant model and the site. Vibration, radiation, confined spaces, skin contact and the risks of the tasks aren’t in them, so the team adds them.
 
-- 火气系统测绘按设置中的泄放高度采用筛选模型的气云，不考虑障碍物或受限空间，并根据热释放量的平方根得出火焰探测器的探测距离。其目标和设计火灾是由团队设定的默认值。
+- The escalation check takes the stationary radiation of the fires on the shell of the items, with the thresholds of unprotected vessels by default. It doesn’t model the heating of the wall in time, the fragments of a vessel that bursts or the blast of an explosion on the other items. The wall temperature of the pictures is the steady one, without the heat that the dry wall gives to the vapor and to the air, so it is an upper bound that a short fire doesn’t reach.
+
+- The fire and gas mapping takes the clouds of the screening models at the release height of the settings, without obstacles or confinement, and a flame detector’s range from the square root of the heat release. Its targets and design fires are defaults that the team sets.
 
 #### 参考文献
 
@@ -640,4 +694,12 @@ A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Com
 S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
 
 D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
+
+V. Cozzani, G. Gubinelli, E. Salzano, Escalation thresholds in the assessment of domino accidental events, Journal of Hazardous Materials A129 (2006) 1-21, doi:10.1016/j.jhazmat.2005.08.012.
+
+API Recommended Practice 521, Guide for Pressure-Relieving and Depressuring Systems, 4th ed., American Petroleum Institute, Washington, 1997, sections 3.15.1.2 and 3.15.2.
+
+P. Salater, S.J. Overaa, E. Kjensjord, Size depressurization and relief devices for pressurized segments exposed to fire, Chemical Engineering Progress, September 2002, 38-45.
+
+G.V. Beynon, L.T. Cowley, L.M. Small, I. Williams, Fire engulfment of LPG tanks: HEATUP, a predictive model, Journal of Hazardous Materials 20 (1988) 227-238.
 

@@ -39,13 +39,13 @@ The wastewater compounds come in the additional compounds folder with the tag *W
 | Metal hydroxide and metal phosphate (ASM2d), inorganic solids | physical mass | always solid |
 | Fecal coliforms | $10^{12}$ organisms per g | solute |
 | Nitrite, dissolved NO and $\ce{N2O}$, hydroxylamine | g N | solutes |
-| Ammonia and nitrite oxidising bacteria, anammox bacteria | g COD | always solid |
-| Calcium, magnesium, potassium, sodium, chloride, iron, aluminium | g of the element | solutes |
+| Ammonia and nitrite oxidizing bacteria, anammox bacteria | g COD | always solid |
+| Calcium, magnesium, potassium, sodium, chloride, iron, aluminum | g of the element | solutes |
 | Thirteen minerals, hydrous ferric oxides, elemental sulfur | g mineral, g Fe, g S | always solid |
 
 
 
-The solutes have a vanishing vapour pressure, so they stay in the water. The cases use NRTL or Raoult’s law for the water and the gases: Peng-Robinson would add about 1.6 % to the heat of a stream through its liquid enthalpy. The blocks read the concentration of a fraction as its mass flow over the volume flow of the stream, $C = \dot m/Q$.
+The solutes have a vanishing vapor pressure, so they stay in the water. The cases use NRTL or Raoult’s law for the water and the gases: Peng-Robinson would add about 1.6 % to the heat of a stream through its liquid enthalpy. The blocks read the concentration of a fraction as its mass flow over the volume flow of the stream, $C = \dot m/Q$.
 
 #### Wastewater Stream Analysis
 

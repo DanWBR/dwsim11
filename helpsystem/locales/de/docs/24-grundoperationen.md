@@ -449,13 +449,75 @@ Der Austrittsdruck wird als Eintrittsdruck minus dem vorgegebenen Druckverlust b
 
 Für dieses Objekt gibt es keine Ausgabeparameter.
 
+#### **Storage Sphere**
+
+The Storage Sphere models a pressurized storage sphere, such as an LPG sphere: a liquid stored under its own vapor. The user gives the diameter of the sphere, the fill level and the storage temperature, and the sphere takes the composition of its inlet streams. It finds the content at saturation that fills the sphere to that level and reports the pressure, the liquid and vapor masses and the inventory. The liquid leaves through the outlet at the bottom and the vapor through the outlet at the top. The sphere also holds design, relief, fire protection and support data, which the Process Safety studies and the 3D plant model read. In dynamic mode it works as the two-phase vessel, with the volume of the sphere.
+
+###### *Eingabeparameter* {#eingabeparameter-2-.unnumbered}
+
+- Sphere diameter: inside diameter of the sphere.
+
+- Fill level: liquid as a percentage of the volume of the sphere.
+
+- Storage temperature: temperature of the content. When the option to store at the temperature of the inlet is on, the sphere takes the mass-weighted temperature of its inlet streams.
+
+- Vapor outlet flow: mass flow drawn through the vapor outlet at the top (zero for a closed equalization line).
+
+- Design pressure, design temperature and set pressure of the relief valve: the sphere shows a warning when the content reaches them.
+
+- Maximum fill level: the sphere shows a warning when the fill level is above it.
+
+- Fire protection: fireproofing on the legs and its fire rating, water spray and insulation.
+
+- Supports and access: number of legs (zero lets the 3D model choose it from the diameter), elevation of the bottom of the sphere above grade, stair to the top and platform on the top.
+
+###### *Berechnungsmethode* {#berechnungsmethode-2-.unnumbered}
+
+The volume of the sphere is $V=\pi D^{3}/6$ , where $D$ is the inside diameter (m) and $V$ is the volume (m $^{3}$ ).
+
+The sphere mixes its inlet streams and takes their overall composition $z$ . At the storage temperature $T$ , a flash at temperature and molar vapor fraction $\beta$ gives the pressure and the molar volumes of the liquid, $v_{L}$ , and of the vapor, $v_{V}$ (m $^{3}$ /mol). The sphere searches for the vapor fraction at which the liquid takes the fill fraction $f$ of the volume:
+
+
+
+\[
+\frac{(1-\beta)\,v_{L}}{(1-\beta)\,v_{L}+\beta\,v_{V}}=f
+\]
+
+
+The pressure of the flash at that vapor fraction is the pressure of the vapor space. The number of moles in the sphere is $n=V/\left[(1-\beta)\,v_{L}+\beta\,v_{V}\right]$ , and the liquid and vapor masses follow from the phase molar masses.
+
+The liquid height $h$ (m) is the height of the spherical cap that holds the liquid volume $V_{L}$ (m $^{3}$ ), with $R=D/2$ :
+
+
+
+\[
+V_{L}=\frac{\pi h^{2}(3R-h)}{3}
+\]
+
+
+The wetted area of the shell is the area of that cap, $A_{w}=2\pi Rh$ (m $^{2}$ ). The liquid outlet leaves at the pressure of the vapor space plus the head of the liquid above the bottom, $P_{b}=P+\rho_{L}\,g\,h$ , where $P$ is the pressure of the vapor space (Pa), $\rho_{L}$ is the density of the liquid (kg/m $^{3}$ ) and $g$ is the standard gravity (9.80665 m/s $^{2}$ ).
+
+The vapor outlet carries the vapor drawn at the top, with the composition of the vapor of the content, and the liquid outlet carries the rest of the inlet. The heat duty is the enthalpy of the outlets minus the enthalpy of the inlets, and an energy stream connected to the sphere receives it.
+
+###### *Ausgabeparameter* {#ausgabeparameter-3-.unnumbered}
+
+- Pressure of the vapor space and pressure at the bottom.
+
+- Temperature and molar vapor fraction of the content.
+
+- Volume of the sphere, liquid and vapor volumes, liquid, vapor and total masses, and the liquid and vapor densities.
+
+- Liquid height and wetted area.
+
+- Heat duty.
+
 #### **Rohrsegment**
 
 Die Grundoperation Rohrsegment (*Pipe Segment*) modelliert die ein- und zweiphasige Strömung eines Fluids durch Rohrleitungssysteme und berechnet den Druckverlust und die Wärmeübertragung entlang der Rohrlänge. Es stehen mehrere weit verbreitete Korrelationen für den Druckverlust zur Verfügung (siehe unten). Das thermische Profil kann streng berechnet werden, indem Wärmeübergangskoeffizienten und Umgebungsbedingungen vorgegeben werden. Wenn mehrere Rohrsegmente mit der logischen Operation Rückführung (Recycle) kombiniert werden, lassen sich komplexe Rohrnetze (z. B. Wasserverteilungssysteme) modellieren.
 
 Das Rohr ist in Abschnitte unterteilt, von denen jeder ein gerades Rohr, eine Armatur (Ventil, Bogen, T-Stück usw.) oder eine Höhenänderung darstellen kann. Jeder Abschnitt ist außerdem in eine vom Benutzer vorgegebene Anzahl von Inkrementen unterteilt, damit die Profile von Druck und Temperatur numerisch integriert werden können.
 
-###### *Eingabeparameter* {#eingabeparameter-2-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-3-.unnumbered}
 
 - Hydraulisches Profil: Mit dem Editor für das hydraulische Profil des Rohrs kann der Benutzer für jeden Abschnitt den Typ (gerades Rohr, Armatur usw.), die Anzahl der Recheninkremente, das Rohrmaterial, die Länge, die Höhenänderung, den Innen- und den Außendurchmesser und, bei einem geraden Abschnitt, seinen Azimut in der Draufsicht festlegen.
 
@@ -482,7 +544,7 @@ Das Profil behält außerdem den Punkt, an dem das Rohr in der Anlage beginnt. W
 
 
 
-###### *Berechnungsmethode* {#berechnungsmethode-2-.unnumbered}
+###### *Berechnungsmethode* {#berechnungsmethode-3-.unnumbered}
 
 Das Rohrsegment wird gelöst, indem schrittweise entlang der Rohrlänge vorgegangen wird und bei jedem Inkrement gekoppelte Massen- und Energiebilanzen durchgeführt werden. Der Algorithmus verwendet drei ineinander verschachtelte Iterationsschleifen: Die äußere Schleife geht die aufeinanderfolgenden Inkremente durch, die mittlere Schleife lässt die Temperatur konvergieren, und die innere Schleife lässt den Druck konvergieren. Das Verfahren bei jedem Inkrement ist wie folgt:
 
@@ -509,7 +571,7 @@ Q=UA\Delta T_{ml}
 
 7.  Sobald Druck und Temperatur innerhalb ihrer jeweiligen Toleranzen konvergiert sind, werden die berechneten Bedingungen am Austritt zu den Bedingungen am Eintritt des nächsten Inkrements, und das Verfahren wird wiederholt.
 
-###### *Ausgabeparameter* {#ausgabeparameter-3-.unnumbered}
+###### *Ausgabeparameter* {#ausgabeparameter-4-.unnumbered}
 
 - Delta-T: Temperaturänderung im Rohrsegment.
 
@@ -815,15 +877,15 @@ Wenn $f_{T}$ kleiner ist als die Konvergenztoleranz, ist die Temperatur konvergi
 
 Das Ventil bildet einen isenthalpen Drosselvorgang ab: Das Fluid erfährt bei konstanter Enthalpie eine Druckabsenkung, und die Austrittstemperatur und der Phasenzustand werden durch einen Druck-Enthalpie-Flash (PH-Flash) beim verringerten Druck bestimmt.
 
-###### *Eingabeparameter* {#eingabeparameter-3-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-4-.unnumbered}
 
 - Druckverlust: Druckdifferenz zwischen dem Austritts- und dem Eintrittsstrom.
 
-###### *Berechnungsmethode* {#berechnungsmethode-3-.unnumbered}
+###### *Berechnungsmethode* {#berechnungsmethode-4-.unnumbered}
 
 Der Austrittsdruck wird als Eintrittsdruck minus dem vorgegebenen Druckverlust berechnet. Ein Druck-Enthalpie-Flash (PH-Flash) beim Austrittsdruck und bei der Enthalpie am Eintritt bestimmt dann die Austrittstemperatur und den Phasenzustand. Weil der Vorgang isenthalp ist, ist die Austrittstemperatur in der Regel gleich der Eintrittstemperatur oder niedriger als sie (Joule-Thomson-Abkühlung), außer bei Fluiden, deren Joule-Thomson-Koeffizient bei den Betriebsbedingungen negativ ist.
 
-###### *Ausgabeparameter* {#ausgabeparameter-4-.unnumbered}
+###### *Ausgabeparameter* {#ausgabeparameter-5-.unnumbered}
 
 - Delta-T: Temperaturabfall, der bei der Entspannung im Ventil beobachtet wird.
 
@@ -891,7 +953,7 @@ Der Berechnungsmodus legt fest, welche Werte der Benutzer vorgibt und welche die
 
 - Positive Displacement: Der Volumenstrom ergibt sich aus dem Verdrängungsvolumen, der Drehzahl und dem volumetrischen Wirkungsgrad (siehe unten).
 
-###### *Eingabeparameter* {#eingabeparameter-4-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-5-.unnumbered}
 
 - Wirkungsgrad (%): adiabater Wirkungsgrad der Pumpe. Er wird in jedem Modus verwendet, außer im Modus Kennlinien mit einer Wirkungsgradkennlinie.
 
@@ -901,7 +963,7 @@ Der Berechnungsmodus legt fest, welche Werte der Benutzer vorgibt und welche die
 
 - Positive Displacement: das Verdrängungsvolumen je Umdrehung, der volumetrische Wirkungsgrad, die Einstellung des Entlastungsventils, die Betriebsdrehzahl und der Austrittsdruck.
 
-###### *Berechnungsmethode* {#berechnungsmethode-4-.unnumbered}
+###### *Berechnungsmethode* {#berechnungsmethode-5-.unnumbered}
 
 In den Modi Druckerhöhung und Austrittsdruck ist der Druck am Austritt bekannt:
 
@@ -981,7 +1043,7 @@ $g$ Erdbeschleunigung
 
 
 
-###### *Ausgabeparameter* {#ausgabeparameter-5-.unnumbered}
+###### *Ausgabeparameter* {#ausgabeparameter-6-.unnumbered}
 
 - Druckerhöhung und Austrittsdruck, wenn sie nicht die Spezifikation sind.
 
@@ -1011,7 +1073,7 @@ Der geförderte Volumenstrom und der geförderte Massenstrom werden als Eigensch
 
 Der Verdichter/Expander bildet die Verdichtung oder die Entspannung eines Stroms in der Dampfphase ab. Der ideale Referenzprozess ist isentrop (konstante Entropie), und Irreversibilitäten werden über einen vom Benutzer vorgegebenen Wirkungsgrad berücksichtigt. Der Benutzer wählt je nach den verfügbaren Leistungsdaten zwischen einem adiabaten (isentropen) und einem polytropen thermodynamischen Pfad.
 
-###### *Eingabeparameter* {#eingabeparameter-5-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-6-.unnumbered}
 
 - Delta-P: Druckänderung im Apparat.
 
@@ -1021,7 +1083,7 @@ Der Verdichter/Expander bildet die Verdichtung oder die Entspannung eines Stroms
 
 - Thermodynamic path: Wählen Sie den thermodynamischen Pfad entsprechend den verfügbaren experimentellen Daten bzw. Betriebsdaten.
 
-###### *Berechnungsmethode* {#berechnungsmethode-5-.unnumbered}
+###### *Berechnungsmethode* {#berechnungsmethode-6-.unnumbered}
 
 Die isentrope (adiabate) oder polytrope Leistung wird berechnet aus:
 
@@ -1673,7 +1735,7 @@ Verbinden Sie für die Gasabsorption den Gaszulauf mit einer Stufe nahe dem Sump
 
 Der Wärmeübertrager (*Heat Exchanger*) modelliert einen Apparat für den Wärmeaustausch zwischen zwei Strömen im Gegenstrom. Er unterstützt Phasenwechsel (Sieden, Kondensation) und Mehrphasenströmung auf beiden Seiten und wertet die Enthalpieänderungen mit dem gewählten Stoffdatenpaket aus, um latente Wärmeeffekte korrekt zu berücksichtigen.
 
-###### *Eingabeparameter* {#eingabeparameter-6-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-7-.unnumbered}
 
 Der Wärmeübertrager hat in DWSIM sieben Berechnungsmodi:
 
@@ -2216,7 +2278,7 @@ $\left(1+\frac{Ys}{D_{i}}\right)$ wird aus den Diagrammen in den Abbildungen [1]
 
 Der Luftkühler (*Air Cooler*) modelliert einen Lamellenkühler mit Ventilator, bei dem das Prozessfluid durch Rohrbündel strömt und die Umgebungsluft das Kühlmedium auf der Mantelseite (außen) ist. Die Berechnung beruht auf einer vereinfachten Variante des Wärmeübertragungsmodells für Rohrbündel.
 
-###### *Eingabeparameter* {#eingabeparameter-7-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-8-.unnumbered}
 
 Das Modell des Luftkühlers (*Air Cooler*) hat in DWSIM drei Berechnungsmodi:
 
@@ -2256,7 +2318,7 @@ Dabei ist $\dot{m}$ der Massenstrom und $\Delta H$ die spezifische Enthalpieänd
 
 Der Komponententrenner (*Component Separator*) ist eine idealisierte Grundoperation der Massenbilanz, die die Komponenten des Zulaufs entsprechend vom Benutzer vorgegebenen Aufteilungsanteilen oder absoluten Strömen auf zwei Produktströme verteilt. Für die Trennung selbst wird kein thermodynamisches Gleichgewicht gelöst. Nachdem die Aufteilung der Komponenten angewendet wurde, werden die Energiebilanz und die Phasenzustände der Austrittsströme durch Flash-Berechnungen bestimmt.
 
-###### *Eingabeparameter* {#eingabeparameter-8-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-9-.unnumbered}
 
 - Specified stream: legt den Strom fest, auf den die Trennspezifikationen angewendet werden. ”0” entspricht dem Austrittsstrom 1 (Kopf) und ”1” entspricht dem Austrittsstrom 2 (Sumpf).
 
@@ -2268,7 +2330,7 @@ Der Komponententrenner (*Component Separator*) ist eine idealisierte Grundoperat
 
 Dieses Modell setzt die Norm ISO 5167 für Durchflussmessgeräte mit dünner Blende um. Es berechnet den Differenzdruck über der Blende sowie den bleibenden Druckverlust. Zusammen mit der logischen Operation Anpassung (Adjust) kann es verwendet werden, um Ströme aus einem gemessenen Differenzdruck rückwärts zu berechnen.
 
-###### *Eingabeparameter* {#eingabeparameter-9-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-10-.unnumbered}
 
 - Pressure tappings: Wählen Sie die Option, die der Anordnung der Druckentnahmen für die Druckmessung entspricht.
 
@@ -2324,13 +2386,13 @@ Unterstützte Sprachen sind IronPython, IronRuby, VBScript und JScript. In Ihrem
 
 Der Feststoffabscheider (*Solids Separator*) teilt einen mehrphasigen Zulaufstrom anhand von vom Benutzer vorgegebenen Abscheidegraden für jede Phase in ein flüssiges Produkt und ein festes Produkt auf.
 
-###### *Eingabeparameter* {#eingabeparameter-10-.unnumbered}
+###### *Eingabeparameter* {#eingabeparameter-11-.unnumbered}
 
 - **Feststoff-Abscheidegrad** (*Solids Separation Efficiency*): legt die Feststoffmenge im Flüssigkeitsstrom fest. Ein Abscheidegrad von 100 % bedeutet, dass der Flüssigkeitsstrom keine Feststoffe enthält.
 
 - **Flüssigkeits-Abscheidegrad** (*Liquids Separation Efficiency*): legt die Flüssigkeitsmenge im Feststoffstrom fest. Ein Abscheidegrad von 100 % bedeutet, dass der Feststoffstrom keine Flüssigkeit enthält.
 
-###### *Berechnungsmethode* {#berechnungsmethode-6-.unnumbered}
+###### *Berechnungsmethode* {#berechnungsmethode-7-.unnumbered}
 
 Der Feststoffabscheider führt eine Massenbilanz der Komponenten durch und verteilt die feste und die flüssige Phase des Eintrittsstroms entsprechend den vorgegebenen Abscheidegraden auf zwei getrennte Produktströme.
 
@@ -2338,7 +2400,7 @@ Der Feststoffabscheider führt eine Massenbilanz der Komponenten durch und verte
 
 Bei einem kontinuierlichen Filter bewegen sich der Zulauf, das Filtrat und der Filterkuchen mit stationären, konstanten Raten. Offensichtlich besteht der Prozess aus mehreren hintereinander geschalteten Schritten (Kuchenbildung, Waschen, Trocknen und Austragen), und jeder Schritt bringt eine fortschreitende und kontinuierliche Änderung der Bedingungen mit sich. Der Druckverlust über dem Filter während der Kuchenbildung wird jedoch konstant gehalten.
 
-###### *Berechnungsmethode* {#berechnungsmethode-7-.unnumbered}
+###### *Berechnungsmethode* {#berechnungsmethode-8-.unnumbered}
 
 Für einen kontinuierlichen Kuchenfilter lautet die Gleichung, die die Filtereigenschaften mit der Rate der Feststofferzeugung verknüpft,
 
@@ -7156,11 +7218,11 @@ Der Kondensator kann ein Totalkondensator oder ein Partialkondensator sein. Zul�
 
 Der Parameter **Wandposition** (*Wall position*) verschiebt die Wand an ein Ende des Mantels:
 
-- **Middle (Mitte):** Die Kolonne hat die vier Abschnitte, einen Kondensator und einen Verdampfer.
+- **Mitte (*Middle*):** Die Kolonne hat die vier Abschnitte, einen Kondensator und einen Verdampfer.
 
-- **Top (oben):** Die Kolonne hat keinen Kopfabschnitt. Jede Seite der Wand hat ihren eigenen Kondensator und ihr eigenes Destillat.
+- **Oben (*Top*):** Die Kolonne hat keinen Kopfabschnitt. Jede Seite der Wand hat ihren eigenen Kondensator und ihr eigenes Destillat.
 
-- **Bottom (unten):** Die Kolonne hat keinen Sumpfabschnitt. Jede Seite der Wand hat ihren eigenen Verdampfer und ihr eigenes Sumpfprodukt.
+- **Unten (*Bottom*):** Die Kolonne hat keinen Sumpfabschnitt. Jede Seite der Wand hat ihren eigenen Verdampfer und ihr eigenes Sumpfprodukt.
 
 Wenn die Wand an einem Ende liegt, erhält der zweite Kondensator oder der zweite Verdampfer eine eigene Spezifikation.
 
@@ -7893,7 +7955,7 @@ Nach der Integration wird der Austrittsstrom beim Dampf-Massenanteil $\psi_v$ am
 
 \[
 \begin{align}
-    \dot{m}_{\mathrm{vapour}} &= \dot{m}\,\psi_v
+    \dot{m}_{\mathrm{vapor}} &= \dot{m}\,\psi_v
     \tag{185}\\
     \dot{m}_{\mathrm{liquid}} &= \dot{m}\,(1 - \psi_v)
     \tag{186}
@@ -7903,7 +7965,7 @@ Nach der Integration wird der Austrittsstrom beim Dampf-Massenanteil $\psi_v$ am
 
 ##### Verdampfungsprofil. {#verdampfungsprofil.}
 
-Bei jedem Integrationsschritt zeichnet das Modell ein Profilelement auf, das enthält: Temperatur, Druck, kumulierte zugeführte Wärme, Verdampfungsenthalpie ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapour}} - h_{\mathrm{liquid}}$) sowie die Phasenanteile von Dampf und Flüssigkeit, Dichten, Enthalpien, Wärmekapazitäten und Wärmeleitfähigkeiten. Dieses Profil kann exportiert oder für detaillierte Berechnungen zur Dimensionierung des Wärmeübertragers verwendet werden.
+Bei jedem Integrationsschritt zeichnet das Modell ein Profilelement auf, das enthält: Temperatur, Druck, kumulierte zugeführte Wärme, Verdampfungsenthalpie ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapor}} - h_{\mathrm{liquid}}$) sowie die Phasenanteile von Dampf und Flüssigkeit, Dichten, Enthalpien, Wärmekapazitäten und Wärmeleitfähigkeiten. Dieses Profil kann exportiert oder für detaillierte Berechnungen zur Dimensionierung des Wärmeübertragers verwendet werden.
 
 ##### Modellparameter. {#modellparameter.-1}
 

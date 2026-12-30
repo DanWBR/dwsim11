@@ -47,7 +47,7 @@ Every item of the menu opens a dialog before it runs. The groups it shows depend
 
 When an export would replace the files of an earlier one, the first click on Export lists them and turns the button into Replace; the second click runs the tool. A drawing edited in CADCraft or in another CAD program loses those edits when it is replaced, so the dialog offers to keep the old files: tick *Keep the old files* and they move to a folder named Superseded, with the date and time, next to the new ones. The 3D model is left out of this check, because exporting it again is how it is updated and the items moved in SolidCraft are kept.
 
-#### Progress and cancelling
+#### Progress and canceling
 
 A tool runs in the background, so DWSIM stays free while SolidCraft or CADCraft works. A small window shows the step the tool is on (for the tools that draw many sheets, which sheet of how many) and the time it has taken. Cancel closes SolidCraft or CADCraft at once and ends the tool; what was finished stays in the output folder. When the tool is done, the window says what happened and can open the output folder, and the messages of the flowsheet list the files saved and anything left out. Closing the window leaves the tool running.
 

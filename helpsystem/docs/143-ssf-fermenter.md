@@ -32,7 +32,7 @@ The rate constants come from a fit to the sugars of Kumar and Singh \[12\] over 
 
 The data only fix $q_{p,\max}$ times the yeast mass, so the growth rate is zero by default and the pitch is an assumption.
 
-**Heat:** the heats of reaction at 25 °C come from the reaction extents on the anchored enthalpies: 4.31 kJ/mol per bond hydrolysed, 67.9 kJ per mol of glucose fermented to ethanol and $\ce{CO2}$ (737 kJ per kg of ethanol), and 65.9, 101.3 and 163.7 kJ per mol of glucose to glycerol, lactic acid and succinic acid. The water closes the mass balance of the lumped yields.
+**Heat:** the heats of reaction at 25 °C come from the reaction extents on the anchored enthalpies: 4.31 kJ/mol per bond hydrolyzed, 67.9 kJ per mol of glucose fermented to ethanol and $\ce{CO2}$ (737 kJ per kg of ethanol), and 65.9, 101.3 and 163.7 kJ per mol of glucose to glycerol, lactic acid and succinic acid. The water closes the mass balance of the lumped yields.
 
 #### Inputs {#inputs-5-.unnumbered}
 

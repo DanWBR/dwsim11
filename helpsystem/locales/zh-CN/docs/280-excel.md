@@ -10,6 +10,8 @@ DWSIM Excel 加载项将部分内部热力学性质计算例程公开给 Microso
 
 - 压力-温度、压力-焓、压力-熵、压力-汽化分率和温度-汽化分率闪蒸计算器，可使用自选的算法
 
+- A flash that returns the properties of each phase that it finds (FlashProps)
+
 - 其他辅助函数
 
 性质和平衡计算功能现在可以像其他任何加载项函数一样在 Excel 中使用。
@@ -22,11 +24,13 @@ Excel 加载项是 DWSIM Simulator for Windows Desktop 的一部分，必须先�
 
 安装 DWSIM 后，打开 Excel，依次进入 File \> Options \> Add-Ins \> Manage (Excel Add-Ins) \> Go \> Browse。更多信息：Add or remove add-ins in Excel
 
-如果运行的是 32 位版本的 Excel，在 DWSIM 的安装目录中查找 **DWSIM.xll**；如果运行的是 64 位版本，则查找 **DWSIM_64.xll**。
+The add-in needs the 64-bit edition of Excel. Look for **DWSIM_64.xll** in DWSIM’s installation directory.
 
 #### 用法
 
 该加载项公开的函数归入名为 DWSIM 的类别中：
+
+When you type one of these functions in a cell, Excel shows the description of the function and of the argument that you are typing.
 
 
 
@@ -55,16 +59,37 @@ Excel 加载项是 DWSIM Simulator for Windows Desktop 的一部分，必须先�
 
 对于 PH、PS、TVF 和 PVF 闪蒸计算函数，会多返回一行，其第一列包含以 K 为单位的温度或以 Pa 为单位的压力。
 
+#### Flash with the Properties of the Phases
+
+The FlashProps function calculates a flash with the automatic flash algorithm, the same one that PTFlash4 uses, and it returns the properties of each phase that it finds. So you don’t need to call CalcProp for each phase with the composition of that phase.
+
+The function takes the name of the Property Package, the flash type (PT, PH, PS, PVF or TVF), the two flash specifications, the compound names and their mole fractions. In a PT, PH, PS or PVF flash, the first specification is the pressure in Pa, and the second one is the temperature in K, the mixture mass enthalpy in kJ/kg, the mixture mass entropy in kJ/\[kg.K\] or the vapor fraction. In a TVF flash, the first specification is the temperature in K and the second one is the vapor fraction.
+
+The next three arguments are optional. The properties argument takes a range or a list of property names, as GetPropList returns them. When you leave it empty, the function returns the density, enthalpy, entropy, Cp, Cv, viscosity, thermal conductivity, compressibility factor and molecular weight. The basis argument takes Mass or Mole, and the basis is Mass when you leave it empty. The initial estimate is the temperature that the search starts from, or the pressure in a TVF flash. The interaction parameter sets come after these arguments, as in the other flash functions.
+
+The result is a table with a column for each phase that the flash found. Its first column names each row and gives the units of the row. The first rows hold the phase name, the phase fractions on a mole and on a mass basis, the temperature and the pressure, and each property takes one of the rows that follow. If a property has a value for each compound, as the fugacity coefficient and the activity coefficient do, it takes a row for each compound. If the package can’t calculate a property for a phase, that cell shows \#N/A and the other cells still show their values.
+
+The enthalpy and entropy in the result are in J/kg and J/\[kg.K\], as CalcProp returns them, while the PH and PS specifications are in kJ/kg and kJ/\[kg.K\].
+
+For example, =FlashProps("Peng-Robinson (PR)","PT",1000000,250,A1:A3,B1:B3) calculates the flash of the mixture in A1:B3 at 1000000 Pa and 250 K. In Excel 365 the table spills into the cells below and to the right of the formula. In older versions of Excel, select a range with enough cells and enter the formula with Ctrl+Shift+Enter.
+
 #### 覆盖交互参数
 
-从 Excel 调用计算时，可以提供包含参数值的 n x n 矩阵（n 为组分数），直接覆盖物性包（*Property Packages*）所用的交互参数。该功能是可选的，只有在完全清楚自己在做什么时才应使用。
+You can override the interaction parameters that a Property Package uses by giving the functions up to eight sets of parameters, ip1 to ip8. Each set is a range with a row and a column for each compound, in the order of the compound list, and the cell in row i and column j holds the parameter of compound i with compound j. An empty cell counts as zero. This feature is optional, and you should use it only when you know exactly what you are doing.
 
-下表列出了每个物性包中可由用户定义的交互参数：
+GetInteractionParameterSet returns the parameters that DWSIM’s databases hold for a pair of compounds, for each model that GetModelList returns.
 
+The following table shows the sets that each Property Package takes. If you give a set that the package doesn’t take, the function returns a message that says which sets the package takes. In NRTL and UNIQUAC, the function reads the temperature-dependent B and C sets only when you give ip5. The other Property Packages, such as Raoult’s Law, Chao-Seader, Grayson-Streed and the steam tables, don’t take interaction parameters in the add-in.
 
+|  |  |
+|:---|:---|
+| Property Package | Interaction parameter sets |
+| Peng-Robinson (PR), Peng-Robinson 1978 (PR78), Soave-Redlich-Kwong (SRK), Lee-Kesler-Plöcker | ip1: kij |
+| Peng-Robinson-Stryjek-Vera 2 (PRSV2-M and PRSV2-VL) | ip1: kij; ip2: kji |
+| UNIFAC, UNIFAC-LL, Modified UNIFAC (Dortmund), Modified UNIFAC (NIST) | ip1: kij of the vapor phase (Peng-Robinson) |
+| NRTL | ip1: kij of the vapor phase (Peng-Robinson); ip2: A12 (cal/mol); ip3: A21 (cal/mol); ip4: alpha12; ip5: B12 (cal/\[mol.K\]); ip6: B21 (cal/\[mol.K\]); ip7: C12 (cal/\[mol.K²\]); ip8: C21 (cal/\[mol.K²\]) |
+| UNIQUAC | ip1: kij of the vapor phase (Peng-Robinson); ip2: A12 (cal/mol); ip3: A21 (cal/mol); ip4: B12 (cal/\[mol.K\]); ip5: B21 (cal/\[mol.K\]); ip6: C12 (cal/\[mol.K²\]); ip7: C21 (cal/\[mol.K²\]) |
+| Wilson | ip1: kij of the vapor phase (Peng-Robinson); ip2: A12 (cal/mol); ip3: A21 (cal/mol) |
 
-
-![](images/screens64/excel1.png)
-
-
+Interaction parameter sets that each Property Package takes in the Excel add-in.
 

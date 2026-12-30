@@ -15,7 +15,7 @@ The Case Library plant makes 1000 t/d of P<sub>2</sub>O<sub>5</sub> as 54 % acid
 | H<sub>2</sub>SO<sub>4</sub> (100 %) per t | 2.607 t | 2.4 to 2.9 t (BREF) |
 | Gypsum per t | 4.450 t | 4 to 5 t (BREF) |
 | Reactor liquid | 28.0 %, 2.0 % free H<sub>2</sub>SO<sub>4</sub> | 26 to 32 %, 1.5 to 2.5 % (EFMA, UNIDO) |
-| Fluorine to the concentrator vapour | 36.6 % | 35 % (EFMA) |
+| Fluorine to the concentrator vapor | 36.6 % | 35 % (EFMA) |
 | Fluorine in the product acid | 14.2 % | 15 % (EFMA) |
 | Concentrator steam | 1.967 t/t | about 2 t/t (UNIDO) |
 | Cooling water at 15 K | 109 m<sup>3</sup>/t | 100 to 150 m<sup>3</sup>/t (EFMA) |

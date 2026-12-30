@@ -1,6 +1,6 @@
 # Overview
 
-The fertilizer tools model the three large nitrogen and phosphate processes: urea on the CO<sub>2</sub> stripping loop, wet-process phosphoric acid on the dihydrate process, and ammonium nitrate from the neutraliser to the prills. They are part of the Patreon edition, for Premium members, in the Classic and in the Cross-Platform interfaces:
+The fertilizer tools model the three large nitrogen and phosphate processes: urea on the CO<sub>2</sub> stripping loop, wet-process phosphoric acid on the dihydrate process, and ammonium nitrate from the neutralizer to the prills. They are part of the Patreon edition, for Premium members, in the Classic and in the Cross-Platform interfaces:
 
 - four property packages in the Plus electrolyte extension: **Urea (Synthesis Loop)**, **Urea (Recirculation and Finishing)**, **Phosphoric Acid (H3PO4-H2O)** and **Ammonium Nitrate (NH4NO3-H2O)**;
 
@@ -33,7 +33,7 @@ Eight compounds with the tag *Fertilizers* come in the additional compounds fold
 
 
 
-**Kinds:** A solid is always solid and keeps the formation enthalpy of the crystal. A solute stays in the liquid, with a negligible vapour pressure and an ideal gas heat capacity equal to the liquid one. A melt is carried by the urea or the ammonium nitrate package, which builds the liquid and the crystal from the crystal values in the comments of the file.
+**Kinds:** A solid is always solid and keeps the formation enthalpy of the crystal. A solute stays in the liquid, with a negligible vapor pressure and an ideal gas heat capacity equal to the liquid one. A melt is carried by the urea or the ammonium nitrate package, which builds the liquid and the crystal from the crystal values in the comments of the file.
 
 **Ammonium nitrate:** The electrolyte database already has an Ammonium Nitrate salt for the electrolyte packages, and it stays as it is. The new compound is molecular, so that one package can carry it from the solution to the melt and the prills. Its ideal gas is the dissociated gas, because ammonium nitrate vaporizes as NH<sub>3</sub> and HNO<sub>3</sub>; from the crystal to that gas it takes 184.39 kJ/mol, the NBS value.
 

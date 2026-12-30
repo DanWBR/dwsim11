@@ -4,5 +4,5 @@
 
 - **Membrane Electrolyzer:** the current efficiency, the water transport, the anodic oxygen share, the chlorate rate, the hydrogen in chlorine and the chloride in caustic are inputs, because the open sources give ranges and not correlations. The membrane resistance doesn’t change with temperature.
 
-- **TEA and LCA:** the TEA doesn’t price the Membrane Electrolyzer, because the cost data don’t have electrolysers or rectifiers; its row gives the membrane area and the AC power for an override price. The LCA counts the AC power as electricity and the heat taken out of the cells as cooling water.
+- **TEA and LCA:** the TEA doesn’t price the Membrane Electrolyzer, because the cost data don’t have electrolyzers or rectifiers; its row gives the membrane area and the AC power for an override price. The LCA counts the AC power as electricity and the heat taken out of the cells as cooling water.
 

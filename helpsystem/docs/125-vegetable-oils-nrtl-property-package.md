@@ -2,7 +2,7 @@
 
 #### Model {#model-5-.unnumbered}
 
-The package is NRTL with an ideal vapour. It carries three fitted pairs:
+The package is NRTL with an ideal vapor. It carries three fitted pairs:
 
 
 
@@ -30,7 +30,7 @@ The triglycerides, the free fatty acids and the minor components mix ideally wit
 
 #### Flash {#flash-.unnumbered}
 
-Mixtures of hexane, water and oil form a vapour, an oil phase and a water phase over most of a crushing plant, and the meal solids sit next to them. The package has its own flash for them:
+Mixtures of hexane, water and oil form a vapor, an oil phase and a water phase over most of a crushing plant, and the meal solids sit next to them. The package has its own flash for them:
 
 1.  The meal solids and the refining chemicals leave as a pure solid phase.
 

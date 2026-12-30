@@ -12,7 +12,7 @@ The chlor-alkali tools model a membrane chlor-alkali plant: the brine, the elect
 
 - the *Membrane chlor-alkali plant* case of the Case Library and the advanced tutorial on a chlor-alkali cell room.
 
-The Membrane Electrolyzer sits under *Chemicals and Polymers* in the palette. The saturator, the brine purification, the dechlorinator, the sulphite finish, the chlorine coolers, the compressors and the liquefier use the Mixer, Heater, Cooler, Conversion Reactor, Solids Separator, Valve, Separator and Compressor blocks of DWSIM. The drying tower is the Strong Acid Tower of the sulfuric acid tools, and the caustic evaporator is the Evaporator Train.
+The Membrane Electrolyzer sits under *Chemicals and Polymers* in the palette. The saturator, the brine purification, the dechlorinator, the sulfite finish, the chlorine coolers, the compressors and the liquefier use the Mixer, Heater, Cooler, Conversion Reactor, Solids Separator, Valve, Separator and Compressor blocks of DWSIM. The drying tower is the Strong Acid Tower of the sulfuric acid tools, and the caustic evaporator is the Evaporator Train.
 
 #### Compounds
 
@@ -35,5 +35,5 @@ Four compounds with the tag *Chlor-Alkali* come in the additional compounds fold
 
 A solute stays in the liquid and doesn’t vaporize; a solid always stays solid. The heat capacities of the three solutes aren’t in the open tables, so their files hold rough values, marked in their comments.
 
-The compound database held a critical pressure of 77.0 bar and an acentric factor of 0.073 for chlorine. The IUPAC tables (Angus et al. 1984) give 79.914 bar, and the acentric factor that goes with that pressure and the Stull vapour pressure is 0.090. With both values corrected, Peng-Robinson gives the vapour pressure of chlorine within 0.9 % from 240 to 380 K, where it was off by -2.4 to +5.2 % before. A flowsheet saved before the change keeps its own copy of the chlorine data.
+The compound database held a critical pressure of 77.0 bar and an acentric factor of 0.073 for chlorine. The IUPAC tables (Angus et al. 1984) give 79.914 bar, and the acentric factor that goes with that pressure and the Stull vapor pressure is 0.090. With both values corrected, Peng-Robinson gives the vapor pressure of chlorine within 0.9 % from 240 to 380 K, where it was off by -2.4 to +5.2 % before. A flowsheet saved before the change keeps its own copy of the chlorine data.
 

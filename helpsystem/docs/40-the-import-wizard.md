@@ -10,7 +10,7 @@ The same page shows the model the AI Assistant answers with and a link to its se
 
 #### Units
 
-One row for each unit operation of the source: its name, its type, what it becomes in DWSIM, the state of the conversion and the remarks. Read the remarks of the rows in colour: they say what was assumed and what has to be checked or set by hand after the import.
+One row for each unit operation of the source: its name, its type, what it becomes in DWSIM, the state of the conversion and the remarks. Read the remarks of the rows in color: they say what was assumed and what has to be checked or set by hand after the import.
 
 Clear the box in the **Build** column to leave a unit out. This is useful when a unit is known to be troublesome, or to import a part of a large flowsheet first.
 

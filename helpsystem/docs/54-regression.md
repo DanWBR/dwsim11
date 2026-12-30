@@ -40,7 +40,7 @@ the coefficients of the polynomial of the correlation. They are strongly correla
 Viscosity (corresponding states): molar mass coefficient and exponent (multipliers):  
 the two parameters of the mixture molar mass of the Pedersen model.
 
-Measured viscosities enter the objective only when a variable of the viscosity model is being fitted, so that they do not pull the phase behaviour. When only viscosity variables are fitted, nothing else enters.
+Measured viscosities enter the objective only when a variable of the viscosity model is being fitted, so that they do not pull the phase behavior. When only viscosity variables are fitted, nothing else enters.
 
 The minimization is a Levenberg-Marquardt method on the variables scaled by their limits. The suggested steps fit the saturation pressure with the methane interaction multiplier, then the densities with the volume translation, then every quantity with those two and Tc, and last the viscosities with the critical volume of the heavy fractions (Lohrenz-Bray-Clark) or the molar mass coefficient (corresponding states).
 

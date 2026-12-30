@@ -20,5 +20,5 @@ The *Gibbsitic bauxite alumina refinery* case of the Case Library makes about 0.
 
 
 
-The total energy agrees with the South American average. Digestion and evaporation take more than in a first-quartile refinery, because the case doesn’t recover the flash vapour below 120 °C and the evaporator doesn’t have condensate preheaters.
+The total energy agrees with the South American average. Digestion and evaporation take more than in a first-quartile refinery, because the case doesn’t recover the flash vapor below 120 °C and the evaporator doesn’t have condensate preheaters.
 

@@ -185,7 +185,7 @@ No modo de saída única, o volume de reação é a fração do volume total do 
 
 O CSTR modela um reator de mistura ideal, em que a composição e a temperatura dentro do vaso são uniformes e iguais às condições de saída. No DWSIM, a solução em estado estacionário é obtida por um algoritmo pseudotransiente que integra o balanço molar transiente no tempo até que o estado estacionário seja atingido.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-12-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-13-.unnumbered}
 
 
 
@@ -715,7 +715,7 @@ Quando o CSTR roda em modo dinâmico, ele faz uma única iteração por passo de
 
 O PFR modela um reator tubular em que o fluido escoa pelo tubo sem mistura axial. A composição e a temperatura variam ao longo do comprimento do reator. As equações do modelo formam um sistema de equações diferenciais ordinárias (EDOs), que é integrado ao longo do volume do reator.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-13-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-14-.unnumbered}
 
 
 

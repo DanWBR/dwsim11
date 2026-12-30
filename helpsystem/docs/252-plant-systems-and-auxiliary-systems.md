@@ -10,7 +10,7 @@ The plant systems, the views and the documents of a system are part of the open 
 
 #### The Plant Systems
 
-A flowsheet always has the main process. The other systems are of these kinds, each with a default name, a code for the drawing numbers and a colour:
+A flowsheet always has the main process. The other systems are of these kinds, each with a default name, a code for the drawing numbers and a color:
 
 - relief and flare (REL);
 
@@ -20,17 +20,17 @@ A flowsheet always has the main process. The other systems are of these kinds, e
 
 - cooling water (CWS), steam and condensate (STM), fuel gas (FGS), nitrogen (NIT), instrument air (IAS) and fire water (FWS).
 
-You can rename a system and change its code and its colour. If you remove a system, its objects go back to the main process, and the main process itself can’t be removed.
+You can rename a system and change its code and its color. If you remove a system, its objects go back to the main process, and the main process itself can’t be removed.
 
 ##### Assigning the objects
 
-Open **View \> Plant Systems \> Plant Systems Manager...** in the flowsheet window. The window lists the systems of the plant at the top, with their name, code, kind and colour, and the objects below, filtered by the system selected in the list. The objects list shows the system and the area of each object, and you can change both there. The **Add System** and **Remove System** buttons manage the list of systems.
+Open **View \> Plant Systems \> Plant Systems Manager...** in the flowsheet window. The window lists the systems of the plant at the top, with their name, code, kind and color, and the objects below, filtered by the system selected in the list. The objects list shows the system and the area of each object, and you can change both there. The **Add System** and **Remove System** buttons manage the list of systems.
 
 You can also select objects on the flowsheet and use the **Plant System** entry of the right-click menu to put them in a system. In the cross-platform interface, the General Info section of each editor has the **Plant system** and **Area or unit** rows.
 
 ##### Proposals
 
-DWSIM recognises some objects and proposes a system for them. When you click **Propose Systems**, the window lists each proposal with the reason and a check box, and **Apply the Checked Proposals** applies the ones you keep. DWSIM proposes these systems:
+DWSIM recognizes some objects and proposes a system for them. When you click **Propose Systems**, the window lists each proposal with the reason and a check box, and **Apply the Checked Proposals** applies the ones you keep. DWSIM proposes these systems:
 
 - the flare networks (RELIEF-NET and FLARE) and the flares go to relief and flare, and the fire water network (FW-NET) goes to fire water;
 
@@ -38,7 +38,7 @@ DWSIM recognises some objects and proposes a system for them. When you click **P
 
 - the wastewater blocks go to effluent treatment, but only if the flowsheet also has other unit operations, because in a wastewater plant they are the main process;
 
-- a stream of pure water vapour goes to steam, and a stream of pure nitrogen goes to nitrogen;
+- a stream of pure water vapor goes to steam, and a stream of pure nitrogen goes to nitrogen;
 
 - a stream between two objects of the same auxiliary system goes with them, and so does a stream with an auxiliary object at one end and nothing at the other.
 
@@ -46,13 +46,13 @@ DWSIM recognises some objects and proposes a system for them. When you click **P
 
 The **View \> Plant Systems** menu has three views of the flowsheet:
 
-- **Colour by system** draws a halo in the colour of its system around each object of an auxiliary system, with a legend at the bottom right;
+- **Color by system** draws a halo in the color of its system around each object of an auxiliary system, with a legend at the bottom right;
 
 - **Show one system** draws the chosen system in full and fades the rest of the plant;
 
 - **Hide the systems** goes back to the plain flowsheet.
 
-The 3D window follows the view: the items of each system take its colour, or they fade when another system is shown. When you change a system or the view, the 3D scene is built again.
+The 3D window follows the view: the items of each system take its color, or they fade when another system is shown. When you change a system or the view, the 3D scene is built again.
 
 #### The Documents of a System
 
@@ -62,7 +62,7 @@ The CAD Tools dialogs (see the section Drawings with CADCraft) have a **Plant sy
 
 - for the equipment drawings, the isometrics and the data sheets, DWSIM ticks only the items of the chosen system;
 
-- for the plot plan, DWSIM draws the whole plant and gives the equipment of the chosen system heavier outlines in its colour, with a note that names the system.
+- for the plot plan, DWSIM draws the whole plant and gives the equipment of the chosen system heavier outlines in its color, with a note that names the system.
 
 The report windows of both interfaces have a **Plant system** field, with **Whole plant** as the default. If you choose a system, the sections that list every object list only the objects of that system, the picture of the flowsheet shows the system with the rest faded, and the subtitle names the system. The sections where you chose the objects yourself keep your choice.
 
@@ -78,13 +78,13 @@ The Auxiliary Systems wizard adds whole systems to the plant. Open it from **Vie
 
 The wizard has these steps:
 
-1.  **Main Process** offers to apply the proposals of DWSIM first, so that the objects it recognises leave the main process;
+1.  **Main Process** offers to apply the proposals of DWSIM first, so that the objects it recognizes leave the main process;
 
 2.  **Systems** lists the systems the wizard can add, with a short description each. If a system can’t be added to this flowsheet, it shows as unavailable with the reason, and if a system needs a higher level of DWSIM Patreon, it shows the level. You can still add the system and try it, but a simulation that contains it can only be saved with that level;
 
 3.  one step for each chosen system, with its basis and a preview of what it will add;
 
-4.  **Review** summarises the systems before DWSIM builds them.
+4.  **Review** summarizes the systems before DWSIM builds them.
 
 When you click Finish, DWSIM adds the objects of each system below the drawing, in a region of their own, connects them to each other and to the streams of the plant, and puts them in their system. The objects that were on the flowsheet stay where they are. If a tag is already used, the new object gets a suffix, such as E-1-2. The whole wizard is one undo step.
 
@@ -116,7 +116,7 @@ The step **Treatment Train** proposes the steps from that quality, and you can c
 
 - an optional tertiary filter with UV disinfection.
 
-The train starts with the influent characterisation of the wastewater blocks (see the section on the influent characterization of the wastewater blocks) and ends in the stream ETP-EFFLUENT. The wizard adds the compounds of the wastewater blocks to the simulation (and the gases of the biogas when the UASB reactor is chosen), and the train gets an NRTL property package of its own, so the property package of the process doesn’t change. The activated sludge uses the ideal clarifier inside the block. The effluent treatment needs level 2 of DWSIM Patreon.
+The train starts with the influent characterization of the wastewater blocks (see the section on the influent characterization of the wastewater blocks) and ends in the stream ETP-EFFLUENT. The wizard adds the compounds of the wastewater blocks to the simulation (and the gases of the biogas when the UASB reactor is chosen), and the train gets an NRTL property package of its own, so the property package of the process doesn’t change. The activated sludge uses the ideal clarifier inside the block. The effluent treatment needs level 2 of DWSIM Patreon.
 
 ##### Cooling water
 
@@ -138,7 +138,7 @@ An air compressor, an after-cooler and a PSA generator make nitrogen of about 99
 
 ##### Instrument air
 
-A compressor, an after-cooler and a receiver feed the control valves of the plant. DWSIM counts one control loop for each valve, vessel, tank, heater, cooler, heat exchanger, pump and compressor of the process, and three for each column, and each control valve takes 1.5 Nm<sup>3</sup>/h by default. You can add other users, such as the analysers and the plant air.
+A compressor, an after-cooler and a receiver feed the control valves of the plant. DWSIM counts one control loop for each valve, vessel, tank, heater, cooler, heat exchanger, pump and compressor of the process, and three for each column, and each control valve takes 1.5 Nm<sup>3</sup>/h by default. You can add other users, such as the analyzers and the plant air.
 
 ##### Fire water
 
@@ -146,7 +146,7 @@ The Fire Water System wizard builds the network FW-NET on the plant with its def
 
 #### From Scripts
 
-The FluentAPI gives the systems through `flowsheet.Systems`: it adds, edits and removes systems, assigns objects and areas, lists the members of a system, and proposes and applies the systems that DWSIM recognises. `flowsheet.Systems.SaveSystem(id, path)` saves a system as a simulation, and `CadExport.ExportSystemPFD` and `CadExport.ExportSystemDocuments` make its drawings and documents.
+The FluentAPI gives the systems through `flowsheet.Systems`: it adds, edits and removes systems, assigns objects and areas, lists the members of a system, and proposes and applies the systems that DWSIM recognizes. `flowsheet.Systems.SaveSystem(id, path)` saves a system as a simulation, and `CadExport.ExportSystemPFD` and `CadExport.ExportSystemDocuments` make its drawings and documents.
 
 #### Notes and Limitations
 

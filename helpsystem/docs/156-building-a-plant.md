@@ -10,7 +10,7 @@ The *Orange juice plant* case of the Case Library processes 100 t/h of fruit:
 
 - the spray water and the yellow water recycle carry the peel oil to the Peel Oil Recovery;
 
-- the feed mill dries the residue, the pulp and the sludge to pellets and recovers d-limonene from the dryer vapour.
+- the feed mill dries the residue, the pulp and the sludge to pellets and recovers d-limonene from the dryer vapor.
 
 
 

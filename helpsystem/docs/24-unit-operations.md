@@ -449,13 +449,75 @@ The outlet pressure is computed as the inlet pressure minus the specified pressu
 
 There are no output parameters for this object.
 
+#### **Storage Sphere**
+
+The Storage Sphere models a pressurized storage sphere, such as an LPG sphere: a liquid stored under its own vapor. The user gives the diameter of the sphere, the fill level and the storage temperature, and the sphere takes the composition of its inlet streams. It finds the content at saturation that fills the sphere to that level and reports the pressure, the liquid and vapor masses and the inventory. The liquid leaves through the outlet at the bottom and the vapor through the outlet at the top. The sphere also holds design, relief, fire protection and support data, which the Process Safety studies and the 3D plant model read. In dynamic mode it works as the two-phase vessel, with the volume of the sphere.
+
+###### *Input Parameters* {#input-parameters-2-.unnumbered}
+
+- Sphere diameter: inside diameter of the sphere.
+
+- Fill level: liquid as a percentage of the volume of the sphere.
+
+- Storage temperature: temperature of the content. When the option to store at the temperature of the inlet is on, the sphere takes the mass-weighted temperature of its inlet streams.
+
+- Vapor outlet flow: mass flow drawn through the vapor outlet at the top (zero for a closed equalization line).
+
+- Design pressure, design temperature and set pressure of the relief valve: the sphere shows a warning when the content reaches them.
+
+- Maximum fill level: the sphere shows a warning when the fill level is above it.
+
+- Fire protection: fireproofing on the legs and its fire rating, water spray and insulation.
+
+- Supports and access: number of legs (zero lets the 3D model choose it from the diameter), elevation of the bottom of the sphere above grade, stair to the top and platform on the top.
+
+###### *Calculation Method* {#calculation-method-2-.unnumbered}
+
+The volume of the sphere is $V=\pi D^{3}/6$ , where $D$ is the inside diameter (m) and $V$ is the volume (m $^{3}$ ).
+
+The sphere mixes its inlet streams and takes their overall composition $z$ . At the storage temperature $T$ , a flash at temperature and molar vapor fraction $\beta$ gives the pressure and the molar volumes of the liquid, $v_{L}$ , and of the vapor, $v_{V}$ (m $^{3}$ /mol). The sphere searches for the vapor fraction at which the liquid takes the fill fraction $f$ of the volume:
+
+
+
+\[
+\frac{(1-\beta)\,v_{L}}{(1-\beta)\,v_{L}+\beta\,v_{V}}=f
+\]
+
+
+The pressure of the flash at that vapor fraction is the pressure of the vapor space. The number of moles in the sphere is $n=V/\left[(1-\beta)\,v_{L}+\beta\,v_{V}\right]$ , and the liquid and vapor masses follow from the phase molar masses.
+
+The liquid height $h$ (m) is the height of the spherical cap that holds the liquid volume $V_{L}$ (m $^{3}$ ), with $R=D/2$ :
+
+
+
+\[
+V_{L}=\frac{\pi h^{2}(3R-h)}{3}
+\]
+
+
+The wetted area of the shell is the area of that cap, $A_{w}=2\pi Rh$ (m $^{2}$ ). The liquid outlet leaves at the pressure of the vapor space plus the head of the liquid above the bottom, $P_{b}=P+\rho_{L}\,g\,h$ , where $P$ is the pressure of the vapor space (Pa), $\rho_{L}$ is the density of the liquid (kg/m $^{3}$ ) and $g$ is the standard gravity (9.80665 m/s $^{2}$ ).
+
+The vapor outlet carries the vapor drawn at the top, with the composition of the vapor of the content, and the liquid outlet carries the rest of the inlet. The heat duty is the enthalpy of the outlets minus the enthalpy of the inlets, and an energy stream connected to the sphere receives it.
+
+###### *Output Parameters* {#output-parameters-3-.unnumbered}
+
+- Pressure of the vapor space and pressure at the bottom.
+
+- Temperature and molar vapor fraction of the content.
+
+- Volume of the sphere, liquid and vapor volumes, liquid, vapor and total masses, and the liquid and vapor densities.
+
+- Liquid height and wetted area.
+
+- Heat duty.
+
 #### **Pipe Segment**
 
 The Pipe Segment unit operation models single- and two-phase fluid flow through piping systems, computing pressure drop and heat transfer along the pipe length. Several widely used pressure-drop correlations are available (see below). The thermal profile can be calculated rigorously by specifying heat-transfer coefficients and ambient conditions. By combining multiple Pipe Segments with the Recycle logical operation, complex piping networks (e.g., water distribution systems) can be modeled.
 
 The pipe is subdivided into sections, each of which can represent a straight tube, a fitting (valve, elbow, tee, etc.), or a change in elevation. Each section is further discretized into a user-specified number of increments for the numerical integration of the pressure and temperature profiles.
 
-###### *Input Parameters* {#input-parameters-2-.unnumbered}
+###### *Input Parameters* {#input-parameters-3-.unnumbered}
 
 - Hydraulic profile: the pipe hydraulic profile editor allows the user to define each section’s type (straight tube, fitting, etc.), number of computational increments, pipe material, length, elevation change, internal and external diameters and, for a straight section, its azimuth in plan.
 
@@ -465,7 +527,7 @@ The pipe is subdivided into sections, each of which can represent a straight tub
 
 ###### *Drawing the Route in 2.5D* {#drawing-the-route-in-2.5d-.unnumbered}
 
-The Draw in 2.5D button of the hydraulic profile editor opens the route of the pipe in a 2.5D view, in the Classic and in the Cross-Platform interfaces. The view works like the Plant Designer of the Pipe Network: each straight section is a leg that starts where the previous one ends, its length and elevation change set how far it runs and how much it rises, and its azimuth sets its heading in plan, in degrees from east (+X) towards north (+Y). The fittings sit on the points between the legs, and the view draws them in the plane of the pipe as a piping isometric does: the valve stems point up, the bends round their corners, and the reducers, tees, orifices, entrance and exit have symbols of their own. The calculation doesn’t read the azimuth, so the route in plan doesn’t change the results.
+The Draw in 2.5D button of the hydraulic profile editor opens the route of the pipe in a 2.5D view, in the Classic and in the Cross-Platform interfaces. The view works like the Plant Designer of the Pipe Network: each straight section is a leg that starts where the previous one ends, its length and elevation change set how far it runs and how much it rises, and its azimuth sets its heading in plan, in degrees from east (+X) toward north (+Y). The fittings sit on the points between the legs, and the view draws them in the plane of the pipe as a piping isometric does: the valve stems point up, the bends round their corners, and the reducers, tees, orifices, entrance and exit have symbols of their own. The calculation doesn’t read the azimuth, so the route in plan doesn’t change the results.
 
 With the pipe tool, the user draws the route on a grid of cubes, one corner per click, and the Level, Step, Snap and axis controls work as in the Plant Designer. When a fitting is chosen in the Fitting box, a click on a point puts it there. The pipe and material boxes set the size and the wall material of the legs that the user draws next, and of the legs that are selected. Apply to Profile writes the drawing back to the profile as sections, in order from the inlet, and the editor shows them at once. If Elbows at New Corners is ticked, Apply to Profile also adds an elbow at each new corner that doesn’t have a bend. When a section comes from the profile, it keeps its increments, roughness and wall conductivity. Read Profile draws the profile again, and both Read Profile and Close ask before they drop changes that the user hasn’t applied yet.
 
@@ -482,7 +544,7 @@ The profile also keeps the point where the pipe starts in the plant. When the Im
 
 
 
-###### *Calculation Method* {#calculation-method-2-.unnumbered}
+###### *Calculation Method* {#calculation-method-3-.unnumbered}
 
 The pipe segment is solved by marching incrementally along the pipe length, performing coupled mass and energy balances at each increment. The algorithm uses three nested iteration loops: the outer loop advances through successive increments, the middle loop converges the temperature, and the inner loop converges the pressure. The procedure at each increment is as follows:
 
@@ -509,7 +571,7 @@ Q=UA\Delta T_{ml}
 
 7.  Once both the pressure and temperature have converged within their respective tolerances, the computed outlet conditions become the inlet conditions for the next increment, and the procedure repeats.
 
-###### *Output Parameters* {#output-parameters-3-.unnumbered}
+###### *Output Parameters* {#output-parameters-4-.unnumbered}
 
 - Delta-T: temperature variation in the pipe segment.
 
@@ -815,15 +877,15 @@ If $f_{T}$ is less than the convergence tolerance, the temperature has converged
 
 The Valve models an isenthalpic throttling process: the fluid undergoes a pressure reduction at constant enthalpy, and the outlet temperature and phase state are determined by a Pressure–Enthalpy (PH) flash at the reduced pressure.
 
-###### *Input Parameters* {#input-parameters-3-.unnumbered}
+###### *Input Parameters* {#input-parameters-4-.unnumbered}
 
 - Pressure drop: pressure difference between the outlet and inlet streams.
 
-###### *Calculation Method* {#calculation-method-3-.unnumbered}
+###### *Calculation Method* {#calculation-method-4-.unnumbered}
 
 The outlet pressure is computed as the inlet pressure minus the specified pressure drop. A Pressure–Enthalpy (PH) flash at the outlet pressure and the inlet enthalpy then determines the outlet temperature and phase state. Because the process is isenthalpic, the outlet temperature is typically equal to or lower than the inlet temperature (Joule–Thomson cooling), except for fluids whose Joule–Thomson coefficient is negative at the operating conditions.
 
-###### *Output Parameters* {#output-parameters-4-.unnumbered}
+###### *Output Parameters* {#output-parameters-5-.unnumbered}
 
 - Delta-T: temperature drop observed in the valve expansion process.
 
@@ -891,7 +953,7 @@ The calculation mode decides which values the user specifies and which ones the 
 
 - Positive Displacement: the flow rate comes from the displacement, the speed and the volumetric efficiency (see below).
 
-###### *Input Parameters* {#input-parameters-4-.unnumbered}
+###### *Input Parameters* {#input-parameters-5-.unnumbered}
 
 - Efficiency (%): pump adiabatic efficiency. It is used in every mode except Performance Curves with an efficiency curve.
 
@@ -901,7 +963,7 @@ The calculation mode decides which values the user specifies and which ones the 
 
 - Positive Displacement: the displacement per revolution, the volumetric efficiency, the relief valve setting, the operating speed and the outlet pressure.
 
-###### *Calculation Method* {#calculation-method-4-.unnumbered}
+###### *Calculation Method* {#calculation-method-5-.unnumbered}
 
 In the Pressure Increase and Outlet Pressure modes the discharge pressure is known:
 
@@ -999,7 +1061,7 @@ In the Performance Curves calculation mode the pump is described by its measured
 
 A pump driven by a variable-frequency drive runs at a speed other than the one its curves were measured at. The Operating Speed field sets that speed; left at zero the pump runs at the speed of its curves. When the pump carries a single set of curves, the other speeds are covered by the affinity laws: the operating point is read at the flow rate divided by the speed ratio, head and NPSHr are scaled by the square of that ratio, power by its cube, and efficiency is taken as invariant along the affinity parabola. This is the right approximation for a pump with one published curve.
 
-A manufacturer usually publishes a dataset for a variable-frequency pump: one set of curves per measured speed. The curve editor takes any number of them, each keyed by the speed it was measured at and labelled with the supply frequency that would drive the pump there, which follows from the frequency given for the reference speed. Between two measured speeds the pump reads the operating point off both sets at the actual flow rate and interpolates linearly between the two readings, so the measured efficiency and NPSHr are followed instead of assumed. Above the highest measured speed or below the lowest, the nearest set is scaled with the affinity laws and the flowsheet log records that the curves were extrapolated. The sets are saved with the simulation, and the classic curve editor exports and imports the whole dataset as a JSON file.
+A manufacturer usually publishes a dataset for a variable-frequency pump: one set of curves per measured speed. The curve editor takes any number of them, each keyed by the speed it was measured at and labeled with the supply frequency that would drive the pump there, which follows from the frequency given for the reference speed. Between two measured speeds the pump reads the operating point off both sets at the actual flow rate and interpolates linearly between the two readings, so the measured efficiency and NPSHr are followed instead of assumed. Above the highest measured speed or below the lowest, the nearest set is scaled with the affinity laws and the flowsheet log records that the curves were extrapolated. The sets are saved with the simulation, and the classic curve editor exports and imports the whole dataset as a JSON file.
 
 ###### *Positive Displacement* {#positive-displacement-.unnumbered}
 
@@ -1011,7 +1073,7 @@ The delivered volumetric and mass flow rates are reported as properties of the p
 
 The Compressor/Expander models the compression or expansion of a vapor-phase stream. The ideal reference process is isentropic (constant entropy); irreversibilities are accounted for through a user-specified efficiency. The user selects between an adiabatic (isentropic) or polytropic thermodynamic path, depending on the available performance data.
 
-###### *Input Parameters* {#input-parameters-5-.unnumbered}
+###### *Input Parameters* {#input-parameters-6-.unnumbered}
 
 - Delta-P: pressure change in the equipment.
 
@@ -1021,7 +1083,7 @@ The Compressor/Expander models the compression or expansion of a vapor-phase str
 
 - Thermodynamic path: select the thermodynamic path according to the experimental/field data available.
 
-###### *Calculation Method* {#calculation-method-5-.unnumbered}
+###### *Calculation Method* {#calculation-method-6-.unnumbered}
 
 Isentropic (Adiabatic) or Polytropic power is calculated from:
 
@@ -1673,7 +1735,7 @@ For gas absorption, connect the gas feed to a stage near the bottom and the lean
 
 The Heat Exchanger models a two-stream, countercurrent heat exchange device. It supports phase change (boiling, condensation) and multiphase flow on either side, evaluating enthalpy changes from the selected property package to correctly account for latent heat effects.
 
-###### *Input Parameters* {#input-parameters-6-.unnumbered}
+###### *Input Parameters* {#input-parameters-7-.unnumbered}
 
 The heat exchanger in DWSIM has seven calculation modes:
 
@@ -2216,7 +2278,7 @@ $\left(1+\frac{Ys}{D_{i}}\right)$ is obtained from the charts in Figures [1](#fi
 
 The Air Cooler models a fin-fan heat exchanger in which the process fluid flows through tube bundles and ambient air is the cooling medium on the shell (external) side. The calculation is based on a simplified variant of the shell-and-tube heat-transfer model.
 
-###### *Input Parameters* {#input-parameters-7-.unnumbered}
+###### *Input Parameters* {#input-parameters-8-.unnumbered}
 
 The Air Cooler model in DWSIM has three calculation modes:
 
@@ -2256,7 +2318,7 @@ where $\dot{m}$ is the mass flow rate and $\Delta H$ is the specific enthalpy ch
 
 The Component Separator is an idealized mass-balance unit operation that partitions the feed components between two product streams according to user-specified split fractions or absolute flow rates. No thermodynamic equilibrium is solved for the separation itself; after the component split is applied, the energy balance and phase states of the outlet streams are computed via flash calculations.
 
-###### *Input Parameters* {#input-parameters-8-.unnumbered}
+###### *Input Parameters* {#input-parameters-9-.unnumbered}
 
 - Specified stream: sets the stream to which the separation specifications will be applied. ”0” corresponds to the Outlet stream 1 (overhead) and ”1” corresponds to the Outlet stream 2 (bottoms).
 
@@ -2268,7 +2330,7 @@ The Component Separator is an idealized mass-balance unit operation that partiti
 
 This model implements the ISO 5167 standard for thin-plate orifice flow meters. It computes the differential pressure across the orifice as well as the permanent pressure loss. When used in conjunction with the Adjust logical operation, it can be employed to back-calculate stream flow rates from a measured differential pressure.
 
-###### *Input Parameters* {#input-parameters-9-.unnumbered}
+###### *Input Parameters* {#input-parameters-10-.unnumbered}
 
 - Pressure tappings: select the option which corresponds to the arrangement of the tappings for pressure reading.
 
@@ -2324,13 +2386,13 @@ Supported Languages are IronPython, IronRuby, VBScript and JScript. You can use 
 
 The Solids Separator splits a multiphase feed stream into a liquid product and a solids product, based on user-specified separation efficiencies for each phase.
 
-###### *Input Parameters* {#input-parameters-10-.unnumbered}
+###### *Input Parameters* {#input-parameters-11-.unnumbered}
 
 - Solids Separation Efficiency: defines the amount of solids in the liquid stream. 100% efficiency means no solids in the liquid stream.
 
 - Liquids Separation Efficiency: defines the amount of liquid in the solids stream. 100% efficiency means no liquid in the solids stream.
 
-###### *Calculation Method* {#calculation-method-6-.unnumbered}
+###### *Calculation Method* {#calculation-method-7-.unnumbered}
 
 The solids separator performs a component mass balance, distributing the solid and liquid phases of the inlet stream into two distinct product streams according to the specified efficiencies.
 
@@ -2338,7 +2400,7 @@ The solids separator performs a component mass balance, distributing the solid a
 
 In a continuous filter, the feed, filtrate and cake move at steady constant rates. It is evident that the process consists of several steps in series - cake formation, washing, drying and discharging - and that each step involves progressive and continual change in conditions. The pressure drop across the filter during cake formation is, however, held constant.
 
-###### *Calculation Method* {#calculation-method-7-.unnumbered}
+###### *Calculation Method* {#calculation-method-8-.unnumbered}
 
 For a continuous cake filter, the equation that relates the filter characteristics with the rate of solids production is
 
@@ -2905,7 +2967,7 @@ where $\varepsilon_{g}$ is the gas emissivity, $\varepsilon_{t}$ is the tube sur
 
 ###### Cold-plane area factor (alpha)
 
-The fraction of the tube plane that intercepts radiation is characterized by the alpha factor $\alpha$ , which depends on the tube outer diameter $D_{o}$ and the centre-to-centre tube pitch $S$ :
+The fraction of the tube plane that intercepts radiation is characterized by the alpha factor $\alpha$ , which depends on the tube outer diameter $D_{o}$ and the center-to-center tube pitch $S$ :
 
 
 
@@ -3323,10 +3385,10 @@ Convergence is typically achieved in $10$ – $30$ outer iterations with a sub-r
 | TubeEffectiveLength | Heated tube length ($L_{t}$) | m |
 | NumberOfTubes | Total tubes in radiant section ($N_{t}$) | – |
 | NumberOfPasses | Process fluid passes ($N_{\text{passes}}$) | – |
-| TubePitch | Centre-to-centre spacing ($S$) | m |
-| TubeToWallDistance | Centre of tube to refractory wall | m |
+| TubePitch | Center-to-center spacing ($S$) | m |
+| TubeToWallDistance | Center of tube to refractory wall | m |
 | TubeThermalConductivity | Tube material conductivity ($k_{w}$) | $\text{W}/(\text{m}\cdot\text{K})$ |
-| TubeEmissivity | Oxidised tube surface emissivity ($\varepsilon_{t}$) | – |
+| TubeEmissivity | Oxidized tube surface emissivity ($\varepsilon_{t}$) | – |
 | RefractoryEmissivity | Refractory wall emissivity | – |
 | RefractoryThickness | Refractory lining thickness | m |
 
@@ -3582,7 +3644,7 @@ A physical constraint is applied so that the adsorbed flow cannot exceed the fee
 
 The PSA Cycle mode simulates a simplified four-step **Skarstrom cycle** operating at local equilibrium (sharp-front approximation). The four steps and their mass balances are described below. All mole quantities refer to a single bed; cycle-averaged flows are obtained by dividing by $t_{\mathrm{cyc}}$.
 
-The cycle time is partitioned as follows. Let $f_{\mathrm{press}}$ be the fraction of the cycle allocated to pressurisation; the remaining time is split equally between adsorption/feed and blowdown+purge:
+The cycle time is partitioned as follows. Let $f_{\mathrm{press}}$ be the fraction of the cycle allocated to pressurization; the remaining time is split equally between adsorption/feed and blowdown+purge:
 
 
 \[
@@ -3595,9 +3657,9 @@ The cycle time is partitioned as follows. Let $f_{\mathrm{press}}$ be the fracti
 \]
 
 
-###### Step 1 – Pressurisation {#step-1-pressurisation}
+###### Step 1 – Pressurization {#step-1-pressurization}
 
-The bed is pressurised from $P_{\mathrm{des}}$ to $P_{\mathrm{ads}}$ using raffinate (product-end) gas. The total moles consumed are
+The bed is pressurized from $P_{\mathrm{des}}$ to $P_{\mathrm{ads}}$ using raffinate (product-end) gas. The total moles consumed are
 
 
 <a id="eq:pressurisation"></a>
@@ -3693,7 +3755,7 @@ The cycle-averaged molar flows (mol s$^{-1}$) returned to the DWSIM streams ar
 \]
 
 
-where the pressurisation penalty is distributed to the raffinate stream in proportion to feed mole fractions.
+where the pressurization penalty is distributed to the raffinate stream in proportion to feed mole fractions.
 
 ##### Separation Performance Indicators
 
@@ -3829,7 +3891,7 @@ With a temperature swing, the raffinate takes this heat: its enthalpy is the fee
 |:---|:---|:---|:---|
 | Cycle time | $t_{\mathrm{cyc}}$ | s | 600 |
 | Purge fraction | $\phi_{\mathrm{purge}}$ | – | 0.10 |
-| Pressurisation time fraction | $f_{\mathrm{press}}$ | – | 0.10 |
+| Pressurization time fraction | $f_{\mathrm{press}}$ | – | 0.10 |
 | Adsorption pressure | $P_{\mathrm{ads}}$ | Pa | (from feed stream) |
 | Desorption pressure | $P_{\mathrm{des}}$ | Pa | 20 000 |
 | Adsorption temperature | $T_{\mathrm{ads}}$ | K | (from feed stream) |
@@ -3895,7 +3957,7 @@ Indicative Langmuir and DSL parameters for common zeolite–gas systems are prov
 
 1.  Resolve feed stream conditions: $T$, $P$, $\{y_i\}$, $\dot{n}_{\mathrm{total}}$.
 
-2.  Synchronise the component isotherm data list with the compound list from the feed stream.
+2.  Synchronize the component isotherm data list with the compound list from the feed stream.
 
 3.  Compute partial pressures $p_i = y_i P_{\mathrm{ads}}$.
 
@@ -3928,7 +3990,7 @@ No iteration is required for either mode; the calculation is explicit given the 
 
 4.  Set the adsorption pressure (taken from the feed stream) and the desorption conditions ($P_{\mathrm{des}}$, $T_{\mathrm{des}}$).
 
-5.  For PSA mode, adjust the cycle time, purge fraction, and pressurisation time fraction.
+5.  For PSA mode, adjust the cycle time, purge fraction, and pressurization time fraction.
 
 6.  Run the simulation and review the **Results** tab for stream summaries, per-component loadings, and separation performance indicators.
 
@@ -3936,9 +3998,9 @@ No iteration is required for either mode; the calculation is explicit given the 
 
 ##### Overview
 
-The **Copper Bed Mercury Adsorber** models a fixed-bed guard vessel used to remove elemental mercury ($\ce{Hg^0}$) from natural gas, NGL, and LNG process streams. The unit represents a once-through, non-regenerable sorbent bed based on copper sulphide (CuS/Al$_2$O$_3$), metallic copper on activated carbon (Cu/C), or sulphur-impregnated activated carbon (SIAC).
+The **Copper Bed Mercury Adsorber** models a fixed-bed guard vessel used to remove elemental mercury ($\ce{Hg^0}$) from natural gas, NGL, and LNG process streams. The unit represents a once-through, non-regenerable sorbent bed based on copper sulfide (CuS/Al$_2$O$_3$), metallic copper on activated carbon (Cu/C), or sulfur-impregnated activated carbon (SIAC).
 
-Mercury occurs in natural gas at trace concentrations (typically 0.001–10,000 μg/Nm$^3$) and must be removed to protect aluminium heat exchangers, catalyst beds, and downstream equipment, as well as to comply with product-quality specifications . The primary removal mechanism is irreversible chemisorption:
+Mercury occurs in natural gas at trace concentrations (typically 0.001–10,000 μg/Nm$^3$) and must be removed to protect aluminum heat exchangers, catalyst beds, and downstream equipment, as well as to comply with product-quality specifications . The primary removal mechanism is irreversible chemisorption:
 
 
 <a id="eq:hg_cus"></a><a id="eq:hg_amal"></a>
@@ -3951,7 +4013,7 @@ Mercury occurs in natural gas at trace concentrations (typically 0.001–10,000�
 \]
 
 
-Because the reaction is essentially irreversible, regeneration is not practised; the bed is replaced when the mercury capacity is exhausted.
+Because the reaction is essentially irreversible, regeneration is not practiced; the bed is replaced when the mercury capacity is exhausted.
 
 Two calculation modes are available:
 
@@ -4050,10 +4112,10 @@ b(T) = b_0 \exp\!\left(\frac{\Delta H}{R T}\right)\tag{34}
 \]
 
 
-Here $b_0$ (Pa$^{-1}$) is the pre-exponential factor and $\Delta H > 0$ (J mol$^{-1}$) is the isosteric heat of chemisorption (sign convention: positive for exothermic). For copper-sulphide chemisorption, $\Delta H$ is typically in the range 50,000–80,000 J mol$^{-1}$, reflecting a very strong Hg–sulphur bond.
+Here $b_0$ (Pa$^{-1}$) is the pre-exponential factor and $\Delta H > 0$ (J mol$^{-1}$) is the isosteric heat of chemisorption (sign convention: positive for exothermic). For copper-sulfide chemisorption, $\Delta H$ is typically in the range 50,000–80,000 J mol$^{-1}$, reflecting a very strong Hg–sulfur bond.
 
 At the trace concentrations found in natural gas ($p_{\mathrm{Hg}} \ll
-1/b(T)$), the Langmuir isotherm approaches Henry’s-law behaviour:
+1/b(T)$), the Langmuir isotherm approaches Henry’s-law behavior:
 
 
 <a id="eq:henry_limit"></a>
@@ -4078,11 +4140,11 @@ q = K_F\, p_{\mathrm{Hg}}^{1/n_F}\tag{36}
 \]
 
 
-where $K_F$ (mol kg$^{-1}$ Pa$^{-1/n_F}$) is the pre-factor and $n_F > 0$ is the heterogeneity index. For chemisorption at trace concentrations, $n_F > 1$ gives a favourable (concave) isotherm. The current implementation treats $K_F$ and $n_F$ as temperature-independent; users should supply values measured at the design operating temperature.
+where $K_F$ (mol kg$^{-1}$ Pa$^{-1/n_F}$) is the pre-factor and $n_F > 0$ is the heterogeneity index. For chemisorption at trace concentrations, $n_F > 1$ gives a favorable (concave) isotherm. The current implementation treats $K_F$ and $n_F$ as temperature-independent; users should supply values measured at the design operating temperature.
 
 ##### Capacity-Based Mode {#sec:capacity_mode}
 
-In this simplified mode the sorbent is characterised solely by its *maximum working capacity* $q_{\max}$ (mg Hg g$^{-1}$), which is typically obtained from the sorbent vendor’s datasheet or from accelerated laboratory tests.
+In this simplified mode the sorbent is characterized solely by its *maximum working capacity* $q_{\max}$ (mg Hg g$^{-1}$), which is typically obtained from the sorbent vendor’s datasheet or from accelerated laboratory tests.
 
 The total mercury storage capacity of the bed is
 
@@ -4124,7 +4186,7 @@ The outlet concentration is set equal to the breakthrough specification $C_b$ (c
 
 ##### Wheeler-Jonas Breakthrough Model {#sec:wheeler_jonas}
 
-The Wheeler-Jonas equation provides a closed-form estimate of the breakthrough time for a fixed-bed adsorber with first-order mass-transfer kinetics and a favourable (concave) isotherm. It is widely used for sizing gas-phase sorbent systems including mercury guard beds in natural gas service .
+The Wheeler-Jonas equation provides a closed-form estimate of the breakthrough time for a fixed-bed adsorber with first-order mass-transfer kinetics and a favorable (concave) isotherm. It is widely used for sizing gas-phase sorbent systems including mercury guard beds in natural gas service .
 
 ###### Stoichiometric breakthrough time
 
@@ -4170,7 +4232,7 @@ C_{\mathrm{out}}(t) = \frac{C_{\mathrm{in}}}
 \]
 
 
-This expression reproduces the expected behaviour: $C_{\mathrm{out}} \to 0$ for $t \ll t_b$ (fresh bed) and $C_{\mathrm{out}} \to C_{\mathrm{in}}$ for $t \gg t_b$ (exhausted bed). The steepness of the S-curve is controlled by $k_v$; as $k_v \to \infty$ the profile approaches the sharp-front limit.
+This expression reproduces the expected behavior: $C_{\mathrm{out}} \to 0$ for $t \ll t_b$ (fresh bed) and $C_{\mathrm{out}} \to C_{\mathrm{in}}$ for $t \gg t_b$ (exhausted bed). The steepness of the S-curve is controlled by $k_v$; as $k_v \to \infty$ the profile approaches the sharp-front limit.
 
 ###### Bed saturation fraction
 
@@ -4298,12 +4360,12 @@ Representative parameters for three common sorbent types are provided as startin
 | **Preset** | **Mechanism** | $q_{\max}$ \[mg/g\] | $k_v$ \[s$^{-1}$\] |
 |:---|:---|:---|:---|
 | CuS / Al$_2$O$_3$ | Hg + CuS $\to$ HgS + Cu | 100 | 0.002 |
-| Cu / Activated Carbon | Amalgam + sulphide | 200 | 0.003 |
-| Sulphur-Impregnated Carbon | Hg + S $\to$ HgS | 150 | 0.003 |
+| Cu / Activated Carbon | Amalgam + sulfide | 200 | 0.003 |
+| Sulfur-Impregnated Carbon | Hg + S $\to$ HgS | 150 | 0.003 |
 
 
 
-The Langmuir isotherm parameters for each preset correspond to near-saturation behaviour at typical natural gas conditions, reflecting the essentially irreversible chemisorption mechanism: $\Delta H \approx 55\text{--}60$ kJ/mol with very large $b(T)$ values (bed operates in the plateau region of the isotherm).
+The Langmuir isotherm parameters for each preset correspond to near-saturation behavior at typical natural gas conditions, reflecting the essentially irreversible chemisorption mechanism: $\Delta H \approx 55\text{--}60$ kJ/mol with very large $b(T)$ values (bed operates in the plateau region of the isotherm).
 
 ##### Model Parameters {#sec:hg_parameters}
 
@@ -4377,9 +4439,9 @@ $^\dagger$Used only when the Mercury compound is absent from the feed stream; ot
 
 ##### Assumptions and Limitations
 
-1.  **Irreversible chemisorption**: the sorbent is modelled as non-regenerable. The capacity-based mode assumes that the sorbent is fully effective (100 % removal) until breakthrough; deactivation kinetics or competing reactions are not modelled.
+1.  **Irreversible chemisorption**: the sorbent is modeled as non-regenerable. The capacity-based mode assumes that the sorbent is fully effective (100 % removal) until breakthrough; deactivation kinetics or competing reactions are not modeled.
 
-2.  **Elemental mercury only**: only elemental Hg$^0$ is considered. Organomercury compounds (e.g. dimethylmercury) and ionic species (Hg$^{2+}$) have different adsorption behaviour and require separate treatment.
+2.  **Elemental mercury only**: only elemental Hg$^0$ is considered. Organomercury compounds (e.g. dimethylmercury) and ionic species (Hg$^{2+}$) have different adsorption behavior and require separate treatment.
 
 3.  **Local equilibrium in Wheeler-Jonas mode**: the model assumes that the axial dispersion and external film resistance are lumped into the single parameter $k_v$. Rigorous mass-transfer analysis (e.g. linear driving force or pore-diffusion models) is beyond the scope of this unit operation.
 
@@ -4389,7 +4451,7 @@ $^\dagger$Used only when the Mercury compound is absent from the feed stream; ot
 
 6.  **Real-gas properties**: all volumetric flows, gas densities, and mercury concentration conversions use the gas molar density from the property package, which accounts for real-gas compressibility effects. Normal-condition quantities (Nm$^3$) use the ideal-gas molar density at NTP as per the standard definition.
 
-7.  **No competitive adsorption**: the isotherm parameters describe the Hg–sorbent interaction only. Competitive adsorption by H$_2$S, COS, or heavy hydrocarbons (which can reduce the effective Hg capacity) is not modelled.
+7.  **No competitive adsorption**: the isotherm parameters describe the Hg–sorbent interaction only. Competitive adsorption by H$_2$S, COS, or heavy hydrocarbons (which can reduce the effective Hg capacity) is not modeled.
 
 8.  **Uniform concentration profile**: the Wheeler-Jonas equation assumes an axially uniform initial Hg loading. It does not resolve the spatial concentration profile within the bed.
 
@@ -4558,7 +4620,7 @@ A valve is solved on its flow coefficient, and how the opening reaches that coef
 
 ###### Separator
 
-Performs an adiabatic flash split. The vapour outlet supplies the gas phase stream and the liquid outlet supplies the liquid phase stream to the downstream network.
+Performs an adiabatic flash split. The vapor outlet supplies the gas phase stream and the liquid outlet supplies the liquid phase stream to the downstream network.
 
 ###### Additional Blocks (Nodal Solver)
 
@@ -4566,7 +4628,7 @@ With the nodal Newton solver ([Network Solver](#sec:solver)) the palette adds bl
 
 ##### Node Balance Equations {#sec:node_balances}
 
-For a node $k$ with $n_{\mathrm{in}}$ inlets and $n_{\mathrm{out}}$ outlets, three dimensionless residuals are formed and minimised by the network solver.
+For a node $k$ with $n_{\mathrm{in}}$ inlets and $n_{\mathrm{out}}$ outlets, three dimensionless residuals are formed and minimized by the network solver.
 
 ###### Mass Balance
 
@@ -4610,7 +4672,7 @@ r_{E,k} = \frac{\displaystyle\sum_{i \in \mathrm{in}} \dot{m}_i h_i
 \]
 
 
-where $h_i$ is the specific enthalpy of stream $i$ and $\dot{H}_{\mathrm{total}}$ is a reference enthalpy scale for normalisation.
+where $h_i$ is the specific enthalpy of stream $i$ and $\dot{H}_{\mathrm{total}}$ is a reference enthalpy scale for normalization.
 
 ##### Pipe Pressure-Drop Models {#sec:pressure_drop}
 
@@ -4642,7 +4704,7 @@ where $\theta$ is the pipe inclination angle from the horizontal and $g$ is the 
 \]
 
 
-where $\varepsilon$ is the pipe roughness and $Re = \rho u D / \mu$ is the Reynolds number. Equation [54](#eq:colebrook) is solved iteratively (or via the explicit Swamee–Jain approximation for initialisation).
+where $\varepsilon$ is the pipe roughness and $Re = \rho u D / \mu$ is the Reynolds number. Equation [54](#eq:colebrook) is solved iteratively (or via the explicit Swamee–Jain approximation for initialization).
 
 ###### Beggs and Brill (1973)
 
@@ -4722,7 +4784,7 @@ X = \sqrt{\frac{(dP/dz)_L}{(dP/dz)_G}}\tag{60}
 \]
 
 
-The Chisholm  parameterisation is used for $\phi_L^2$:
+The Chisholm  parameterization is used for $\phi_L^2$:
 
 
 <a id="eq:chisholm"></a>
@@ -4771,7 +4833,7 @@ For emulsified oil-water flows, an optional **emulsion viscosity correction** (Y
 
 ###### Problem Formulation
 
-The network is cast as a nonlinear optimisation problem. The decision variables $\mathbf{x}$ are the unknown source pressures and/or mass flow rates. To ensure physically meaningful (strictly positive) values, variables are log-transformed:
+The network is cast as a nonlinear optimization problem. The decision variables $\mathbf{x}$ are the unknown source pressures and/or mass flow rates. To ensure physically meaningful (strictly positive) values, variables are log-transformed:
 
 
 
@@ -4785,7 +4847,7 @@ x_i = \ln\!\left(\frac{v_i}{s_i}\right),
 
 where $v_i$ is the physical quantity (Pa or kg s$^{-1}$) and $s_i$ is a scale factor ($P_{\max}$ or $\dot{m}_{\max}$).
 
-The objective function to be minimised is the sum of squared node residuals:
+The objective function to be minimized is the sum of squared node residuals:
 
 
 
@@ -4804,7 +4866,7 @@ Two numerical methods are available:
 
 - **Simplex** (default): derivative-free Nelder–Mead simplex method . Robust for moderate-size networks and does not require gradient information.
 
-- **IPOPT**: interior-point optimisation  using numerical gradients computed by finite differences. May converge faster for large or stiff networks.
+- **IPOPT**: interior-point optimization  using numerical gradients computed by finite differences. May converge faster for large or stiff networks.
 
 The two methods above pose the network as a least-squares problem over the boundary pressures and flows and are retained for backward compatibility; they do not represent looped networks or flow reversal and are slower than the nodal Newton solver described next.
 
@@ -4816,9 +4878,9 @@ The recommended default for new networks is a sparse nodal Newton method based o
 
 The nodal Newton solver offers two flow models. In the **incompressible** (single-phase) model each pipe is a closed-form pressure-drop law, Hazen–Williams  or Darcy–Weisbach with the Churchill friction factor , plus the static head; this is the model for water distribution grids. In the **compositional** (multiphase) model each pipe wraps the full two-phase pipe segment ([Pressure Drop (Ergun Equation)](#sec:pressure_drop)) as a black box, and an outer loop refreshes the pressure and temperature of every branch while the inner Newton step resolves the hydraulics; this is the model for petroleum gathering and production networks.
 
-###### Spatial Discretisation and Richardson Extrapolation
+###### Spatial Discretization and Richardson Extrapolation
 
-In the compositional flow model each pipe is walked increment by increment, and that walk is *first order* in the increment size: halving the increment removes about half of the remaining error. For a single-phase liquid line the point is moot, because the pressure gradient is essentially constant along the pipe and any discretisation returns the same answer. For multiphase flow it is not: holdup, in-situ density and phase velocities all vary along the pipe, and on a gathering or production network the computed rate can move by a few percent between the discretisation a network was drawn with and a grid fine enough to have converged. Refining the grid pays for that badly, since first-order convergence means eight times the work buys roughly six times less error.
+In the compositional flow model each pipe is walked increment by increment, and that walk is *first order* in the increment size: halving the increment removes about half of the remaining error. For a single-phase liquid line the point is moot, because the pressure gradient is essentially constant along the pipe and any discretization returns the same answer. For multiphase flow it is not: holdup, in-situ density and phase velocities all vary along the pipe, and on a gathering or production network the computed rate can move by a few percent between the discretization a network was drawn with and a grid fine enough to have converged. Refining the grid pays for that badly, since first-order convergence means eight times the work buys roughly six times less error.
 
 Two grids and an extrapolation buy considerably more. Writing $f(h)$ for the outlet state computed with increment size $h$, a first-order error gives
 
@@ -4831,9 +4893,9 @@ f_{\mathrm{exact}} \;\approx\; 2\,f(h/2) - f(h),\tag{66}
 \]
 
 
-which cancels the leading term. With **Richardson extrapolation** enabled, every pipe is evaluated on its own grid and on one twice as fine, and [66](#eq:richardson) is applied to the outlet pressure and temperature. It costs three pipe calculations where there was one, and in exchange it typically reaches a converged answer from the discretisation the network already carries.
+which cancels the leading term. With **Richardson extrapolation** enabled, every pipe is evaluated on its own grid and on one twice as fine, and [66](#eq:richardson) is applied to the outlet pressure and temperature. It costs three pipe calculations where there was one, and in exchange it typically reaches a converged answer from the discretization the network already carries.
 
-The extrapolation is applied only where it is meaningful. When the two grids disagree by more than a quarter of the pressure drop, the pair is not in the asymptotic range, there is no single leading term to cancel, and the finer grid is delivered unextrapolated; the same fallback applies if the extrapolated state would be unphysical. This also sets the honest expectation for the feature: it corrects a discretisation that is already close, and it is not a substitute for one that is too coarse to be in the asymptotic range at all. A network whose rate is still moving substantially between successive grid refinements needs more increments, not extrapolation.
+The extrapolation is applied only where it is meaningful. When the two grids disagree by more than a quarter of the pressure drop, the pair is not in the asymptotic range, there is no single leading term to cancel, and the finer grid is delivered unextrapolated; the same fallback applies if the extrapolated state would be unphysical. This also sets the honest expectation for the feature: it corrects a discretization that is already close, and it is not a substitute for one that is too coarse to be in the asymptotic range at all. A network whose rate is still moving substantially between successive grid refinements needs more increments, not extrapolation.
 
 The option is off by default, because it triples the cost of every pipe evaluation and it changes the result of an existing network.
 
@@ -4859,13 +4921,13 @@ Each step seeds the solver with the previous step’s node pressures, branch flo
 
 ###### State Between Attempts
 
-An implicit or step-doubling integration solves the same interval more than once from the same starting point, restoring every object’s state in between. The network hands over the warm start, the commanded actuator targets, the queue of commands still inside their dead time, and the current actuator positions. Restoring all four is what makes the repeated attempts start from the same guess and the same geometry; without it the error estimate would be measuring the solver’s initialisation rather than the integration.
+An implicit or step-doubling integration solves the same interval more than once from the same starting point, restoring every object’s state in between. The network hands over the warm start, the commanded actuator targets, the queue of commands still inside their dead time, and the current actuator positions. Restoring all four is what makes the repeated attempts start from the same guess and the same geometry; without it the error estimate would be measuring the solver’s initialization rather than the integration.
 
 Because the network carries no inventory, it reports no contents to the adaptive integrator and therefore does not vote on the step-size error estimate. Step size is governed by the objects that do accumulate.
 
 ###### Actuator Dynamics
 
-A controller writing a step change to a network block is a discontinuity: the solver is handed a network that jumped, the warm start no longer describes it, and the branch model may be pushed into a region where it offers no gradient to follow. Real final control elements cannot step either. The blocks whose manipulated quantity is normally driven by a controller therefore move towards a commanded value through a first-order lag with dead time.
+A controller writing a step change to a network block is a discontinuity: the solver is handed a network that jumped, the warm start no longer describes it, and the branch model may be pushed into a region where it offers no gradient to follow. Real final control elements cannot step either. The blocks whose manipulated quantity is normally driven by a controller therefore move toward a commanded value through a first-order lag with dead time.
 
 
 
@@ -4976,7 +5038,7 @@ where $P_1$ is the upstream pressure, $q_L$ the gross liquid rate, GLR the produ
 
 ###### Artificial Lift
 
-A **Pump** block on the tubing represents an electrical submersible pump (ESP). Its optional free-gas derating models the head loss from free gas at the intake: the intake gas volume fraction (GVF) is read from a flash at the live intake pressure, and the developed head is scaled by a factor that falls linearly from unity (below a tunable onset GVF) to zero at a tunable gas-lock GVF . Because the intake pressure is taken live from the solve, the derating tracks the operating point. **Gas-lift** injection is modelled at a node, where the injected gas mixes and flashes with the produced fluid; production then follows the classic gas-lift performance curve, rising with injection to an optimum and falling as the added gas raises the friction gradient .
+A **Pump** block on the tubing represents an electrical submersible pump (ESP). Its optional free-gas derating models the head loss from free gas at the intake: the intake gas volume fraction (GVF) is read from a flash at the live intake pressure, and the developed head is scaled by a factor that falls linearly from unity (below a tunable onset GVF) to zero at a tunable gas-lock GVF . Because the intake pressure is taken live from the solve, the derating tracks the operating point. **Gas-lift** injection is modeled at a node, where the injected gas mixes and flashes with the produced fluid; production then follows the classic gas-lift performance curve, rising with injection to an optimum and falling as the added gas raises the friction gradient .
 
 ##### Flow Assurance Screens {#sec:pn_flowassurance}
 
@@ -5018,7 +5080,7 @@ indicating supersaturation . The view plots the corrosion rate and the saturati
 
 ##### Black Oil Fluids and PVT Calibration {#sec:pn_blackoil}
 
-For petroleum networks a fluid can be modelled with the **Black Oil** property package, which represents the produced fluid by its solution gas–oil ratio $R_s$, oil formation volume factor $B_o$, bubble point $P_b$, and phase viscosities rather than a full compositional description. The correlations are Standing’s for $R_s$, $P_b$ and $B_o$ , Beggs–Robinson for oil viscosity , and Dranchuk–Abou-Kassem for the gas compressibility factor .
+For petroleum networks a fluid can be modeled with the **Black Oil** property package, which represents the produced fluid by its solution gas–oil ratio $R_s$, oil formation volume factor $B_o$, bubble point $P_b$, and phase viscosities rather than a full compositional description. The correlations are Standing’s for $R_s$, $P_b$ and $B_o$ , Beggs–Robinson for oil viscosity , and Dranchuk–Abou-Kassem for the gas compressibility factor .
 
 Because those correlations are generic, the Black Oil compound creator offers a lab-PVT calibration step. Enter the measured PVT points (pressure, temperature, and any of $R_s$, $B_o$ and oil viscosity) together with a measured bubble point and the reservoir temperature, and *Calibrate* fits a correction multiplier for each quantity as the mean of the measured-to-correlated ratios. The four multipliers (default unity, meaning uncalibrated) are stored with the compound (`BO_RsMult`, `BO_BoMult`, `BO_PbMult`, `BO_OilViscMult`) and applied to $R_s$, $B_o$, $P_b$ and oil viscosity at every evaluation and in the flash split, so a black-oil fluid can be matched to a lab report without leaving the black-oil model.
 
@@ -5042,7 +5104,7 @@ Two different questions are asked of such a network, and each has its own comman
 
 ###### Relief device
 
-A specialised source (PSV, balanced-bellows or pilot-operated valve, rupture disk) that injects its relieving rate, composition (its associated stream) and temperature into the node at its outlet flange. From the solved node pressure it reports, per API 520 Part I , the total and built-up backpressure as a percentage of the gauge set pressure against the allowable of its type: the built-up backpressure of a conventional valve may not exceed its allowable overpressure (10 % at 10 % overpressure), the total backpressure of a balanced-bellows valve is held to 30 % (with the Figure 30 capacity correction $K_b$ for the allowable overpressure up to 50 %) and that of a pilot-operated valve to 50 %. It also reports the flow regime (critical when the backpressure is below the critical-flow pressure), the effective area its rate needs (gas, liquid with the viscosity correction and the Figure 31 factor $K_w$, or two-phase by the omega method), the API 526 orifice  that holds it, and the rated capacity of the installed orifice at that backpressure. In the *Rated Capacity* mode the injected rate is the installed orifice’s capacity; in the *Sizing* mode the rate is given and the orifice is reported.
+A specialized source (PSV, balanced-bellows or pilot-operated valve, rupture disk) that injects its relieving rate, composition (its associated stream) and temperature into the node at its outlet flange. From the solved node pressure it reports, per API 520 Part I , the total and built-up backpressure as a percentage of the gauge set pressure against the allowable of its type: the built-up backpressure of a conventional valve may not exceed its allowable overpressure (10 % at 10 % overpressure), the total backpressure of a balanced-bellows valve is held to 30 % (with the Figure 30 capacity correction $K_b$ for the allowable overpressure up to 50 %) and that of a pilot-operated valve to 50 %. It also reports the flow regime (critical when the backpressure is below the critical-flow pressure), the effective area its rate needs (gas, liquid with the viscosity correction and the Figure 31 factor $K_w$, or two-phase by the omega method), the API 526 orifice  that holds it, and the rated capacity of the installed orifice at that backpressure. In the *Rated Capacity* mode the injected rate is the installed orifice’s capacity; in the *Sizing* mode the rate is given and the orifice is reported.
 
 ###### Compressible-gas flow model
 
@@ -5062,7 +5124,7 @@ where $G$ is the mass flux, $f$ the Churchill friction factor and $K_f$ the fitt
 
 ###### Knockout drum, seal drum and flare tip
 
-The knockout drum is the inline separator with the API 521 sizing check: the allowable vapour velocity from the settling of the design droplet (300 to 600 $\mu$m) against the actual velocity, and the holdup volume the scenario’s liquid needs against the one available. The seal drum is a one-way branch whose pressure drop is the seal head $\rho_s g h$ plus a velocity-head loss. The flare tip drops the exit velocity head at the exit density, caps the rate at the sonic value of the tip and checks the exit Mach number; it also computes the heat release from the mixture’s lower heating value, the flame length $L = 0.00326\,Q^{0.478}$, the flame bent by the wind per the API 521 distortion chart (its horizontal and vertical extents against the ratio of the wind to the exit velocity, the flame centre at half of each), the radiant heat at a target
+The knockout drum is the inline separator with the API 521 sizing check: the allowable vapor velocity from the settling of the design droplet (300 to 600 $\mu$m) against the actual velocity, and the holdup volume the scenario’s liquid needs against the one available. The seal drum is a one-way branch whose pressure drop is the seal head $\rho_s g h$ plus a velocity-head loss. The flare tip drops the exit velocity head at the exit density, caps the rate at the sonic value of the tip and checks the exit Mach number; it also computes the heat release from the mixture’s lower heating value, the flame length $L = 0.00326\,Q^{0.478}$, the flame bent by the wind per the API 521 distortion chart (its horizontal and vertical extents against the ratio of the wind to the exit velocity, the flame center at half of each), the radiant heat at a target
 
 
 <a id="eq:pn_radiation"></a>
@@ -5096,7 +5158,7 @@ A scenario is one contingency: the devices that relieve together and their rates
 
 The rating then runs every scenario on the network as built. If the option *Also run each device alone at the rated capacity of its orifice* is checked, it adds one run per device at the capacity of its installed orifice, because API 520 Part II (Section 5.3)  checks the lateral and the tailpipe of a device at its rated capacity. The pipe sizes and the orifices are the same after the run as before it, and the diagram is left solved under the worst of the scenarios of the list.
 
-The results come in five tabs. *Findings* lists what fails as sentences: the device or pipe, the scenario, the value against its limit, and, for a device above its allowable backpressure, the pipe with the largest pressure drop on its path to the flare, which is the first candidate for a larger size. *Relief devices* has two verdicts per device. The capacity verdict compares the orifice area that the largest load needs at the backpressure of that scenario (API 520 Part I) with the installed area, as a percentage: above 100 % the installed orifice is too small for the load. The backpressure verdict compares the built-up backpressure of a conventional valve, or the total backpressure of the other types, with the allowable one. If the backpressure reaches the relieving pressure in a scenario, the device can’t discharge at all and the row says so. *Pipes* gives the highest Mach number of each pipe against its limit and whether it chokes, with the scenario that governs. *Drum, seal and tip* gives the vapour velocity of the knockout drum, the seal drum pressure drop and the tip exit Mach number against their limits. *Report* holds the same tables as one document, which *Copy Report* places on the clipboard. *Scenario Details* opens the Flare Network Report with the tables of every scenario, including the radiation ones.
+The results come in five tabs. *Findings* lists what fails as sentences: the device or pipe, the scenario, the value against its limit, and, for a device above its allowable backpressure, the pipe with the largest pressure drop on its path to the flare, which is the first candidate for a larger size. *Relief devices* has two verdicts per device. The capacity verdict compares the orifice area that the largest load needs at the backpressure of that scenario (API 520 Part I) with the installed area, as a percentage: above 100 % the installed orifice is too small for the load. The backpressure verdict compares the built-up backpressure of a conventional valve, or the total backpressure of the other types, with the allowable one. If the backpressure reaches the relieving pressure in a scenario, the device can’t discharge at all and the row says so. *Pipes* gives the highest Mach number of each pipe against its limit and whether it chokes, with the scenario that governs. *Drum, seal and tip* gives the vapor velocity of the knockout drum, the seal drum pressure drop and the tip exit Mach number against their limits. *Report* holds the same tables as one document, which *Copy Report* places on the clipboard. *Scenario Details* opens the Flare Network Report with the tables of every scenario, including the radiation ones.
 
 The network passes when every device, pipe and equipment item is within its limits in every run; the *Flare Rating Pass* property of the block then reads 1. If a scenario doesn’t converge, the rating says so in the findings and the figures of that scenario should be read as indicative.
 
@@ -5110,11 +5172,11 @@ The network passes when every device, pipe and equipment item is within its limi
 
 ###### Knockout drum sizing tool
 
-*Size Knockout Drum* follows 5.4.2.1: the dropout velocity of the design droplet from the drag coefficient (Figure 20, equations 30 and 32), a vertical drum by the vapour area and the liquid holdup (equations 46 to 49), and the horizontal drum by the trial table of the standard (Tables 13 and 14): for each diameter the slop and holdup liquid segments, the vapour space left, the dropout time across it, the vapour velocity of one or two passes and the minimum cylindrical length; the smallest shell is picked and any feasible trial can be written to the block.
+*Size Knockout Drum* follows 5.4.2.1: the dropout velocity of the design droplet from the drag coefficient (Figure 20, equations 30 and 32), a vertical drum by the vapor area and the liquid holdup (equations 46 to 49), and the horizontal drum by the trial table of the standard (Tables 13 and 14): for each diameter the slop and holdup liquid segments, the vapor space left, the dropout time across it, the vapor velocity of one or two passes and the minimum cylindrical length; the smallest shell is picked and any feasible trial can be written to the block.
 
 ###### The flare in the 3D window
 
-*Flare in 3D*, opened from the Flare Stack Sizing dialog and from the Flare Network Report, draws the stack of a flare tip at its real size in the DWSIM 3D window, with the flame along its Figure 10 axis, and the radiation field of the simple approach of API RP 521  over the plant. The stack stands at the plant position of the tip’s inlet node, in the frame of the 3D plant model, and the user can drag it in the window to a new place, which the node keeps. The flame centre lies halfway along the flame axis (C.2.5), and at any point the radiation is $K = \tau F Q / (4 \pi D^2)$, with $D$ measured from the flame centre and $\tau$ from equation C-2. The ground curves at the Table 8 levels (1.58, 4.73, 6.31, 9.46 and 15.77 kW/m$^2$, or the user’s own) come from a grid by marching squares, at grade or at a chosen elevation, and the isotherms of an exposed surface come from the same heat balance as the sizing tool. With every wind direction, the worst wind bends the flame centre toward each point, so the field depends only on the distance $\rho$ from the stack axis, with a horizontal distance $|\rho - \Sigma\Delta x/2|$ to the flame centre, and its curves are the envelope a sterile area is drawn from. A vertical section through the stack along the wind shows the field at the platforms and the stack itself. The equipment of the 3D plant model and the buildings of the 3D site are checked at the point of their footprint nearest the flame centre against a limit for a building (1.58 kW/m$^2$, continuous exposure) and one for an item of equipment (9.46 kW/m$^2$, urgent emergency action), and the reports gain the reach of each level downwind, upwind and with every wind direction, and this exposure table. The levels can be compared with the flame alone, as the stack height and the radiation at the target are, or with the flame and the sun. Along the downwind and upwind axes the field reproduces the radial profiles of the sizing tool, and the curves of a flame without wind are circles of the analytic radius. The method keeps the limits of the simple approach: a point source at the flame centre, flat ground, and no shielding by the equipment or the buildings.
+*Flare in 3D*, opened from the Flare Stack Sizing dialog and from the Flare Network Report, draws the stack of a flare tip at its real size in the DWSIM 3D window, with the flame along its Figure 10 axis, and the radiation field of the simple approach of API RP 521  over the plant. The stack stands at the plant position of the tip’s inlet node, in the frame of the 3D plant model, and the user can drag it in the window to a new place, which the node keeps. The flame center lies halfway along the flame axis (C.2.5), and at any point the radiation is $K = \tau F Q / (4 \pi D^2)$, with $D$ measured from the flame center and $\tau$ from equation C-2. The ground curves at the Table 8 levels (1.58, 4.73, 6.31, 9.46 and 15.77 kW/m$^2$, or the user’s own) come from a grid by marching squares, at grade or at a chosen elevation, and the isotherms of an exposed surface come from the same heat balance as the sizing tool. With every wind direction, the worst wind bends the flame center toward each point, so the field depends only on the distance $\rho$ from the stack axis, with a horizontal distance $|\rho - \Sigma\Delta x/2|$ to the flame center, and its curves are the envelope a sterile area is drawn from. A vertical section through the stack along the wind shows the field at the platforms and the stack itself. The equipment of the 3D plant model and the buildings of the 3D site are checked at the point of their footprint nearest the flame center against a limit for a building (1.58 kW/m$^2$, continuous exposure) and one for an item of equipment (9.46 kW/m$^2$, urgent emergency action), and the reports gain the reach of each level downwind, upwind and with every wind direction, and this exposure table. The levels can be compared with the flame alone, as the stack height and the radiation at the target are, or with the flame and the sun. Along the downwind and upwind axes the field reproduces the radial profiles of the sizing tool, and the curves of a flame without wind are circles of the analytic radius. The method keeps the limits of the simple approach: a point source at the flame center, flat ground, and no shielding by the equipment or the buildings.
 
 ###### Validation against the API worked examples
 
@@ -5140,11 +5202,11 @@ The relief-network calculations were checked against the worked examples of API 
 | Flame distortion, $U_\infty/U_j$ = 0.062 | API 521, C.2.4, Fig. 10 | 37.4 m, 27.6 m | 37.5 m, 27.5 m |
 | Stack height for 6.3 kW/m$^2$ at 45.7 m, tip Mach 0.2 | API 521, C.2.5 | 33.7 m | 33.7 m |
 | Stack height for 6.3 kW/m$^2$ at 45.7 m, tip Mach 0.5 | API 521, C.2.5 | 27 m | 27.0 m |
-| Distance from the flame centre for 9.5 kW/m$^2$ ($Q$ = 6.3 $\times$ 10$^6$ kW, $F$ = 0.3) | API 521, C.3.4 | 126 m | 125.8 m |
+| Distance from the flame center for 9.5 kW/m$^2$ ($Q$ = 6.3 $\times$ 10$^6$ kW, $F$ = 0.3) | API 521, C.3.4 | 126 m | 125.8 m |
 | Transmissivity, 50 % humidity, 30.5 m | API 521, eq. C-2 | 0.825 | 0.825 |
 | Tip diameter for Mach 0.2 and 0.5 (45 455 kg/h, $M$ = 46.1, 422 K) | API 521, C.2.2 | 0.46 m, 0.29 m | 0.457 m, 0.289 m |
 | Knockout drum dropout velocity (300 $\mu$m, 496.6 / 2.9 kg/m$^3$, 0.01 cP) | API 521, 5.4.2.1 | 0.71 m/s | 0.69 m/s |
-| Horizontal drum trial, $D$ = 2.44 m: vapour area, vapour velocity, minimum length | API 521, Table 14 | 1.89 m$^2$, 3.9 m/s, 5.6 m | 1.89 m$^2$, 3.88 m/s, 5.83 m |
+| Horizontal drum trial, $D$ = 2.44 m: vapor area, vapor velocity, minimum length | API 521, Table 14 | 1.89 m$^2$, 3.9 m/s, 5.6 m | 1.89 m$^2$, 3.88 m/s, 5.83 m |
 | Vertical drum diameter for the same case | API 521, eq. 49 | 3.6 m | 3.68 m |
 | Flare noise at 30 m (14.6 kg/s, $c$ = 353 m/s, PR = 3) | API 521, 5.4.4.3 | 114 dB | 113.6 dB |
 
@@ -5170,7 +5232,7 @@ q = K \sqrt{p_v}\tag{75}
 \]
 
 
-with $K$ in L min$^{-1}$ bar$^{-1/2}$, the unit the catalogues use, or through a hose and a tip, where the Hazen-Williams loss of the hose and the rise to the nozzle are subtracted before the tip discharges $q = C_d A_t \sqrt{2 p_n / \rho}$ at the nozzle pressure $p_n$. With an *imposed demand* the outlet draws its required flow and the check is the pressure the network gives it, which is how the codes state the requirement (a flow at a minimum pressure, read at the valve or at the nozzle). When the outlet’s own device is known, the valve must also have the pressure that device needs to pass the required flow, $(Q/K)^2$ for a K factor, so an undersized nozzle fails the check even where the network meets the minimum pressure of the code. The foam proportioner is a branch whose loss grows with the square of the water flow from its rated point; it reports the concentrate it doses (the concentration times the solution flow) and whether the water flow sits inside its working range. A water pipe takes the Hazen-Williams form of its profile: the SI form $J = 10.67\,Q^{1.852}C^{-1.852}D^{-4.871}$ or the form of the Brazilian fire codes $J = 605\,Q^{1.85}C^{-1.85}D^{-4.87}\,10^4$ ($Q$ in L min$^{-1}$, $D$ in mm), with the fittings as an equivalent length or as a sum of $K$ .
+with $K$ in L min$^{-1}$ bar$^{-1/2}$, the unit the catalogs use, or through a hose and a tip, where the Hazen-Williams loss of the hose and the rise to the nozzle are subtracted before the tip discharges $q = C_d A_t \sqrt{2 p_n / \rho}$ at the nozzle pressure $p_n$. With an *imposed demand* the outlet draws its required flow and the check is the pressure the network gives it, which is how the codes state the requirement (a flow at a minimum pressure, read at the valve or at the nozzle). When the outlet’s own device is known, the valve must also have the pressure that device needs to pass the required flow, $(Q/K)^2$ for a K factor, so an undersized nozzle fails the check even where the network meets the minimum pressure of the code. The foam proportioner is a branch whose loss grows with the square of the water flow from its rated point; it reports the concentrate it doses (the concentration times the solution flow) and whether the water flow sits inside its working range. A water pipe takes the Hazen-Williams form of its profile: the SI form $J = 10.67\,Q^{1.852}C^{-1.852}D^{-4.871}$ or the form of the Brazilian fire codes $J = 605\,Q^{1.85}C^{-1.85}D^{-4.87}\,10^4$ ($Q$ in L min$^{-1}$, $D$ in mm), with the fittings as an equivalent length or as a sum of $K$ .
 
 ###### Requirement profiles
 
@@ -5192,7 +5254,7 @@ Q = r\,A\,f\,F\tag{76}
 \]
 
 
-with the rate $r$ of the profile, the area $A$ (the shell of the tank on fire, the roof or the seal area for the foam, the surface of a sphere), the fraction $f$ (half the shell of a neighbour, for instance) and a factor $F$ for the application method; the neighbours are the risks whose shells lie within the profile’s spacing, and the supplementary foam lines follow the largest tank of the dike. Each line carries its duration, so the water and the concentrate of the scenario are its flows times their times.
+with the rate $r$ of the profile, the area $A$ (the shell of the tank on fire, the roof or the seal area for the foam, the surface of a sphere), the fraction $f$ (half the shell of a neighbor, for instance) and a factor $F$ for the application method; the neighbors are the risks whose shells lie within the profile’s spacing, and the supplementary foam lines follow the largest tank of the dike. Each line carries its duration, so the water and the concentrate of the scenario are its flows times their times.
 
 ###### Verification
 
@@ -5210,7 +5272,7 @@ Q_R = Q_F \left(\frac{h_R}{h_F}\right)^{0.54}\tag{77}
 \]
 
 
-with both drops counted from the static pressure. The tests calibrate the network : the pipes are grouped (by age, material or area) and one factor on the Hazen-Williams C of each group is fitted by Levenberg-Marquardt  on the logarithm of the factors, so that the calculated drop from the static to the residual reading matches the measured one; the drop takes out the errors of elevation and of the pump curve that both readings share. A group the tests do not move water through keeps its factor of one. An annual pump test gives the flow, the suction and discharge pressures and the speed at each point; the net head adds the gauge height and the velocity heads, the points are corrected to the speed of the curve by the affinity laws ($Q \propto N$, $H \propto N^2$), compared with the manufacturer’s curve (NFPA 25 asks for an investigation below 95 % of the acceptance curve ), and fitted by a quadratic that the solver can use in place of the manufacturer’s curve. When the network fails its checks, an upgrade study gives the smallest nominal size that brings each pipe under its velocity limit and two alternatives for the outlets below their pressure: the speed ratio of the fire pumps that meets every scenario (by bisection, with the new duty points) or larger pipes, one size at a time on the pipe with the largest friction loss upstream of the most unfavourable outlet.
+with both drops counted from the static pressure. The tests calibrate the network : the pipes are grouped (by age, material or area) and one factor on the Hazen-Williams C of each group is fitted by Levenberg-Marquardt  on the logarithm of the factors, so that the calculated drop from the static to the residual reading matches the measured one; the drop takes out the errors of elevation and of the pump curve that both readings share. A group the tests do not move water through keeps its factor of one. An annual pump test gives the flow, the suction and discharge pressures and the speed at each point; the net head adds the gauge height and the velocity heads, the points are corrected to the speed of the curve by the affinity laws ($Q \propto N$, $H \propto N^2$), compared with the manufacturer’s curve (NFPA 25 asks for an investigation below 95 % of the acceptance curve ), and fitted by a quadratic that the solver can use in place of the manufacturer’s curve. When the network fails its checks, an upgrade study gives the smallest nominal size that brings each pipe under its velocity limit and two alternatives for the outlets below their pressure: the speed ratio of the fire pumps that meets every scenario (by bisection, with the new duty points) or larger pipes, one size at a time on the pipe with the largest friction loss upstream of the most unfavorable outlet.
 
 ###### Import and export
 
@@ -5262,7 +5324,7 @@ P_i = C_P - B\,Q_i, \qquad P_i = C_M + B\,Q_i, \qquad B = \frac{\rho a}{A}\tag{7
 \]
 
 
-where $C_P$ and $C_M$ carry the values of the neighbouring sections at the previous step and the friction of the reach. The friction is the pipe’s own Hazen-Williams or Darcy-Weisbach loss at the flow of the moment, so the steady state the transient starts from is kept exactly. The wave speed of each pipe is
+where $C_P$ and $C_M$ carry the values of the neighboring sections at the previous step and the friction of the reach. The friction is the pipe’s own Hazen-Williams or Darcy-Weisbach loss at the flow of the moment, so the steady state the transient starts from is kept exactly. The wave speed of each pipe is
 
 
 <a id="eq:pn_wavespeed"></a>
@@ -5274,9 +5336,9 @@ a = \sqrt{\frac{K/\rho}{1 + \dfrac{K}{E}\,\dfrac{D}{e}\,c_1}}\tag{79}
 
 with the bulk modulus $K$ of the water, the modulus $E$ and the thickness $e$ of the wall, and the factor $c_1$ of a thick-walled pipe anchored throughout, at its upstream end only or with expansion joints . The time step fits a whole number of sections in each pipe, and each wave speed moves by at most 10 % to fit them. A pipe much shorter than the rest moves as a rigid water column.
 
-Pumps, valves, outlets, proportioners and the protection devices are lumped elements between the pipe ends. At each step, the nodes that the elements join and the flows of those elements are solved together by Newton’s method. Where the pressure at a section or a node falls to the vapour pressure, a discrete vapour cavity forms and collapses when its volume returns to zero (column separation). A pump follows its own curve in its normal zone by the affinity laws. Outside the normal zone it follows the published four-quadrant data of a radial pump in the form of Suter (specific speed 25, SI), and the shift that joins the two curves fades out away from the edges of the zone. After a trip the pump runs down on its inertia, $I\,\mathrm{d}\omega/\mathrm{d}t = -T$; when the inertia is not given, it is estimated from the power and the speed by Thorley’s correlations . The discharge check valve shuts when the flow reverses, at once or after a delay, and a started pump runs up to its rated speed in its run-up time. An air vessel holds a gas cushion that follows a polytropic law behind an orifice with different losses into the vessel and out of it. An air valve lets air in through its inlet orifice when the pressure falls below the atmosphere, and the pocket then leaves through the smaller outlet orifice; the air flows are those of a subsonic or a choked orifice. A relief valve opens above its setting in its opening time and discharges to the atmosphere.
+Pumps, valves, outlets, proportioners and the protection devices are lumped elements between the pipe ends. At each step, the nodes that the elements join and the flows of those elements are solved together by Newton’s method. Where the pressure at a section or a node falls to the vapor pressure, a discrete vapor cavity forms and collapses when its volume returns to zero (column separation). A pump follows its own curve in its normal zone by the affinity laws. Outside the normal zone it follows the published four-quadrant data of a radial pump in the form of Suter (specific speed 25, SI), and the shift that joins the two curves fades out away from the edges of the zone. After a trip the pump runs down on its inertia, $I\,\mathrm{d}\omega/\mathrm{d}t = -T$; when the inertia is not given, it is estimated from the power and the speed by Thorley’s correlations . The discharge check valve shuts when the flow reverses, at once or after a delay, and a started pump runs up to its rated speed in its run-up time. An air vessel holds a gas cushion that follows a polytropic law behind an orifice with different losses into the vessel and out of it. An air valve lets air in through its inlet orifice when the pressure falls below the atmosphere, and the pocket then leaves through the smaller outlet orifice; the air flows are those of a subsonic or a choked orifice. A relief valve opens above its setting in its opening time and discharges to the atmosphere.
 
-A case starts from a fire scenario, with the open outlets running as emitters and with outlets shut or pumps stopped at the start when the case opens or starts them. Generate Cases writes, for each zone, a power failure, the trip of each running fire pump, the open outlets closing in 2 s and the fire starting (the outlets open while the fire pumps start after their delays). Each run gives the pressure envelope of every pipe, the histories at the nodes, the pump speeds and flows and the device states, and the checks: the highest pressure against each pipe’s allowable pressure, the vapour cavities, the pressures below the atmosphere and the pumps turning backwards. The calculation report carries them in its own section. On a reservoir, a pipe and a closing outlet the rise is Joukowsky’s $\rho a \Delta V$ plus the line packing, and the wave returns after $2L/a$. On a looped network the heads agree with TSNet  within 0.1 % of the swing.
+A case starts from a fire scenario, with the open outlets running as emitters and with outlets shut or pumps stopped at the start when the case opens or starts them. Generate Cases writes, for each zone, a power failure, the trip of each running fire pump, the open outlets closing in 2 s and the fire starting (the outlets open while the fire pumps start after their delays). Each run gives the pressure envelope of every pipe, the histories at the nodes, the pump speeds and flows and the device states, and the checks: the highest pressure against each pipe’s allowable pressure, the vapor cavities, the pressures below the atmosphere and the pumps turning backwards. The calculation report carries them in its own section. On a reservoir, a pipe and a closing outlet the rise is Joukowsky’s $\rho a \Delta V$ plus the line packing, and the wave returns after $2L/a$. On a looped network the heads agree with TSNet  within 0.1 % of the swing.
 
 ##### Plant View and Plant Designer {#sec:pn_plant_designer}
 
@@ -5284,11 +5346,11 @@ When the nodes have plant positions (see the plant geometry in section [Fire Wa
 
 ###### Plant View
 
-The view orbits with a right drag, pans with a middle drag (or a left drag that starts on empty space) and zooms with the wheel around the cursor. The keys 1 to 4 turn it to the four isometric views, 5 to the plan, 6 and 7 to the front and side elevations, and Q and E turn it by 90°; the view moves to the new direction in a short animation. The lines farther from the viewer fade towards the background, so that the depth shows without a perspective. The valves, pressure control valves, chokes and foam proportioners are drawn in the plane of their pipe, as a piping isometric draws them, while the pumps and compressors face the viewer. The pipes can be coloured by the flow, the velocity or the pressure drop per length of the last solve, and the nodes by their pressure, in five bands of a single blue ramp with a legend; the results can also come from a fire scenario, which the view solves when the user picks it. A card in the top right corner lists the mouse and keyboard shortcuts of the tool in use, and F1 hides it. A minimap in the bottom right corner shows the whole network with the part on the screen, and a click on it moves the view there. A double-click on a pipe, node or outlet opens its block in the network designer. The view can be saved as a picture, and the calculation report of a fire water network carries an isometric view with the tags and the pipe sizes next to the network diagram.
+The view orbits with a right drag, pans with a middle drag (or a left drag that starts on empty space) and zooms with the wheel around the cursor. The keys 1 to 4 turn it to the four isometric views, 5 to the plan, 6 and 7 to the front and side elevations, and Q and E turn it by 90°; the view moves to the new direction in a short animation. The lines farther from the viewer fade toward the background, so that the depth shows without a perspective. The valves, pressure control valves, chokes and foam proportioners are drawn in the plane of their pipe, as a piping isometric draws them, while the pumps and compressors face the viewer. The pipes can be colored by the flow, the velocity or the pressure drop per length of the last solve, and the nodes by their pressure, in five bands of a single blue ramp with a legend; the results can also come from a fire scenario, which the view solves when the user picks it. A card in the top right corner lists the mouse and keyboard shortcuts of the tool in use, and F1 hides it. A minimap in the bottom right corner shows the whole network with the part on the screen, and a click on it moves the view there. A double-click on a pipe, node or outlet opens its block in the network designer. The view can be saved as a picture, and the calculation report of a fire water network carries an isometric view with the tags and the pipe sizes next to the network diagram.
 
 ###### Drawing on the cube grid
 
-The designer draws on a grid of cubes whose horizontal and vertical edges the user sets, and on a working level, which is a horizontal plane at a whole number of vertical edges. With the pipe tool, the first click takes a point: an existing point of the drawing, a point on a pipe (a whole number of edges from its start, which makes a tee there) or a grid point of the working level. As the mouse moves, the next leg follows the axis that the mouse points along, east-west, north-south or vertical, and its length snaps to whole cube edges. Each click fixes a corner and the run goes on from it. The keys H and V keep the leg horizontal or vertical, X, Y and Z keep it on one axis, and PageUp and PageDown move the working level; the working level also follows the height of the run, so that the next point after a riser stays at the top of it. A number typed during a run, followed by Enter, gives the leg that exact length in metres. If the leg meets an existing point on its axis, or crosses a pipe, it ends there and joins the network, and the run is over; Esc, a right click or a double-click also end the run.
+The designer draws on a grid of cubes whose horizontal and vertical edges the user sets, and on a working level, which is a horizontal plane at a whole number of vertical edges. With the pipe tool, the first click takes a point: an existing point of the drawing, a point on a pipe (a whole number of edges from its start, which makes a tee there) or a grid point of the working level. As the mouse moves, the next leg follows the axis that the mouse points along, east-west, north-south or vertical, and its length snaps to whole cube edges. Each click fixes a corner and the run goes on from it. The keys H and V keep the leg horizontal or vertical, X, Y and Z keep it on one axis, and PageUp and PageDown move the working level; the working level also follows the height of the run, so that the next point after a riser stays at the top of it. A number typed during a run, followed by Enter, gives the leg that exact length in meters. If the leg meets an existing point on its axis, or crosses a pipe, it ends there and joins the network, and the run is over; Esc, a right click or a double-click also end the run.
 
 With the select tool, a click selects a pipe leg, a point or an item, and a drag of a point moves it along an axis while its legs follow it. The Delete key removes the selection, and every edit can be undone and redone with Ctrl+Z and Ctrl+Y. The place tool puts the blocks of the network into the drawing: hydrants, hose reels, monitors, spray nozzles, sprinklers, foam chambers, reservoirs, sources and sinks stand on a point, and pumps, valves, pressure control valves, foam proportioners, chokes and compressors go inside the pipe under the mouse, in the direction the pipe was drawn. A half transparent copy of the block shows where the click would put it.
 
@@ -5401,21 +5463,21 @@ There are two ways to give the paths of the section *Pipe Network Path Profiles*
 
 ##### Assumptions and Limitations
 
-1.  **Steady state, or quasi-steady**: the model does not resolve transient behaviour such as surge, water hammer, or slug initiation. All flows and pressures represent time-averaged steady-state conditions. In a dynamic simulation the network still solves in steady state at each step, against that instant’s boundary conditions ([Dynamic Mode](#sec:pn_dynamic)); what changes with time are the boundaries and the actuator positions, not the state of the fluid in the line.
+1.  **Steady state, or quasi-steady**: the model does not resolve transient behavior such as surge, water hammer, or slug initiation. All flows and pressures represent time-averaged steady-state conditions. In a dynamic simulation the network still solves in steady state at each step, against that instant’s boundary conditions ([Dynamic Mode](#sec:pn_dynamic)); what changes with time are the boundaries and the actuator positions, not the state of the fluid in the line.
 
 2.  **One-dimensional flow**: each pipe segment is treated as a 1-D plug-flow element. Radial temperature and concentration gradients within the pipe cross-section are neglected.
 
 3.  **Homogeneous mixture in pipes**: unless a rigorous two-phase correlation is selected, the two phases are treated as a homogeneous mixture for property evaluation. Slip between phases is captured by the holdup correlations in the Beggs–Brill and Lockhart–Martinelli methods.
 
-4.  **No condensation or vaporisation along pipes by default**: phase change within a pipe is accounted for only when the per-segment equilibrium flash option is enabled. Without it, the overall stream composition entering each segment is assumed constant.
+4.  **No condensation or vaporization along pipes by default**: phase change within a pipe is accounted for only when the per-segment equilibrium flash option is enabled. Without it, the overall stream composition entering each segment is assumed constant.
 
-5.  **Instantaneous mixing at nodes**: streams mixing at a junction node are assumed to reach thermodynamic equilibrium instantaneously. Phase separation at nodes is not modelled; use a *Separator* object for this purpose.
+5.  **Instantaneous mixing at nodes**: streams mixing at a junction node are assumed to reach thermodynamic equilibrium instantaneously. Phase separation at nodes is not modeled; use a *Separator* object for this purpose.
 
 6.  **Adiabatic pump/compressor/valve by default**: thermal effects in pump, compressor, and valve elements follow the standard DWSIM base unit operation assumptions.
 
 7.  **Single composition throughout**: the network does not currently support reactions. Composition changes arise only from phase equilibrium at separator or equilibrium-flash-enabled pipe objects.
 
-8.  **Spatial discretisation**: the increment walk along a pipe is first order, so the number of increments a segment is divided into is an accuracy setting and not only a reporting resolution. On multiphase flow the computed rate can move by a few percent between a coarse discretisation and a converged one, which on such a network is a larger error than any of the numerical tolerances. Refine a segment until the answer stops moving, or enable the Richardson extrapolation described in [Network Solver](#sec:solver). A single-phase liquid line is unaffected, its gradient being essentially constant along the pipe.
+8.  **Spatial discretization**: the increment walk along a pipe is first order, so the number of increments a segment is divided into is an accuracy setting and not only a reporting resolution. On multiphase flow the computed rate can move by a few percent between a coarse discretization and a converged one, which on such a network is a larger error than any of the numerical tolerances. Refine a segment until the answer stops moving, or enable the Richardson extrapolation described in [Network Solver](#sec:solver). A single-phase liquid line is unaffected, its gradient being essentially constant along the pipe.
 
 9.  **Pressure-drop correlation range**: the empirical correlations (Beggs–Brill, Lockhart–Martinelli) were developed from data sets at specific pressure, velocity, and fluid-property ranges. Extrapolation beyond these ranges may reduce accuracy. The Petalas–Aziz mechanistic model generally has wider applicability.
 
@@ -5425,7 +5487,7 @@ There are two ways to give the paths of the section *Pipe Network Path Profiles*
 
 2.  Check degrees of freedom: count independent boundary conditions against unknown pressures and flow rates.
 
-3.  Initialise all internal stream conditions by propagating boundary values from sources through the network.
+3.  Initialize all internal stream conditions by propagating boundary values from sources through the network.
 
 4.  Formulate the decision variable vector $\mathbf{x}$ using log-transformed source pressures and/or flow rates ([64](#eq:log_transform)).
 
@@ -5491,7 +5553,7 @@ The discharge coefficient follows the **ISO 5167-2** standard for concentric or
 
 
 
-The inlet stream must be 100 % vapour phase. Both outlet streams inherit the inlet composition and temperature; only the mass flow and pressure of Outlet 1 are modified.
+The inlet stream must be 100 % vapor phase. Both outlet streams inherit the inlet composition and temperature; only the mass flow and pressure of Outlet 1 are modified.
 
 ##### Calculation Modes
 
@@ -5805,13 +5867,13 @@ A physical constraint enforces $\dot{m} \le \dot{m}_{\mathrm{in}}$; an exception
 
 ##### Assumptions and Limitations
 
-1.  **Gas phase only**: the inlet stream must be 100 % vapour. Liquid or two-phase streams are rejected with an error message.
+1.  **Gas phase only**: the inlet stream must be 100 % vapor. Liquid or two-phase streams are rejected with an error message.
 
 2.  **Corner taps**: the discharge coefficient is evaluated for corner-tap geometry ($L_1 = L_2 = 0$). The pressure-recovery term $c_2$ vanishes identically for this configuration ([88](#eq:ro_c2)).
 
 3.  **ISO 5167 applicability range**: the correlation is validated for $0.10 < \beta < 0.75$ and $Re > 4000$ (turbulent flow). Results outside these ranges are unreliable.
 
-4.  **Subsonic flow**: no choked-flow (sonic) limit is modelled. The expansion factor correlations assume $\Pi > 0$; for very high pressure drops ($\Pi \to 0$) the model may not converge or may produce non-physical results.
+4.  **Subsonic flow**: no choked-flow (sonic) limit is modeled. The expansion factor correlations assume $\Pi > 0$; for very high pressure drops ($\Pi \to 0$) the model may not converge or may produce non-physical results.
 
 5.  **Adiabatic, no Joule-Thomson correction**: the outlet temperature equals the inlet temperature. The isentropic temperature drop through the orifice is not computed.
 
@@ -5839,7 +5901,7 @@ A physical constraint enforces $\dot{m} \le \dot{m}_{\mathrm{in}}$; an exception
 
 ##### Overview
 
-The **Advanced Heat Exchanger** is a rigorous shell-and-tube heat exchanger model that performs incremental (zone-by-zone) integration of heat transfer and pressure drop along the exchanger length. Unlike the standard DWSIM heat exchanger, this unit operation evaluates local thermophysical properties at each integration increment, handles phase changes (condensation and vaporisation) on both the shell and tube sides, and uses the full Bell–Delaware method  for shell-side thermal–hydraulic calculations.
+The **Advanced Heat Exchanger** is a rigorous shell-and-tube heat exchanger model that performs incremental (zone-by-zone) integration of heat transfer and pressure drop along the exchanger length. Unlike the standard DWSIM heat exchanger, this unit operation evaluates local thermophysical properties at each integration increment, handles phase changes (condensation and vaporization) on both the shell and tube sides, and uses the full Bell–Delaware method  for shell-side thermal–hydraulic calculations.
 
 Four calculation modes are available:
 
@@ -5905,7 +5967,7 @@ The following intermediate quantities are computed once from the user inputs :
 \]
 
 
-where $P_t'$ is the effective pitch (adjusted for rotated layouts), $F_w$ is the fraction of tubes in the window zone, and $S_m$ is the cross-flow area at the bundle centreline.
+where $P_t'$ is the effective pitch (adjusted for rotated layouts), $F_w$ is the fraction of tubes in the window zone, and $S_m$ is the cross-flow area at the bundle centerline.
 
 The total outside heat-transfer area is:
 
@@ -6041,7 +6103,7 @@ where $\Gz = \Re\,\Pr\,(d_i/L_t)$ is the Graetz number.
 
 ###### Flow regime detection
 
-At each integration increment the local vapor fractions on both sides are compared with the previous increment to classify the flow regime as single-phase liquid, single-phase vapor, condensing, vaporising, or two-phase (quality unchanged). The appropriate two-phase correlation is then selected.
+At each integration increment the local vapor fractions on both sides are compared with the previous increment to classify the flow regime as single-phase liquid, single-phase vapor, condensing, vaporizing, or two-phase (quality unchanged). The appropriate two-phase correlation is then selected.
 
 ###### Lockhart–Martinelli parameter
 
@@ -6091,7 +6153,7 @@ h_\mathrm{cond} = h_L\left(0.55 + \frac{2.09}{X_\mathit{tt}^{0.38}}\right).\tag{
 \]
 
 
-###### Shell-side vaporisation (Chen)
+###### Shell-side vaporization (Chen)
 
 Shell-side boiling uses the Chen  superposition of nucleate pool boiling (Mostinski correlation ) and forced convective enhancement:
 
@@ -6131,7 +6193,7 @@ and the Chen enhancement factor $F$ and suppression factor $S$ are:
 \]
 
 
-###### Tube-side vaporisation (Chen/Forster–Zuber)
+###### Tube-side vaporization (Chen/Forster–Zuber)
 
 Tube-side flow boiling uses the full Chen  correlation with the Forster–Zuber nucleate boiling coefficient:
 
@@ -6556,7 +6618,7 @@ Table [7](#tab:ahx:params) lists the principal user-configurable parameters.
 <td style="text-align: left;">Tube pitch <span class="math inline">\(P_t\)</span></td>
 <td style="text-align: left;">mm</td>
 <td style="text-align: left;">31.75</td>
-<td style="text-align: left;">Centre-to-centre pitch</td>
+<td style="text-align: left;">Center-to-center pitch</td>
 </tr>
 <tr>
 <td style="text-align: left;">Tube layout</td>
@@ -7822,7 +7884,7 @@ where $R = W_c c_{p,c}/(W_h c_{p,h})$ is the heat-capacity-rate ratio. The outle
 
 ##### Overview. {#overview.-1}
 
-The **Falling Film Evaporator** (FFE) models a vertical shell-and-tube evaporator in which the feed liquid is distributed at the top of the heating tubes and descends as a thin film under gravity and co-current vapour flow. Heat applied to the tube exterior partially evaporates the film; the resulting vapour–liquid mixture is separated at the bottom of the calandria. A stepwise enthalpy-integration procedure is used, making the model independent of a specific heat-transfer correlation and relying instead on the thermodynamic property package for phase equilibrium and enthalpy calculations.
+The **Falling Film Evaporator** (FFE) models a vertical shell-and-tube evaporator in which the feed liquid is distributed at the top of the heating tubes and descends as a thin film under gravity and co-current vapor flow. Heat applied to the tube exterior partially evaporates the film; the resulting vapor–liquid mixture is separated at the bottom of the calandria. A stepwise enthalpy-integration procedure is used, making the model independent of a specific heat-transfer correlation and relying instead on the thermodynamic property package for phase equilibrium and enthalpy calculations.
 
 ##### Stream Topology. {#stream-topology.-1}
 
@@ -7832,12 +7894,12 @@ The **Falling Film Evaporator** (FFE) models a vertical shell-and-tube evaporato
 
 
 
-| **Port**            | **Direction**     | **Description**                 |
-|:--------------------|:------------------|:--------------------------------|
-| Material Inlet      | Inlet (material)  | Liquid (or partial vapour) feed |
-| Energy Inlet        | Inlet (energy)    | Heating duty $Q$ (kW)         |
-| Vapour Outlet       | Outlet (material) | Evaporated vapour product       |
-| Concentrated Liquid | Outlet (material) | Residual liquid concentrate     |
+| **Port**            | **Direction**     | **Description**                |
+|:--------------------|:------------------|:-------------------------------|
+| Material Inlet      | Inlet (material)  | Liquid (or partial vapor) feed |
+| Energy Inlet        | Inlet (energy)    | Heating duty $Q$ (kW)        |
+| Vapor Outlet        | Outlet (material) | Evaporated vapor product       |
+| Concentrated Liquid | Outlet (material) | Residual liquid concentrate    |
 
 
 
@@ -7845,7 +7907,7 @@ The **Falling Film Evaporator** (FFE) models a vertical shell-and-tube evaporato
 
 1.  **Outlet Temperature**: the user specifies the exit temperature $T_{\mathrm{out}}$; the model integrates the enthalpy in $N_{\mathrm{steps}}$ equal temperature increments and reports the total heat duty.
 
-2.  **Outlet Vapour Fraction**: the user specifies the exit vapour mole fraction $\psi_{\mathrm{out}}$; the model integrates in $N_{\mathrm{steps}}$ equal vapour-fraction increments.
+2.  **Outlet Vapor Fraction**: the user specifies the exit vapor mole fraction $\psi_{\mathrm{out}}$; the model integrates in $N_{\mathrm{steps}}$ equal vapor-fraction increments.
 
 3.  **Energy Stream**: the heat duty is read directly from the connected inlet energy stream; the model advances in enthalpy increments until the specified duty is consumed.
 
@@ -7884,14 +7946,14 @@ P_i = P_{\mathrm{in}} - \frac{\Delta P_{\mathrm{tube}}}{N_{\mathrm{steps}}}\,i\t
 
 ##### Phase Separation. {#phase-separation.}
 
-After integration, the outlet stream is split at the exit vapour mass fraction $\psi_v$:
+After integration, the outlet stream is split at the exit vapor mass fraction $\psi_v$:
 
 
 <a id="eq:ffe_vapour"></a><a id="eq:ffe_liquid"></a>
 
 \[
 \begin{align}
-    \dot{m}_{\mathrm{vapour}} &= \dot{m}\,\psi_v
+    \dot{m}_{\mathrm{vapor}} &= \dot{m}\,\psi_v
     \tag{185}\\
     \dot{m}_{\mathrm{liquid}} &= \dot{m}\,(1 - \psi_v)
     \tag{186}
@@ -7901,7 +7963,7 @@ After integration, the outlet stream is split at the exit vapour mass fraction $
 
 ##### Evaporation Profile. {#evaporation-profile.}
 
-At each integration step the model records a profile item containing: temperature, pressure, cumulative heat added, heat of vaporisation ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapour}} - h_{\mathrm{liquid}}$), and vapour/liquid phase fractions, densities, enthalpies, heat capacities, and thermal conductivities. This profile can be exported or used for detailed exchanger sizing calculations.
+At each integration step the model records a profile item containing: temperature, pressure, cumulative heat added, heat of vaporization ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapor}} - h_{\mathrm{liquid}}$), and vapor/liquid phase fractions, densities, enthalpies, heat capacities, and thermal conductivities. This profile can be exported or used for detailed exchanger sizing calculations.
 
 ##### Model Parameters. {#model-parameters.-1}
 
@@ -7913,9 +7975,9 @@ At each integration step the model records a profile item containing: temperatur
 
 | **Parameter** | **Symbol** | **Unit** | **Default** |
 |:---|:---|:---|:---|
-| Calculation mode | — | — | Outlet Vapour Fraction |
+| Calculation mode | — | — | Outlet Vapor Fraction |
 | Outlet temperature | $T_{\mathrm{out}}$ | K | 300 |
-| Outlet vapour fraction | $\psi_{\mathrm{out}}$ | — | 0.3 |
+| Outlet vapor fraction | $\psi_{\mathrm{out}}$ | — | 0.3 |
 | Number of integration steps | $N_{\mathrm{steps}}$ | — | 10 |
 | Tube pressure drop | $\Delta P_{\mathrm{tube}}$ | Pa | 0 |
 
@@ -8053,7 +8115,7 @@ The **Material Stream Switch** routes an inlet material stream to one of two out
 | `W`          | Mass flow rate             | kg s$^{-1}$      |
 | `M`          | Molar flow rate            | mol s$^{-1}$     |
 | `Q`          | Volumetric flow rate       | m$^3$ s$^{-1}$ |
-| `VF`         | Vapour phase mole fraction | —                  |
+| `VF`         | Vapor phase mole fraction  | —                  |
 | `LF`         | Liquid phase mole fraction | —                  |
 | `SF`         | Solid phase mole fraction  | —                  |
 
@@ -8084,7 +8146,7 @@ All stream properties (composition, temperature, pressure, enthalpy) are copied 
 
 - `T > 373.15`: route to Outlet 1 if temperature exceeds 100 $^\circ$C.
 
-- `VF > 0.5 AND P < 500000`: route to Outlet 1 if the stream is predominantly vapour at sub-5 bar pressure.
+- `VF > 0.5 AND P < 500000`: route to Outlet 1 if the stream is predominantly vapor at sub-5 bar pressure.
 
 - `W > 1.0`: route to Outlet 1 if mass flow exceeds 1 kg s$^{-1}$.
 
@@ -8201,7 +8263,7 @@ The outlet stream is a direct copy of the inlet stream ($\text{outlet} \leftarro
 
 4.  **Falling Film Evaporator, no wall-temperature model**: the heat flux is distributed uniformly over the tube length (linear pressure drop); local dry-out or nucleation effects are not captured.
 
-5.  **Falling Film Evaporator, equilibrium flash at each step**: the model assumes thermodynamic equilibrium at every integration step, which is equivalent to assuming an infinitely long residence time. Mass-transfer limitations are not modelled.
+5.  **Falling Film Evaporator, equilibrium flash at each step**: the model assumes thermodynamic equilibrium at every integration step, which is equivalent to assuming an infinitely long residence time. Mass-transfer limitations are not modeled.
 
 6.  **Stream switches, instantaneous evaluation**: the Boolean expression is evaluated once per solver iteration using the current stream properties. No hysteresis or deadband logic is built in; users requiring hysteresis must implement it via a custom Python script.
 
@@ -8375,7 +8437,7 @@ M_n = M_0\,\frac{\lambda_1}{\lambda_0},
 \]
 
 
-where $M_0$ is the monomer molar mass. In the long-chain limit the polydispersity reaches the theoretical values of $3/2$ for termination purely by combination and $2$ for termination purely by disproportionation ; chain transfer broadens it towards $2$.
+where $M_0$ is the monomer molar mass. In the long-chain limit the polydispersity reaches the theoretical values of $3/2$ for termination purely by combination and $2$ for termination purely by disproportionation ; chain transfer broadens it toward $2$.
 
 ##### Binary Copolymerization (Terminal Model) {#sec:poly_copolymer}
 
@@ -8599,15 +8661,15 @@ U_{1} = m_{0}\,h_{0} - P_{0}\,V
 \]
 
 
-The new state is the solution of a volume-internal energy flash: the temperature and pressure at which the mixture of mass $m_{1}$ occupies exactly $V$ with the internal energy $U_{1}$. The flash is solved as an outer temperature search closed by a volume-temperature flash for the pressure, so the content is always on the property package’s own pressure-volume-temperature-energy surface. A gas expanding through the orifice therefore cools along the isentrope corrected for the heat it receives, a boiling liquid cools along its bubble curve, and a fire heats the content and raises its pressure. With the energy balance off the legacy behaviour is kept: the content is flashed at constant temperature, which is the isothermal case.
+The new state is the solution of a volume-internal energy flash: the temperature and pressure at which the mixture of mass $m_{1}$ occupies exactly $V$ with the internal energy $U_{1}$. The flash is solved as an outer temperature search closed by a volume-temperature flash for the pressure, so the content is always on the property package’s own pressure-volume-temperature-energy surface. A gas expanding through the orifice therefore cools along the isentrope corrected for the heat it receives, a boiling liquid cools along its bubble curve, and a fire heats the content and raises its pressure. With the energy balance off the legacy behavior is kept: the content is flashed at constant temperature, which is the isothermal case.
 
-Two details of the volume flashes matter for a blowdown. A pure compound (or a mixture with more than 99.9 % of one compound, which a stripped CO$_2$ or steam inventory becomes) has no two-phase pressure window: at a given temperature it is liquid above its vapour pressure, vapour below it and any split exactly at it. The volume-temperature flash handles that case with the package’s bubble pressure and the lever rule between the saturated liquid and vapour volumes. A compressed liquid takes its saturated volume from the liquid density correlation of the package and its compression from the equation of state, so that pressure, volume and internal energy come from one consistent surface; the pressure correction of the density correlations is far too stiff near the critical point, and used on its own it makes a liquid-full vessel lose most of its pressure in the first step. Above the mixture’s critical locus, where no bubble point exists, the dense phase takes its volume from the equation of state.
+Two details of the volume flashes matter for a blowdown. A pure compound (or a mixture with more than 99.9 % of one compound, which a stripped CO$_2$ or steam inventory becomes) has no two-phase pressure window: at a given temperature it is liquid above its vapor pressure, vapor below it and any split exactly at it. The volume-temperature flash handles that case with the package’s bubble pressure and the lever rule between the saturated liquid and vapor volumes. A compressed liquid takes its saturated volume from the liquid density correlation of the package and its compression from the equation of state, so that pressure, volume and internal energy come from one consistent surface; the pressure correction of the density correlations is far too stiff near the critical point, and used on its own it makes a liquid-full vessel lose most of its pressure in the first step. Above the mixture’s critical locus, where no bubble point exists, the dense phase takes its volume from the equation of state.
 
 The **Minimum Pressure** property is a floor: a vessel vented to the atmosphere, or fitted with a vacuum breaker, stays at that pressure and keeps its liquid level once the blowdown is over.
 
 ##### Outlets
 
-The liquid level follows from the liquid volume of the flash and the vessel geometry (vertical or horizontal cylinder with the selected heads). The gas outlet carries vapour while the level is below its nozzle and liquid once the level has reached it, with a mass-weighted blend across a short transition band so that the integration never sees a step. With the nozzle at the top (the default) a liquid-full vessel blows down as liquid until a gas space forms; with the nozzle at mid-height, a pipe blown down through a hole at its end passes liquid until the level falls below the hole; a nozzle below the top is taken as a hole spanning its own diameter, so the outlet passes a blend while the level is within it. With the **Gas Outlet Homogeneous** option the outlet takes the content at its bulk quality while both phases exist, which is the homogeneous two-phase flow of a pipe blown down through a hole at its end, where the flow sweeps the liquid to the hole. The liquid outlet is the mirror image: it carries liquid while the level is above its nozzle and gas once the level has dropped below it, which is the gas blow-by case a downstream low-pressure system has to be checked for. The gas fraction of the liquid outlet and the liquid fraction of the gas outlet are reported as read-only properties.
+The liquid level follows from the liquid volume of the flash and the vessel geometry (vertical or horizontal cylinder with the selected heads). The gas outlet carries vapor while the level is below its nozzle and liquid once the level has reached it, with a mass-weighted blend across a short transition band so that the integration never sees a step. With the nozzle at the top (the default) a liquid-full vessel blows down as liquid until a gas space forms; with the nozzle at mid-height, a pipe blown down through a hole at its end passes liquid until the level falls below the hole; a nozzle below the top is taken as a hole spanning its own diameter, so the outlet passes a blend while the level is within it. With the **Gas Outlet Homogeneous** option the outlet takes the content at its bulk quality while both phases exist, which is the homogeneous two-phase flow of a pipe blown down through a hole at its end, where the flow sweeps the liquid to the hole. The liquid outlet is the mirror image: it carries liquid while the level is above its nozzle and gas once the level has dropped below it, which is the gas blow-by case a downstream low-pressure system has to be checked for. The gas fraction of the liquid outlet and the liquid fraction of the gas outlet are reported as read-only properties.
 
 ##### Blowdown orifice
 
@@ -8630,7 +8692,7 @@ A valve given by its flow coefficient uses the ISA/IEC 60534 sizing forms of th
 
 ##### Wall and heat transfer
 
-With the **Split Wall (Wetted/Dry)** property on, the wall is two metal segments, the one wetted by the liquid and the one in contact with the vapour, with areas that follow the liquid level. Each segment is a one-dimensional conduction slab across the wall thickness, discretized in three to twelve nodes and integrated implicitly (backward Euler with a tridiagonal solve), so that thin walls need no smaller time step than the vessel itself. The inner node exchanges heat with the fluid through the film coefficient of the phase it touches, the outer node with the ambient through the external coefficient and receives any solar or fire flux. The inner-surface temperatures are the ones reported and tracked as the minimum wetted and dry wall temperatures, which is what a thermocouple or a minimum design metal temperature check looks at; the hottest node of the dry segment is the maximum dry wall temperature of the fire case.
+With the **Split Wall (Wetted/Dry)** property on, the wall is two metal segments, the one wetted by the liquid and the one in contact with the vapor, with areas that follow the liquid level. Each segment is a one-dimensional conduction slab across the wall thickness, discretized in three to twelve nodes and integrated implicitly (backward Euler with a tridiagonal solve), so that thin walls need no smaller time step than the vessel itself. The inner node exchanges heat with the fluid through the film coefficient of the phase it touches, the outer node with the ambient through the external coefficient and receives any solar or fire flux. The inner-surface temperatures are the ones reported and tracked as the minimum wetted and dry wall temperatures, which is what a thermocouple or a minimum design metal temperature check looks at; the hottest node of the dry segment is the maximum dry wall temperature of the fire case.
 
 A still vessel has no forced convection, so the film coefficients are those of turbulent natural convection on a wall,
 
@@ -8644,7 +8706,7 @@ A still vessel has no forced convection, so the film coefficients are those of t
 \]
 
 
-in which the length scale cancels . The properties are those of the liquid for the wetted segment and of the vapour for the dry one, evaluated at the vessel pressure, so the coefficient on the gas side falls with the density as the vessel empties. A floor of 50 and 5 W/(m$^2$K) keeps the exchange from switching off. The **Internal Heat Transfer Factor** multiplies both coefficients; it is the knob for a sensitivity study, and the validation below shows what a factor of 0.5 to 0.7 does to a cold blowdown. When the thermal profile of the vessel is set to a user-defined overall coefficient, that value is used for both segments instead.
+in which the length scale cancels . The properties are those of the liquid for the wetted segment and of the vapor for the dry one, evaluated at the vessel pressure, so the coefficient on the gas side falls with the density as the vessel empties. A floor of 50 and 5 W/(m$^2$K) keeps the exchange from switching off. The **Internal Heat Transfer Factor** multiplies both coefficients; it is the knob for a sensitivity study, and the validation below shows what a factor of 0.5 to 0.7 does to a cold blowdown. When the thermal profile of the vessel is set to a user-defined overall coefficient, that value is used for both segments instead.
 
 In the fire case the heat absorbed by the liquid follows API 521 ,
 
@@ -8656,7 +8718,7 @@ Q_{\text{fire}} = C\,F\,A_{w}^{0.82} ,\tag{218}
 \]
 
 
-with $C = 43\,200$ W/m$^{1.64}$ when there is adequate drainage and prompt firefighting and $70\,900$ otherwise, $F$ the environment factor and $A_{w}$ the wetted area within 7.6 m of grade, counted from the **Vessel Bottom Elevation**. The wetted metal stays at the liquid temperature, as API 521 assumes for a wall backed by boiling liquid. The dry wall receives the user-given **Fire Dry Wall Heat Flux** on its outer face and passes heat to the vapour through the conduction slab, so the vapour superheats and the unwetted metal temperature is tracked.
+with $C = 43\,200$ W/m$^{1.64}$ when there is adequate drainage and prompt firefighting and $70\,900$ otherwise, $F$ the environment factor and $A_{w}$ the wetted area within 7.6 m of grade, counted from the **Vessel Bottom Elevation**. The wetted metal stays at the liquid temperature, as API 521 assumes for a wall backed by boiling liquid. The dry wall receives the user-given **Fire Dry Wall Heat Flux** on its outer face and passes heat to the vapor through the conduction slab, so the vapor superheats and the unwetted metal temperature is tracked.
 
 ##### Integration
 
@@ -8857,21 +8919,21 @@ The content is one well-mixed gas zone and one well-mixed liquid zone at a commo
 
 ##### Overview {#overview-22}
 
-The **Column Internals** tool (Utilities menu, both the classic and the cross-platform interfaces) rates the internals of a rigorous column stage by stage after the column has been solved. For a trayed section it reports the fraction of flood, the pressure drop, the weeping margin, the fractional entrainment, the downcomer backup and the downcomer residence time of every tray, plus the valve state of a valve tray and the slot opening of a bubble-cap tray; for a packed section it reports the fraction of flood, the pressure drop per metre, the liquid holdup, the wetting ratio, the HETP and the bed height the stages of the section need. A section whose diameter is left at zero is sized so that its worst stage sits at a target fraction of flood; a section with a diameter is rated as it is.
+The **Column Internals** tool (Utilities menu, both the classic and the cross-platform interfaces) rates the internals of a rigorous column stage by stage after the column has been solved. For a trayed section it reports the fraction of flood, the pressure drop, the weeping margin, the fractional entrainment, the downcomer backup and the downcomer residence time of every tray, plus the valve state of a valve tray and the slot opening of a bubble-cap tray; for a packed section it reports the fraction of flood, the pressure drop per meter, the liquid holdup, the wetting ratio, the HETP and the bed height the stages of the section need. A section whose diameter is left at zero is sized so that its worst stage sits at a target fraction of flood; a section with a diameter is rated as it is.
 
 The tool also exists as a utility attached to a column (Add Utility on the classic interface, the Utilities tab of the column editor on the cross-platform one). The attached utility keeps the case in the simulation file, publishes the highest fraction of flood, the column pressure drop, the required diameter and the internals height among the column’s properties, and rates the column again whenever the flowsheet is solved with the update option on.
 
-The tool reads everything it needs from the column’s last solution: the vapour rising into each stage, the liquid leaving it, and the densities, viscosities and surface tension of both phases at the stage temperature, pressure and compositions, computed by the column’s property package. The column is divided into **sections**, ranges of stages that carry one kind of internal (sieve, valve or bubble-cap tray, random or structured packing) with one geometry. Stage 1 is the top stage; on a distillation column the condenser and the reboiler are stages 1 and $N$ and are normally left out of the sections.
+The tool reads everything it needs from the column’s last solution: the vapor rising into each stage, the liquid leaving it, and the densities, viscosities and surface tension of both phases at the stage temperature, pressure and compositions, computed by the column’s property package. The column is divided into **sections**, ranges of stages that carry one kind of internal (sieve, valve or bubble-cap tray, random or structured packing) with one geometry. Stage 1 is the top stage; on a distillation column the condenser and the reboiler are stages 1 and $N$ and are normally left out of the sections.
 
-The inputs are the design targets (fraction of flood for sizing trays and packings, minimum downcomer residence time, turndown ratio checked for weeping), the settings of the iteration with the solver, and, per section, the geometry: for every tray the tray spacing, downcomer area fraction, weir height, downcomer clearance, plate thickness, the flooding correlation and a system (foaming) factor; for sieve trays the hole diameter and hole area fraction; for valve trays the valves per unit of active area, the deck hole diameter, the valve thickness, material density, legs and orifice shape; for bubble-cap trays the cap and riser diameters, the pitch, the slots (number, width, height), the static seal, the skirt clearance and, optionally, the liquid gradient; for packings the packing from the built-in catalogue or a user-defined one, the bed height, the capacity and pressure drop model, the HETP model and the diffusivities of the transferring component. Cases are saved to `.dwint` files and a case file that carries the flowsheet’s own name next to it is loaded when the tool opens.
+The inputs are the design targets (fraction of flood for sizing trays and packings, minimum downcomer residence time, turndown ratio checked for weeping), the settings of the iteration with the solver, and, per section, the geometry: for every tray the tray spacing, downcomer area fraction, weir height, downcomer clearance, plate thickness, the flooding correlation and a system (foaming) factor; for sieve trays the hole diameter and hole area fraction; for valve trays the valves per unit of active area, the deck hole diameter, the valve thickness, material density, legs and orifice shape; for bubble-cap trays the cap and riser diameters, the pitch, the slots (number, width, height), the static seal, the skirt clearance and, optionally, the liquid gradient; for packings the packing from the built-in catalog or a user-defined one, the bed height, the capacity and pressure drop model, the HETP model and the diffusivities of the transferring component. Cases are saved to `.dwint` files and a case file that carries the flowsheet’s own name next to it is loaded when the tool opens.
 
 ##### Sieve trays
 
-The tray rating follows the design procedure of Towler and Sinnott (also Coulson and Richardson volume 6), with the alternatives Kister recommends . All heads are in millimetres of clear liquid, as the books tabulate them.
+The tray rating follows the design procedure of Towler and Sinnott (also Coulson and Richardson volume 6), with the alternatives Kister recommends . All heads are in millimeters of clear liquid, as the books tabulate them.
 
 ###### Areas
 
-With the column diameter $D_c$, the total area $A_c$, the downcomer area $A_d = f_d A_c$ (a segment of the circle; the weir length $l_w$ follows from the chord geometry, $A_d/A_c = (\theta - \sin\theta)/2\pi$ with $l_w/D_c = \sin(\theta/2)$), the net area $A_n = A_c - A_d$ available to the vapour above the tray, the active area $A_a = A_c - 2A_d$ and the hole area $A_h = f_h A_a$.
+With the column diameter $D_c$, the total area $A_c$, the downcomer area $A_d = f_d A_c$ (a segment of the circle; the weir length $l_w$ follows from the chord geometry, $A_d/A_c = (\theta - \sin\theta)/2\pi$ with $l_w/D_c = \sin(\theta/2)$), the net area $A_n = A_c - A_d$ available to the vapor above the tray, the active area $A_a = A_c - 2A_d$ and the hole area $A_h = f_h A_a$.
 
 ###### Entrainment flooding
 
@@ -8893,7 +8955,7 @@ K_1 = 0.0105 + 8.127\times10^{-4}\, l_t^{\,0.755}
 \]
 
 
-with $l_t$ the tray spacing in millimetres and $K_1$ in m/s. The fit reproduces the chart within 3 % over $0.01 \le F_{LV} \le 1$. The alternative is the Kister and Haas correlation , which Kister recommends for sieve and valve trays,
+with $l_t$ the tray spacing in millimeters and $K_1$ in m/s. The fit reproduces the chart within 3 % over $0.01 \le F_{LV} \le 1$. The alternative is the Kister and Haas correlation , which Kister recommends for sieve and valve trays,
 
 
 \[
@@ -8903,11 +8965,11 @@ C_{SB} = 0.144 \left(\frac{d_h^2 \sigma}{\rho_L}\right)^{0.125}
 \]
 
 
-in ft/s with $d_h$, $S$ and $h_{ct}$ in inches, $\sigma$ in dyn/cm (capped at 25) and the densities in lb/ft$^3$; $h_{ct}$ is the clear liquid height at the froth-to-spray transition from the Jeronimo and Sawistowski correlation with the Kister and Haas property correction (Kister equations 6.68 to 6.70). For valve trays the open valve area replaces the hole area. The fraction of flood is $u_n/u_f$ with $u_n$ the vapour velocity on the net area, after the system factor.
+in ft/s with $d_h$, $S$ and $h_{ct}$ in inches, $\sigma$ in dyn/cm (capped at 25) and the densities in lb/ft$^3$; $h_{ct}$ is the clear liquid height at the froth-to-spray transition from the Jeronimo and Sawistowski correlation with the Kister and Haas property correction (Kister equations 6.68 to 6.70). For valve trays the open valve area replaces the hole area. The fraction of flood is $u_n/u_f$ with $u_n$ the vapor velocity on the net area, after the system factor.
 
 ###### Entrainment
 
-The fractional entrainment $\psi$ (kg entrained per kg of gross liquid flow) is read from Fair’s chart (Towler Figure 11.31), digitised as a table in $F_{LV}$ and percent of flood. Its effect on the tray efficiency is Colburn’s $E_a = E_{mv}/[1 + E_{mv}\psi/(1-\psi)]$.
+The fractional entrainment $\psi$ (kg entrained per kg of gross liquid flow) is read from Fair’s chart (Towler Figure 11.31), digitized as a table in $F_{LV}$ and percent of flood. Its effect on the tray efficiency is Colburn’s $E_a = E_{mv}/[1 + E_{mv}\psi/(1-\psi)]$.
 
 ###### Weeping
 
@@ -8931,7 +8993,7 @@ The head loss under the apron is $h_{dc} = 166\,[L_w/(\rho_L A_m)]^2$, with $A_m
 
 ###### Efficiency
 
-Each tray also reports the O’Connell overall efficiency in the Eduljee form used by Towler and Sinnott (equation 11.67), $E_o = 0.51 - 0.325\log_{10}(\mu_L \alpha)$, with $\mu_L$ the liquid viscosity in mPa$\cdot$s and $\alpha$ the relative volatility of the two key components on the stage (the component transferring most to the vapour against the one transferring most to the liquid).
+Each tray also reports the O’Connell overall efficiency in the Eduljee form used by Towler and Sinnott (equation 11.67), $E_o = 0.51 - 0.325\log_{10}(\mu_L \alpha)$, with $\mu_L$ the liquid viscosity in mPa$\cdot$s and $\alpha$ the relative volatility of the two key components on the stage (the component transferring most to the vapor against the one transferring most to the liquid).
 
 ###### Writing the rating back into the column
 
@@ -8943,7 +9005,7 @@ A packed section whose bed height is given carries its own number of theoretical
 
 ###### Packed stages in the dynamic column
 
-The rating also marks every stage of a packed section as packed and records its packing (the catalogue name, or the constants of a user-defined packing) and its capacity model on the stage, and these are saved with the column. In dynamic mode such a stage is a slice of bed of height equal to its HETP: the vapour flowing up through it comes from the bed pressure drop correlation of the section (Robbins, Billet and Schultes or Rocha, Bravo and Fair, at the liquid rate of the moment) inverted for the pressure difference between the stage below and the stage, and the liquid draining from it comes from the bed holdup correlation (Rocha, Bravo and Fair for a structured packing with its corrugation side, Billet and Schultes otherwise) inverted for the liquid the slice holds, in place of the orifice and weir equations of a tray. When the dynamics start, the content of a packed stage is scaled so that its liquid volume equals the holdup of the bed at the steady-state liquid rate. The Flooding alarm of the column trips when a packed stage passes the flood point of its packing correlation and the Weeping alarm when it falls below the minimum wetting rate of the packing; tray stages keep the Souders-Brown check.
+The rating also marks every stage of a packed section as packed and records its packing (the catalog name, or the constants of a user-defined packing) and its capacity model on the stage, and these are saved with the column. In dynamic mode such a stage is a slice of bed of height equal to its HETP: the vapor flowing up through it comes from the bed pressure drop correlation of the section (Robbins, Billet and Schultes or Rocha, Bravo and Fair, at the liquid rate of the moment) inverted for the pressure difference between the stage below and the stage, and the liquid draining from it comes from the bed holdup correlation (Rocha, Bravo and Fair for a structured packing with its corrugation side, Billet and Schultes otherwise) inverted for the liquid the slice holds, in place of the orifice and weir equations of a tray. When the dynamics start, the content of a packed stage is scaled so that its liquid volume equals the holdup of the bed at the steady-state liquid rate. The Flooding alarm of the column trips when a packed stage passes the flood point of its packing correlation and the Weeping alarm when it falls below the minimum wetting rate of the packing; tray stages keep the Souders-Brown check.
 
 ###### Iteration with the solver
 
@@ -8951,7 +9013,7 @@ The rating also marks every stage of a packed section as packed and records its 
 
 ##### Valve trays
 
-Valve trays share the areas, the weir crest, the downcomer and the entrainment of the sieve tray procedure, and either flooding correlation: Fair, or Kister and Haas on the open valve area. The dry pressure drop follows Klein , the procedure Kister recommends (section 6.3.2 and Table 6.9 of ), which fine-tunes the Bolles (1976) model. The hole velocity $u_h$ is taken on the deck holes, $A_h = n_v\,\pi d_v^2/4$ with $n_v$ the number of valves and $d_v$ the deck hole diameter (standardised at 1.5 in). Two balance points come from the weight of the valve: at the closed balance point the vapour starts to lift the valves,
+Valve trays share the areas, the weir crest, the downcomer and the entrainment of the sieve tray procedure, and either flooding correlation: Fair, or Kister and Haas on the open valve area. The dry pressure drop follows Klein , the procedure Kister recommends (section 6.3.2 and Table 6.9 of ), which fine-tunes the Bolles (1976) model. The hole velocity $u_h$ is taken on the deck holes, $A_h = n_v\,\pi d_v^2/4$ with $n_v$ the number of valves and $d_v$ the deck hole diameter (standardized at 1.5 in). Two balance points come from the weight of the valve: at the closed balance point the vapor starts to lift the valves,
 
 
 \[
@@ -8960,11 +9022,11 @@ u_{h,CBP} = \sqrt{t_v R_{vw}\,\frac{C_{vw}}{K_c}\,\frac{\rho_{vm}}{\rho_V}}
 \]
 
 
-with $t_v$ the valve thickness, $R_{vw}$ the ratio of the weight with legs to the weight without (1.23, 1.34 and 1.00 for flat valves with three legs, four legs and caged; 1.29, 1.45 and 1.00 for venturi valves), $C_{vw} = 1.3$ the eddy loss coefficient, $K_c$ the closed loss coefficient (6.154 flat, 3.077 venturi) and $\rho_{vm}$ the valve metal density; at the open balance point all valves are open, $u_{h,OBP} = u_{h,CBP}\sqrt{K_c/K_o}$ with the open loss coefficient $K_o$ (0.448 for venturi valves; 0.821, 0.931 and 1.104 for flat valves on 0.134, 0.104 and 0.074 in decks, scaled with $1/\sqrt{t}$ at other deck thicknesses). The dry drop is then $h_d = K\,(\rho_V/\rho_L)\,u_h^2$ in inches with $K = K_c$ below the closed balance point, $K = K_o$ above the open balance point and, between them, the constant value of the closed balance point. The aerated liquid is $h_L = \beta\,(h_w + h_{ow})$ with the aeration factor $\beta = 0.5 + 0.48\exp(-1.4 F_{va})$, a fit of the Fair and Bolles curve (Kister Figure 6.22) through the valve tray point of Klein’s example, $F_{va} = u_a\sqrt{\rho_V}$ in ft/s(lb/ft$^3$)$^{0.5}$ on the active area. Weeping is read against the closed balance point: below it the valves sit on the deck and the liquid finds the crevices, so the tray warns when $u_h$ at turndown falls under $u_{h,CBP}$, and when the unit reference $u_h/u_{h,OBP}$ at turndown falls under 40 % (Kister asks 40, 60 and 80 % for one-, two- and four-pass trays to avoid vapour channelling). The table reports the valve state and the unit reference of every tray.
+with $t_v$ the valve thickness, $R_{vw}$ the ratio of the weight with legs to the weight without (1.23, 1.34 and 1.00 for flat valves with three legs, four legs and caged; 1.29, 1.45 and 1.00 for venturi valves), $C_{vw} = 1.3$ the eddy loss coefficient, $K_c$ the closed loss coefficient (6.154 flat, 3.077 venturi) and $\rho_{vm}$ the valve metal density; at the open balance point all valves are open, $u_{h,OBP} = u_{h,CBP}\sqrt{K_c/K_o}$ with the open loss coefficient $K_o$ (0.448 for venturi valves; 0.821, 0.931 and 1.104 for flat valves on 0.134, 0.104 and 0.074 in decks, scaled with $1/\sqrt{t}$ at other deck thicknesses). The dry drop is then $h_d = K\,(\rho_V/\rho_L)\,u_h^2$ in inches with $K = K_c$ below the closed balance point, $K = K_o$ above the open balance point and, between them, the constant value of the closed balance point. The aerated liquid is $h_L = \beta\,(h_w + h_{ow})$ with the aeration factor $\beta = 0.5 + 0.48\exp(-1.4 F_{va})$, a fit of the Fair and Bolles curve (Kister Figure 6.22) through the valve tray point of Klein’s example, $F_{va} = u_a\sqrt{\rho_V}$ in ft/s(lb/ft$^3$)$^{0.5}$ on the active area. Weeping is read against the closed balance point: below it the valves sit on the deck and the liquid finds the crevices, so the tray warns when $u_h$ at turndown falls under $u_{h,CBP}$, and when the unit reference $u_h/u_{h,OBP}$ at turndown falls under 40 % (Kister asks 40, 60 and 80 % for one-, two- and four-pass trays to avoid vapor channeling). The table reports the valve state and the unit reference of every tray.
 
 ###### Glitsch procedure
 
-The alternative for valve trays is the procedure of the Glitsch Ballast Tray Design Manual , in the units of the manual (vapour load $V_{load} = CFS\sqrt{D_V/(D_L - D_V)}$ in ft$^3$/s, liquid in gpm, areas in ft$^2$, lengths in inches, heads in inches of liquid). The vapour capacity factor at zero liquid load, $CAF_0$, is read from Figure 5 of the manual for the tray spacing and the vapour density (the chart’s curves for 12 to 48 in, tabulated and interpolated; the low-density equation $CAF_0 = TS^{0.63} D_V^{1/6}/12$ below 0.17 lb/ft$^3$; the limit line above 4 lb/ft$^3$; the smallest of the three), $CAF = CAF_0$ times the system factor, and the per cent of flood at constant V/L is
+The alternative for valve trays is the procedure of the Glitsch Ballast Tray Design Manual , in the units of the manual (vapor load $V_{load} = CFS\sqrt{D_V/(D_L - D_V)}$ in ft$^3$/s, liquid in gpm, areas in ft$^2$, lengths in inches, heads in inches of liquid). The vapor capacity factor at zero liquid load, $CAF_0$, is read from Figure 5 of the manual for the tray spacing and the vapor density (the chart’s curves for 12 to 48 in, tabulated and interpolated; the low-density equation $CAF_0 = TS^{0.63} D_V^{1/6}/12$ below 0.17 lb/ft$^3$; the limit line above 4 lb/ft$^3$; the smallest of the three), $CAF = CAF_0$ times the system factor, and the per cent of flood at constant V/L is
 
 
 \[
@@ -8973,11 +9035,11 @@ The alternative for valve trays is the procedure of the Glitsch Ballast Tray Des
 
 
 with $AA$ the active area and $FPL$ the flow path length of a single-pass tray, $12 D_T$ less twice the downcomer width. A weir taller than 15 % of the spacing shortens the spacing used for $CAF_0$ by the excess. The downcomer is checked against its design velocity, the smallest of 250, $41\sqrt{D_L - D_V}$ and $7.5\sqrt{TS}\sqrt{D_L - D_V}$ gpm/ft$^2$ times the system factor. The dry pressure drop is the larger of $1.35\,t_m D_m/D_L + K_1 V_H^2 D_V/D_L$ (units part open) and $K_2 V_H^2 D_V/D_L$ (units fully open), with the hole velocity $V_H$ on $NU/78.5$ ft$^2$ of holes for $NU$ Ballast units, $K_1 = 0.20$ and $K_2 = 1.18$, 0.95, 0.86, 0.67 and 0.61 on decks of 0.074 to 0.250 in for V-1 (flat orifice) units, $K_1 = 0.10$ and $K_2 = 0.68$ for V-4 (venturi) units; the total is $\Delta P = \Delta P_{dry} + 0.4\,(GPM/L_{wi})^{2/3}
-+ 0.4 H_w$ and the backup $H_{dc} = H_w + 0.4\,(GPM/L_{wi})^{2/3} + (\Delta P + H_{ud})\,D_L/(D_L - D_V)$ with $H_{ud} = 0.65 V_{ud}^2$ under the downcomer, limited to 40, 50 or 60 % of the spacing as the vapour density is above 3, between 1 and 3 or below 1 lb/ft$^3$. The leakage point is the manual’s table of $V_H\sqrt{D_V/D_L}$ against the liquid level for V-1 and V-4 units, and a dry drop above 0.2 times the spacing is the manual’s capacity limit by pressure drop.
++ 0.4 H_w$ and the backup $H_{dc} = H_w + 0.4\,(GPM/L_{wi})^{2/3} + (\Delta P + H_{ud})\,D_L/(D_L - D_V)$ with $H_{ud} = 0.65 V_{ud}^2$ under the downcomer, limited to 40, 50 or 60 % of the spacing as the vapor density is above 3, between 1 and 3 or below 1 lb/ft$^3$. The leakage point is the manual’s table of $V_H\sqrt{D_V/D_L}$ against the liquid level for V-1 and V-4 units, and a dry drop above 0.2 times the spacing is the manual’s capacity limit by pressure drop.
 
 ##### Bubble-cap trays
 
-Bubble-cap trays follow the Bolles (1956) method as Ludwig presents it (chapter 8, equations 8-225 to 8-245, Figures 8-108, 8-113 and 8-114), in the US units of the original: heads in inches of liquid, $V$ the vapour load in ft$^3$/s, areas in ft$^2$. The caps are laid on a triangular pitch over the active area, $N_c$ caps of inside diameter $d_c$ with risers of inside diameter $d_r$ (cap walls 2 mm, riser walls 1 mm). The riser, reversal and annulus drop is
+Bubble-cap trays follow the Bolles (1956) method as Ludwig presents it (chapter 8, equations 8-225 to 8-245, Figures 8-108, 8-113 and 8-114), in the US units of the original: heads in inches of liquid, $V$ the vapor load in ft$^3$/s, areas in ft$^2$. The caps are laid on a triangular pitch over the active area, $N_c$ caps of inside diameter $d_c$ with risers of inside diameter $d_r$ (cap walls 2 mm, riser walls 1 mm). The riser, reversal and annulus drop is
 
 
 \[
@@ -8994,8 +9056,8 @@ h_s = 32\left(\frac{\rho_V}{\rho_L - \rho_V}\right)^{1/3}
 \]
 
 
-is compared with the slot height (Bolles designs the slots 50 to 60 % open; a fully open slot blows vapour under the cap skirt, an opening under 0.5 in at turndown makes the tray pulse) and the vapour load with the maximum slot capacity $V_m = 0.79 A_s [H_s(\rho_L - \rho_V)/\rho_V]^{1/2}$. Trapezoidal slots, with the top width $R_s$ times the base width, take Bolles’ equation 8-227 for the capacity, $V_m = 2.36 A_s\,[\tfrac{2}{3}R_s/(1+R_s) + \tfrac{4}{15}(1-R_s)/(1+R_s)]
-[H_s(\rho_L - \rho_V)/\rho_V]^{1/2}$ (0.63, 0.74 and 0.79 times $A_s[\ldots]^{1/2}$ for $R_s$ = 0, 0.5 and 1), and the opening from the generalised correlation of his Figure 8-107, which follows from integrating the orifice flow over the open strip of the slot with the liquid depth below the top of the slot as the head,
+is compared with the slot height (Bolles designs the slots 50 to 60 % open; a fully open slot blows vapor under the cap skirt, an opening under 0.5 in at turndown makes the tray pulse) and the vapor load with the maximum slot capacity $V_m = 0.79 A_s [H_s(\rho_L - \rho_V)/\rho_V]^{1/2}$. Trapezoidal slots, with the top width $R_s$ times the base width, take Bolles’ equation 8-227 for the capacity, $V_m = 2.36 A_s\,[\tfrac{2}{3}R_s/(1+R_s) + \tfrac{4}{15}(1-R_s)/(1+R_s)]
+[H_s(\rho_L - \rho_V)/\rho_V]^{1/2}$ (0.63, 0.74 and 0.79 times $A_s[\ldots]^{1/2}$ for $R_s$ = 0, 0.5 and 1), and the opening from the generalized correlation of his Figure 8-107, which follows from integrating the orifice flow over the open strip of the slot with the liquid depth below the top of the slot as the head,
 
 
 \[
@@ -9006,7 +9068,7 @@ is compared with the slot height (Bolles designs the slots 50 to 60 % open; a f
 
 for $R_s = 1$ this is $x = (V/V_m)^{2/3}$, the rectangular slot equation above, and for a triangular slot $x = (V/V_m)^{0.4}$. The total tray drop is Bolles’ equation 8-239, $h_t = h_{pc} + h_s + h_{ss} + h_{ow} + \Delta/2$, with $h_{ss}$ the static seal (top of the weir above the top of the slots) and $\Delta$ the liquid gradient across the tray; $h_{ss} + h_{ow} + \Delta/2$ is the dynamic seal Bolles tabulates by operating pressure.
 
-The **modified Dauphine** relations (Bolles after Dauphine, Ludwig equations 8-232 to 8-237) are the alternative cap pressure drop: the riser drop $h_r = 0.111\,(d_r/\rho_L)\,[\rho_V^{1/2} V/A_r]^{2.09}$ when the reversal area exceeds the riser area (with $(a_r/a_x)^{1/2}$ and the exponent 2.1 otherwise), the reversal and annulus drop $h_{ra} = 0.68/\rho_L\,[(2a_r^2/a_x a_c)\,\rho_V^{1/2} V/A_r]^{1.71}$ for risers taller than 2.5 in, and the dry slot drop $h'_s = 0.163/\rho_L\,[(d_c\rho_V)^{1/2} V/A_s]^{1.73}$, with $d_r$ and $d_c$ the riser and cap inside diameters in inches and $a_r$, $a_x$ and $a_c$ the riser, reversal (the cylinder between the top of the riser and the cap ceiling, which needs the riser height and the cap inside height) and cap inside areas per cap. The dry cap drop $h'_c = h_r + h_{ra} + h'_s$ over the wet cap correction $C_w$ of Dauphine’s chart (Ludwig Figure 8-115, against $(V/A_s)\,[(\rho_V/\rho_L)(a_s/a_{an})]^{1/2}$) is the wet cap drop $h_c$, and the tray drop is $h_c + h_{ss} + h_{ow} + \Delta/2$. The cap must not exceed $h_r + h_{ra}$ plus the slot height (and the shroud ring), or the vapour blows under the shroud ring; the tool warns. The gradient is entered by the user or estimated by the Davies equation as Bolles charts it: the gradient per row of caps $\Delta'_r$ solves
+The **modified Dauphine** relations (Bolles after Dauphine, Ludwig equations 8-232 to 8-237) are the alternative cap pressure drop: the riser drop $h_r = 0.111\,(d_r/\rho_L)\,[\rho_V^{1/2} V/A_r]^{2.09}$ when the reversal area exceeds the riser area (with $(a_r/a_x)^{1/2}$ and the exponent 2.1 otherwise), the reversal and annulus drop $h_{ra} = 0.68/\rho_L\,[(2a_r^2/a_x a_c)\,\rho_V^{1/2} V/A_r]^{1.71}$ for risers taller than 2.5 in, and the dry slot drop $h'_s = 0.163/\rho_L\,[(d_c\rho_V)^{1/2} V/A_s]^{1.73}$, with $d_r$ and $d_c$ the riser and cap inside diameters in inches and $a_r$, $a_x$ and $a_c$ the riser, reversal (the cylinder between the top of the riser and the cap ceiling, which needs the riser height and the cap inside height) and cap inside areas per cap. The dry cap drop $h'_c = h_r + h_{ra} + h'_s$ over the wet cap correction $C_w$ of Dauphine’s chart (Ludwig Figure 8-115, against $(V/A_s)\,[(\rho_V/\rho_L)(a_s/a_{an})]^{1/2}$) is the wet cap drop $h_c$, and the tray drop is $h_c + h_{ss} + h_{ow} + \Delta/2$. The cap must not exceed $h_r + h_{ra}$ plus the slot height (and the shroud ring), or the vapor blows under the shroud ring; the tool warns. The gradient is entered by the user or estimated by the Davies equation as Bolles charts it: the gradient per row of caps $\Delta'_r$ solves
 
 
 \[
@@ -9015,7 +9077,7 @@ The **modified Dauphine** relations (Bolles after Dauphine, Ludwig equations 8-2
 \]
 
 
-the left-hand side read from Bolles’ Figure 8-108 against the liquid load per foot of mean tray width, $\gamma$ the gap between caps over the cap diameter, $h_l$ the clear liquid depth and $s$ the skirt clearance in inches; the gradient is the per-row value times the rows of caps along the flow path, times the Davies vapour load correction (Figure 8-113). Bolles keeps the vapour distribution ratio $\Delta/h_c$, with $h_c = h_{pc} + h_s$ the cap drop, below 0.5; above it the inlet caps stop bubbling, and the tool warns. The downcomer backup is Ludwig’s equation 8-245, $H_d = h_w + h_{ow} + \Delta + h_{dc} + h_t$. Flooding is by Fair’s chart, which was drawn for bubble-cap and sieve trays; the positive slot seal removes the weeping check.
+the left-hand side read from Bolles’ Figure 8-108 against the liquid load per foot of mean tray width, $\gamma$ the gap between caps over the cap diameter, $h_l$ the clear liquid depth and $s$ the skirt clearance in inches; the gradient is the per-row value times the rows of caps along the flow path, times the Davies vapor load correction (Figure 8-113). Bolles keeps the vapor distribution ratio $\Delta/h_c$, with $h_c = h_{pc} + h_s$ the cap drop, below 0.5; above it the inlet caps stop bubbling, and the tool warns. The downcomer backup is Ludwig’s equation 8-245, $H_d = h_w + h_{ow} + \Delta + h_{dc} + h_t$. Flooding is by Fair’s chart, which was drawn for bubble-cap and sieve trays; the positive slot seal removes the weeping check.
 
 ##### Packings
 
@@ -9034,7 +9096,7 @@ The default capacity route needs only the packing factor. The pressure drop is t
 \]
 
 
-with $C_3 = 7.4\times10^{-8}$, $C_4 = 2.7\times10^{-5}$, the liquid loading factor $L_f = L\,(62.4/\rho_L)(F_{pd}/20)^{0.5}\mu_L^{0.2}$ for $F_{pd} > 200$ or $L\,(62.4/\rho_L)(20/F_{pd})^{0.5}\mu_L^{0.1}$ below, and the US units of the original ($\Delta P$ in inches of water per foot, $F_s$ in ft/s(lb/ft$^3$)$^{0.5}$, $L$ in lb/h ft$^2$, $\mu_L$ in cP, $F_{pd}$ in 1/ft). The flood point is the vapour velocity at which this pressure drop reaches the Kister and Gill value , $\Delta P_{flood} = 0.115\,F_p^{0.7}$ inches of water per foot with $F_p$ in 1/ft.
+with $C_3 = 7.4\times10^{-8}$, $C_4 = 2.7\times10^{-5}$, the liquid loading factor $L_f = L\,(62.4/\rho_L)(F_{pd}/20)^{0.5}\mu_L^{0.2}$ for $F_{pd} > 200$ or $L\,(62.4/\rho_L)(20/F_{pd})^{0.5}\mu_L^{0.1}$ below, and the US units of the original ($\Delta P$ in inches of water per foot, $F_s$ in ft/s(lb/ft$^3$)$^{0.5}$, $L$ in lb/h ft$^2$, $\mu_L$ in cP, $F_{pd}$ in 1/ft). The flood point is the vapor velocity at which this pressure drop reaches the Kister and Gill value , $\Delta P_{flood} = 0.115\,F_p^{0.7}$ inches of water per foot with $F_p$ in 1/ft.
 
 ###### Billet and Schultes
 
@@ -9054,7 +9116,7 @@ the loading velocity (Seader and Henley , equations 6-105 to 6-108), the floodin
 
 ###### Rocha, Bravo and Fair
 
-Structured (corrugated sheet) packings are rated with the model of Rocha, Bravo and Fair , in the form Kooijman and Taylor list it . The geometry is the corrugation side $S$ (catalogue values of Fair and Bravo for Flexipac 2, Gempak 2A, Intalox 2T, Montz B1-200, Mellapak 250Y and Sulzer BX; $4.5\varepsilon/a$ for the others, which reproduces those within about 15 %), the corrugation angle $\theta$ (45$^\circ$, 60$^\circ$ for the X types), the void fraction and the specific area. The holdup correction factor
+Structured (corrugated sheet) packings are rated with the model of Rocha, Bravo and Fair , in the form Kooijman and Taylor list it . The geometry is the corrugation side $S$ (catalog values of Fair and Bravo for Flexipac 2, Gempak 2A, Intalox 2T, Montz B1-200, Mellapak 250Y and Sulzer BX; $4.5\varepsilon/a$ for the others, which reproduces those within about 15 %), the corrugation angle $\theta$ (45$^\circ$, 60$^\circ$ for the X types), the void fraction and the specific area. The holdup correction factor
 
 
 \[
@@ -9073,27 +9135,27 @@ with $\cos\gamma = 0.9$ below 0.0453 N/m and $5.211\times10^{-16.835\sigma}$ ab
 \]
 
 
-Holdup and pressure drop are solved together; the flood pressure drop is the Kister and Gill value of the packing factor (1025 Pa/m, the authors’ figure, when the packing has no factor), and the flooding velocity is the vapour rate above which the pair has no solution below it. For the HETP, the effective velocities $u_{Le} = u_L/(\varepsilon h_t\sin\theta)$ and $u_{Ge} = u_V/[\varepsilon(1 - h_t)\sin\theta]$ give $k_G = 0.054\,(D_G/S)\,Re_G^{0.8}Sc_G^{0.33}$ with $Re_G$ on $u_{Ge} + u_{Le}$, $k_L = 2\sqrt{D_L C_E u_{Le}/(\pi S)}$ with $C_E = 0.9$, and the effective area $a_e = F_{SE}F_t a_p$ with the surface enhancement factor $F_{SE} = 0.35$ of embossed sheet metal. A structured section takes this model by default; a random packing asked for it falls back to Robbins and Onda with a note.
+Holdup and pressure drop are solved together; the flood pressure drop is the Kister and Gill value of the packing factor (1025 Pa/m, the authors’ figure, when the packing has no factor), and the flooding velocity is the vapor rate above which the pair has no solution below it. For the HETP, the effective velocities $u_{Le} = u_L/(\varepsilon h_t\sin\theta)$ and $u_{Ge} = u_V/[\varepsilon(1 - h_t)\sin\theta]$ give $k_G = 0.054\,(D_G/S)\,Re_G^{0.8}Sc_G^{0.33}$ with $Re_G$ on $u_{Ge} + u_{Le}$, $k_L = 2\sqrt{D_L C_E u_{Le}/(\pi S)}$ with $C_E = 0.9$, and the effective area $a_e = F_{SE}F_t a_p$ with the surface enhancement factor $F_{SE} = 0.35$ of embossed sheet metal. A structured section takes this model by default; a random packing asked for it falls back to Robbins and Onda with a note.
 
 ###### Onda
 
-For random packings without mass transfer constants the HETP comes from the Onda, Takeuchi and Okumoto correlations for the wetted area, $k_L$ and $k_G$, with $H_L = u_L/(k_L a_w)$, $H_G = u_V/(k_G a_w)$, $H_{OG} = H_G + \lambda H_L$ and $\text{HETP} = H_{OG}\ln\lambda/(\lambda - 1)$, where $\lambda = K V/L$ is the stripping factor of the component transferring to the vapour on the stage.
+For random packings without mass transfer constants the HETP comes from the Onda, Takeuchi and Okumoto correlations for the wetted area, $k_L$ and $k_G$, with $H_L = u_L/(k_L a_w)$, $H_G = u_V/(k_G a_w)$, $H_{OG} = H_G + \lambda H_L$ and $\text{HETP} = H_{OG}\ln\lambda/(\lambda - 1)$, where $\lambda = K V/L$ is the stripping factor of the component transferring to the vapor on the stage.
 
 ###### Rules of thumb and wetting
 
 The rule-of-thumb HETP is always reported beside the model value, as Kister advises : $1.5\,d_p$ for Pall rings and similar random packings, $100/a + 4/12$ ft (with $a$ in ft$^2$/ft$^3$) for structured packings, and at least the column diameter below 2 ft (Seader equations 6-116 to 6-118). The liquid velocity is checked against the minimum wetting rates of the packing material (ceramic 0.15, oxidized metal 0.3, bright metal 0.9, plastic 1.2 mm/s). The bed height of a section is the sum of the HETPs of its stages, or the height given by the user.
 
-###### Catalogue
+###### Catalog
 
-The packing catalogue carries the random and structured packings of Seader and Henley Table 6.8 (specific area, void fraction, $F_p$ and the Billet and Schultes constants) and of Perry’s Handbook Tables 14-7a and 14-7b ($F_p$ of Kister and Gill and $F_{pd}$ of Robbins), each row with its source, plus the corrugation sides of Fair and Bravo for the structured packings they measured. A user-defined packing takes the same fields, with the corrugation side, angle and surface enhancement factor for a structured one.
+The packing catalog carries the random and structured packings of Seader and Henley Table 6.8 (specific area, void fraction, $F_p$ and the Billet and Schultes constants) and of Perry’s Handbook Tables 14-7a and 14-7b ($F_p$ of Kister and Gill and $F_{pd}$ of Robbins), each row with its source, plus the corrugation sides of Fair and Bravo for the structured packings they measured. A user-defined packing takes the same fields, with the corrugation side, angle and surface enhancement factor for a structured one.
 
 ##### Rate-based column
 
-With **Rate-based** switched on in the column editor, the rigorous column keeps its equilibrium-stage solvers (Wang-Henke, Naphtali-Sandholm) but takes the Murphree vapour efficiency of every component on every stage from mass transfer, and lets it follow the solution: the column solves, rates its stages from the flows, compositions and properties it just found, solves again with the new efficiencies and repeats until no efficiency moves by more than the tolerance (0.01 by default, eight passes at most). The solvers carry the component-wise efficiencies in their equilibrium equations, $y_{ij} = E_{ij} K_{ij} x_{ij} + (1 - E_{ij})\,y_{i+1,j}$, in the Naphtali-Sandholm Jacobian included. The tray geometry and the packings come from the column internals case saved in the column; a stage outside the case is a standard sieve tray (50 mm weir, 12 % downcomer) on the column’s estimated diameter.
+With **Rate-based** switched on in the column editor, the rigorous column keeps its equilibrium-stage solvers (Wang-Henke, Naphtali-Sandholm) but takes the Murphree vapor efficiency of every component on every stage from mass transfer, and lets it follow the solution: the column solves, rates its stages from the flows, compositions and properties it just found, solves again with the new efficiencies and repeats until no efficiency moves by more than the tolerance (0.01 by default, eight passes at most). The solvers carry the component-wise efficiencies in their equilibrium equations, $y_{ij} = E_{ij} K_{ij} x_{ij} + (1 - E_{ij})\,y_{i+1,j}$, in the Naphtali-Sandholm Jacobian included. The tray geometry and the packings come from the column internals case saved in the column; a stage outside the case is a standard sieve tray (50 mm weir, 12 % downcomer) on the column’s estimated diameter.
 
 ###### Trays
 
-The point efficiency is $E_{OG,j} = 1 - \exp(-N_{OG,j})$ with $1/N_{OG,j} = 1/N_{G,j} + \lambda_j/N_{L,j}$ and $\lambda_j = K_j V/L$ the stripping factor of the component on the stage (Perry’s Handbook , equations 14-132 to 14-142). The transfer units are those of the AIChE Bubble-Tray Design Manual, $N_{G} = (0.776 + 4.57 h_w - 0.238 F_{va} + 104.8 Q_L/W_l)/\sqrt{Sc_G}$ and $N_L = 19700\sqrt{D_L}\,(0.4 F_{va} + 0.17)\,t_L$ (SI, with $F_{va} = u_a\sqrt{\rho_V}$ on the active area and $t_L = h_L A_a/Q_L$), or, for the gas phase of sieve trays, Chan and Fair, $k_G a = 316\sqrt{D_G}\,(1030 f - 867 f^2)/\sqrt{h_L}$ with $h_L$ in mm and $f$ the fraction of flood from the tray rating, $N_G = k_G a\,t_G$ with $t_G = (1 - \phi_e) h_L A_a/(\phi_e Q_G)$. The clear liquid height is Bennett’s, $h_L = \phi_e [h_w + C (Q_L/W_l\phi_e)^{0.67}]$ with the froth density $\phi_e = \exp(-12.55 K_s^{0.91})$ and $C = 0.5 + 0.438 e^{-137.8 h_w}$. The Murphree tray efficiency follows from the point efficiency with the partial-mixing relation of Gerster et al. (Seader and Henley , equations 6-34 to 6-36), with the Peclet number $Pe = Z_L^2/(D_E t_L)$ and the AIChE eddy diffusivity $D_E = (3.93\times10^{-3} + 0.0171 u_a + 3.67 Q_L/W_l + 0.18 h_w)^2$. A long flow path with little back-mixing gives a Murphree efficiency above 1 (Seader’s example reaches 1.25) and the column applies it as computed, kept between 0.02 and 3. On a component the stage strips (its equilibrium vapour value below the vapour arriving from the stage below) an efficiency above 1 overshoots that value, and past $y_{n+1}/(y_{n+1} - y^*)$ the outlet fraction would turn negative; the solvers stop the overshoot at half the equilibrium value, so trace components stay positive. The clear liquid height, the transfer units, the point efficiency, the Peclet number and the Murphree efficiency of every tray are listed in the stage notes of the properties report.
+The point efficiency is $E_{OG,j} = 1 - \exp(-N_{OG,j})$ with $1/N_{OG,j} = 1/N_{G,j} + \lambda_j/N_{L,j}$ and $\lambda_j = K_j V/L$ the stripping factor of the component on the stage (Perry’s Handbook , equations 14-132 to 14-142). The transfer units are those of the AIChE Bubble-Tray Design Manual, $N_{G} = (0.776 + 4.57 h_w - 0.238 F_{va} + 104.8 Q_L/W_l)/\sqrt{Sc_G}$ and $N_L = 19700\sqrt{D_L}\,(0.4 F_{va} + 0.17)\,t_L$ (SI, with $F_{va} = u_a\sqrt{\rho_V}$ on the active area and $t_L = h_L A_a/Q_L$), or, for the gas phase of sieve trays, Chan and Fair, $k_G a = 316\sqrt{D_G}\,(1030 f - 867 f^2)/\sqrt{h_L}$ with $h_L$ in mm and $f$ the fraction of flood from the tray rating, $N_G = k_G a\,t_G$ with $t_G = (1 - \phi_e) h_L A_a/(\phi_e Q_G)$. The clear liquid height is Bennett’s, $h_L = \phi_e [h_w + C (Q_L/W_l\phi_e)^{0.67}]$ with the froth density $\phi_e = \exp(-12.55 K_s^{0.91})$ and $C = 0.5 + 0.438 e^{-137.8 h_w}$. The Murphree tray efficiency follows from the point efficiency with the partial-mixing relation of Gerster et al. (Seader and Henley , equations 6-34 to 6-36), with the Peclet number $Pe = Z_L^2/(D_E t_L)$ and the AIChE eddy diffusivity $D_E = (3.93\times10^{-3} + 0.0171 u_a + 3.67 Q_L/W_l + 0.18 h_w)^2$. A long flow path with little back-mixing gives a Murphree efficiency above 1 (Seader’s example reaches 1.25) and the column applies it as computed, kept between 0.02 and 3. On a component the stage strips (its equilibrium vapor value below the vapor arriving from the stage below) an efficiency above 1 overshoots that value, and past $y_{n+1}/(y_{n+1} - y^*)$ the outlet fraction would turn negative; the solvers stop the overshoot at half the equilibrium value, so trace components stay positive. The clear liquid height, the transfer units, the point efficiency, the Peclet number and the Murphree efficiency of every tray are listed in the stage notes of the properties report.
 
 ###### Packed stages
 
@@ -9129,7 +9191,7 @@ The tray hydraulics reproduce Example 11.11 of Towler and Sinnott , the bottom p
 | Entrainment $\psi$                       | 0.018    | 0.016      |
 | Diameter for 85 % flood, m                 | 0.77     | 0.74       |
 
-Table 15: Sieve plate of Towler and Sinnott Example 11.11: 0.79 m diameter, 0.5 m spacing, 12 % downcomer, 50 mm weir, 5 mm holes at 10 % of the active area; vapour 0.81 kg/s at 0.72 kg/m$^3$, liquid 4.06 kg/s at 954 kg/m$^3$, $\sigma$ = 57 mN/m.
+Table 15: Sieve plate of Towler and Sinnott Example 11.11: 0.79 m diameter, 0.5 m spacing, 12 % downcomer, 50 mm weir, 5 mm holes at 10 % of the active area; vapor 0.81 kg/s at 0.72 kg/m$^3$, liquid 4.06 kg/s at 954 kg/m$^3$, $\sigma$ = 57 mN/m.
 
 
 
@@ -9164,27 +9226,27 @@ For the Robbins route, Example 6.13 of the same book rates 1 in metal IMTP at 7
 
 The stage properties are taken from the column exactly as the column’s own properties profile computes them; a test on the extractive distillation sample checks that every tray between the condenser and the reboiler carries both phases with physical densities, viscosities and surface tension, and that a sieve tray section sized for 80 % flood lands its worst stage on that value.
 
-The valve tray balance points reproduce Klein’s worked example (Ludwig Example 8-41): venturi valves of 16 gauge with four legs in carbon steel, $\rho_V = 1.91$ and $\rho_L = 31.0$ lb/ft$^3$, give 3.06 ft/s at the closed and 8.01 ft/s at the open balance point and a dry drop of 1.77 in of liquid while the valves open, the aeration factor 0.61 at $F_{va} = 1.04$. The Glitsch procedure reproduces the manual’s own design example (a C$_3$ splitter on 20 in spacing, vapour at 2.75 and liquid at 29.33 lb/ft$^3$): $CAF_0$ 0.395 from the chart, a downcomer design velocity of 170 gpm/ft$^2$, 68.6 % of flood, a dry drop of 1.75 in through 534 V-1 units, 3.88 in in total and a backup of 7.88 in. The bubble-cap tray reproduces the top tray of Ludwig’s Example 8-36 (the 6 ft vacuum finishing tower with 129 caps of 3 7/8 in on 5.5 in centres, 50 slots of 1/8 by 1.5 in, 0.5 in static seal): with the cap count laid out by the tool (132), $h_{pc}$ 0.11 against 0.118 in, $h_s$ 0.61 against 0.626 in, $h_{ow}$ 0.10 against 0.099 in, a gradient of 0.09 against 0.12 in and a total of 1.37 against 1.50 in; the tool, like the book, finds the slot opening on the low side. By the modified Dauphine relations the same tray gives $h_r$ 0.063, $h_{ra}$ 0.045 and $h'_s$ 0.031 in as the book, $C_w$ 0.18 against 0.16, a wet cap drop within 0.1 in of the book’s 0.87 in and a total within 0.2 in of its 1.53 in. Rocha, Bravo and Fair on Mellapak 250Y at total reflux with cyclohexane / n-heptane-like properties at 1 atm gives a flood F-factor of 2.5 Pa$^{0.5}$, 212 Pa/m and a holdup of 0.08 at $F = 2$, and an HETP of 0.41 m against the 0.50 m rule of thumb. The tray mass transfer reproduces Example 12 of Perry’s Handbook (ethylbenzene-styrene sieve tray at 74 % of flood): $N_G$ 1.51, $N_L$ 18.6 and a point efficiency of 0.75 by Chan and Fair. On the extractive distillation sample the rate-based column settles its efficiencies in a few passes at values of the same order as O’Connell’s.
+The valve tray balance points reproduce Klein’s worked example (Ludwig Example 8-41): venturi valves of 16 gauge with four legs in carbon steel, $\rho_V = 1.91$ and $\rho_L = 31.0$ lb/ft$^3$, give 3.06 ft/s at the closed and 8.01 ft/s at the open balance point and a dry drop of 1.77 in of liquid while the valves open, the aeration factor 0.61 at $F_{va} = 1.04$. The Glitsch procedure reproduces the manual’s own design example (a C$_3$ splitter on 20 in spacing, vapor at 2.75 and liquid at 29.33 lb/ft$^3$): $CAF_0$ 0.395 from the chart, a downcomer design velocity of 170 gpm/ft$^2$, 68.6 % of flood, a dry drop of 1.75 in through 534 V-1 units, 3.88 in in total and a backup of 7.88 in. The bubble-cap tray reproduces the top tray of Ludwig’s Example 8-36 (the 6 ft vacuum finishing tower with 129 caps of 3 7/8 in on 5.5 in centers, 50 slots of 1/8 by 1.5 in, 0.5 in static seal): with the cap count laid out by the tool (132), $h_{pc}$ 0.11 against 0.118 in, $h_s$ 0.61 against 0.626 in, $h_{ow}$ 0.10 against 0.099 in, a gradient of 0.09 against 0.12 in and a total of 1.37 against 1.50 in; the tool, like the book, finds the slot opening on the low side. By the modified Dauphine relations the same tray gives $h_r$ 0.063, $h_{ra}$ 0.045 and $h'_s$ 0.031 in as the book, $C_w$ 0.18 against 0.16, a wet cap drop within 0.1 in of the book’s 0.87 in and a total within 0.2 in of its 1.53 in. Rocha, Bravo and Fair on Mellapak 250Y at total reflux with cyclohexane / n-heptane-like properties at 1 atm gives a flood F-factor of 2.5 Pa$^{0.5}$, 212 Pa/m and a holdup of 0.08 at $F = 2$, and an HETP of 0.41 m against the 0.50 m rule of thumb. The tray mass transfer reproduces Example 12 of Perry’s Handbook (ethylbenzene-styrene sieve tray at 74 % of flood): $N_G$ 1.51, $N_L$ 18.6 and a point efficiency of 0.75 by Chan and Fair. On the extractive distillation sample the rate-based column settles its efficiencies in a few passes at values of the same order as O’Connell’s.
 
 ##### Dynamic model of the column
 
-The tray and packing geometry the rating writes on the stages is what the dynamic model of the column runs on. Every stage holds a content (a material stream flashed at its own pressure and enthalpy), the condenser stage doubles as the reflux drum (its volume is the column area times the Bottom Spacing, its liquid leaves through the weir relation, so a short Downcomer Length with a Downcomer Height equal to the dead height of the drum makes a reflux line whose flow answers the drum level gently) and, in the quasi-steady formulation, the reboiler stage doubles as the sump (it keeps its liquid, its volume is the stage height plus the Top Spacing, it takes the reboiler duty and gives the bottoms product, as a kettle or thermosiphon reboiler does with the column bottoms). The stage levels, the sump level, the stage temperatures and the vapour and liquid rates every stage sends up and down are properties of the column (`Stage_LiquidLevel_i`, `Sump_LiquidLevel`, `Stage_Temperature_i`, `Stage_VaporFlow_i`, `Stage_LiquidFlow_i`) that an integrator can monitor and a controller can read.
+The tray and packing geometry the rating writes on the stages is what the dynamic model of the column runs on. Every stage holds a content (a material stream flashed at its own pressure and enthalpy), the condenser stage doubles as the reflux drum (its volume is the column area times the Bottom Spacing, its liquid leaves through the weir relation, so a short Downcomer Length with a Downcomer Height equal to the dead height of the drum makes a reflux line whose flow answers the drum level gently) and, in the quasi-steady formulation, the reboiler stage doubles as the sump (it keeps its liquid, its volume is the stage height plus the Top Spacing, it takes the reboiler duty and gives the bottoms product, as a kettle or thermosiphon reboiler does with the column bottoms). The stage levels, the sump level, the stage temperatures and the vapor and liquid rates every stage sends up and down are properties of the column (`Stage_LiquidLevel_i`, `Sump_LiquidLevel`, `Stage_Temperature_i`, `Stage_VaporFlow_i`, `Stage_LiquidFlow_i`) that an integrator can monitor and a controller can read.
 
-###### Quasi-steady vapour
+###### Quasi-steady vapor
 
-With **Quasi-Steady Vapor** on, the liquid holdups are the states and the vapour is not: a stage keeps the vapour its free volume holds at its pressure and sends the rest up within the sub-step, swept from the sump to the top, so a change of boilup reaches the condenser at once, as it does in a real column where the vapour transit time is far below any liquid time constant. The condenser drum is the one pressure state, at the bubble pressure of its liquid (a hair above it), and every stage below sits at the drum pressure plus the dry drop of the vapour through the tray above it and the liquid head on that tray, top-down, from the vapour rates of the previous sub-step. The explicit formulation (the option off) integrates the vapour holdup of every tray against the pressure-driven flow law, which has a time constant of milliseconds on a real column and cannot be run at any step a user would choose. The integration step is divided in sub-steps (**Time step discretization**); one-second sub-steps are enough once the vapour is quasi-steady, the liquid time constant of a tray being of the order of ten seconds.
+With **Quasi-Steady Vapor** on, the liquid holdups are the states and the vapor is not: a stage keeps the vapor its free volume holds at its pressure and sends the rest up within the sub-step, swept from the sump to the top, so a change of boilup reaches the condenser at once, as it does in a real column where the vapor transit time is far below any liquid time constant. The condenser drum is the one pressure state, at the bubble pressure of its liquid (a hair above it), and every stage below sits at the drum pressure plus the dry drop of the vapor through the tray above it and the liquid head on that tray, top-down, from the vapor rates of the previous sub-step. The explicit formulation (the option off) integrates the vapor holdup of every tray against the pressure-driven flow law, which has a time constant of milliseconds on a real column and cannot be run at any step a user would choose. The integration step is divided in sub-steps (**Time step discretization**); one-second sub-steps are enough once the vapor is quasi-steady, the liquid time constant of a tray being of the order of ten seconds.
 
 ###### Initial state
 
-The first dynamic step seeds the holdups from the steady state: every stage at its steady-state composition and temperature, the trays at the level that passes the steady-state liquid rate over the weir, the vapour space full at the stage pressure, the sump half full. With **Calibrate Tray Coefficients** the dry tray pressure drop coefficient of every tray is set so the steady-state vapour rate crosses its holes at the steady-state stage pressure drop, and the column then stays where it is when nothing changes, which is the first thing to check of any dynamic column.
+The first dynamic step seeds the holdups from the steady state: every stage at its steady-state composition and temperature, the trays at the level that passes the steady-state liquid rate over the weir, the vapor space full at the stage pressure, the sump half full. With **Calibrate Tray Coefficients** the dry tray pressure drop coefficient of every tray is set so the steady-state vapor rate crosses its holes at the steady-state stage pressure drop, and the column then stays where it is when nothing changes, which is the first thing to check of any dynamic column.
 
 ###### Startup from an empty column
 
-With **Start Empty** the first step seeds an empty column instead: a film of liquid of the feed composition on every stage and in the sump (or the **Initial Sump Level**), at the **Initial Pressure** (the inert blanket) and the **Initial Temperature**, with no vapour and no flows. The run is then a startup driven by the schedule the way an operator would do it: feed on, the liquid falls through the holes of the trays the vapour does not yet hold up (**Tray Weeping**: the orifice flow of the clear liquid head through the hole area, scaled by how far the dry pressure drop of the vapour falls short of 0.4 of that head, Fair’s weep point), the reboiler duty ramps once its stage is covered, the vapour climbs and fills the drum, the reflux starts on the drum level, the column pressurises from the blanket to the setpoint of the pressure controller, and the level controllers are switched from manual to automatic by events (the `ManualOverride` property of the PID controller; in manual the controller writes its manual output, zero by default, to the valve). The **Minimum Pressure** is the pressure the drum cannot fall below, an inert blanket or a vent to atmosphere; the **Coolant Temperature** keeps the condenser from removing heat from a holdup already colder than its coolant, and a duty stage that holds only a film of liquid warms or cools by at most 25 K per sub-step. Both the startup and the weeping need the quasi-steady vapour. The benzene-toluene column of the case library is started this way from an empty, cold column to its design steady state in two hours of simulated time.
+With **Start Empty** the first step seeds an empty column instead: a film of liquid of the feed composition on every stage and in the sump (or the **Initial Sump Level**), at the **Initial Pressure** (the inert blanket) and the **Initial Temperature**, with no vapor and no flows. The run is then a startup driven by the schedule the way an operator would do it: feed on, the liquid falls through the holes of the trays the vapor does not yet hold up (**Tray Weeping**: the orifice flow of the clear liquid head through the hole area, scaled by how far the dry pressure drop of the vapor falls short of 0.4 of that head, Fair’s weep point), the reboiler duty ramps once its stage is covered, the vapor climbs and fills the drum, the reflux starts on the drum level, the column pressurizes from the blanket to the setpoint of the pressure controller, and the level controllers are switched from manual to automatic by events (the `ManualOverride` property of the PID controller; in manual the controller writes its manual output, zero by default, to the valve). The **Minimum Pressure** is the pressure the drum cannot fall below, an inert blanket or a vent to atmosphere; the **Coolant Temperature** keeps the condenser from removing heat from a holdup already colder than its coolant, and a duty stage that holds only a film of liquid warms or cools by at most 25 K per sub-step. Both the startup and the weeping need the quasi-steady vapor. The benzene-toluene column of the case library is started this way from an empty, cold column to its design steady state in two hours of simulated time.
 
 ##### Scope and limits
 
-Valve trays take Klein’s dry pressure drop and the Bolles extension of the weep point through the closed balance point, with the flooding velocity from Fair or from Kister and Haas on the open valve area, or the Glitsch procedure for single-pass V-1 and V-4 Ballast trays; the Glitsch multipass allocation of downcomer areas and its tray efficiency chart are not included. Bubble-cap trays take the Bolles method with rectangular or trapezoidal slots and, as an alternative, the modified Dauphine relations with the wet cap correction; Bolles’ gradient charts by cap spacing are not included, the gradient coming from the Davies equation they were drawn from (or from the user). The Rocha, Bravo and Fair model needs the corrugation side, which the catalogue carries for six packings and estimates for the rest; gauze packings take the same equations with the sheet metal surface enhancement factor. The rate-based column is a nonequilibrium model through component efficiencies computed from the mass transfer on each stage, with the equilibrium at the interface implied by the K-values; it does not solve the interface compositions and the film equations of a Maxwell-Stefan model, so the coupling among the fluxes of a multicomponent mixture is not represented. The iteration with the solver writes the O’Connell efficiencies of the trays and the pressure profile; it does not resize the sections between passes.
+Valve trays take Klein’s dry pressure drop and the Bolles extension of the weep point through the closed balance point, with the flooding velocity from Fair or from Kister and Haas on the open valve area, or the Glitsch procedure for single-pass V-1 and V-4 Ballast trays; the Glitsch multipass allocation of downcomer areas and its tray efficiency chart are not included. Bubble-cap trays take the Bolles method with rectangular or trapezoidal slots and, as an alternative, the modified Dauphine relations with the wet cap correction; Bolles’ gradient charts by cap spacing are not included, the gradient coming from the Davies equation they were drawn from (or from the user). The Rocha, Bravo and Fair model needs the corrugation side, which the catalog carries for six packings and estimates for the rest; gauze packings take the same equations with the sheet metal surface enhancement factor. The rate-based column is a nonequilibrium model through component efficiencies computed from the mass transfer on each stage, with the equilibrium at the interface implied by the K-values; it does not solve the interface compositions and the film equations of a Maxwell-Stefan model, so the coupling among the fluxes of a multicomponent mixture is not represented. The iteration with the solver writes the O’Connell efficiencies of the trays and the pressure profile; it does not resize the sections between passes.
 
 #### Operator Training Blocks {#sec:ots_blocks}
 

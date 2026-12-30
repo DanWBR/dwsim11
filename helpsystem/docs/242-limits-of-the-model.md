@@ -1,8 +1,8 @@
 # Limits of the model
 
-- The dryer works under vacuum with the vapor of the solvents alone. A sweep of inert gas isn’t modelled.
+- The dryer works under vacuum with the vapor of the solvents alone. A sweep of inert gas isn’t modeled.
 
-- All the solvent is taken as free liquid. Solvent bound inside the particles, which leaves more slowly, isn’t modelled.
+- All the solvent is taken as free liquid. Solvent bound inside the particles, which leaves more slowly, isn’t modeled.
 
 - The solid doesn’t change the boiling temperature of the liquid.
 

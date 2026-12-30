@@ -6,7 +6,7 @@ The oil is stripped with steam under vacuum. Each lipid (free fatty acids, tocop
 
 - **Counter-current stages**, a packed or tray column: the Kremser equation with the stripping factor $E\,A\,(P^{sat}/P)\,(V/L)$.
 
-$E$ is the vaporization efficiency (0.5 by default, 0.3 to 0.7 in AOCS) and $A$ the activity coefficient of the volatiles (1). The vapour takes the stripped compounds, the water and the neutral oil carried over (0.1 % of the oil). The trans isomers of linolenic and linoleic acid aren’t compounds, so the block reports them from first-order rates that reproduce Henon et al. \[20\] at 270 °C. The vacuum system adds the motive steam and the power of the EU BREF systems \[21\], or nothing when it is set to *None*.
+$E$ is the vaporization efficiency (0.5 by default, 0.3 to 0.7 in AOCS) and $A$ the activity coefficient of the volatiles (1). The vapor takes the stripped compounds, the water and the neutral oil carried over (0.1 % of the oil). The trans isomers of linolenic and linoleic acid aren’t compounds, so the block reports them from first-order rates that reproduce Henon et al. \[20\] at 270 °C. The vacuum system adds the motive steam and the power of the EU BREF systems \[21\], or nothing when it is set to *None*.
 
 The block reports the free fatty acids in and out, the stripping steam, the tocopherol and sterol retention, the distillate with its FFA and neutral oil, the yield, the trans isomers, the heat duty, the motive steam, the vacuum power, the steam heats and the oil holdup.
 

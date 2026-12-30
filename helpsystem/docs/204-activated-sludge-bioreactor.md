@@ -38,7 +38,7 @@ and the layers above the feed carry the clarification flux only while the layer 
 
 #### Aeration, energy and emissions
 
-The air flow follows from the oxygen transferred, the standard oxygen transfer efficiency per metre of submergence, $\alpha$, $\beta$, the fouling factor and the temperature, and the blower power from the adiabatic compression to the submergence plus the diffuser loss,
+The air flow follows from the oxygen transferred, the standard oxygen transfer efficiency per meter of submergence, $\alpha$, $\beta$, the fouling factor and the temperature, and the blower power from the adiabatic compression to the submergence plus the diffuser loss,
 
 
 \[
@@ -54,7 +54,7 @@ The power port carries the blower power plus the BSM pumping energy. The block a
 \]
 
 
-with $EF=0.016$ kg $\ce{N2O}$-N/kg N, $MCF=0.03$ for a centralised aerobic plant and $B_{o}=0.25$ kg $\ce{CH4}$/kg COD.
+with $EF=0.016$ kg $\ce{N2O}$-N/kg N, $MCF=0.03$ for a centralized aerobic plant and $B_{o}=0.25$ kg $\ce{CH4}$/kg COD.
 
 #### Solution
 

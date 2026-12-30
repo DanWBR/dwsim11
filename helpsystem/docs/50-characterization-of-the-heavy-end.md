@@ -32,7 +32,7 @@ The fractions are lumped in groups of about the same mass. Each group takes the 
 
 #### Interaction parameters and volume translation
 
-Nitrogen, carbon dioxide and hydrogen sulphide receive the usual constant interaction parameters with the hydrocarbons. Methane and each heavy fraction receive the parameter of the modified Chueh-Prausnitz rule,
+Nitrogen, carbon dioxide and hydrogen sulfide receive the usual constant interaction parameters with the hydrocarbons. Methane and each heavy fraction receive the parameter of the modified Chueh-Prausnitz rule,
 
 
 \[

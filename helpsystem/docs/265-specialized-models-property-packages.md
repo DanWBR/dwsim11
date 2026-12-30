@@ -154,7 +154,7 @@ where $N_{\mathrm{A}}$ is Avogadro’s number, $\rho_{s}$ the solvent mass densi
 
 ##### Short-Range Term: Local Composition NRTL
 
-The short-range contribution follows the two-liquid theory of Renon & Prausnitz  extended to electrolytes by Chen & Evans . Two key assumptions are made: (1) local electroneutrality around every central species, and (2) like-ion repulsion (identically charged ions are not immediate neighbours).
+The short-range contribution follows the two-liquid theory of Renon & Prausnitz  extended to electrolytes by Chen & Evans . Two key assumptions are made: (1) local electroneutrality around every central species, and (2) like-ion repulsion (identically charged ions are not immediate neighbors).
 
 The NRTL $G$-matrix element is
 
@@ -247,7 +247,7 @@ eNRTL model parameters
 |:---|:---|
 | Temperature | 273–473 K (0–200 $^{\circ}$C) for the base parameter set |
 | Ionic strength | 0–6 mol/kg for fitted salts; up to saturation when validated |
-| Pressure | 1–500 bar (no explicit pressure parameters; uses ideal-gas vapour) |
+| Pressure | 1–500 bar (no explicit pressure parameters; uses ideal-gas vapor) |
 | Solvent | Water only (mixed-solvent extension not implemented) |
 | Acid–base equilibria | Handled via flowsheet-defined equilibrium reactions |
 
@@ -265,13 +265,13 @@ The DWSIM eNRTL implementation ships with the JSON parameter file `enrtl_paramet
 
 - **Acid-gas treating with strong electrolytes:** sour-water and ammonia–carbonate systems where dissociation reactions are added to the flowsheet’s reaction set.
 
-- **Salt crystallisation:** fractional crystallisation flowsheets coupled with the equilibrium solver, exposing $\Delta G^{\circ}$ precipitation reactions.
+- **Salt crystallization:** fractional crystallization flowsheets coupled with the equilibrium solver, exposing $\Delta G^{\circ}$ precipitation reactions.
 
 ###### Validation against experimental $\gamma_{\pm}$
 
 For the salts in the `water_electrolyte_pairs` set, the implementation reproduces the published Chen–Evans correlations to within numerical precision. For the auto-fitted Kim–Frederick subset, residuals against the underlying isopiestic / EMF data of Robinson & Stokes  are typically $\chi^{2} < 10^{-2}$ over $m = 0.05\,m_{\max}$ to $0.95\,m_{\max}$ ($m_{\max}$ being each salt’s documented saturation molality), with worst-case deviations confined to the high-$m$ tail of strongly ion-paired systems (notably FeCl$_3$, ZnBr$_2$, ZnI$_2$).
 
-###### Pitzer fallback for unparameterised pairs
+###### Pitzer fallback for unparameterized pairs
 
 When a salt encountered at runtime has no $\tau$ entry in `enrtl_parameters.json` but a Pitzer single-salt parameter set is available in the companion file `pitzer_parameters.json` (see Section [Pitzer Single-Salt Parameter Database (`pitzer_parameters.json`)](#sec:pitzer_database)), the property package emits a warning to the flowsheet log identifying the pair and reporting the available Pitzer $\beta^{0}$, $\beta^{1}$, $C^{\varphi}$ values. The unknown pair otherwise contributes $\tau = 0$ to the short-range term (ideal residual contribution; only the Pitzer–Debye–Hückel long-range term is then active).
 
@@ -423,7 +423,7 @@ I_{x} = \tfrac{1}{2}\sum_{i} x_{i}\,z_{i}^{2}
 
 ##### Reference Convention for Ions
 
-For ionic species the total activity coefficient uses the unsymmetric (infinite-dilution) normalisation:
+For ionic species the total activity coefficient uses the unsymmetric (infinite-dilution) normalization:
 
 
 \[
@@ -485,11 +485,11 @@ The shipping JSON parameter file `ExtendedUNIQUAC_Parameters.json` contains:
 
 - **Geothermal scaling prediction:** CaSO$_4$, BaSO$_4$, SrSO$_4$, CaCO$_3$, MgCO$_3$ saturation indices in produced waters at field $T,P$ (García 2005, 2006).
 
-- **Industrial crystallisation:** fractional crystallisation of Na$_2$SO$_4{\cdot}10$H$_2$O, K$_2$SO$_4$, NaHCO$_3$ and other Thomsen 1997 hydrates with rigorous solid–liquid–vapour equilibrium.
+- **Industrial crystallization:** fractional crystallization of Na$_2$SO$_4{\cdot}10$H$_2$O, K$_2$SO$_4$, NaHCO$_3$ and other Thomsen 1997 hydrates with rigorous solid–liquid–vapor equilibrium.
 
-- **Mixed-solvent salt processes:** methanol-, ethanol- and butanol-water-salt systems for solvent-displacement crystallisation (Iliuta 2000 , Thomsen 2004B ).
+- **Mixed-solvent salt processes:** methanol-, ethanol- and butanol-water-salt systems for solvent-displacement crystallization (Iliuta 2000 , Thomsen 2004B ).
 
-- **Post-combustion CO$_2$ capture:** aqueous MEA and MDEA absorber/stripper modelling with explicit MEA-carbamate speciation (Faramarzi 2009 ).
+- **Post-combustion CO$_2$ capture:** aqueous MEA and MDEA absorber/stripper modeling with explicit MEA-carbamate speciation (Faramarzi 2009 ).
 
 - **Acid-gas treating in mixed amines:** MEA–MDEA blends for selective H$_2$S/CO$_2$ removal.
 
@@ -507,7 +507,7 @@ For Fe$^{2+/3+}$, Cu$^{2+}$, Zn$^{2+}$, Ni$^{2+}$, Co$^{2+}$, Mn$^{2+}$, Cd$^{2+
 
 The Sour Water model is based on the fugacity-based VLE framework of Edwards, Maurer, Newman and Prausnitz . It targets aqueous systems containing $\ce{H2S}$, $\ce{NH3}$, $\ce{CO2}$, and $\ce{HCN}$ dissolved in water. Activity coefficients for the dissolved molecular species are calculated by a simplified Margules–Pitzer expression. The package finds the five compounds by name (`Water`, `Hydrogen sulfide`, `Ammonia`, `Carbon dioxide`, `Hydrogen cyanide`); a stream may hold any subset of them, in any order, together with other compounds.
 
-##### Vapour–Liquid Equilibrium
+##### Vapor–Liquid Equilibrium
 
 The VLE relationship for each volatile molecular species is
 
@@ -519,7 +519,7 @@ p_{i} = H_{i}(T)\,c_{i}\,\gamma_{i}\tag{9}
 \]
 
 
-where $H_{i}(T)$ is the Henry constant (Pa$\cdot$m$^{3}$/mol), $c_{i}$ (mol/m$^{3}$) the concentration of the molecular (undissociated) form of the species, and $\gamma_{i}$ the activity coefficient. The total concentration is taken from the liquid mole fractions as $55\,500\,x_{i}/x_{w}$ mol/m$^{3}$ (dilute solution), and the molecular form is the fraction $\alpha_{0}$ of it given by the speciation model below. Water follows its vapour pressure.
+where $H_{i}(T)$ is the Henry constant (Pa$\cdot$m$^{3}$/mol), $c_{i}$ (mol/m$^{3}$) the concentration of the molecular (undissociated) form of the species, and $\gamma_{i}$ the activity coefficient. The total concentration is taken from the liquid mole fractions as $55\,500\,x_{i}/x_{w}$ mol/m$^{3}$ (dilute solution), and the molecular form is the fraction $\alpha_{0}$ of it given by the speciation model below. Water follows its vapor pressure.
 
 ##### Activity Coefficients
 
@@ -676,11 +676,11 @@ The $K$-values depend on the liquid composition through the speciation, so the f
 
 - **Bubble and dew points:** roots of $\sum_{i} z_{i}K_{i}(\boldsymbol{z}) = 1$ and $\sum_{i} z_{i}/K_{i}(\boldsymbol{x}_{\mathrm{dew}}) = 1$, where the incipient liquid $\boldsymbol{x}_{\mathrm{dew}}$ is found by successive substitution. Both sums are monotonic in $T$ and in $\ln P$; each root is bracketed from the initial estimate and bisected.
 
-- **PV and TV flashes:** for a vapour fraction between 0 and 1 the temperature (or pressure) is bisected between the bubble and dew points on the vapour fraction of PT flashes.
+- **PV and TV flashes:** for a vapor fraction between 0 and 1 the temperature (or pressure) is bisected between the bubble and dew points on the vapor fraction of PT flashes.
 
 For a stripper feed with 0.6 mol/kg $\ce{NH3}$ and 0.45 mol/kg $\ce{H2S}$, the bubble pressure at 40 °C is 0.22 bar and the bubble temperature at 1 atm is 72 °C.
 
-#### Vapour-Phase Fugacity Convention {#sec:vapor_fugacity_mode}
+#### Vapor-Phase Fugacity Convention {#sec:vapor_fugacity_mode}
 
 Every electrolyte property package inherits the `VaporPhaseFugacityCalculationMode` setting from the DWSIM core `PropertyPackage` base class. Two modes are available:
 
@@ -689,11 +689,11 @@ Every electrolyte property package inherits the `VaporPhaseFugacityCalculationMo
 | `Ideal` (default) | $1$ for non-ions, $10^{10}$ for ions/salts | $\lesssim 10$ bar |
 | `PengRobinson` | evaluated via `ThermoPlugs.PR` EOS | up to $\sim$<!-- -->200 bar |
 
-Vapour-phase fugacity coefficient choices
+Vapor-phase fugacity coefficient choices
 
-##### Mode behaviour by package
+##### Mode behavior by package
 
-| Property package | Vapour fugacity behaviour |
+| Property package | Vapor fugacity behavior |
 |:---|:---|
 | Electrolyte NRTL | Switches between Ideal and PR via the helper |
 | Extended UNIQUAC | Switches between Ideal and PR via the helper |
@@ -704,15 +704,15 @@ Vapour-phase fugacity coefficient choices
 | CO$_2$ Capture | Peng–Robinson EOS (always real-gas) |
 | CO$_2$ Storage | Peng–Robinson EOS with $k_{ij}(\ce{CO2}\text{--}\ce{H2O}) = 0.193$ (always real-gas) |
 
-How each electrolyte PP honours the vapour-fugacity mode
+How each electrolyte PP honors the vapor-fugacity mode
 
 ###### When to switch
 
-The default `Ideal` mode is appropriate for the vast majority of electrolyte applications, where the vapour phase contains water vapour and traces of dissolved acid gases ($\ce{CO2}$, $\ce{H2S}$, $\ce{HCl}$, $\ce{NH3}$) at near-atmospheric total pressure. Switching to `PengRobinson` is recommended when:
+The default `Ideal` mode is appropriate for the vast majority of electrolyte applications, where the vapor phase contains water vapor and traces of dissolved acid gases ($\ce{CO2}$, $\ce{H2S}$, $\ce{HCl}$, $\ce{NH3}$) at near-atmospheric total pressure. Switching to `PengRobinson` is recommended when:
 
 - Total pressure exceeds $\sim$<!-- -->30 bar (sour-gas treating, geothermal wellhead chemistry, deep-water injection).
 
-- The vapour contains a substantial mole fraction of CO$_2$, N$_2$, methane or other gases whose departure from ideality is non-negligible.
+- The vapor contains a substantial mole fraction of CO$_2$, N$_2$, methane or other gases whose departure from ideality is non-negligible.
 
 - Cross-validation against process measurements at high pressure shows the ideal-gas assumption underpredicts the gas-phase partition of acid gases by more than $\sim$<!-- -->5 %.
 
@@ -720,7 +720,7 @@ The setting is exposed on the standard PP-settings tab (cross-platform editor us
 
 ###### Implementation note
 
-The shared helper `DWSIM.Extensions.PropertyPackages.Electrolytes.PropertyPackages.VaporFugacityHelper.Calculate` encapsulates the dispatch: when the mode is `Ideal` it returns $\varphi = 1$; when the mode is `PengRobinson` it instantiates `DWSIM.Thermodynamics.PropertyPackages.ThermoPlugs.PR` and calls its `CalcLnFug` routine with the property package’s $T_{c}$, $P_{c}$, $\omega$ and $k_{ij}$ arrays. Ions and salts always receive a sentinel $10^{10}$ regardless of mode, which suffices to exclude them from the vapour phase in any standard flash algorithm.
+The shared helper `DWSIM.Extensions.PropertyPackages.Electrolytes.PropertyPackages.VaporFugacityHelper.Calculate` encapsulates the dispatch: when the mode is `Ideal` it returns $\varphi = 1$; when the mode is `PengRobinson` it instantiates `DWSIM.Thermodynamics.PropertyPackages.ThermoPlugs.PR` and calls its `CalcLnFug` routine with the property package’s $T_{c}$, $P_{c}$, $\omega$ and $k_{ij}$ arrays. Ions and salts always receive a sentinel $10^{10}$ regardless of mode, which suffices to exclude them from the vapor phase in any standard flash algorithm.
 
 #### Excess Enthalpy and Heat Capacity {#sec:gE_deriv}
 
@@ -749,7 +749,7 @@ with $\varepsilon = 0.001$ K in both cases.
 
 #### Aqueous-Phase Transport Properties {#sec:transport}
 
-Dissolved ions modify the transport properties of the aqueous solvent. The following ion-additive correlations are applied as multiplicative correction factors to the viscosity and thermal conductivity of the ion-free solvent: the underlying mixing rules (`AUX_LIQVISCm` and `AUX_CONDTL`) evaluated over the compounds that are neither ions nor salts (water and the molecular solutes), with their fractions renormalised. A liquid without ions keeps the values of the mixing rules.
+Dissolved ions modify the transport properties of the aqueous solvent. The following ion-additive correlations are applied as multiplicative correction factors to the viscosity and thermal conductivity of the ion-free solvent: the underlying mixing rules (`AUX_LIQVISCm` and `AUX_CONDTL`) evaluated over the compounds that are neither ions nor salts (water and the molecular solutes), with their fractions renormalized. A liquid without ions keeps the values of the mixing rules.
 
 ##### Viscosity: Jones–Dole Equation {#sec:jones_dole}
 
@@ -883,7 +883,7 @@ For the Sour Water package, the pH is computed by the Edwards-model `PHSolver`, 
 
 For the CO$_2$ Capture package with an amine, the pH comes from the speciation of the amine model (Section [Carbon Capture (eNRTL)](#sec:ccus_capture)); for the CO$_2$ Storage package, from its carbonate speciation (Section [CO$_2$ Storage (Duan–Sun)](#sec:ccus_storage)).
 
-When no equilibrium solve has been performed (e.g. during initialisation), a fallback approximate pH is estimated from the composition using the auxiliary electrolyte calculator.
+When no equilibrium solve has been performed (e.g. during initialization), a fallback approximate pH is estimated from the composition using the auxiliary electrolyte calculator.
 
 ##### Osmotic Coefficient and Freezing Point
 
@@ -1049,7 +1049,7 @@ The solubility product is calibrated to the experimental phase diagram at the pe
 \]
 
 
-with $K_{sp} = (\gamma_{\pm}m)^{2}\,a_{w}^{n}$. The flash of the package is a vapour–liquid flash: the hydrates do not form a solid phase in it, and their saturation is reported through the saturation ratio $(\gamma_{\pm}m)^{2}a_{w}^{n}/K_{sp}(T)$. Above the peritectic, $K_{sp} \to \infty$ and the hydrate is never saturated.
+with $K_{sp} = (\gamma_{\pm}m)^{2}\,a_{w}^{n}$. The flash of the package is a vapor–liquid flash: the hydrates do not form a solid phase in it, and their saturation is reported through the saturation ratio $(\gamma_{\pm}m)^{2}a_{w}^{n}/K_{sp}(T)$. Above the peritectic, $K_{sp} \to \infty$ and the hydrate is never saturated.
 
 ##### HCl Partial Pressure
 
@@ -1095,7 +1095,7 @@ in cm$^{3}$/mol, with $\Delta T = T - 298.15$ K. The correlation is a least-squ
 
 ##### Liquid Enthalpy
 
-Dissolved HCl takes its apparent molar enthalpy on the ideal-gas reference of the vapour, so that the heat of absorption comes out of the enthalpy balance:
+Dissolved HCl takes its apparent molar enthalpy on the ideal-gas reference of the vapor, so that the heat of absorption comes out of the enthalpy balance:
 
 
 \[
@@ -1132,9 +1132,9 @@ The reference temperatures of the mixers are hand calculations from the NBS and 
 
 The partial pressures of water and HCl depend on the HCl molality of the liquid only, so the $K$-values change steeply with the liquid composition ($K_{\mathrm{HCl}}$ goes from 0.57 to 0.98 between $x_{\mathrm{HCl}} = 0.100$ and 0.111 at the azeotrope). The package therefore has a flash of its own:
 
-- **PT flash:** the unknown is the HCl fraction $s$ of the water plus HCl in the liquid. It fixes the molality, hence the vapour fractions $y_{w}(s)$ and $y_{\mathrm{HCl}}(s)$; the water and HCl balances give the vapour fraction in closed form, and every other compound splits by its own $K$-value. The residual $\sum y - 1$ is bracketed from the feed towards the far side of the azeotrope it sits on and solved by Brent’s method.
+- **PT flash:** the unknown is the HCl fraction $s$ of the water plus HCl in the liquid. It fixes the molality, hence the vapor fractions $y_{w}(s)$ and $y_{\mathrm{HCl}}(s)$; the water and HCl balances give the vapor fraction in closed form, and every other compound splits by its own $K$-value. The residual $\sum y - 1$ is bracketed from the feed toward the far side of the azeotrope it sits on and solved by Brent’s method.
 
-- **Bubble and dew points:** roots of the logarithms of $\sum z_{i}K_{i}(\boldsymbol{z})$ and of the dew sum, in $T$ or in $\ln P$; the dew liquid is the one whose vapour has the feed’s HCl to water ratio.
+- **Bubble and dew points:** roots of the logarithms of $\sum z_{i}K_{i}(\boldsymbol{z})$ and of the dew sum, in $T$ or in $\ln P$; the dew liquid is the one whose vapor has the feed’s HCl to water ratio.
 
 - **PV, TV, PH and PS flashes:** the specification picks the region (subcooled, two-phase or superheated) and the temperature or pressure is solved inside it.
 
@@ -1163,7 +1163,7 @@ Table 9: H$_2$O–HCl (Pitzer): bubble and dew points at 1 atm against Perry’
 
 
 
-An absorber taking 10 mol/s of HCl gas into 1 kg/s of water at 25 °C and 1 atm boils at 103.95 °C with a vapour fraction of 0.109, and its outlet enthalpy equals that of the feeds; cooling it back to 25 °C takes 646.07 kW (646.1 kW from the NBS tables).
+An absorber taking 10 mol/s of HCl gas into 1 kg/s of water at 25 °C and 1 atm boils at 103.95 °C with a vapor fraction of 0.109, and its outlet enthalpy equals that of the feeds; cooling it back to 25 °C takes 646.07 kW (646.1 kW from the NBS tables).
 
 ##### Validity Range and Validation {#validity-range-and-validation}
 
@@ -1224,7 +1224,7 @@ Table 10: H$_2$O–HCl (Pitzer): HCl partial pressure at 25 °C and density at
 
 - Above 16 mol/kg the molality is clamped, and every more concentrated liquid behaves as 36.8 wt% acid.
 
-- A spectator salt lowers the water activity through the ionic strength only. With salt in the acid, the vapour fraction jumps near the point where the liquid water boils away (20 wt% HCl with 1 mol/kg NaCl at 1 atm: from 0.234 to 0.969 within 0.006 K); a specification inside that jump stops with an error.
+- A spectator salt lowers the water activity through the ionic strength only. With salt in the acid, the vapor fraction jumps near the point where the liquid water boils away (20 wt% HCl with 1 mol/kg NaCl at 1 atm: from 0.234 to 0.969 within 0.006 K); a specification inside that jump stops with an error.
 
 - A feed with a dissolved permanent gas has no bubble point; its bubble-point specifications use the default flash.
 
@@ -1530,7 +1530,7 @@ Every pair parameter has the form
 \]
 
 
-except the water–PZ pair, which uses $\tau = a + d\,T$ as published by Hilliard . Table [13](#tab:cap_tau) lists the parameters and the data each set was fitted to. The water–amine pairs of MEA and MDEA were fitted to amine + water vapour–liquid equilibrium; the water–DEA and water–PZ pairs are published values used as they are. The molecule–ion-pair parameters were fitted to $\ce{CO2}$ partial pressures and calorimetric heats of absorption together. Every pair not listed takes the defaults of Chen and Evans : $\tau_{m,ca} = 8$ and $\tau_{ca,m} = -4$ for molecule–ion pairs, zero for molecule–molecule pairs (water–$\ce{CO2}$ and amine–$\ce{CO2}$ included).
+except the water–PZ pair, which uses $\tau = a + d\,T$ as published by Hilliard . Table [13](#tab:cap_tau) lists the parameters and the data each set was fitted to. The water–amine pairs of MEA and MDEA were fitted to amine + water vapor–liquid equilibrium; the water–DEA and water–PZ pairs are published values used as they are. The molecule–ion-pair parameters were fitted to $\ce{CO2}$ partial pressures and calorimetric heats of absorption together. Every pair not listed takes the defaults of Chen and Evans : $\tau_{m,ca} = 8$ and $\tau_{ca,m} = -4$ for molecule–ion pairs, zero for molecule–molecule pairs (water–$\ce{CO2}$ and amine–$\ce{CO2}$ included).
 
 
 
@@ -1565,7 +1565,7 @@ except the water–PZ pair, which uses $\tau = a + d\,T$ as published by Hilliar
 <td style="text-align: left;">water, MEA (water around MEA)</td>
 <td style="text-align: right;"><span class="math inline">\(0.8270\)</span></td>
 <td style="text-align: right;"><span class="math inline">\(1616.5\)</span></td>
-<td style="text-align: left;">total pressure of MEA + water, 283–363 K <span class="citation" data-cites="Belabbaci2009"></span>; total pressure and MEA in the vapour, 313–373 K <span class="citation" data-cites="KimSvendsen2008"></span></td>
+<td style="text-align: left;">total pressure of MEA + water, 283–363 K <span class="citation" data-cites="Belabbaci2009"></span>; total pressure and MEA in the vapor, 313–373 K <span class="citation" data-cites="KimSvendsen2008"></span></td>
 </tr>
 <tr>
 <td style="text-align: left;">MEA, water</td>
@@ -1649,7 +1649,7 @@ except the water–PZ pair, which uses $\tau = a + d\,T$ as published by Hilliar
 <td style="text-align: left;">water, MDEA (water around MDEA)</td>
 <td style="text-align: right;"><span class="math inline">\(-2.8375\)</span></td>
 <td style="text-align: right;"><span class="math inline">\(-2679.1\)</span></td>
-<td style="text-align: left;">total pressure, 313–373 K <span class="citation" data-cites="KimSvendsen2008"></span>; bubble temperature and MDEA in the vapour, 5 to 40 kPa <span class="citation" data-cites="Soames2018"></span></td>
+<td style="text-align: left;">total pressure, 313–373 K <span class="citation" data-cites="KimSvendsen2008"></span>; bubble temperature and MDEA in the vapor, 5 to 40 kPa <span class="citation" data-cites="Soames2018"></span></td>
 </tr>
 <tr>
 <td style="text-align: left;">MDEA, water</td>
@@ -1770,7 +1770,7 @@ except the water–PZ pair, which uses $\tau = a + d\,T$ as published by Hilliar
 
 ###### Notes on the binary pairs
 
-The water–PZ pair of Hilliard reproduces the PZ partial pressures over unloaded PZ measured by Hilliard  (0.9 to 5 mol/kg, 33 to 63 °C) within 24 % and those of Nguyen  within 12 and 21 %, none of which were fitted. No open DEA + water vapour–liquid data in the range of the model were at hand: Austgen  and Posey  fitted their water–DEA pairs mainly to unpublished total pressures. The pair of Posey reproduces the excess enthalpies of DEA + water measured by Li et al.  to 5.2 % on average and gives a better $\ce{CO2}$ fit than the pair of Austgen, so the package uses it.
+The water–PZ pair of Hilliard reproduces the PZ partial pressures over unloaded PZ measured by Hilliard  (0.9 to 5 mol/kg, 33 to 63 °C) within 24 % and those of Nguyen  within 12 and 21 %, none of which were fitted. No open DEA + water vapor–liquid data in the range of the model were at hand: Austgen  and Posey  fitted their water–DEA pairs mainly to unpublished total pressures. The pair of Posey reproduces the excess enthalpies of DEA + water measured by Li et al.  to 5.2 % on average and gives a better $\ce{CO2}$ fit than the pair of Austgen, so the package uses it.
 
 ##### Phase Equilibrium and Flash
 
@@ -1792,7 +1792,7 @@ The liquid fugacities of the apparent compounds are those of their molecular spe
 \]
 
 
-where $x_{i}$ and $\gamma_{i}$ are the true mole fraction and activity coefficient. $P^{\mathrm{sat}}$ is the vapour pressure of the pure liquid; for the amines it is the liquid vapour pressure also below the melting point (piperazine melts at 106 °C, DEA at 28 °C). The Henry constant of $\ce{CO2}$ in water is that of Carroll, Slupsky and Mather ,
+where $x_{i}$ and $\gamma_{i}$ are the true mole fraction and activity coefficient. $P^{\mathrm{sat}}$ is the vapor pressure of the pure liquid; for the amines it is the liquid vapor pressure also below the melting point (piperazine melts at 106 °C, DEA at 28 °C). The Henry constant of $\ce{CO2}$ in water is that of Carroll, Slupsky and Mather ,
 
 
 <a id="eq:cap_henry"></a>
@@ -1803,12 +1803,12 @@ where $x_{i}$ and $\gamma_{i}$ are the true mole fraction and activity coefficie
 \]
 
 
-and $\bar{v}_{\ce{CO2}}^{\infty} = 34$ cm$^{3}$/mol is the partial molar volume of $\ce{CO2}$ at infinite dilution in water. The fugacity coefficient the flash uses is $\varphi_{i}^{L} = f_{i}^{L}/(x_{i}^{\mathrm{app}}P)$, with $x_{i}^{\mathrm{app}}$ the apparent mole fraction. The vapour phase follows the Peng–Robinson equation of state .
+and $\bar{v}_{\ce{CO2}}^{\infty} = 34$ cm$^{3}$/mol is the partial molar volume of $\ce{CO2}$ at infinite dilution in water. The fugacity coefficient the flash uses is $\varphi_{i}^{L} = f_{i}^{L}/(x_{i}^{\mathrm{app}}P)$, with $x_{i}^{\mathrm{app}}$ the apparent mole fraction. The vapor phase follows the Peng–Robinson equation of state .
 
 The speciation solves the equilibrium equations [21](#eq:cap_keq) together with the balances of each amine, carbon and oxygen and electroneutrality, by Newton’s method on the logarithms of the true amounts (8 to 13 unknowns), with the derivatives of the activity coefficients in the Jacobian and a line search. Each speciation starts from the nearest of the recent ones. Gases other than $\ce{CO2}$ ($\ce{N2}$, $\ce{O2}$, $\ce{H2S}$ and so on) take part in no reaction: they dissolve physically (Henry’s law for $\ce{H2S}$ and the supercritical gases) and only dilute the true species. The package therefore does not describe $\ce{H2S}$ treating.
 
 The PT flash solves $\ln K_{i} = \ln\varphi_{i}^{L}(\boldsymbol{x})
-- \ln\varphi_{i}^{V}(\boldsymbol{y})$ with Newton’s method on $\ln K$ after a few damped substitution steps. Near a loading of 0.5 mol/mol the $\ce{CO2}$ partial pressure rises tenfold within a few hundredths of loading, and plain successive substitution oscillates there. The Rachford–Rice equation is solved as a negative flash, so the PV and TV flashes locate the bubble or dew point by bracketing on a continuous vapour fraction. The PH and PS flashes call the PT flash; for MDEA + PZ they bracket the temperature directly, because the steep boiling curve of the blend near its bubble point could stop the standard PH algorithm at a wrong temperature. A trial liquid in which $\ce{CO2}$ is more than half of water + amine + $\ce{CO2}$ lies outside the model and takes the molecular fugacities described below for streams without an amine.
+- \ln\varphi_{i}^{V}(\boldsymbol{y})$ with Newton’s method on $\ln K$ after a few damped substitution steps. Near a loading of 0.5 mol/mol the $\ce{CO2}$ partial pressure rises tenfold within a few hundredths of loading, and plain successive substitution oscillates there. The Rachford–Rice equation is solved as a negative flash, so the PV and TV flashes locate the bubble or dew point by bracketing on a continuous vapor fraction. The PH and PS flashes call the PT flash; for MDEA + PZ they bracket the temperature directly, because the steep boiling curve of the blend near its bubble point could stop the standard PH algorithm at a wrong temperature. A trial liquid in which $\ce{CO2}$ is more than half of water + amine + $\ce{CO2}$ lies outside the model and takes the molecular fugacities described below for streams without an amine.
 
 ##### Enthalpy and Entropy
 
@@ -1825,7 +1825,7 @@ The partial molar enthalpy of a compound relative to its ideal gas follows from 
 
 For $\ce{CO2}$, kept on its ideal-gas reference, this term holds the heat of physical solution, the enthalpies of the reactions (through the temperature slopes of their constants) and the excess enthalpy of the electrolyte NRTL model, so the heat of absorption comes out of the enthalpy balance of any unit operation. Water and the amine keep the heat of vaporization of the package for the $\partial\ln P^{\mathrm{sat}}/\partial T$ part and add $-RT^{2}\,\partial\ln(x\gamma)/\partial T$ of their true species. The derivatives are central differences on speciations at $T \pm 0.01$ K. The entropy is consistent with the enthalpy through $G^{R} = RT\sum_{i} x_{i}^{\mathrm{app}}\ln(f_{i}/f_{i}^{\mathrm{ref}})$ with the same reference fugacities.
 
-A liquid without an amine takes the enthalpy of the electrolyte packages (ideal gas less the heat of vaporization), plus the excess enthalpy of the brine when that option is on (Section [CO$_2$ Storage (Duan–Sun)](#sec:ccus_storage)). The vapour enthalpy and entropy are the ideal-gas values plus the residual of the Peng–Robinson vapour root, with the same $k_{ij}$ as the vapour fugacities: for $\ce{CO2}$ at 40 °C and 30 bar the residual enthalpy is $-28.9$ kJ/kg (CoolProp $-28.1$), and a $\ce{CO2}$ compressor from 1.5 to 30 bar at 75 % efficiency takes 1425.4 kW (CoolProp 1423.8 kW).
+A liquid without an amine takes the enthalpy of the electrolyte packages (ideal gas less the heat of vaporization), plus the excess enthalpy of the brine when that option is on (Section [CO$_2$ Storage (Duan–Sun)](#sec:ccus_storage)). The vapor enthalpy and entropy are the ideal-gas values plus the residual of the Peng–Robinson vapor root, with the same $k_{ij}$ as the vapor fugacities: for $\ce{CO2}$ at 40 °C and 30 bar the residual enthalpy is $-28.9$ kJ/kg (CoolProp $-28.1$), and a $\ce{CO2}$ compressor from 1.5 to 30 bar at 75 % efficiency takes 1425.4 kW (CoolProp 1423.8 kW).
 
 ##### Liquid Density
 
@@ -1864,7 +1864,7 @@ The package detects the amine by its CAS number, then by its name (case, spaces 
 
 - Water with MEA, DEA, MDEA, PZ, or MDEA with PZ (no ions or salts): the electrolyte NRTL model with chemical equilibrium described above.
 
-- Water and gases without an amine: a molecular flash, with the vapour pressure for water, Henry’s law for $\ce{CO2}$ and $\ce{H2S}$ (also below their critical temperature when water is present) and Peng–Robinson for the vapour.
+- Water and gases without an amine: a molecular flash, with the vapor pressure for water, Henry’s law for $\ce{CO2}$ and $\ce{H2S}$ (also below their critical temperature when water is present) and Peng–Robinson for the vapor.
 
 - Water with ions or salts and no amine: the electrolyte speciation of the base electrolyte package.
 
@@ -1874,17 +1874,17 @@ The main limitations are:
 
 - **Fitted ranges.** MEA: 15 and 30 mass % (2.8 to 7.3 mol/kg), 313 to 393 K. DEA: 2 and 4 M, 303 to 353 K. MDEA: 298 to 363 K, with the heats at 322.5 and 372.9 K; above 100 °C the solubility rests on the protonation constant of Posey (data to 150 °C) and on the heats. PZ: 1 to 12 mol/kg, 313 to 423 K. MDEA + PZ: the cross parameters rest on two compositions (7 m/2 m and 5 m/5 m) from 40 to 100 °C; above 100 °C the 7/2 blend comes out about a factor of 2 below Xu . $\ce{CO2}$ partial pressures up to 1.2 MPa (MEA up to 500 kPa). Above 120 °C the MEA and DEA carbamate constants of Austgen extrapolate.
 
-- **Solid piperazine.** The solid PZ hexahydrate (and, in very rich solutions, the hydrate of $\mathrm{H^{+}PZCOO^{-}}$) is not modelled. Freeman  finds 8 to 10 mol/kg PZ insoluble below about 0.22 to 0.25 mol $\ce{CO2}$ per mol of alkalinity at 21 °C and below about 0.05 at 40 °C. A flash in those regions returns a liquid that would in fact precipitate.
+- **Solid piperazine.** The solid PZ hexahydrate (and, in very rich solutions, the hydrate of $\mathrm{H^{+}PZCOO^{-}}$) is not modeled. Freeman  finds 8 to 10 mol/kg PZ insoluble below about 0.22 to 0.25 mol $\ce{CO2}$ per mol of alkalinity at 21 °C and below about 0.05 at 40 °C. A flash in those regions returns a liquid that would in fact precipitate.
 
 - **Heat of absorption of PZ at 120 °C.** The 393 K differential heats of Kim (2007) lie 25 to 35 kJ/mol above the model, while his 313 and 353 K heats and the temperature slope of the solubility data put the heat near 70 to 82 kJ/mol. The model heat of 8 mol/kg PZ at 0.5 mol/mol is 80, 73, 67 and 63 kJ/mol at 40, 80, 120 and 150 °C.
 
-- **MDEA kinetics.** The flash is an equilibrium flash. The slow reaction of $\ce{CO2}$ with MDEA in a real absorber is not modelled; a rate-based column model has to supply it.
+- **MDEA kinetics.** The flash is an equilibrium flash. The slow reaction of $\ce{CO2}$ with MDEA in a real absorber is not modeled; a rate-based column model has to supply it.
 
 - **Water–DEA pair.** The pair comes from Posey, who fitted it to unpublished total pressures; the only open check is the excess enthalpy of DEA + water. The total pressures of Shin and Kim  at 393 K imply a water activity coefficient of 2.5 at $x_{\ce{H2O}} = 0.23$, where both published water–DEA pairs give 0.48 to 0.5, and were not used.
 
 - **MEA heats.** The differential heat at 313 K comes out up to 13 kJ/mol more exothermic than the calorimetry of Mondal et al.  between 0.2 and 0.45 mol/mol, while the integral heats of Arcis et al. at 322.5 K, which the fit follows, lie at $-88$ to $-97$ kJ/mol.
 
-- **Amine volatility.** No measured MEA volatility over loaded solutions was at hand; MEA in the vapour follows from the water–MEA parameters and the speciation (about 1.9 Pa over 30 mass % MEA at 0.4 mol/mol and 40 °C). MDEA in the vapour over MDEA-rich mixtures comes out about 50 % above the data of Soames et al. (Table [16](#tab:capture_amine_volatility)).
+- **Amine volatility.** No measured MEA volatility over loaded solutions was at hand; MEA in the vapor follows from the water–MEA parameters and the speciation (about 1.9 Pa over 30 mass % MEA at 0.4 mol/mol and 40 °C). MDEA in the vapor over MDEA-rich mixtures comes out about 50 % above the data of Soames et al. (Table [16](#tab:capture_amine_volatility)).
 
 - **Speed.** The PZ speciation, with eleven true species, takes about twice the time of MEA; the MDEA + PZ blend, with thirteen, about three times that of MDEA alone.
 
@@ -1992,10 +1992,10 @@ Integral heat: from zero loading to the measured loading; differential heat: par
 |:---|:---|:---|:---|:---|:--:|---:|---:|---:|:---|
 | MEA + water | total pressure | Belabbaci 2009 | -363 K | fit | $72$ | $2.7$ | $-0.3$ | $6.4$ | % |
 | MEA + water | total pressure | Kim 2008 | -373 K | fit | $86$ | $1.2$ | $-0.5$ | $5.3$ | % |
-| MEA + water | MEA vapour fraction | Kim 2008 | -373 K | fit | $56$ | $13.7$ | $+1.4$ | $59.6$ | % |
+| MEA + water | MEA vapor fraction | Kim 2008 | -373 K | fit | $56$ | $13.7$ | $+1.4$ | $59.6$ | % |
 | MDEA + water | total pressure | Kim 2008 | -373 K | fit | $58$ | $0.7$ | $+0.1$ | $3.0$ | % |
 | MDEA + water | bubble temperature | Soames 2018 | -40 kPa | fit | $33$ | $0.8$ | $+0.2$ | $2.7$ | K |
-| MDEA + water | MDEA vapour fraction | Soames 2018 | -40 kPa | fit | $25$ | $46.9$ | $+46.9$ | $105.1$ | % |
+| MDEA + water | MDEA vapor fraction | Soames 2018 | -40 kPa | fit | $25$ | $46.9$ | $+46.9$ | $105.1$ | % |
 | MDEA + water | bubble temperature | Barreau 2007 | -90 kPa | check | $9$ | $1.6$ | $-0.3$ | $4.2$ | K |
 | DEA + water | excess enthalpy | Li 2015 | K | check | $8$ | $5.2$ | $-4.5$ | $7.2$ | % |
 | DEA + water | total pressure | Shin 2023 | K | not used | $18$ | $35.4$ | $-35.4$ | $80.9$ | % |
@@ -2006,7 +2006,7 @@ Integral heat: from zero loading to the measured loading; differential heat: par
 | MDEA + PZ | PZ partial pressure | Nguyen 2013 | m MDEA/2 m PZ, 5 m MDEA/5 m PZ, 313-343 K | fit | $28$ | $43.1$ | $-43.1$ | $57.9$ | % |
 | MDEA + PZ | CO$_2$ partial pressure | Nguyen 2013 | m MDEA/2 m PZ, 5 m MDEA/5 m PZ, 313-343 K | check | $14$ | $10.4$ | $+3.9$ | $24.1$ | % |
 
-Table 16: Amine and water vapour-liquid equilibrium: the CO$_2$ Capture package against experimental data (amine + water without CO$_2$, and the amine partial pressures over unloaded and loaded solvents).
+Table 16: Amine and water vapor-liquid equilibrium: the CO$_2$ Capture package against experimental data (amine + water without CO$_2$, and the amine partial pressures over unloaded and loaded solvents).
 
 
 
@@ -2182,7 +2182,7 @@ Pure CO$_2$ density from Span–Wagner matches the NIST WebBook reference data t
 
 - **Ship transport:** liquefied CO$_2$ properties at low-temperature, medium-pressure conditions.
 
-- **Impurity impact assessment:** effect of N$_2$, O$_2$, H$_2$S on phase behaviour and transport properties.
+- **Impurity impact assessment:** effect of N$_2$, O$_2$, H$_2$S on phase behavior and transport properties.
 
 #### CO$_2$ Storage (Duan–Sun) {#sec:ccus_storage}
 
@@ -2200,7 +2200,7 @@ The phase equilibrium combines four parts:
 
 - $\ce{H2S}$ and the supercritical gases by Henry’s law.
 
-The flash is the standard vapour–liquid algorithm of DWSIM for a molecular package, run on these fugacity coefficients. A PT result with less than $10^{-5}$ of vapour whose feed lies below its bubble point is returned as all liquid. All parameters are compiled into the package; it reads no data files.
+The flash is the standard vapor–liquid algorithm of DWSIM for a molecular package, run on these fugacity coefficients. A PT result with less than $10^{-5}$ of vapor whose feed lies below its bubble point is returned as all liquid. All parameters are compiled into the package; it reads no data files.
 
 ##### CO$_2$ in the Aqueous Phase
 
@@ -2231,7 +2231,7 @@ where $m_{\ce{CO2}}$ is the molality of dissolved $\ce{CO2}$ (mol/kg $\ce{H2O}$)
 
 with $\lambda$ and $\zeta$ the $\ce{CO2}$–$\ce{Na+}$ and $\ce{CO2}$–$\ce{Na+}$–$\ce{Cl-}$ interaction parameters, functions of $T$ and $P$ of the same form. Ions outside these classes are sorted by charge: a monovalent cation counts as $\ce{Na+}$, a divalent cation as $\ce{Ca^{2+}}$, a cation of charge $z > 2$ as $z$ $\ce{Na+}$, a divalent anion as $\ce{SO4^{2-}}$ and any other anion as $|z|$ $\ce{Cl-}$.
 
-Duan and Sun fitted $\mu^{l(0)}/RT$ with the $\ce{CO2}$ phase taken as pure $\ce{CO2}$ diluted by water at its vapour pressure, $y_{\ce{CO2}} =
+Duan and Sun fitted $\mu^{l(0)}/RT$ with the $\ce{CO2}$ phase taken as pure $\ce{CO2}$ diluted by water at its vapor pressure, $y_{\ce{CO2}} =
 (P - P_{w}^{\mathrm{sat}})/P$, and with the fugacity coefficient of pure $\ce{CO2}$ from the equation of state of Duan, Møller and Weare . The real water content of a $\ce{CO2}$ phase at reservoir conditions is several times $P_{w}^{\mathrm{sat}}/P$, and Peng–Robinson gives $\ce{CO2}$ a fugacity coefficient of its own. The package therefore writes the liquid fugacity of $\ce{CO2}$ as
 
 
@@ -2263,12 +2263,12 @@ f_{\ce{H2O}}^{L} = a_{w}\,P_{w}^{\mathrm{sat}}\,\varphi_{w}^{\mathrm{sat}}
 \]
 
 
-with $P_{w}^{\mathrm{sat}}$ and the liquid volume $V_{w}$ from IAPWS-IF97 , $\varphi_{w}^{\mathrm{sat}}$ from the vapour equation of state at saturation, and the sum over every dissolved particle (the ions of a salt counted apart, dissolved $\ce{CO2}$ and other solutes). The fugacity coefficient is $\varphi_{\ce{H2O}}^{L} =
-f_{\ce{H2O}}^{L}/(x_{\ce{H2O}}P)$, so the dilution of water by the solutes is counted once. Raoult’s law carries no osmotic coefficient: the water vapour pressure over 3.6 mol/kg NaCl comes out 2.2 % high (Table [24](#tab:storage_brine_vapour_pressure)).
+with $P_{w}^{\mathrm{sat}}$ and the liquid volume $V_{w}$ from IAPWS-IF97 , $\varphi_{w}^{\mathrm{sat}}$ from the vapor equation of state at saturation, and the sum over every dissolved particle (the ions of a salt counted apart, dissolved $\ce{CO2}$ and other solutes). The fugacity coefficient is $\varphi_{\ce{H2O}}^{L} =
+f_{\ce{H2O}}^{L}/(x_{\ce{H2O}}P)$, so the dilution of water by the solutes is counted once. Raoult’s law carries no osmotic coefficient: the water vapor pressure over 3.6 mol/kg NaCl comes out 2.2 % high (Table [24](#tab:storage_brine_vapour_pressure)).
 
 ##### CO$_2$-Rich Phase
 
-The vapour, or the dense $\ce{CO2}$-rich phase, follows Peng–Robinson on the molecular compounds. The $\ce{CO2}$–water binary parameter $k_{ij} = 0.193$ was fitted to the water content of the $\ce{CO2}$ phase given by Spycher, Pruess and Ennis-King  from 288 to 373 K and 75 to 500 bar (2.6 % average deviation); with $k_{ij} = 0$ the water content was three to four times too high below 310 K. The root with the lower Gibbs energy is taken, except for a water-rich phase, which stays on the vapour root: below the critical temperature of $\ce{CO2}$ and above its vapour pressure the $\ce{CO2}$-rich phase is a liquid, and its vapour root would be a metastable state with a fugacity about 50 % too high. The residual enthalpy and entropy of this phase come from the same Peng–Robinson fugacities.
+The vapor, or the dense $\ce{CO2}$-rich phase, follows Peng–Robinson on the molecular compounds. The $\ce{CO2}$–water binary parameter $k_{ij} = 0.193$ was fitted to the water content of the $\ce{CO2}$ phase given by Spycher, Pruess and Ennis-King  from 288 to 373 K and 75 to 500 bar (2.6 % average deviation); with $k_{ij} = 0$ the water content was three to four times too high below 310 K. The root with the lower Gibbs energy is taken, except for a water-rich phase, which stays on the vapor root: below the critical temperature of $\ce{CO2}$ and above its vapor pressure the $\ce{CO2}$-rich phase is a liquid, and its vapor root would be a metastable state with a fugacity about 50 % too high. The residual enthalpy and entropy of this phase come from the same Peng–Robinson fugacities.
 
 ##### Liquid Density
 
@@ -2301,7 +2301,7 @@ Dissolved $\ce{CO2}$ sits on its ideal-gas reference, plus its partial molar ent
 \]
 
 
-The rest of the liquid takes the enthalpy of the electrolyte packages (ideal gas less the heat of vaporization). The excess enthalpy of the brine is an option, off by default: when it is on, $H^{E} = -RT^{2}\sum_{i}x_{i}\,\partial\ln\gamma_{i}/\partial T$ from the electrolyte NRTL model over the true species (water, the ions of the salts and the dissolved gases), with every cation–anion pair on NaCl parameters whose enthalpy terms were fitted to the relative apparent molar enthalpy of NaCl solutions of Pitzer, Peiper and Busey  (rms 119 J/mol at 25 °C, 151 at 60 °C and 169 at 100 °C). Only NaCl is validated, and KCl is within 260 J/mol of Parker’s data  up to 2.5 mol/kg. With the option on, the brine heat capacity moves away from the measured one (5 mol/kg NaCl at 20 °C: 3.550 against 3.345 kJ/(kg$\cdot$K), 3.197 with the option off), which is why it stays off. The vapour is the ideal gas plus the residual enthalpy of its Peng–Robinson fugacities. A liquid without water (dense $\ce{CO2}$ that a flash labels liquid) takes the enthalpy of the vapour equation of state, so that its label does not change its enthalpy.
+The rest of the liquid takes the enthalpy of the electrolyte packages (ideal gas less the heat of vaporization). The excess enthalpy of the brine is an option, off by default: when it is on, $H^{E} = -RT^{2}\sum_{i}x_{i}\,\partial\ln\gamma_{i}/\partial T$ from the electrolyte NRTL model over the true species (water, the ions of the salts and the dissolved gases), with every cation–anion pair on NaCl parameters whose enthalpy terms were fitted to the relative apparent molar enthalpy of NaCl solutions of Pitzer, Peiper and Busey  (rms 119 J/mol at 25 °C, 151 at 60 °C and 169 at 100 °C). Only NaCl is validated, and KCl is within 260 J/mol of Parker’s data  up to 2.5 mol/kg. With the option on, the brine heat capacity moves away from the measured one (5 mol/kg NaCl at 20 °C: 3.550 against 3.345 kJ/(kg$\cdot$K), 3.197 with the option off), which is why it stays off. The vapor is the ideal gas plus the residual enthalpy of its Peng–Robinson fugacities. A liquid without water (dense $\ce{CO2}$ that a flash labels liquid) takes the enthalpy of the vapor equation of state, so that its label does not change its enthalpy.
 
 ##### pH and Carbonate Speciation
 
@@ -2352,7 +2352,7 @@ where IAP is the ion activity product from the speciation (Davies coefficients).
 \]
 
 
-with $\log_{10}K_{sp} = a + bT + c/T + d\log_{10}T + eT^{2} + f/T^{2}$. Calcite follows Plummer and Busenberg  (0 to 90 °C), magnesite, siderite and dolomite the measurements of Benezeth et al. (50 to 200, 25 to 250 and 50 to 253 °C), and dawsonite the `llnl.dat` database of PHREEQC , moved to this basis with the second dissociation constant of carbonic acid of Plummer and Busenberg and the ion product of water of `llnl.dat`. Outside these ranges the correlations are extrapolated. The package carries no aluminium species, so dawsonite has a solubility product but no saturation index. Table [25](#tab:storage_ksp) compares the correlations with `llnl.dat`.
+with $\log_{10}K_{sp} = a + bT + c/T + d\log_{10}T + eT^{2} + f/T^{2}$. Calcite follows Plummer and Busenberg  (0 to 90 °C), magnesite, siderite and dolomite the measurements of Benezeth et al. (50 to 200, 25 to 250 and 50 to 253 °C), and dawsonite the `llnl.dat` database of PHREEQC , moved to this basis with the second dissociation constant of carbonic acid of Plummer and Busenberg and the ion product of water of `llnl.dat`. Outside these ranges the correlations are extrapolated. The package carries no aluminum species, so dawsonite has a solubility product but no saturation index. Table [25](#tab:storage_ksp) compares the correlations with `llnl.dat`.
 
 ##### Validity Range and Limitations
 
@@ -2388,7 +2388,7 @@ Tables [20](#tab:storage_co2_solubility) to [25](#tab:storage_ksp) compare the
 
 The NaCl set of Mohammadian et al. lies far from the other NaCl sets (24 % above the model on average and up to 240 % on single points, against 1.5 to 5 % for the others) and is left out of the NaCl total. Also left out: the points of McBride-Wright et al. at 100 MPa (the fit stops at 70 MPa), the points of Kamps et al. without $\ce{CO2}$, the KI and $\ce{AlCl3}$ sets of Al Ghafri et al., and set 5 of Song et al., which repeats the $\ce{CO2}$-free points of sets 1 to 4 and is used once as the brine check.
 
-The short names in the tables refer to the following sources. $\ce{CO2}$ solubility: Messabeb 2016 , Koschel 2006 , Qin 2008 , Lucile 2012 , Tong 2013 , Messabeb 2017 , Wang 2019 , Mohammadian 2015 , Carvalho 2015 , Guo 2016 , Kamps 2007 . Density: Al Ghafri 2012 , Song 2013 , McBride-Wright 2015 , Hebach 2004 . Heat of solution: Koschel 2006 . Water in the $\ce{CO2}$ phase: Kim 2012 , Wang 2018 . Brine vapour pressure: Nasirzadeh 2004 .
+The short names in the tables refer to the following sources. $\ce{CO2}$ solubility: Messabeb 2016 , Koschel 2006 , Qin 2008 , Lucile 2012 , Tong 2013 , Messabeb 2017 , Wang 2019 , Mohammadian 2015 , Carvalho 2015 , Guo 2016 , Kamps 2007 . Density: Al Ghafri 2012 , Song 2013 , McBride-Wright 2015 , Hebach 2004 . Heat of solution: Koschel 2006 . Water in the $\ce{CO2}$ phase: Kim 2012 , Wang 2018 . Brine vapor pressure: Nasirzadeh 2004 .
 
 
 
@@ -2499,7 +2499,7 @@ Kim 2012: dew temperatures at 8.1, 10.1 and 20.1 MPa, 283 to 312 K. Wang 2018: i
 | NaCl 3.5714 mol/kg | check | $14$ | $2.2$ | $+2.2$ | $2.6$ |
 | All                | check | $42$ | $0.9$ | $+0.9$ | $2.6$ |
 
-Table 24: Vapour pressure of water over NaCl brine, 298 to 363 K: bubble pressure of the brine with the CO$_2$ Storage package against Nasirzadeh et al. (2004) (deviation 100 (calc/exp - 1)).
+Table 24: Vapor pressure of water over NaCl brine, 298 to 363 K: bubble pressure of the brine with the CO$_2$ Storage package against Nasirzadeh et al. (2004) (deviation 100 (calc/exp - 1)).
 
 
 
@@ -2534,7 +2534,7 @@ The first row of each mineral is the package. llnl.dat values are moved to the C
 
 - **Saline aquifer injection:** $\ce{CO2}$ solubility, brine density and water content of the $\ce{CO2}$ phase at reservoir $T$, $P$ and salinity.
 
-- **CO$_2$-EOR and injection wells:** $\ce{CO2}$–brine phase behaviour and the heat of solution in the energy balance.
+- **CO$_2$-EOR and injection wells:** $\ce{CO2}$–brine phase behavior and the heat of solution in the energy balance.
 
 - **Long-term storage:** saturation indices of carbonate minerals as a screen for mineral trapping (equilibrium only; no precipitation kinetics).
 
@@ -2669,11 +2669,11 @@ rather than as a ratio $\varphi_i^{L}/\varphi_i^{V}$ of two numbers that both ro
 
 ###### Bracketed density root
 
-The reduced density (packing fraction $\eta$) is found by bracketing the sign changes of $P - P_{\mathrm{calc}}(\eta)$ over the physical range $(0,\,0.7405)$ and selecting the liquid (highest-$\eta$) or vapour (lowest-$\eta$) root. This avoids the spurious low-density roots and the close-packing singularity that a squared-objective minimiser can fall into for a polymer-rich phase.
+The reduced density (packing fraction $\eta$) is found by bracketing the sign changes of $P - P_{\mathrm{calc}}(\eta)$ over the physical range $(0,\,0.7405)$ and selecting the liquid (highest-$\eta$) or vapor (lowest-$\eta$) root. This avoids the spurious low-density roots and the close-packing singularity that a squared-objective minimizer can fall into for a polymer-rich phase.
 
 ###### Bounded site-fraction solve
 
-The site fractions of Equation [52](#eq:pcsaft_xa) are solved by damped successive substitution, which keeps every fraction in $(0,1]$ by construction. An unconstrained minimiser can return a negative fraction and turn the $\ln X^{A_i}$ terms into a non-number, especially for a high-segment associating chain.
+The site fractions of Equation [52](#eq:pcsaft_xa) are solved by damped successive substitution, which keeps every fraction in $(0,1]$ by construction. An unconstrained minimizer can return a negative fraction and turn the $\ln X^{A_i}$ terms into a non-number, especially for a high-segment associating chain.
 
 ##### Liquid–Liquid Equilibrium
 
@@ -2685,11 +2685,11 @@ The density of a polymer phase comes from the equation of state, $\rho = PM/(ZRT
 
 ##### Polydispersity
 
-A real polymer is a mixture of chain lengths, not a single molar mass. The Polymer Characterization tool (on the Tools menu) discretizes a molar-mass distribution into a small number of pseudo-components of the same chemistry and different molar mass, so a polydisperse sample can be modelled directly. Two distributions are provided, Schulz-Zimm (a Gamma distribution) and log-normal; both are entered through the number-average molar mass $M_n$ and the polydispersity index $M_w/M_n$. The cut molar masses and mole fractions are chosen so that the number-average and weight-average molar mass of the cuts equal the targets. The cuts share the base polymer’s parameters, differing only in molar mass (hence segment number), and the liquid–liquid flash resolves them into a dilute and a concentrated phase, fractionating the chain lengths between the two.
+A real polymer is a mixture of chain lengths, not a single molar mass. The Polymer Characterization tool (on the Tools menu) discretizes a molar-mass distribution into a small number of pseudo-components of the same chemistry and different molar mass, so a polydisperse sample can be modeled directly. Two distributions are provided, Schulz-Zimm (a Gamma distribution) and log-normal; both are entered through the number-average molar mass $M_n$ and the polydispersity index $M_w/M_n$. The cut molar masses and mole fractions are chosen so that the number-average and weight-average molar mass of the cuts equal the targets. The cuts share the base polymer’s parameters, differing only in molar mass (hence segment number), and the liquid–liquid flash resolves them into a dilute and a concentrated phase, fractionating the chain lengths between the two.
 
 ##### Copolymers
 
-PC-SAFT also models random and alternating copolymers, following Gross, Spuhl, Tumakaka and Sadowski . A copolymer is treated at the level of its repeat-unit *segments*: the hard-chain and dispersion terms are summed over segment types rather than over whole molecules, so a copolymer of repeat units R and S reuses the pure-component parameters of the two homopolymers. It is defined by the two repeat units, the copolymer composition (the mass fraction of each repeat unit) and the number-average molar mass; the segment number of each type follows from $m_{iR} = w_{iR}\,M\,(m/M)_R$, and the fraction of bonds between like and unlike segments is fixed by the composition. The unlike segment–segment interactions use the same combining rules as the homopolymers, with the segment–segment binary interaction parameters, including an internal repeat-unit correction, read from the interaction-parameter table by the segment CAS numbers (for example the ethylene–propylene correction $k_{ij} = -0.009$ of poly(ethylene-co-propylene)). A copolymer is built from the Polymer Characterization tool by choosing the two repeat units, the mass fraction and the sequence, and then takes part in vapour–liquid and liquid–liquid equilibria like any other compound.
+PC-SAFT also models random and alternating copolymers, following Gross, Spuhl, Tumakaka and Sadowski . A copolymer is treated at the level of its repeat-unit *segments*: the hard-chain and dispersion terms are summed over segment types rather than over whole molecules, so a copolymer of repeat units R and S reuses the pure-component parameters of the two homopolymers. It is defined by the two repeat units, the copolymer composition (the mass fraction of each repeat unit) and the number-average molar mass; the segment number of each type follows from $m_{iR} = w_{iR}\,M\,(m/M)_R$, and the fraction of bonds between like and unlike segments is fixed by the composition. The unlike segment–segment interactions use the same combining rules as the homopolymers, with the segment–segment binary interaction parameters, including an internal repeat-unit correction, read from the interaction-parameter table by the segment CAS numbers (for example the ethylene–propylene correction $k_{ij} = -0.009$ of poly(ethylene-co-propylene)). A copolymer is built from the Polymer Characterization tool by choosing the two repeat units, the mass fraction and the sequence, and then takes part in vapor–liquid and liquid–liquid equilibria like any other compound.
 
 ##### Validation
 
@@ -2715,7 +2715,7 @@ Table 27: PC-SAFT polymer LLE validation
 
 ###### Associating systems (cross-association)
 
-The association term drives every mixture in which two components hydrogen-bond, including the aqueous polymer solutions, and is validated separately. Unlike sites cross-associate between a donor and an acceptor only, and the chemical potential of association follows from the association Helmholtz energy whenever two or more compounds associate, so that the model satisfies the Gibbs-Duhem relation. Table [28](#tab:pcsaft_assoc_val) compares bubble points of water with methanol and ethanol, computed with the water–alcohol $k_{ij}$ shipped in the parameter table (methanol $-0.06$, ethanol $-0.035$, 1-propanol $-0.04$), with isobaric data of Yang et al.  and Kamihama et al. . Bubble temperatures agree within 0.7 K and vapour compositions within 0.03 in mole fraction. With these $k_{ij}$ the three alcohols stay miscible with water over the whole composition range at 298 K, as they are. The two-site water of the parameter table cannot reproduce at the same time the vapour-liquid equilibrium and the infinite-dilution activity coefficients of the alcohols in water; the $k_{ij}$ follow the vapour-liquid data. The same cross-association gives poly(ethylene glycol) in water the correct *sign* of the deviation from Raoult’s law: the water activity is suppressed below the ideal value at every composition and molar mass, the negative deviation that makes the polymer water-soluble.
+The association term drives every mixture in which two components hydrogen-bond, including the aqueous polymer solutions, and is validated separately. Unlike sites cross-associate between a donor and an acceptor only, and the chemical potential of association follows from the association Helmholtz energy whenever two or more compounds associate, so that the model satisfies the Gibbs-Duhem relation. Table [28](#tab:pcsaft_assoc_val) compares bubble points of water with methanol and ethanol, computed with the water–alcohol $k_{ij}$ shipped in the parameter table (methanol $-0.06$, ethanol $-0.035$, 1-propanol $-0.04$), with isobaric data of Yang et al.  and Kamihama et al. . Bubble temperatures agree within 0.7 K and vapor compositions within 0.03 in mole fraction. With these $k_{ij}$ the three alcohols stay miscible with water over the whole composition range at 298 K, as they are. The two-site water of the parameter table cannot reproduce at the same time the vapor-liquid equilibrium and the infinite-dilution activity coefficients of the alcohols in water; the $k_{ij}$ follow the vapor-liquid data. The same cross-association gives poly(ethylene glycol) in water the correct *sign* of the deviation from Raoult’s law: the water activity is suppressed below the ideal value at every composition and molar mass, the negative deviation that makes the polymer water-soluble.
 
 
 
@@ -2732,7 +2732,7 @@ The association term drives every mixture in which two components hydrogen-bond,
 |  | 0.430 | 352.39 | 352.75 | 0.312 | 0.312 |
 |  | 0.910 | 359.70 | 360.01 | 0.559 | 0.589 |
 
-Table 28: PC-SAFT cross-association validation: bubble points of water + alcohol (liquid water mole fraction $x_w$, vapour water mole fraction $y_w$)
+Table 28: PC-SAFT cross-association validation: bubble points of water + alcohol (liquid water mole fraction $x_w$, vapor water mole fraction $y_w$)
 
 
 
@@ -2742,7 +2742,7 @@ The segment-level copolymer model reproduces the two homopolymer limits and inte
 
 ##### Validity Range and Limitations
 
-The polymer model is accurate for non-associating and weakly interacting polymer–solvent systems, where a single small binary interaction parameter $k_{ij}$ captures the mixture, and for the vapour–liquid equilibrium of such systems. A few limitations should be kept in mind. Strongly hydrogen-bonding aqueous systems are reproduced only semi-quantitatively. Cross-association is included and gives the correct sign of the deviation from ideality, but the arithmetic-mean combining rule sets the cross-association energy to the average of the two self-association energies, which is weaker than the water self-association; so the water-rich vapour–liquid branch of poly(ethylene glycol) in water measured by Herskowitz and Gottlieb  still needs a fitted $k_{ij}$ for quantitative agreement, the experimental closed-loop liquid–liquid behaviour is not reproduced, and water–alcohol vapour–liquid equilibrium needs the small $k_{ij}$ shipped for the common alcohols. Oligomers require molar-mass-specific $\sigma$ and $\varepsilon/k$ rather than the asymptotic shipped values. A polydisperse polymer is entered as several pseudo-components, which the Polymer Characterization tool generates from a Schulz-Zimm or log-normal distribution, and the copolymer treatment is limited to two repeat units.
+The polymer model is accurate for non-associating and weakly interacting polymer–solvent systems, where a single small binary interaction parameter $k_{ij}$ captures the mixture, and for the vapor–liquid equilibrium of such systems. A few limitations should be kept in mind. Strongly hydrogen-bonding aqueous systems are reproduced only semi-quantitatively. Cross-association is included and gives the correct sign of the deviation from ideality, but the arithmetic-mean combining rule sets the cross-association energy to the average of the two self-association energies, which is weaker than the water self-association; so the water-rich vapor–liquid branch of poly(ethylene glycol) in water measured by Herskowitz and Gottlieb  still needs a fitted $k_{ij}$ for quantitative agreement, the experimental closed-loop liquid–liquid behavior is not reproduced, and water–alcohol vapor–liquid equilibrium needs the small $k_{ij}$ shipped for the common alcohols. Oligomers require molar-mass-specific $\sigma$ and $\varepsilon/k$ rather than the asymptotic shipped values. A polydisperse polymer is entered as several pseudo-components, which the Polymer Characterization tool generates from a Schulz-Zimm or log-normal distribution, and the copolymer treatment is limited to two repeat units.
 
 #### Ionic Liquids (PC-SAFT) {#sec:ionic_liquids}
 
@@ -2780,7 +2780,7 @@ Hydrogen is a single segment ($m = 1$) with $\sigma = 2.8183$ Å and $\varepsil
 
 ###### Compound files
 
-The temperature correlations of the compound files (liquid density, viscosity in the Vogel-Fulcher-Tammann form, heat capacity, thermal conductivity and surface tension) were fitted to the ILThermo data at 0.1 MPa. In this package the liquid density comes from the equation of state; the density correlation serves other property packages. The critical constants, acentric factor, normal boiling point and vapour pressure in the files are those of the PC-SAFT model fluid: ionic liquids decompose long before they boil, and these values only feed the initial estimates of the flash. The model vapour pressure is higher than the measured one (by about two orders of magnitude for \[emim\]\[Tf$_2$N\] at 400 K ) and still negligible in a process: the solvent does not leave with the gases. The ideal-gas heat capacity is the measured liquid heat capacity less the residual heat capacity of PC-SAFT, so that the package reproduces the liquid heat capacity (Table (tab.)).
+The temperature correlations of the compound files (liquid density, viscosity in the Vogel-Fulcher-Tammann form, heat capacity, thermal conductivity and surface tension) were fitted to the ILThermo data at 0.1 MPa. In this package the liquid density comes from the equation of state; the density correlation serves other property packages. The critical constants, acentric factor, normal boiling point and vapor pressure in the files are those of the PC-SAFT model fluid: ionic liquids decompose long before they boil, and these values only feed the initial estimates of the flash. The model vapor pressure is higher than the measured one (by about two orders of magnitude for \[emim\]\[Tf$_2$N\] at 400 K ) and still negligible in a process: the solvent does not leave with the gases. The ideal-gas heat capacity is the measured liquid heat capacity less the residual heat capacity of PC-SAFT, so that the package reproduces the liquid heat capacity (Table (tab.)).
 
 ###### Liquid viscosity
 
@@ -2798,7 +2798,7 @@ k_{ij}(T) = k_{ij} + k_{ij,T}\,(T - 298.15~\mathrm{K})\tag{56}
 \]
 
 
-and was fitted for each pair of an ionic liquid with $\ce{CO2}$, $\ce{CH4}$, $\ce{N2}$, $\ce{H2}$, $\ce{H2S}$ and water to the ILThermo gas solubilities (liquid mole fraction at $T$ and $P$), Henry constants and water vapour-liquid data. The slope $k_{ij,T}$ was fitted when a pair had data over at least 30 K and 15 points; otherwise $k_{ij}$ is constant. About a quarter of the data sets of each pair (one point in four for a pair with a single set) were held out of the fit and used only to check it. Sets that disagreed with the rest by more than a factor of 1.6 after a first fit were left out; for $\ce{H2}$ only pressures of 10 bar and above were used, because the low-pressure Henry constants of different laboratories differ by a factor of two. Water associates with the ionic liquid through the donor-acceptor cross-association rule of the PC-SAFT package .
+and was fitted for each pair of an ionic liquid with $\ce{CO2}$, $\ce{CH4}$, $\ce{N2}$, $\ce{H2}$, $\ce{H2S}$ and water to the ILThermo gas solubilities (liquid mole fraction at $T$ and $P$), Henry constants and water vapor-liquid data. The slope $k_{ij,T}$ was fitted when a pair had data over at least 30 K and 15 points; otherwise $k_{ij}$ is constant. About a quarter of the data sets of each pair (one point in four for a pair with a single set) were held out of the fit and used only to check it. Sets that disagreed with the rest by more than a factor of 1.6 after a first fit were left out; for $\ce{H2}$ only pressures of 10 bar and above were used, because the low-pressure Henry constants of different laboratories differ by a factor of two. Water associates with the ionic liquid through the donor-acceptor cross-association rule of the PC-SAFT package .
 
 A pair of $\ce{CH4}$, $\ce{N2}$, $\ce{H2}$ or $\ce{H2S}$ without data takes the median of the fitted pairs of the same gas (the generic parameter). $\ce{CO2}$ and water pairs without data are left at $k_{ij} = 0$. Table (tab.) summarizes the pairs; the parameter of every pair, with its deviations, is in the fitting folder of the package source.
 
@@ -2842,7 +2842,7 @@ Table 29: Heat of absorption of CO$_2$ (kJ/mol) from the temperature dependence 
 
 - Physical absorption only. The chemical absorption of $\ce{CO2}$ and $\ce{H2S}$ by the acetates, and by other basic anions, is not represented.
 
-- Below the critical temperature of $\ce{CO2}$ and above its vapour pressure, the $\ce{CO2}$-rich phase is a dense liquid, and the vapour-liquid flash reports it as the vapour; the composition of the ionic-liquid-rich phase is not affected. Above about 190 bar the model may give a single phase, its own mixture critical region.
+- Below the critical temperature of $\ce{CO2}$ and above its vapor pressure, the $\ce{CO2}$-rich phase is a dense liquid, and the vapor-liquid flash reports it as the vapor; the composition of the ionic-liquid-rich phase is not affected. Above about 190 bar the model may give a single phase, its own mixture critical region.
 
 - Liquid-liquid equilibrium of water with the hydrophobic ionic liquids is not fitted. Near a water mole fraction of 0.4 at high temperature the model may predict two liquid phases where the data show one.
 
@@ -2960,7 +2960,7 @@ Table 30: Default binary interaction parameters $k_{ij}$ of the Asphaltenes (PC-
 
 Each flash runs in three steps.
 
-1.  The PC-SAFT flash of the package computes the vapour and liquid phases (and a water-rich liquid when there is one). The oil is the liquid that holds most of the asphaltene.
+1.  The PC-SAFT flash of the package computes the vapor and liquid phases (and a water-rich liquid when there is one). The oil is the liquid that holds most of the asphaltene.
 
 2.  A stability test  on the oil decides whether an asphaltene-rich phase forms. The test starts from two asphaltene-rich trial phases (asphaltene mole fractions of 0.3 and 0.05) and minimizes the modified tangent plane distance
 
@@ -2975,7 +2975,7 @@ tm^{*}(\mathbf{W}) = 1 + \sum_i W_i \left( \ln W_i + \ln\hat\varphi_i(\mathbf{W}
 
     by successive substitution, accelerated every fifth step by the general dominant eigenvalue method . The oil is unstable when $tm^{*} < -10^{-6}$ at a trial phase that is richer in asphaltene than the oil (more than twice its asphaltene mole fraction); a trial that falls back near the oil composition is discarded, so the noise of the density solution never splits a stable oil.
 
-3.  An unstable oil is split into the oil and the asphaltene-rich phase by successive substitution on a liquid–liquid Rachford–Rice equation, finished by Newton’s method on the mole numbers of the asphaltene-rich phase. Below the bubble point the vapour, the oil and the asphaltene-rich phase are solved together, with a two-unknown Rachford–Rice equation and then Newton’s method, since taking the asphaltene out of the oil changes the vapour fraction and the reverse. With a water-rich liquid the precipitate is taken out of the oil and the rest of the fluid is flashed again.
+3.  An unstable oil is split into the oil and the asphaltene-rich phase by successive substitution on a liquid–liquid Rachford–Rice equation, finished by Newton’s method on the mole numbers of the asphaltene-rich phase. Below the bubble point the vapor, the oil and the asphaltene-rich phase are solved together, with a two-unknown Rachford–Rice equation and then Newton’s method, since taking the asphaltene out of the oil changes the vapor fraction and the reverse. With a water-rich liquid the precipitate is taken out of the oil and the rest of the fluid is flashed again.
 
 Pressure–enthalpy and pressure–entropy flashes iterate on the temperature with this pressure–temperature flash, starting from the result of the PC-SAFT flash; the volume-specified flashes add the asphaltene-rich phase at the temperature and pressure they find.
 
@@ -3294,7 +3294,7 @@ Table 34: Compound Subset package: test cases
 
 ##### Overview {#overview-90}
 
-The Patel–Teja (PT) equation of state  is a three-parameter cubic EOS that generalises the Peng–Robinson and Soave–Redlich–Kwong forms by introducing an additional volume-translation parameter $c$:
+The Patel–Teja (PT) equation of state  is a three-parameter cubic EOS that generalizes the Peng–Robinson and Soave–Redlich–Kwong forms by introducing an additional volume-translation parameter $c$:
 
 
 <a id="eq:pt_eos"></a>
@@ -3305,7 +3305,7 @@ P = \frac{RT}{v - b}
 \]
 
 
-This extra degree of freedom substantially improves liquid-density predictions for polar and non-polar fluids without sacrificing vapour–liquid equilibrium accuracy .
+This extra degree of freedom substantially improves liquid-density predictions for polar and non-polar fluids without sacrificing vapor–liquid equilibrium accuracy .
 
 ##### Temperature Dependence of the Attractive Parameter
 
@@ -3363,7 +3363,7 @@ The dimensionless parameters $\Omega_{b}$ and $\Omega_{a}$ satisfy:
 \]
 
 
-where $\zeta_{\mathrm{c}} = P_{\mathrm{c}} v_{\mathrm{c}} / (RT_{\mathrm{c}})$ is the critical compressibility factor. If $\zeta_{\mathrm{c}}$ is not known it is estimated from the Patel–Teja generalised correlation:
+where $\zeta_{\mathrm{c}} = P_{\mathrm{c}} v_{\mathrm{c}} / (RT_{\mathrm{c}})$ is the critical compressibility factor. If $\zeta_{\mathrm{c}}$ is not known it is estimated from the Patel–Teja generalized correlation:
 
 
 \[
@@ -3666,7 +3666,7 @@ This formulation reduces computational cost while preserving accuracy for indust
 
 ##### Overview {#overview-95}
 
-The SAFT-VR Mie EOS of Lafitte et al.  uses the generalised Mie pair potential instead of the hard-sphere/square-well potentials of earlier SAFT variants. This provides an additional degree of freedom in modelling the “softness” of the repulsive core and the range of the attractive well.
+The SAFT-VR Mie EOS of Lafitte et al.  uses the generalized Mie pair potential instead of the hard-sphere/square-well potentials of earlier SAFT variants. This provides an additional degree of freedom in modeling the “softness” of the repulsive core and the range of the attractive well.
 
 ##### Mie Potential
 
@@ -3782,7 +3782,7 @@ A second-order correction $u^{\mathrm{FH2}}$ is available for the lightest speci
 
 ##### Dimensionless Quantum Parameter
 
-The strength of the quantum correction is characterised by the de Broglie parameter:
+The strength of the quantum correction is characterized by the de Broglie parameter:
 
 
 \[

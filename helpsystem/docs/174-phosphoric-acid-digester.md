@@ -15,9 +15,9 @@ The rock, the sulfuric acid, the recycle acid and any water mix in the attack ta
 \]
 
 
-with the hemihydrate as an option. The apatite that doesn’t react stays in the cake, so the attack efficiency carries the unattacked and the co-crystallised P<sub>2</sub>O<sub>5</sub> together. Of the HF released, a share leaves with the off-gas as SiF<sub>4</sub> while quartz is left, a share stays in the cake as CaF<sub>2</sub>, and the rest forms H<sub>2</sub>SiF<sub>6</sub> in the acid.
+with the hemihydrate as an option. The apatite that doesn’t react stays in the cake, so the attack efficiency carries the unattacked and the co-crystallized P<sub>2</sub>O<sub>5</sub> together. Of the HF released, a share leaves with the off-gas as SiF<sub>4</sub> while quartz is left, a share stays in the cake as CaF<sub>2</sub>, and the rest forms H<sub>2</sub>SiF<sub>6</sub> in the acid.
 
-**Energy:** The block works adiabatic, with the duty of an energy stream, at a fixed temperature (the heat to remove goes to the energy stream), or with a vacuum flash cooler. With the flash cooler the block keeps the slurry at its temperature by evaporating water, and that vapour leaves with the off-gas at the boiling pressure of the liquid, $a_w P^{sat}(T)$.
+**Energy:** The block works adiabatic, with the duty of an energy stream, at a fixed temperature (the heat to remove goes to the energy stream), or with a vacuum flash cooler. With the flash cooler the block keeps the slurry at its temperature by evaporating water, and that vapor leaves with the off-gas at the boiling pressure of the liquid, $a_w P^{sat}(T)$.
 
 **Hydrate boundary:** The block reports the temperature of the gypsum/hemihydrate boundary of its liquid,
 

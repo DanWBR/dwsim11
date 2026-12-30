@@ -449,13 +449,75 @@ La pression de sortie est calculée comme la pression d’entrée moins la perte
 
 Cet objet n’a aucun paramètre de sortie.
 
+#### **Storage Sphere**
+
+The Storage Sphere models a pressurized storage sphere, such as an LPG sphere: a liquid stored under its own vapor. The user gives the diameter of the sphere, the fill level and the storage temperature, and the sphere takes the composition of its inlet streams. It finds the content at saturation that fills the sphere to that level and reports the pressure, the liquid and vapor masses and the inventory. The liquid leaves through the outlet at the bottom and the vapor through the outlet at the top. The sphere also holds design, relief, fire protection and support data, which the Process Safety studies and the 3D plant model read. In dynamic mode it works as the two-phase vessel, with the volume of the sphere.
+
+###### *Paramètres d’entrée* {#paramètres-dentrée-1-.unnumbered}
+
+- Sphere diameter: inside diameter of the sphere.
+
+- Fill level: liquid as a percentage of the volume of the sphere.
+
+- Storage temperature: temperature of the content. When the option to store at the temperature of the inlet is on, the sphere takes the mass-weighted temperature of its inlet streams.
+
+- Vapor outlet flow: mass flow drawn through the vapor outlet at the top (zero for a closed equalization line).
+
+- Design pressure, design temperature and set pressure of the relief valve: the sphere shows a warning when the content reaches them.
+
+- Maximum fill level: the sphere shows a warning when the fill level is above it.
+
+- Fire protection: fireproofing on the legs and its fire rating, water spray and insulation.
+
+- Supports and access: number of legs (zero lets the 3D model choose it from the diameter), elevation of the bottom of the sphere above grade, stair to the top and platform on the top.
+
+###### *Méthode de calcul* {#méthode-de-calcul-1-.unnumbered}
+
+The volume of the sphere is $V=\pi D^{3}/6$ , where $D$ is the inside diameter (m) and $V$ is the volume (m $^{3}$ ).
+
+The sphere mixes its inlet streams and takes their overall composition $z$ . At the storage temperature $T$ , a flash at temperature and molar vapor fraction $\beta$ gives the pressure and the molar volumes of the liquid, $v_{L}$ , and of the vapor, $v_{V}$ (m $^{3}$ /mol). The sphere searches for the vapor fraction at which the liquid takes the fill fraction $f$ of the volume:
+
+
+
+\[
+\frac{(1-\beta)\,v_{L}}{(1-\beta)\,v_{L}+\beta\,v_{V}}=f
+\]
+
+
+The pressure of the flash at that vapor fraction is the pressure of the vapor space. The number of moles in the sphere is $n=V/\left[(1-\beta)\,v_{L}+\beta\,v_{V}\right]$ , and the liquid and vapor masses follow from the phase molar masses.
+
+The liquid height $h$ (m) is the height of the spherical cap that holds the liquid volume $V_{L}$ (m $^{3}$ ), with $R=D/2$ :
+
+
+
+\[
+V_{L}=\frac{\pi h^{2}(3R-h)}{3}
+\]
+
+
+The wetted area of the shell is the area of that cap, $A_{w}=2\pi Rh$ (m $^{2}$ ). The liquid outlet leaves at the pressure of the vapor space plus the head of the liquid above the bottom, $P_{b}=P+\rho_{L}\,g\,h$ , where $P$ is the pressure of the vapor space (Pa), $\rho_{L}$ is the density of the liquid (kg/m $^{3}$ ) and $g$ is the standard gravity (9.80665 m/s $^{2}$ ).
+
+The vapor outlet carries the vapor drawn at the top, with the composition of the vapor of the content, and the liquid outlet carries the rest of the inlet. The heat duty is the enthalpy of the outlets minus the enthalpy of the inlets, and an energy stream connected to the sphere receives it.
+
+###### *Paramètres de sortie* {#paramètres-de-sortie-2-.unnumbered}
+
+- Pressure of the vapor space and pressure at the bottom.
+
+- Temperature and molar vapor fraction of the content.
+
+- Volume of the sphere, liquid and vapor volumes, liquid, vapor and total masses, and the liquid and vapor densities.
+
+- Liquid height and wetted area.
+
+- Heat duty.
+
 #### **Segment de conduite**
 
 L’opération unitaire segment de conduite (*Pipe Segment*) modélise l’écoulement monophasique et diphasique d’un fluide dans des réseaux de tuyauterie, en calculant la perte de charge et le transfert de chaleur sur la longueur de la conduite. Plusieurs corrélations de perte de charge très utilisées sont disponibles (voir ci-dessous). Le profil thermique peut être calculé de façon rigoureuse en spécifiant des coefficients de transfert thermique et les conditions ambiantes. En combinant plusieurs segments de conduite avec l’opération logique Recyclage, on peut modéliser des réseaux de tuyauterie complexes (par exemple, des réseaux de distribution d’eau).
 
 La conduite est subdivisée en sections, dont chacune peut représenter un tube droit, un raccord (vanne, coude, té, etc.) ou un changement d’élévation. Chaque section est en outre discrétisée en un nombre d’incréments spécifié par l’utilisateur pour l’intégration numérique des profils de pression et de température.
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-1-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-2-.unnumbered}
 
 - Profil hydraulique: l’éditeur de profil hydraulique de la conduite permet à l’utilisateur de définir le type de chaque section (tube droit, raccord, etc.), le nombre d’incréments de calcul, le matériau de la conduite, la longueur, le changement d’élévation, les diamètres interne et externe et, pour une section droite, son azimut en plan.
 
@@ -482,7 +544,7 @@ Le profil conserve aussi le point où la conduite commence dans l’usine. Lorsq
 
 
 
-###### *Méthode de calcul* {#méthode-de-calcul-1-.unnumbered}
+###### *Méthode de calcul* {#méthode-de-calcul-2-.unnumbered}
 
 Le segment de conduite est résolu par une progression incrémentale sur la longueur de la conduite, avec des bilans de matière et d’énergie couplés à chaque incrément. L’algorithme utilise trois boucles d’itération imbriquées: la boucle externe avance d’incrément en incrément, la boucle intermédiaire fait converger la température et la boucle interne fait converger la pression. La procédure à chaque incrément est la suivante:
 
@@ -509,7 +571,7 @@ Q=UA\Delta T_{ml}
 
 7.  Une fois que la pression et la température ont toutes deux convergé dans leurs tolérances respectives, les conditions de sortie calculées deviennent les conditions d’entrée de l’incrément suivant, et la procédure se répète.
 
-###### *Paramètres de sortie* {#paramètres-de-sortie-2-.unnumbered}
+###### *Paramètres de sortie* {#paramètres-de-sortie-3-.unnumbered}
 
 - Delta-T: variation de température dans le segment de conduite.
 
@@ -815,15 +877,15 @@ Si $f_{T}$ est inférieur à la tolérance de convergence, la température a con
 
 La vanne modélise un processus de laminage isenthalpique: le fluide subit une réduction de pression à enthalpie constante, et la température de sortie et l’état de phase sont déterminés par un flash pression–enthalpie (PH) à la pression réduite.
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-2-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-3-.unnumbered}
 
 - Perte de charge: différence de pression entre les courants de sortie et d’entrée.
 
-###### *Méthode de calcul* {#méthode-de-calcul-2-.unnumbered}
+###### *Méthode de calcul* {#méthode-de-calcul-3-.unnumbered}
 
 La pression de sortie est calculée comme la pression d’entrée moins la perte de charge spécifiée. Un flash pression–enthalpie (PH) à la pression de sortie et à l’enthalpie d’entrée détermine alors la température de sortie et l’état de phase. Comme le processus est isenthalpique, la température de sortie est généralement égale ou inférieure à la température d’entrée (refroidissement de Joule–Thomson), sauf pour les fluides dont le coefficient de Joule–Thomson est négatif aux conditions de fonctionnement.
 
-###### *Paramètres de sortie* {#paramètres-de-sortie-3-.unnumbered}
+###### *Paramètres de sortie* {#paramètres-de-sortie-4-.unnumbered}
 
 - Delta-T: chute de température observée dans le processus de détente de la vanne.
 
@@ -891,7 +953,7 @@ Le mode de calcul décide quelles valeurs l’utilisateur spécifie et lesquelle
 
 - Déplacement positif: le débit provient de la cylindrée, de la vitesse et du rendement volumétrique (voir ci-dessous).
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-3-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-4-.unnumbered}
 
 - Rendement (%): rendement adiabatique de la pompe. Il est utilisé dans tous les modes, sauf Courbes caractéristiques avec une courbe de rendement.
 
@@ -901,7 +963,7 @@ Le mode de calcul décide quelles valeurs l’utilisateur spécifie et lesquelle
 
 - Déplacement positif: la cylindrée par tour, le rendement volumétrique, le réglage de la soupape de décharge, la vitesse de fonctionnement et la pression de sortie.
 
-###### *Méthode de calcul* {#méthode-de-calcul-3-.unnumbered}
+###### *Méthode de calcul* {#méthode-de-calcul-4-.unnumbered}
 
 Dans les modes Élévation de pression et Pression de sortie, la pression de refoulement est connue:
 
@@ -981,7 +1043,7 @@ $g$ accélération de la pesanteur
 
 
 
-###### *Paramètres de sortie* {#paramètres-de-sortie-4-.unnumbered}
+###### *Paramètres de sortie* {#paramètres-de-sortie-5-.unnumbered}
 
 - Élévation de pression et Pression de sortie, lorsqu’elles ne sont pas la spécification.
 
@@ -1011,7 +1073,7 @@ Les débits volumique et massique délivrés sont rapportés comme propriétés 
 
 Le compresseur/détendeur modélise la compression ou la détente d’un courant en phase vapeur. Le processus de référence idéal est isentropique (entropie constante); les irréversibilités sont prises en compte par un rendement spécifié par l’utilisateur. L’utilisateur choisit entre un trajet thermodynamique adiabatique (isentropique) ou polytropique, selon les données de performance disponibles.
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-4-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-5-.unnumbered}
 
 - Delta-P: variation de pression dans l’équipement.
 
@@ -1021,7 +1083,7 @@ Le compresseur/détendeur modélise la compression ou la détente d’un courant
 
 - Trajet thermodynamique: sélectionnez le trajet thermodynamique selon les données expérimentales/de terrain disponibles.
 
-###### *Méthode de calcul* {#méthode-de-calcul-4-.unnumbered}
+###### *Méthode de calcul* {#méthode-de-calcul-5-.unnumbered}
 
 La puissance isentropique (adiabatique) ou polytropique est calculée par:
 
@@ -1673,7 +1735,7 @@ Pour l’absorption de gaz, connectez l’alimentation gazeuse à un étage proc
 
 L’échangeur de chaleur (*Heat Exchanger*) modélise un dispositif d’échange de chaleur à contre-courant entre deux courants. Il prend en charge le changement de phase (ébullition, condensation) et l’écoulement multiphasique de chaque côté, en évaluant les variations d’enthalpie avec le paquet de propriétés sélectionné afin de tenir correctement compte des effets de chaleur latente.
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-5-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-6-.unnumbered}
 
 L’échangeur de chaleur de DWSIM a sept modes de calcul:
 
@@ -2216,7 +2278,7 @@ $\left(1+\frac{Ys}{D_{i}}\right)$ est obtenu à partir des abaques des Figures [
 
 L’aéroréfrigérant (*Air Cooler*) modélise un échangeur de chaleur à ailettes ventilé dans lequel le fluide de procédé circule dans des faisceaux de tubes et l’air ambiant est le fluide de refroidissement côté calandre (externe). Le calcul repose sur une variante simplifiée du modèle de transfert de chaleur des échangeurs à calandre et tubes.
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-6-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-7-.unnumbered}
 
 Le modèle d’aéroréfrigérant de DWSIM a trois modes de calcul:
 
@@ -2256,7 +2318,7 @@ où $\dot{m}$ est le débit massique et $\Delta H$ est la variation d’enthalpi
 
 Le séparateur de constituants (*Component Separator*) est une opération unitaire idéalisée de bilan de matière qui répartit les constituants de l’alimentation entre deux courants de produit selon des fractions de répartition ou des débits absolus spécifiés par l’utilisateur. Aucun équilibre thermodynamique n’est résolu pour la séparation elle-même; une fois la répartition des constituants appliquée, le bilan d’énergie et les états de phase des courants de sortie sont calculés par des calculs de flash.
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-7-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-8-.unnumbered}
 
 - Courant spécifié: définit le courant auquel les spécifications de séparation seront appliquées. ”0” correspond au courant de sortie 1 (tête) et ”1” correspond au courant de sortie 2 (fond).
 
@@ -2268,7 +2330,7 @@ Le séparateur de constituants (*Component Separator*) est une opération unitai
 
 Ce modèle met en œuvre la norme ISO 5167 pour les débitmètres à plaque à orifice mince. Il calcule la pression différentielle aux bornes de l’orifice ainsi que la perte de charge permanente. Utilisé avec l’opération logique Ajustement, il peut servir à retrouver par calcul inverse les débits d’un courant à partir d’une pression différentielle mesurée.
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-8-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-9-.unnumbered}
 
 - Prises de pression: sélectionnez l’option qui correspond à la disposition des prises pour la lecture de la pression.
 
@@ -2324,13 +2386,13 @@ Les langages pris en charge sont IronPython, IronRuby, VBScript et JScript. Vous
 
 Le séparateur de solides (*Solids Separator*) répartit un courant d’alimentation multiphasique en un produit liquide et un produit solide, selon des efficacités de séparation spécifiées par l’utilisateur pour chaque phase.
 
-###### *Paramètres d’entrée* {#paramètres-dentrée-9-.unnumbered}
+###### *Paramètres d’entrée* {#paramètres-dentrée-10-.unnumbered}
 
 - Efficacité de séparation des solides (*Solids Separation Efficiency*): définit la quantité de solides dans le courant liquide. Une efficacité de 100% signifie qu’il n’y a pas de solides dans le courant liquide.
 
 - Efficacité de séparation des liquides (*Liquids Separation Efficiency*): définit la quantité de liquide dans le courant solide. Une efficacité de 100% signifie qu’il n’y a pas de liquide dans le courant solide.
 
-###### *Méthode de calcul* {#méthode-de-calcul-5-.unnumbered}
+###### *Méthode de calcul* {#méthode-de-calcul-6-.unnumbered}
 
 Le séparateur de solides effectue un bilan de matière par constituant, en répartissant les phases solide et liquide du courant d’entrée entre deux courants de produit distincts selon les efficacités spécifiées.
 
@@ -2338,7 +2400,7 @@ Le séparateur de solides effectue un bilan de matière par constituant, en rép
 
 Dans un filtre continu, l’alimentation, le filtrat et le gâteau se déplacent à des débits constants en régime permanent. Il est évident que le procédé se compose de plusieurs étapes en série - formation du gâteau, lavage, séchage et décharge - et que chaque étape implique un changement progressif et continu des conditions. La perte de charge à travers le filtre pendant la formation du gâteau est cependant maintenue constante.
 
-###### *Méthode de calcul* {#méthode-de-calcul-6-.unnumbered}
+###### *Méthode de calcul* {#méthode-de-calcul-7-.unnumbered}
 
 Pour un filtre à gâteau continu, l’équation qui relie les caractéristiques du filtre au taux de production de solides est
 
@@ -7891,7 +7953,7 @@ Après l’intégration, le courant de sortie est séparé à la fraction massiq
 
 \[
 \begin{align}
-    \dot{m}_{\mathrm{vapour}} &= \dot{m}\,\psi_v
+    \dot{m}_{\mathrm{vapor}} &= \dot{m}\,\psi_v
     \tag{185}\\
     \dot{m}_{\mathrm{liquid}} &= \dot{m}\,(1 - \psi_v)
     \tag{186}
@@ -7901,7 +7963,7 @@ Après l’intégration, le courant de sortie est séparé à la fraction massiq
 
 ##### Profil d’évaporation. {#profil-dévaporation.}
 
-À chaque pas d’intégration, le modèle enregistre un élément de profil qui contient: la température, la pression, la chaleur cumulée ajoutée, la chaleur de vaporisation ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapour}} - h_{\mathrm{liquid}}$), ainsi que les fractions de phases vapeur et liquide, les masses volumiques, les enthalpies, les capacités calorifiques et les conductivités thermiques. Ce profil peut être exporté ou utilisé pour des calculs détaillés de dimensionnement de l’échangeur.
+À chaque pas d’intégration, le modèle enregistre un élément de profil qui contient: la température, la pression, la chaleur cumulée ajoutée, la chaleur de vaporisation ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapor}} - h_{\mathrm{liquid}}$), ainsi que les fractions de phases vapeur et liquide, les masses volumiques, les enthalpies, les capacités calorifiques et les conductivités thermiques. Ce profil peut être exporté ou utilisé pour des calculs détaillés de dimensionnement de l’échangeur.
 
 ##### Paramètres du modèle. {#paramètres-du-modèle.-1}
 

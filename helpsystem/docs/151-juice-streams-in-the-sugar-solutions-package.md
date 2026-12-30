@@ -13,7 +13,7 @@ Orange juice doesn’t need a package of its own. The Sugar Solutions package re
 | Citric acid | Citric acid (juice) | dissolved solid, Margules term with water |
 | Juice non-sugars | Orange Juice Non-Sugars | dissolved solid, Margules term with water |
 | Insoluble solids | Orange Pulp Solids | always solid, outside the liquid model |
-| Aroma | methanol, acetaldehyde, the esters, the aldehydes, linalool and the terpenes, when the compound has a vapour pressure | Henry solute in the juice water |
+| Aroma | methanol, acetaldehyde, the esters, the aldehydes, linalool and the terpenes, when the compound has a vapor pressure | Henry solute in the juice water |
 
 
 
@@ -47,7 +47,7 @@ A_a(T) = \ln H_{px,a}(T) - \ln p^*_a(T),
 \]
 
 
-with $H_{px}$ the Henry constant on the mole fraction basis and $p^*$ the vapour pressure of the compound. At infinite dilution in water, the partial pressure of the compound is $x_a H_{px,a}$, whatever its own vapour pressure. In an oil phase ($x_S$ near zero) the aroma compounds mix ideally and reject the water, so d-limonene and water split into two liquids. The Henry constants of methanol, ethyl acetate and ethyl butyrate are fits to measured infinite dilution activity coefficients \[8, 9\]; the others follow van ’t Hoff from the recommended values of Sander \[10\].
+with $H_{px}$ the Henry constant on the mole fraction basis and $p^*$ the vapor pressure of the compound. At infinite dilution in water, the partial pressure of the compound is $x_a H_{px,a}$, whatever its own vapor pressure. In an oil phase ($x_S$ near zero) the aroma compounds mix ideally and reject the water, so d-limonene and water split into two liquids. The Henry constants of methanol, ethyl acetate and ethyl butyrate are fits to measured infinite dilution activity coefficients \[8, 9\]; the others follow van ’t Hoff from the recommended values of Sander \[10\].
 
 Above 330 K the Henry constants extrapolate their slope at 298 K, which overstates the volatility of the alcohols at the first effect of an evaporator by 27 to 51 %. The blocks say so in their notes.
 

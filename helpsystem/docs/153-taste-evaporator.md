@@ -2,15 +2,15 @@
 
 The block is the thermally accelerated short time evaporator of a juice plant: 2 to 7 falling film effects in series with forward feed. The juice and the steam heat (an energy stream) enter; the concentrate, the first effect condensate (the essence strip) and the condensate of the other effects leave.
 
-- **Effects:** each effect works at the saturation pressure of its vapour temperature (by default the 190, 175, 150, 130 and 110 °F of the DOE balance \[12\]). The juice boils above it by the boiling point rise of the package, because each effect is a flash of the juice at that pressure with its enthalpy.
+- **Effects:** each effect works at the saturation pressure of its vapor temperature (by default the 190, 175, 150, 130 and 110 °F of the DOE balance \[12\]). The juice boils above it by the boiling point rise of the package, because each effect is a flash of the juice at that pressure with its enthalpy.
 
-- **Preheaters:** from the last effect to the second, the preheater of each effect takes the vapour that heats that effect and brings the juice to the temperature of that vapour less the approach (10 °F).
+- **Preheaters:** from the last effect to the second, the preheater of each effect takes the vapor that heats that effect and brings the juice to the temperature of that vapor less the approach (10 °F).
 
 - **Pasteurization:** live steam heats the juice to the pasteurization temperature (96 °C by default; 95 to 98 °C for 10 to 30 s \[11\]) before the first effect, where the juice flashes.
 
-- **Heat of each effect:** the first effect takes the live steam; each later effect takes the vapour of the effect before it, less what its preheater takes and the heat loss (2 % by default).
+- **Heat of each effect:** the first effect takes the live steam; each later effect takes the vapor of the effect before it, less what its preheater takes and the heat loss (2 % by default).
 
-- **Condensate flash:** the condensate of each steam chest flows to the next chest and flashes at its lower pressure, so its sensible heat adds to the heating vapour, as in the DOE balance.
+- **Condensate flash:** the condensate of each steam chest flows to the next chest and flashes at its lower pressure, so its sensible heat adds to the heating vapor, as in the DOE balance.
 
 - **Steam:** the block solves the steam of the first effect for the Brix of the concentrate.
 

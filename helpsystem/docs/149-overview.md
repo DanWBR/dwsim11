@@ -12,5 +12,5 @@ The orange juice tools model a plant that makes frozen concentrated orange juice
 
 - the *Orange juice plant* case of the Case Library, which joins them.
 
-The extractors, the finisher, the coolers and the feed mill of a plant are the DWSIM component separators, heaters and coolers. The viscosity of the concentrate, the colour and flavour changes of the juice and the enzyme inactivation aren’t modeled.
+The extractors, the finisher, the coolers and the feed mill of a plant are the DWSIM component separators, heaters and coolers. The viscosity of the concentrate, the color and flavor changes of the juice and the enzyme inactivation aren’t modeled.
 

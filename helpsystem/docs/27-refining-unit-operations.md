@@ -1,12 +1,12 @@
 # Refining Unit Operations
 
-This section describes a suite of shortcut unit operation models intended for conceptual design, mass/energy balance closure, and techno-economic screening of petroleum refineries. Each model is a steady-state, explicit calculation that captures the principal yield, conversion, and contaminant-partitioning behaviour of its reference process without requiring detailed kinetic parameter tuning. All models share a common contaminant vector (sulfur, nitrogen, mercaptan sulfur, Ni/V/Fe, CCR, asphaltenes, TAN) that is carried across the flowsheet through mass-weighted pseudocomponent partitioning.
+This section describes a suite of shortcut unit operation models intended for conceptual design, mass/energy balance closure, and techno-economic screening of petroleum refineries. Each model is a steady-state, explicit calculation that captures the principal yield, conversion, and contaminant-partitioning behavior of its reference process without requiring detailed kinetic parameter tuning. All models share a common contaminant vector (sulfur, nitrogen, mercaptan sulfur, Ni/V/Fe, CCR, asphaltenes, TAN) that is carried across the flowsheet through mass-weighted pseudocomponent partitioning.
 
 #### Shortcut Crude Distillation Unit (CDU)
 
 ##### Overview {#overview-38}
 
-The **Shortcut CDU** models an atmospheric (optionally coupled with vacuum) crude distillation tower as a set of TBP-cut-point separations. The feed crude assay is characterised by a set of pseudocomponents generated from the bulk TBP curve following the method of Riazi and Daubert . No tray-by-tray calculation is performed; the tower is treated as an idealised sequence of sharp cuts with user-specified overlap expressed through a cut-point uncertainty band.
+The **Shortcut CDU** models an atmospheric (optionally coupled with vacuum) crude distillation tower as a set of TBP-cut-point separations. The feed crude assay is characterized by a set of pseudocomponents generated from the bulk TBP curve following the method of Riazi and Daubert . No tray-by-tray calculation is performed; the tower is treated as an idealized sequence of sharp cuts with user-specified overlap expressed through a cut-point uncertainty band.
 
 ##### Stream Topology {#stream-topology-6}
 
@@ -67,9 +67,9 @@ x_k^{\mathrm{cont}} = f_{\mathrm{cont}}(T_{b,k})\tag{3}
 \]
 
 
-with a mass-balance closure step that renormalises the distribution so that the total contaminant mass across all products matches the feed.
+with a mass-balance closure step that renormalizes the distribution so that the total contaminant mass across all products matches the feed.
 
-#### Hydrodesulphurisation (HDS) Reactor
+#### Hydrodesulfurization (HDS) Reactor
 
 ##### Overview {#overview-39}
 
@@ -87,7 +87,7 @@ The **Shortcut HDS** model represents a fixed-bed hydrotreating reactor operatin
 |:----------------|:------------------|:----------------------------------------|
 | Feed In         | Inlet (material)  | Hydrocarbon feed                        |
 | H$_2$ Make-up | Inlet (material)  | Hydrogen feed                           |
-| Product Out     | Outlet (material) | Desulfurised hydrocarbon                |
+| Product Out     | Outlet (material) | Desulfurized hydrocarbon                |
 | Sour Gas Out    | Outlet (material) | H$_2$S + NH$_3$ + unreacted H$_2$ |
 
 
@@ -390,7 +390,7 @@ where $s_i$ is the RON sensitivity (typically $s_{\mathrm{H_2}}>0$, $s_{\mathrm{
 
 ##### Overview {#overview-44}
 
-The **Shortcut Amine Treater** separates H$_2$S and CO$_2$ from a sour gas using an aqueous alkanolamine solvent. Rather than resolving the vapour–liquid equilibrium of the reactive H$_2$S/CO$_2$/amine system, the unit uses user-specified removal fractions calibrated against rigorous column simulations or operating data.
+The **Shortcut Amine Treater** separates H$_2$S and CO$_2$ from a sour gas using an aqueous alkanolamine solvent. Rather than resolving the vapor–liquid equilibrium of the reactive H$_2$S/CO$_2$/amine system, the unit uses user-specified removal fractions calibrated against rigorous column simulations or operating data.
 
 ##### Stream Topology {#stream-topology-12}
 
@@ -606,7 +606,7 @@ The blended RON, MON, olefins, aromatics and RVP are written to the outlet strea
 
 ##### Overview {#overview-47}
 
-The **Shortcut Isomerization** unit converts light straight-run naphtha (C$_5$–C$_6$) to a high-octane isomerate through $n$-paraffin to iso-paraffin rearrangement over a Pt/Al$_2$O$_3$-Cl or zeolitic catalyst. Yields are parameterised as a function of the octane uplift from feed RON to isomerate RON.
+The **Shortcut Isomerization** unit converts light straight-run naphtha (C$_5$–C$_6$) to a high-octane isomerate through $n$-paraffin to iso-paraffin rearrangement over a Pt/Al$_2$O$_3$-Cl or zeolitic catalyst. Yields are parameterized as a function of the octane uplift from feed RON to isomerate RON.
 
 ##### Stream Topology {#stream-topology-15}
 
@@ -644,7 +644,7 @@ The heater duty is $\dot Q = h_{\mathrm{heater}}\, \dot m_{\mathrm{feed}}$. Sulf
 
 ##### Overview {#overview-48}
 
-The **Shortcut Alkylation** unit models the acid-catalysed alkylation of isobutane with light olefins (propylene and butenes) to produce a high-octane, low-sulfur alkylate. The model is a lumped olefin-conversion yield calculation at a specified reactor temperature, pressure, iC$_4$/olefin mol ratio, and olefin conversion.
+The **Shortcut Alkylation** unit models the acid-catalyzed alkylation of isobutane with light olefins (propylene and butenes) to produce a high-octane, low-sulfur alkylate. The model is a lumped olefin-conversion yield calculation at a specified reactor temperature, pressure, iC$_4$/olefin mol ratio, and olefin conversion.
 
 ##### Stream Topology {#stream-topology-16}
 
@@ -718,7 +718,7 @@ In any unit operation, the outlet-stream contaminant vector is computed by mass-
 
 #### PNA-Aware Yield Modulation {#sec:refining_pna}
 
-In addition to the contaminant vector, each pseudocomponent may carry a paraffin / naphthene / aromatic (PNA) composition triplet $(x_{\mathrm{P}}, x_{\mathrm{N}}, x_{\mathrm{A}})$ estimated at characterisation time from the TBP curve and bulk SG (see the Petroleum Characterization section) or overridden by the user. The feed-average PNA composition is aggregated as a mass-weighted mean over those feed pseudocomponents that have a PNA triplet set:
+In addition to the contaminant vector, each pseudocomponent may carry a paraffin / naphthene / aromatic (PNA) composition triplet $(x_{\mathrm{P}}, x_{\mathrm{N}}, x_{\mathrm{A}})$ estimated at characterization time from the TBP curve and bulk SG (see the Petroleum Characterization section) or overridden by the user. The feed-average PNA composition is aggregated as a mass-weighted mean over those feed pseudocomponents that have a PNA triplet set:
 
 
 <a id="eq:pna_agg"></a>
@@ -733,7 +733,7 @@ In addition to the contaminant vector, each pseudocomponent may carry a paraffin
 
 
 where $\mathcal{C}_{\mathrm{PF}}$ is the set of petroleum-fraction pseudocomponents for which at least one of $x_{\mathrm{P}},\,x_{\mathrm{N}},\,
-x_{\mathrm{A}}$ is defined. When $\mathcal{C}_{\mathrm{PF}} = \varnothing$ the PNA machinery is inactive and default (PNA-independent) yields are used. Triplets are renormalised to sum to unity before use. The feed PNA triplet is reported by every PNA-aware unit operation (output properties `Feed xP`, `Feed xN`, `Feed xA`).
+x_{\mathrm{A}}$ is defined. When $\mathcal{C}_{\mathrm{PF}} = \varnothing$ the PNA machinery is inactive and default (PNA-independent) yields are used. Triplets are renormalized to sum to unity before use. The feed PNA triplet is reported by every PNA-aware unit operation (output properties `Feed xP`, `Feed xN`, `Feed xA`).
 
 Each PNA-aware unit applies a multiplicative modulation of the form
 
@@ -747,7 +747,7 @@ y'_{j} \;=\; y_{j}\,\bigl(1 + \alpha_{j}\,(\bar{x}_{i} - \bar{x}^{\mathrm{ref}}_
 \]
 
 
-to a base yield or consumption $y_{j}$ (with the modulated yield set renormalised when $j$ indexes a complete product slate). The sensitivity coefficient $\alpha_{j}$ and the reference PNA fraction $\bar{x}^{\mathrm{ref}}_{i}$ are unit-specific configuration parameters. The PNA-dependent behaviour of each block is summarised below:
+to a base yield or consumption $y_{j}$ (with the modulated yield set renormalized when $j$ indexes a complete product slate). The sensitivity coefficient $\alpha_{j}$ and the reference PNA fraction $\bar{x}^{\mathrm{ref}}_{i}$ are unit-specific configuration parameters. The PNA-dependent behavior of each block is summarized below:
 
 
 
@@ -757,12 +757,12 @@ to a base yield or consumption $y_{j}$ (with the modulated yield set renormalise
 
 | **Unit** | **Effect of feed PNA** |
 |:---|:---|
-| Reformer | H$_2$ and light-ends yields scale with $(\bar{x}_{\mathrm{P}} - \bar{x}^{\mathrm{ref}}_{\mathrm{P}})$, so paraffin-rich naphthas dehydrocyclise to aromatics, releasing H$_2$ and gas. |
-| Isomerization | Aromatics are inert under C$_5$/C$_6$ isomerisation; an aromatic fraction above $\bar{x}^{\mathrm{ref}}_{\mathrm{A}}$ linearly penalises isomerate yield and increases the light-ends slip. |
+| Reformer | H$_2$ and light-ends yields scale with $(\bar{x}_{\mathrm{P}} - \bar{x}^{\mathrm{ref}}_{\mathrm{P}})$, so paraffin-rich naphthas dehydrocyclize to aromatics, releasing H$_2$ and gas. |
+| Isomerization | Aromatics are inert under C$_5$/C$_6$ isomerization; an aromatic fraction above $\bar{x}^{\mathrm{ref}}_{\mathrm{A}}$ linearly penalizes isomerate yield and increases the light-ends slip. |
 | FCC | Target riser conversion is scaled by $(1 + \alpha_{X}(\bar{x}_{\mathrm{P}} - \bar{x}^{\mathrm{ref}}_{\mathrm{P}}))$ (paraffin-rich gas oils crack more readily); the coke yield is bumped by $(1 + \alpha_{\mathrm{coke}}(\bar{x}_{\mathrm{A}} - \bar{x}^{\mathrm{ref}}_{\mathrm{A}}))$ on top of the CCR-driven baseline. |
 | HCR | Per-pass conversion is paraffin-accelerated through $(\bar{x}_{\mathrm{P}} - \bar{x}^{\mathrm{ref}}_{\mathrm{P}})$; chemical H$_2$ consumption per kg feed is aromatic-accelerated through $(\bar{x}_{\mathrm{A}} - \bar{x}^{\mathrm{ref}}_{\mathrm{A}})$ to account for ring saturation. |
 | HDS | An aromatic-saturation term adds $\dot m_{\mathrm{feed}}\,\bar{x}_{\mathrm{A}}\,f_{\mathrm{sat}}\,(\mathrm{H}_2/\mathrm{kg~Ar})$ to the hydrogen demand computed from the sulfur/nitrogen HDS/HDN kinetics. |
-| Coker | Coke yield is boosted by $(1 + \alpha_{\mathrm{coke}}(\bar{x}_{\mathrm{A}} - \bar{x}^{\mathrm{ref}}_{\mathrm{A}}))$ beyond the CCR anchor; gas and naphtha yields are boosted by $(1 + \alpha_{\mathrm{gas}}(\bar{x}_{\mathrm{P}} - \bar{x}^{\mathrm{ref}}_{\mathrm{P}}))$. Yields are renormalised so that $\sum_j y_j + y_{\mathrm{coke}} = 1$. |
+| Coker | Coke yield is boosted by $(1 + \alpha_{\mathrm{coke}}(\bar{x}_{\mathrm{A}} - \bar{x}^{\mathrm{ref}}_{\mathrm{A}}))$ beyond the CCR anchor; gas and naphtha yields are boosted by $(1 + \alpha_{\mathrm{gas}}(\bar{x}_{\mathrm{P}} - \bar{x}^{\mathrm{ref}}_{\mathrm{P}}))$. Yields are renormalized so that $\sum_j y_j + y_{\mathrm{coke}} = 1$. |
 
 
 
@@ -774,9 +774,9 @@ PNA awareness can be disabled per unit through the `UseFeedPNA` flag; it is like
 
 2.  **Lumped conversion volume.** Reactors are treated as a single lump; intra-reactor temperature, pressure, or composition profiles are not resolved. LHSV and residence time enter only through their integrated effect on the global conversion.
 
-3.  **Pseudocomponent basis.** Feed streams are characterised through the standard DWSIM pseudocomponent machinery; model accuracy therefore depends on the quality of the feed assay (TBP curve, bulk sulfur, nitrogen, CCR, metals).
+3.  **Pseudocomponent basis.** Feed streams are characterized through the standard DWSIM pseudocomponent machinery; model accuracy therefore depends on the quality of the feed assay (TBP curve, bulk sulfur, nitrogen, CCR, metals).
 
-4.  **No detailed VLE for reactive systems.** Reactive systems (Amine, Claus) are modelled through user-calibrated removal / recovery fractions rather than rigorous reactive VLE. This is adequate for conceptual design but should be verified against rigorous column/reactor simulations before detailed engineering.
+4.  **No detailed VLE for reactive systems.** Reactive systems (Amine, Claus) are modeled through user-calibrated removal / recovery fractions rather than rigorous reactive VLE. This is adequate for conceptual design but should be verified against rigorous column/reactor simulations before detailed engineering.
 
 5.  **Contaminant split fractions are user data.** The default partitioning coefficients are indicative only and must be calibrated against operating data for any given refinery.
 
@@ -788,7 +788,7 @@ All refining unit operations follow the same explicit calculation pattern:
 
 1.  Resolve the connected inlet material and energy streams; read temperature, pressure, composition, and contaminant vector.
 
-2.  Initialise the pseudocomponent list from the feed `SelectedCompounds` collection.
+2.  Initialize the pseudocomponent list from the feed `SelectedCompounds` collection.
 
 3.  Evaluate the conversion / yield equations of the unit as a function of the configured operating conditions ([6](#eq:hds_conversion), [8](#eq:fcc_lumps), [12](#eq:hcr_yield), [16](#eq:reformer_yield), [20](#eq:claus_hsrxn), etc.).
 
@@ -806,7 +806,7 @@ No iteration is required for any of the refining shortcut models; all equations 
 
 #### Typical Usage Workflow
 
-1.  Build the crude assay by adding pseudocomponents from a TBP curve (see *Characterise Crude Assay* in the main Tools menu) and set the bulk contaminant properties of the feed material stream.
+1.  Build the crude assay by adding pseudocomponents from a TBP curve (see *Characterize Crude Assay* in the main Tools menu) and set the bulk contaminant properties of the feed material stream.
 
 2.  Drop the *Shortcut CDU* on the flowsheet and connect the crude feed; verify that the product cuts close the feed mass balance and contaminant distribution.
 

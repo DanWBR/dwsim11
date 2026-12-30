@@ -1,6 +1,6 @@
 # Compounds
 
-The plant takes glucose and maltose from FoodProp, water, ethanol, $\ce{CO2}$, glycerol and acetic acid from ChemSep, L-lactic acid from FoodProp, the fibre as the *Cellulose* and *Xylan* additional compounds, the yeast as *Biomass_Yeast*, and the corn oil as trilinolein and triolein. The compounds that the databases don’t have are in the additional compounds folder, with the tag *Corn*:
+The plant takes glucose and maltose from FoodProp, water, ethanol, $\ce{CO2}$, glycerol and acetic acid from ChemSep, L-lactic acid from FoodProp, the fiber as the *Cellulose* and *Xylan* additional compounds, the yeast as *Biomass_Yeast*, and the corn oil as trilinolein and triolein. The compounds that the databases don’t have are in the additional compounds folder, with the tag *Corn*:
 
 
 

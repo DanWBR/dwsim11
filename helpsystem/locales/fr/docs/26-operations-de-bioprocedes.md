@@ -28,7 +28,7 @@ Le bloc de prétraitement convertit une suspension lignocellulosique (cellulose 
 
 - **Pretreated Slurry (sortie)** : sucres, inhibiteurs, solides résiduels et lignine soluble.
 
-###### Paramètres d’entrée {#paramètres-dentrée-13-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-14-.unnumbered}
 
 - **Général** : Technology, Severity log R $_{0}$ , temps de séjour, Solids Loading, température de sortie (facultative).
 
@@ -189,7 +189,7 @@ Le bioréacteur dispose de deux courants d’entrée et de deux courants de sort
 
 - **Puissance thermique** (*Heat Duty*) (courant d’énergie) : publie la puissance thermique nette $\dot{Q}_{duty}$ (kW, positive = chauffage, négative = refroidissement) requise pour satisfaire le mode thermique sélectionné.
 
-###### Paramètres d’entrée {#paramètres-dentrée-14-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-15-.unnumbered}
 
 L’éditeur est organisé en quatre onglets (Connections, Parameters, Results, Annotations). Les paramètres d’entrée sont :
 
@@ -290,7 +290,7 @@ Le soufre lié dans la formule du substrat n’a pas besoin d’un traitement s�
 
 - **Puissance thermique (courant d’énergie)** : puissance thermique nette requise pour maintenir le mode thermique sélectionné.
 
-###### Paramètres d’entrée {#paramètres-dentrée-15-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-16-.unnumbered}
 
 - **Général** : volume utile, HRT.
 
@@ -468,7 +468,7 @@ Chaque composé est réparti entre une sortie lourde (concentré) et une sortie 
 
 - **Light / Clarified (sortie)** : surnageant / centrat.
 
-###### Paramètres d’entrée {#paramètres-dentrée-16-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-17-.unnumbered}
 
 - Technology, Bowl Speed (tr/min), Sigma Factor Σ (m²), Default Recovery to Heavy, tableau Recovery par composé.
 
@@ -503,7 +503,7 @@ Chaque composé est réparti entre une sortie de lysat (surnageant sans cellules
 
 - **Debris (sortie)** : cellules entières ou partielles et matière non libérée.
 
-###### Paramètres d’entrée {#paramètres-dentrée-17-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-18-.unnumbered}
 
 - Technology (HighPressureHomogenizer / BeadMill / Chemical / Enzymatic / Osmotic / Ultrasound), Nombre de passes, Pression de service, Hetherington k et α, Composé de biomasse, Default Release Fraction, tableau Release par composé.
 
@@ -550,7 +550,7 @@ Les valeurs de σ proposées dépendent de la masse moléculaire : MW \< 200 Da 
 
 - **Permeate (sortie)** : liquide ayant traversé la membrane + solutés éliminés.
 
-###### Paramètres d’entrée {#paramètres-dentrée-18-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-19-.unnumbered}
 
 - Mode de fonctionnement, VCF, Diavolumes, σ par défaut, Permeate Flux (kg/m²/s), Pression transmembranaire ; tableau des σ par composé.
 
@@ -586,7 +586,7 @@ Une fraction **RecoveryToProduct** est affectée à chaque composé. Les valeurs
 
 - **Waste (sortie)** : fractions de passage direct, de décapage et de régénération regroupées.
 
-###### Paramètres d’entrée {#paramètres-dentrée-19-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-20-.unnumbered}
 
 - Mode de fonctionnement, Chemistry, Column Volume, Dynamic Binding Capacity, Default Recovery to Product, tableau Recovery par composé.
 
@@ -658,7 +658,7 @@ Lorsque le soluté porte une liste de formes solides (polymorphes), saisie dans 
 
 - **Mother Liquor (sortie)** : reste saturé contenant du soluté résiduel, du solvant et des impuretés.
 
-###### Paramètres d’entrée {#paramètres-dentrée-20-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-21-.unnumbered}
 
 - Mode, Solubility Source (Correlation ou paquet de propriétés), Crystal Form, composé soluté, composé solvant, température de fonctionnement, constantes d’Apelblat A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
@@ -692,7 +692,7 @@ Un modèle algébrique à deux étages répartit chaque composé entre une sorti
 
 - **Off-gas (sortie)** : CO $_{2}$ , H $_{2}$ S, eau et CH $_{4}$ perdu.
 
-###### Paramètres d’entrée {#paramètres-dentrée-21-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-22-.unnumbered}
 
 - Technology, H $_{2}$ S Removal, CO $_{2}$ Removal, CH $_{4}$ Loss, H $_{2}$ O Removal, Target CH $_{4}$ Purity (pour rapport uniquement), rôles de composés pour CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 

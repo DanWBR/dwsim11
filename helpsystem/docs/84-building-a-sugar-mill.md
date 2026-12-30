@@ -2,7 +2,7 @@
 
 The *Raw sugar mill* case of the Case Library builds a mill of 100 t/h of cane with these blocks:
 
-- **Extraction:** a component separator that sends the fibre and part of the juice to the bagasse.
+- **Extraction:** a component separator that sends the fiber and part of the juice to the bagasse.
 
 - **Evaporator effect:** a cooler that condenses the heating vapor to saturated liquid, with its duty sent through an energy stream to a Falling Film Evaporator in Energy Stream mode. The juice enters the evaporator at the pressure of the effect, so the evaporator also flashes it.
 

@@ -185,7 +185,7 @@ En el modo de una sola salida, el volumen de reacción es la parte fraccional de
 
 El CSTR modela un reactor idealmente mezclado, en el que la composición y la temperatura dentro del recipiente son uniformes e iguales a las condiciones de salida. En DWSIM, la solución en estado estacionario se obtiene con un algoritmo pseudotransitorio que integra el balance molar no estacionario hacia adelante en el tiempo hasta que se alcanza el estado estacionario.
 
-###### Parámetros de entrada {#parámetros-de-entrada-12-.unnumbered}
+###### Parámetros de entrada {#parámetros-de-entrada-13-.unnumbered}
 
 
 
@@ -715,7 +715,7 @@ Cuando se ejecuta en modo dinámico, el CSTR realiza una sola iteración por pas
 
 El PFR modela un reactor tubular en el que el fluido circula por el tubo sin mezcla axial. La composición y la temperatura varían a lo largo del reactor. Las ecuaciones de gobierno son un sistema de ecuaciones diferenciales ordinarias (ODE) que se integran sobre el volumen del reactor.
 
-###### Parámetros de entrada {#parámetros-de-entrada-13-.unnumbered}
+###### Parámetros de entrada {#parámetros-de-entrada-14-.unnumbered}
 
 
 

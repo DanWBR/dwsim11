@@ -73,7 +73,7 @@ C_{\mathrm{effective}} =
 \]
 
 
-This is useful when vendor quotes or catalogue prices are available for specific equipment. All downstream calculations (CAPEX, cash flow, NPV) use the effective price.
+This is useful when vendor quotes or catalog prices are available for specific equipment. All downstream calculations (CAPEX, cash flow, NPV) use the effective price.
 
 ##### Multi-Item Equipment {#sec:tea_multiitem}
 
@@ -116,7 +116,7 @@ The air cooler is split into two items:
 
 
 
-In the Equipment Mapping grid, multi-item equipment rows are labelled with a suffix in parentheses, e.g., “Distillation Column – DC-001 (Shell)”, “Distillation Column – DC-001 (Condenser)”.
+In the Equipment Mapping grid, multi-item equipment rows are labeled with a suffix in parentheses, e.g., “Distillation Column – DC-001 (Shell)”, “Distillation Column – DC-001 (Condenser)”.
 
 ##### Refinery Operations {#sec:tea_refinery}
 
@@ -186,7 +186,7 @@ For vessels, separators, and distillation columns, the extension sizes the shell
 
 ###### Vertical vessel
 
-The allowable vapour velocity is :
+The allowable vapor velocity is :
 
 
 <a id="eq:souders_brown"></a>
@@ -196,7 +196,7 @@ u_{\mathrm{v}} = K \sqrt{\frac{\rho_L - \rho_V}{\rho_V}}\tag{5}
 \]
 
 
-where $K$ is the Souders–Brown constant (default $K = 0.0305$ m/s for vertical vessels). The minimum vessel diameter follows from the vapour volumetric flow:
+where $K$ is the Souders–Brown constant (default $K = 0.0305$ m/s for vertical vessels). The minimum vessel diameter follows from the vapor volumetric flow:
 
 
 \[
@@ -212,7 +212,7 @@ h_L = \frac{Q_L \times t_h}{\tfrac{1}{4}\pi D^2}
 \]
 
 
-The total vessel height includes vapour disengagement and surge allowances.
+The total vessel height includes vapor disengagement and surge allowances.
 
 ###### Horizontal vessel
 
@@ -302,7 +302,7 @@ Annual operating costs are divided into fixed, variable, and miscellaneous categ
 
 ###### Fixed costs
 
-Labour, maintenance (default 6 % of CAPEX), insurance (1.5 %), plant overhead, and capital charges (depreciation + interest).
+Labor, maintenance (default 6 % of CAPEX), insurance (1.5 %), plant overhead, and capital charges (depreciation + interest).
 
 ###### Variable costs
 
@@ -398,7 +398,7 @@ c_{\mathrm{prod}} = \frac{C_{\mathrm{OPEX}} + C_{\mathrm{capital\,charge}}}{m_{\
 \]
 
 
-where $m_{\mathrm{product}}$ is the annual production mass (kg/year) and $C_{\mathrm{capital\,charge}}$ includes annualised CAPEX (capital recovery factor $\times$ TCI).
+where $m_{\mathrm{product}}$ is the annual production mass (kg/year) and $C_{\mathrm{capital\,charge}}$ includes annualized CAPEX (capital recovery factor $\times$ TCI).
 
 #### Breakeven Analysis {#sec:tea_breakeven}
 
@@ -414,7 +414,7 @@ Each threshold is found by bisection on the NPV function with 100 iterations.
 
 #### Sensitivity Analysis {#sec:tea_sensitivity}
 
-The one-at-a-time sensitivity analysis varies each of seven key parameters by the sensitivity range (default $\pm 20\%$) from its base value and records the resulting NPV. The parameters analysed are:
+The one-at-a-time sensitivity analysis varies each of seven key parameters by the sensitivity range (default $\pm 20\%$) from its base value and records the resulting NPV. The parameters analyzed are:
 
 - Total Capital Investment (TCI)
 
@@ -546,7 +546,7 @@ The study (setup, economic parameters, cost factors and every edit on the mappin
 
 ##### AI-Assisted Analysis
 
-The “Analyze with AI” button on the Report tab sends the full report to the DWSIM AI assistant, which provides expert insights on economic viability, cost drivers, sensitivity, optimisation opportunities, benchmarking, and risk assessment. The AI response is streamed in real time and appended to the report.
+The “Analyze with AI” button on the Report tab sends the full report to the DWSIM AI assistant, which provides expert insights on economic viability, cost drivers, sensitivity, optimization opportunities, benchmarking, and risk assessment. The AI response is streamed in real time and appended to the report.
 
 ##### CSV Export
 

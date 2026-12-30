@@ -8,7 +8,7 @@
 \]
 
 
-H<sub>3</sub>PO<sub>4</sub> is one molecular compound, because its first dissociation constant is $7.1\times10^{-3}$ at 25 °C and the acid of the process is mostly undissociated. Free sulfuric acid counts as H<sub>3</sub>PO<sub>4</sub> in the NRTL, and both acids don’t vaporize. Fluorosilicic acid is a non-volatile solute on its aqueous formation enthalpy. CO<sub>2</sub>, HF, SiF<sub>4</sub> and the air follow Henry’s law or their vapour pressure, and fluorapatite, gypsum, hemihydrate, calcite, fluorite and quartz stay solid. Above 85 % H<sub>3</sub>PO<sub>4</sub> the acid forms polyphosphates, and the package warns.
+H<sub>3</sub>PO<sub>4</sub> is one molecular compound, because its first dissociation constant is $7.1\times10^{-3}$ at 25 °C and the acid of the process is mostly undissociated. Free sulfuric acid counts as H<sub>3</sub>PO<sub>4</sub> in the NRTL, and both acids don’t vaporize. Fluorosilicic acid is a non-volatile solute on its aqueous formation enthalpy. CO<sub>2</sub>, HF, SiF<sub>4</sub> and the air follow Henry’s law or their vapor pressure, and fluorapatite, gypsum, hemihydrate, calcite, fluorite and quartz stay solid. Above 85 % H<sub>3</sub>PO<sub>4</sub> the acid forms polyphosphates, and the package warns.
 
 **Enthalpy, density and viscosity:** The liquid enthalpy is the sum of liquid water (JANAF), liquid H<sub>3</sub>PO<sub>4</sub> and H<sub>2</sub>SO<sub>4</sub> (NBS 1982 with the JANAF heat capacities) and the excess enthalpy of the NRTL. The density and the viscosity follow the tables of a producer’s bulletin (after Van Wazer), with the temperature slope of Jiang et al. \[9\] above 80 %.
 

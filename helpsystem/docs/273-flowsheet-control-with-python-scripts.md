@@ -86,5 +86,5 @@ Let us study the effect of the pressure on the temperature profile of the Aceton
 
 6.  Analyze the results obtained and discuss them with your colleagues.
 
-The temperatures are in K. At 8 bar the profile runs from about 397 K at the top (Stage 1, the condenser) to 404 K at the reboiler (Stage 61), and every bar more raises the whole profile by 4 to 6 K, up to 414 K and 425 K at 12 bar. Above the feed stage the profile is almost flat, since the upper section holds the high-pressure azeotrope; below it the temperature rises quickly towards the boiling point of pure acetone at the column pressure.
+The temperatures are in K. At 8 bar the profile runs from about 397 K at the top (Stage 1, the condenser) to 404 K at the reboiler (Stage 61), and every bar more raises the whole profile by 4 to 6 K, up to 414 K and 425 K at 12 bar. Above the feed stage the profile is almost flat, since the upper section holds the high-pressure azeotrope; below it the temperature rises quickly toward the boiling point of pure acetone at the column pressure.
 

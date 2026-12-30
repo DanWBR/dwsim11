@@ -8,7 +8,7 @@ The plant takes sucrose, glucose and fructose from FoodProp, and water, ethanol,
 
 
 
-| Compound | Formula | Kind | Vapour pressure |
+| Compound | Formula | Kind | Vapor pressure |
 |:---|:---|:---|:---|
 | d-Limonene | $\ce{C10H16}$ | liquid | Stejfa et al. and Clara et al. \[1, 2\] |
 | alpha-Pinene | $\ce{C10H16}$ | liquid | NIST WebBook Antoine |
@@ -22,11 +22,11 @@ The plant takes sucrose, glucose and fructose from FoodProp, and water, ethanol,
 
 
 
-- **Oil and aroma liquids:** each one is a ChemSep record of a similar compound (p-cymene for the terpenes, 1-decanol for linalool, n-butyl acetate for ethyl butyrate) with the identity, the vapour pressure, the critical constants, the heat of vaporization, the density and the formation enthalpy replaced. The vapour pressure is DIPPR equation 101 fitted to the data of each source, within 3 % rms. FoodProp already has Limonene, Linalool and Beta-myrcene without vapour pressure constants, so these compounds take other names.
+- **Oil and aroma liquids:** each one is a ChemSep record of a similar compound (p-cymene for the terpenes, 1-decanol for linalool, n-butyl acetate for ethyl butyrate) with the identity, the vapor pressure, the critical constants, the heat of vaporization, the density and the formation enthalpy replaced. The vapor pressure is DIPPR equation 101 fitted to the data of each source, within 3 % rms. FoodProp already has Limonene, Linalool and Beta-myrcene without vapor pressure constants, so these compounds take other names.
 
 - **Citric acid:** the formation enthalpy of the solid ($-$<!-- -->1543.8 kJ/mol), its heat capacity (226.51 J/(mol K) at 300 K) and its density (1665 kg/m$^3$) come from the NIST WebBook and the CRC Handbook.
 
 - **Juice non-sugars:** the soluble solids that are neither sugars nor citric acid, the amino acids and the minerals, lumped per 100 g in the proportion of the protein and the ash of raw orange juice (USDA).
 
-- **Pulp solids:** the cell walls of the pulp, the rag and the peel, as anhydroglucose units with the fibre properties of Choi and Okos \[4\]. They are always solid and don’t count in the Brix.
+- **Pulp solids:** the cell walls of the pulp, the rag and the peel, as anhydroglucose units with the fiber properties of Choi and Okos \[4\]. They are always solid and don’t count in the Brix.
 

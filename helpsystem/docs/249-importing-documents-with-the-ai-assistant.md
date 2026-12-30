@@ -56,7 +56,7 @@ A drawing seldom gives the efficiencies of its machines or the reflux ratio of i
 
 The model follows the line from its start to its end and reports each straight leg with its direction (north, south, east, west, up or down), its length and how much it rises, the fittings and valves along it, and the line number, size, outside diameter and wall, schedule, material, the start and end elevations and the bill of materials. The Route page shows the legs for correction beside an isometric sketch that redraws the route as they change. The Pipe segment page checks the route against the bill of materials (the pipe length and the number of elbows) and against the start and end elevations, lists the sections the profile gets, and puts them in the chosen Pipe Segment or in a new one named after the line:
 
-- **Straight sections:** one for each leg, with its length, its rise and its azimuth (the heading of its direction on the sheet), in as many increments as metres (at least five).
+- **Straight sections:** one for each leg, with its length, its rise and its azimuth (the heading of its direction on the sheet), in as many increments as meters (at least five).
 
 - **Fittings:** elbows, bends, tees, reducers and gate, globe, ball, butterfly, check and angle valves, with the same fitting in a row as one section of that quantity. Flanges, welds, supports and instruments are left out.
 

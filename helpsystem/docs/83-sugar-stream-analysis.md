@@ -8,11 +8,11 @@
 
 - the **dry substance of a massecuite**, its **crystal content** and the **crystal yield**;
 
-- the **insoluble solids** (fibre and mud);
+- the **insoluble solids** (fiber and mud);
 
 - the sucrose/water ratio at **saturation** from the model, the **solubility coefficient** and the **supersaturation**;
 
 - the **boiling point elevation** at the pressure of the stream.
 
-The same window sets a stream from the quantities of the factory: its mass flow, Brix, true purity, the reducing sugars/ash and organic non-sugars/ash ratios, the share of glucose in the reducing sugars, and the fibre and mud contents. The composition is written to the stream and the flowsheet is solved again.
+The same window sets a stream from the quantities of the factory: its mass flow, Brix, true purity, the reducing sugars/ash and organic non-sugars/ash ratios, the share of glucose in the reducing sugars, and the fiber and mud contents. The composition is written to the stream and the flowsheet is solved again.
 

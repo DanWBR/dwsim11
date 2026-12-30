@@ -185,7 +185,7 @@ Im Modus mit einem Austritt ist das Reaktionsvolumen der anteilige Teil des gesa
 
 Der CSTR bildet einen ideal durchmischten Reaktor ab, in dem Zusammensetzung und Temperatur im Behälter gleichmäßig und gleich den Austrittsbedingungen sind. In DWSIM wird die stationäre Lösung mit einem pseudo-transienten Algorithmus gewonnen, der die instationäre Molbilanz zeitlich vorwärts integriert, bis der stationäre Zustand erreicht ist.
 
-###### Eingabeparameter {#eingabeparameter-12-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-13-.unnumbered}
 
 
 
@@ -715,7 +715,7 @@ Im dynamischen Modus führt der CSTR pro Integrationsschritt eine einzige Iterat
 
 Der PFR bildet einen Rohrreaktor ab, in dem das Fluid ohne axiale Durchmischung durch das Rohr strömt. Zusammensetzung und Temperatur ändern sich entlang der Reaktorlänge. Die bestimmenden Gleichungen sind ein System gewöhnlicher Differentialgleichungen (ODEs), das über das Reaktorvolumen integriert wird.
 
-###### Eingabeparameter {#eingabeparameter-13-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-14-.unnumbered}
 
 
 

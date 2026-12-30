@@ -156,7 +156,7 @@ The **Ollama** tab in the Settings panel includes a built-in model manager that 
 
 ###### The Assistant shows "Server not running" or cannot connect. {#the-assistant-shows-server-not-running-or-cannot-connect.-.unnumbered}
 
-Verify that Ollama is running by opening a terminal and running `ollama list` . If the command is not recognised, reinstall Ollama. If the command works but DWSIM still cannot connect, check that no firewall or antivirus software is blocking port 11434.
+Verify that Ollama is running by opening a terminal and running `ollama list` . If the command is not recognized, reinstall Ollama. If the command works but DWSIM still cannot connect, check that no firewall or antivirus software is blocking port 11434.
 
 ###### The model responds very slowly. {#the-model-responds-very-slowly.-.unnumbered}
 
@@ -302,7 +302,7 @@ The**Advanced** tab in the settings panel provides fine-grained control over the
 
 - **Confirm before sending**: when enabled, a dialog showing the estimated token count and cost breakdown appears before each message is sent to the LLM, allowing the user to review or cancel the request.
 
-- **Normalise AI response formatting**: strips`<think>` tags (produced by some models’ chain-of-thought reasoning) and standardises bullet points and headings in exported reports. Enabled by default.
+- **Normalize AI response formatting**: strips`<think>` tags (produced by some models’ chain-of-thought reasoning) and standardizes bullet points and headings in exported reports. Enabled by default.
 
 - **Share anonymized conversation data**: opt-in toggle that sends anonymized conversation logs to the development team’s Supabase instance to help improve the Assistant. Disabled by default.
 

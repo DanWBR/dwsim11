@@ -449,13 +449,75 @@ La presión de salida se calcula como la presión de entrada menos la caída de 
 
 Este objeto no tiene parámetros de salida.
 
+#### **Storage Sphere**
+
+The Storage Sphere models a pressurized storage sphere, such as an LPG sphere: a liquid stored under its own vapor. The user gives the diameter of the sphere, the fill level and the storage temperature, and the sphere takes the composition of its inlet streams. It finds the content at saturation that fills the sphere to that level and reports the pressure, the liquid and vapor masses and the inventory. The liquid leaves through the outlet at the bottom and the vapor through the outlet at the top. The sphere also holds design, relief, fire protection and support data, which the Process Safety studies and the 3D plant model read. In dynamic mode it works as the two-phase vessel, with the volume of the sphere.
+
+###### *Parámetros de entrada* {#parámetros-de-entrada-2-.unnumbered}
+
+- Sphere diameter: inside diameter of the sphere.
+
+- Fill level: liquid as a percentage of the volume of the sphere.
+
+- Storage temperature: temperature of the content. When the option to store at the temperature of the inlet is on, the sphere takes the mass-weighted temperature of its inlet streams.
+
+- Vapor outlet flow: mass flow drawn through the vapor outlet at the top (zero for a closed equalization line).
+
+- Design pressure, design temperature and set pressure of the relief valve: the sphere shows a warning when the content reaches them.
+
+- Maximum fill level: the sphere shows a warning when the fill level is above it.
+
+- Fire protection: fireproofing on the legs and its fire rating, water spray and insulation.
+
+- Supports and access: number of legs (zero lets the 3D model choose it from the diameter), elevation of the bottom of the sphere above grade, stair to the top and platform on the top.
+
+###### *Método de cálculo* {#método-de-cálculo-2-.unnumbered}
+
+The volume of the sphere is $V=\pi D^{3}/6$ , where $D$ is the inside diameter (m) and $V$ is the volume (m $^{3}$ ).
+
+The sphere mixes its inlet streams and takes their overall composition $z$ . At the storage temperature $T$ , a flash at temperature and molar vapor fraction $\beta$ gives the pressure and the molar volumes of the liquid, $v_{L}$ , and of the vapor, $v_{V}$ (m $^{3}$ /mol). The sphere searches for the vapor fraction at which the liquid takes the fill fraction $f$ of the volume:
+
+
+
+\[
+\frac{(1-\beta)\,v_{L}}{(1-\beta)\,v_{L}+\beta\,v_{V}}=f
+\]
+
+
+The pressure of the flash at that vapor fraction is the pressure of the vapor space. The number of moles in the sphere is $n=V/\left[(1-\beta)\,v_{L}+\beta\,v_{V}\right]$ , and the liquid and vapor masses follow from the phase molar masses.
+
+The liquid height $h$ (m) is the height of the spherical cap that holds the liquid volume $V_{L}$ (m $^{3}$ ), with $R=D/2$ :
+
+
+
+\[
+V_{L}=\frac{\pi h^{2}(3R-h)}{3}
+\]
+
+
+The wetted area of the shell is the area of that cap, $A_{w}=2\pi Rh$ (m $^{2}$ ). The liquid outlet leaves at the pressure of the vapor space plus the head of the liquid above the bottom, $P_{b}=P+\rho_{L}\,g\,h$ , where $P$ is the pressure of the vapor space (Pa), $\rho_{L}$ is the density of the liquid (kg/m $^{3}$ ) and $g$ is the standard gravity (9.80665 m/s $^{2}$ ).
+
+The vapor outlet carries the vapor drawn at the top, with the composition of the vapor of the content, and the liquid outlet carries the rest of the inlet. The heat duty is the enthalpy of the outlets minus the enthalpy of the inlets, and an energy stream connected to the sphere receives it.
+
+###### *Parámetros de salida* {#parámetros-de-salida-3-.unnumbered}
+
+- Pressure of the vapor space and pressure at the bottom.
+
+- Temperature and molar vapor fraction of the content.
+
+- Volume of the sphere, liquid and vapor volumes, liquid, vapor and total masses, and the liquid and vapor densities.
+
+- Liquid height and wetted area.
+
+- Heat duty.
+
 #### **Segmento de tubería**
 
 La operación unitaria Segmento de tubería (*Pipe Segment*) modela el flujo monofásico y bifásico de fluidos en sistemas de tuberías, y calcula la caída de presión y la transferencia de calor a lo largo de la tubería. Hay varias correlaciones de caída de presión de uso común disponibles (véase más abajo). El perfil térmico se puede calcular de forma rigurosa si se especifican los coeficientes de transferencia de calor y las condiciones ambientales. Si se combinan varios segmentos de tubería con la operación lógica Reciclo, se pueden modelar redes de tuberías complejas (p. ej., sistemas de distribución de agua).
 
 La tubería se subdivide en secciones, y cada una de ellas puede representar un tubo recto, un accesorio (válvula, codo, te, etc.) o un cambio de elevación. Cada sección se discretiza a su vez en un número de incrementos especificado por el usuario para la integración numérica de los perfiles de presión y temperatura.
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-2-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-3-.unnumbered}
 
 - Perfil hidráulico (*Hydraulic profile*): el editor del perfil hidráulico permite al usuario definir el tipo de cada sección (tubo recto, accesorio, etc.), el número de incrementos de cálculo, el material de la tubería, la longitud, el cambio de elevación, los diámetros interno y externo y, para una sección recta, su azimut en planta.
 
@@ -482,7 +544,7 @@ El perfil también guarda el punto donde empieza la tubería en la planta. Cuand
 
 
 
-###### *Método de cálculo* {#método-de-cálculo-2-.unnumbered}
+###### *Método de cálculo* {#método-de-cálculo-3-.unnumbered}
 
 El segmento de tubería se resuelve avanzando por incrementos a lo largo de la tubería, con balances acoplados de materia y energía en cada incremento. El algoritmo usa tres bucles de iteración anidados: el bucle externo avanza por los incrementos sucesivos, el bucle intermedio hace converger la temperatura y el bucle interno hace converger la presión. El procedimiento en cada incremento es el siguiente:
 
@@ -509,7 +571,7 @@ Q=UA\Delta T_{ml}
 
 7.  Una vez que la presión y la temperatura han convergido dentro de sus respectivas tolerancias, las condiciones de salida calculadas pasan a ser las condiciones de entrada del siguiente incremento, y el procedimiento se repite.
 
-###### *Parámetros de salida* {#parámetros-de-salida-3-.unnumbered}
+###### *Parámetros de salida* {#parámetros-de-salida-4-.unnumbered}
 
 - Delta-T: variación de temperatura en el segmento de tubería.
 
@@ -815,15 +877,15 @@ Si $f_{T}$ es menor que la tolerancia de convergencia, la temperatura ha converg
 
 La válvula (*Valve*) modela un proceso de estrangulamiento isentálpico: el fluido sufre una reducción de presión a entalpía constante, y un flash presión–entalpía (PH) a la presión reducida determina la temperatura y el estado de fases de salida.
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-3-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-4-.unnumbered}
 
 - Caída de presión: diferencia de presión entre las corrientes de salida y de entrada.
 
-###### *Método de cálculo* {#método-de-cálculo-3-.unnumbered}
+###### *Método de cálculo* {#método-de-cálculo-4-.unnumbered}
 
 La presión de salida se calcula como la presión de entrada menos la caída de presión especificada. Después, un flash presión–entalpía (PH) a la presión de salida y con la entalpía de entrada determina la temperatura y el estado de fases de salida. Como el proceso es isentálpico, la temperatura de salida suele ser igual o inferior a la de entrada (enfriamiento de Joule–Thomson), excepto en los fluidos cuyo coeficiente de Joule–Thomson es negativo en las condiciones de operación.
 
-###### *Parámetros de salida* {#parámetros-de-salida-4-.unnumbered}
+###### *Parámetros de salida* {#parámetros-de-salida-5-.unnumbered}
 
 - Delta-T: caída de temperatura observada en el proceso de expansión en la válvula.
 
@@ -891,7 +953,7 @@ El modo de cálculo decide qué valores especifica el usuario y cuáles calcula 
 
 - Positive Displacement: el flujo se obtiene del desplazamiento, la velocidad y la eficiencia volumétrica (véase más abajo).
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-4-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-5-.unnumbered}
 
 - Eficiencia (%) (*Efficiency (%)*): eficiencia adiabática de la bomba. Se usa en todos los modos excepto en Curvas de rendimiento con una curva de eficiencia.
 
@@ -901,7 +963,7 @@ El modo de cálculo decide qué valores especifica el usuario y cuáles calcula 
 
 - Positive Displacement: el desplazamiento por revolución, la eficiencia volumétrica, el ajuste de la válvula de alivio, la velocidad de operación y la presión de salida.
 
-###### *Método de cálculo* {#método-de-cálculo-4-.unnumbered}
+###### *Método de cálculo* {#método-de-cálculo-5-.unnumbered}
 
 En los modos Aumento de presión y Presión de salida, la presión de descarga es conocida:
 
@@ -981,7 +1043,7 @@ $g$ aceleración de la gravedad
 
 
 
-###### *Parámetros de salida* {#parámetros-de-salida-5-.unnumbered}
+###### *Parámetros de salida* {#parámetros-de-salida-6-.unnumbered}
 
 - Aumento de presión y Presión de salida, cuando no son la especificación.
 
@@ -1011,7 +1073,7 @@ Los flujos volumétrico y másico entregados se informan como propiedades de la 
 
 El compresor/expansor (*Compressor/Expander*) modela la compresión o la expansión de una corriente en fase vapor. El proceso de referencia ideal es isentrópico (entropía constante); las irreversibilidades se tienen en cuenta mediante una eficiencia especificada por el usuario. El usuario elige entre una trayectoria termodinámica adiabática (isentrópica) o politrópica, según los datos de rendimiento disponibles.
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-5-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-6-.unnumbered}
 
 - Delta-P: variación de presión en el equipo.
 
@@ -1021,7 +1083,7 @@ El compresor/expansor (*Compressor/Expander*) modela la compresión o la expansi
 
 - Trayectoria termodinámica (*Thermodynamic path*): seleccione la trayectoria termodinámica según los datos experimentales o de campo disponibles.
 
-###### *Método de cálculo* {#método-de-cálculo-5-.unnumbered}
+###### *Método de cálculo* {#método-de-cálculo-6-.unnumbered}
 
 La potencia isentrópica (adiabática) o politrópica se calcula a partir de:
 
@@ -1673,7 +1735,7 @@ Para la absorción de gases, conecte la alimentación de gas a una etapa cerca d
 
 El intercambiador de calor (*Heat Exchanger*) modela un equipo de intercambio de calor en contracorriente con dos corrientes. Admite cambio de fase (ebullición, condensación) y flujo multifásico en cualquiera de los dos lados, y evalúa los cambios de entalpía con el paquete de propiedades seleccionado para tener en cuenta correctamente los efectos del calor latente.
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-6-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-7-.unnumbered}
 
 El intercambiador de calor de DWSIM tiene siete modos de cálculo:
 
@@ -2216,7 +2278,7 @@ $\left(1+\frac{Ys}{D_{i}}\right)$ se obtiene de los gráficos de las Figuras [1]
 
 El aeroenfriador (*Air Cooler*) modela un intercambiador de calor de tubos aleteados con ventilador, en el que el fluido de proceso circula por haces de tubos y el aire ambiente es el medio de enfriamiento en el lado de la carcasa (externo). El cálculo se basa en una variante simplificada del modelo de transferencia de calor de carcasa y tubos.
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-7-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-8-.unnumbered}
 
 El modelo de aeroenfriador de DWSIM tiene tres modos de cálculo:
 
@@ -2256,7 +2318,7 @@ donde $\dot{m}$ es el flujo másico y $\Delta H$ es la variación de entalpía e
 
 El separador de componentes (*Component Separator*) es una operación unitaria idealizada de balance de materia que reparte los componentes de la alimentación entre dos corrientes de producto según fracciones de separación o flujos absolutos que especifica el usuario. Para la separación en sí no se resuelve ningún equilibrio termodinámico; después de aplicar la separación de componentes, el balance de energía y los estados de fases de las corrientes de salida se calculan mediante cálculos flash.
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-8-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-9-.unnumbered}
 
 - Corriente especificada (*Specified stream*): fija la corriente a la que se aplicarán las especificaciones de separación. ”0” corresponde a la corriente de salida 1 (cabeza) y ”1” corresponde a la corriente de salida 2 (fondo).
 
@@ -2268,7 +2330,7 @@ El separador de componentes (*Component Separator*) es una operación unitaria i
 
 Este modelo implementa la norma ISO 5167 para medidores de flujo de placa de orificio delgada. Calcula la presión diferencial a través del orificio, así como la pérdida de presión permanente. Cuando se usa junto con la operación lógica Ajuste (*Adjust*), permite calcular de forma inversa los flujos de las corrientes a partir de una presión diferencial medida.
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-9-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-10-.unnumbered}
 
 - Tomas de presión (*Pressure tappings*): seleccione la opción que corresponde a la disposición de las tomas para la lectura de presión.
 
@@ -2324,13 +2386,13 @@ Los lenguajes admitidos son IronPython, IronRuby, VBScript y JScript. Dentro del
 
 El separador de sólidos (*Solids Separator*) divide una corriente de alimentación multifásica en un producto líquido y un producto sólido, según las eficiencias de separación que especifica el usuario para cada fase.
 
-###### *Parámetros de entrada* {#parámetros-de-entrada-10-.unnumbered}
+###### *Parámetros de entrada* {#parámetros-de-entrada-11-.unnumbered}
 
 - Eficiencia de separación de sólidos (*Solids Separation Efficiency*): define la cantidad de sólidos en la corriente líquida. Una eficiencia del 100% significa que la corriente líquida no contiene sólidos.
 
 - Eficiencia de separación de líquidos (*Liquids Separation Efficiency*): define la cantidad de líquido en la corriente de sólidos. Una eficiencia del 100% significa que la corriente de sólidos no contiene líquido.
 
-###### *Método de cálculo* {#método-de-cálculo-6-.unnumbered}
+###### *Método de cálculo* {#método-de-cálculo-7-.unnumbered}
 
 El separador de sólidos realiza un balance de materia por componente y distribuye las fases sólida y líquida de la corriente de entrada en dos corrientes de producto distintas, según las eficiencias especificadas.
 
@@ -2338,7 +2400,7 @@ El separador de sólidos realiza un balance de materia por componente y distribu
 
 En un filtro continuo, la alimentación, el filtrado y la torta se mueven a velocidades constantes y estables. Es evidente que el proceso consta de varias etapas en serie - formación de la torta, lavado, secado y descarga - y que cada etapa implica un cambio progresivo y continuo de las condiciones. Sin embargo, la caída de presión a través del filtro durante la formación de la torta se mantiene constante.
 
-###### *Método de cálculo* {#método-de-cálculo-7-.unnumbered}
+###### *Método de cálculo* {#método-de-cálculo-8-.unnumbered}
 
 Para un filtro continuo de torta, la ecuación que relaciona las características del filtro con la tasa de producción de sólidos es
 
@@ -7154,11 +7216,11 @@ El condensador puede ser total o parcial. Las alimentaciones pueden entrar en cu
 
 El parámetro **Posición de la pared** (*Wall position*) lleva la pared a un extremo de la carcasa:
 
-- **Middle** (en el centro): la columna tiene las cuatro secciones, un condensador y un rehervidor.
+- **Centro (*Middle*):** la columna tiene las cuatro secciones, un condensador y un rehervidor.
 
-- **Top** (en la cabeza): la columna no tiene sección de cabeza. Cada lado de la pared tiene su propio condensador y su propio destilado.
+- **Arriba (*Top*):** la columna no tiene sección de cabeza. Cada lado de la pared tiene su propio condensador y su propio destilado.
 
-- **Bottom** (en el fondo): la columna no tiene sección de fondo. Cada lado de la pared tiene su propio rehervidor y su propio producto de fondo.
+- **Abajo (*Bottom*):** la columna no tiene sección de fondo. Cada lado de la pared tiene su propio rehervidor y su propio producto de fondo.
 
 Cuando la pared está en un extremo, el segundo condensador o el segundo rehervidor lleva una especificación propia.
 
@@ -7891,7 +7953,7 @@ Después de la integración, la corriente de salida se divide según la fracció
 
 \[
 \begin{align}
-    \dot{m}_{\mathrm{vapour}} &= \dot{m}\,\psi_v
+    \dot{m}_{\mathrm{vapor}} &= \dot{m}\,\psi_v
     \tag{185}\\
     \dot{m}_{\mathrm{liquid}} &= \dot{m}\,(1 - \psi_v)
     \tag{186}
@@ -7901,7 +7963,7 @@ Después de la integración, la corriente de salida se divide según la fracció
 
 ##### Perfil de evaporación. {#perfil-de-evaporación.}
 
-En cada paso de integración, el modelo registra un elemento del perfil que contiene: temperatura, presión, calor acumulado añadido, calor de vaporización ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapour}} - h_{\mathrm{liquid}}$), y fracciones, densidades, entalpías, capacidades caloríficas y conductividades térmicas de las fases vapor y líquida. Este perfil se puede exportar o usar para cálculos detallados de dimensionamiento del intercambiador.
+En cada paso de integración, el modelo registra un elemento del perfil que contiene: temperatura, presión, calor acumulado añadido, calor de vaporización ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapor}} - h_{\mathrm{liquid}}$), y fracciones, densidades, entalpías, capacidades caloríficas y conductividades térmicas de las fases vapor y líquida. Este perfil se puede exportar o usar para cálculos detallados de dimensionamiento del intercambiador.
 
 ##### Parámetros del modelo. {#parámetros-del-modelo.-1}
 

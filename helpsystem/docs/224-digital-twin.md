@@ -40,7 +40,7 @@ After each step, the twin computes the residual of every measured tag (the plant
 
 
 
-In the DWSIM 3D window, every object with measured tags shows a label with its plant and model values and the residual, and a halo in the colour of its worst tag: green below 2 %, amber from 2 %, red from 5 %, and grey when the data isn’t good. A click on an object opens the trend of its tags, with the plant, the model and the latest forecast. The sight glasses of vessels, the opening bars of valves, the rotors of pumps and the burner glow of fired heaters follow the plant, and H hides and shows all of it.
+In the DWSIM 3D window, every object with measured tags shows a label with its plant and model values and the residual, and a halo in the color of its worst tag: green below 2 %, amber from 2 %, red from 5 %, and gray when the data isn’t good. A click on an object opens the trend of its tags, with the plant, the model and the latest forecast. The sight glasses of vessels, the opening bars of valves, the rotors of pumps and the burner glow of fired heaters follow the plant, and H hides and shows all of it.
 
 
 
@@ -53,7 +53,7 @@ In the DWSIM 3D window, every object with measured tags shows a label with its p
 
 #### Equipment health and soft sensors
 
-**State correction:** a holdup that drifts from the plant stays off forever, because the model doesn’t know the plant’s level. For each measured tag with a correction time above zero, the twin pulls the model’s state toward the measurement before every step: a vessel’s level corrects its liquid mass, its pressure the mass of its vapour, and its temperature the energy of the holdup through a flash at the measured temperature. The automatic mapping puts 30 s on the level, the pressure and the temperature of every vessel.
+**State correction:** a holdup that drifts from the plant stays off forever, because the model doesn’t know the plant’s level. For each measured tag with a correction time above zero, the twin pulls the model’s state toward the measurement before every step: a vessel’s level corrects its liquid mass, its pressure the mass of its vapor, and its temperature the energy of the holdup through a flash at the measured temperature. The automatic mapping puts 30 s on the level, the pressure and the temperature of every vessel.
 
 **Tracked parameters:** a tracked parameter is a number that the twin adjusts slowly so that the residual of one measured tag goes to zero. An input gain multiplies an input before it reaches the model (the duty of a heater or a cooler, the opening of a valve); a property is written into an object of the model (an exchanger’s UA, a valve’s Kv, a pump’s efficiency). Each parameter has a direction, a nominal value, a range, a time constant and the time the plant has to be quiet before the parameter moves. The twin moves it only while the plant is quiet and the data is good, and it halves its pace whenever the residual changes sign, so that it settles. The value as a percentage of nominal is the health of the equipment.
 

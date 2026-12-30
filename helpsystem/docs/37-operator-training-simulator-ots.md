@@ -14,7 +14,7 @@ The system has six parts, all built on the dynamic flowsheet described earlier i
 
 - **The operator side**: a generated Operator Panel with one tile per controller, valve and piece of equipment, and designed Operator Screens that look like the plant P&ID, both with faceplates, an alarm banner and trends.
 
-- **Alarms and interlocks**: an alarm summary with acknowledgement, and a safety system with trip logic, latching, bypass, reset and first-out.
+- **Alarms and interlocks**: an alarm summary with acknowledgment, and a safety system with trip logic, latching, bypass, reset and first-out.
 
 - **Ways out of the session**: an OPC UA server for external HMIs and PLC test benches, and remote operator stations that mirror the session on other PCs.
 
@@ -190,7 +190,7 @@ The trainee never needs to see the flowsheet. The **Operator Panel** is a contro
 
 
 
-A controller tile shows PV, SP (type a value and press Enter), OUT, the manual output (editable while the controller is in manual) and the mode, with a button to switch between AUTO and MANUAL; going to manual is bumpless. A valve tile shows the opening (with *stuck* in red when a malfunction has locked the stem), the flow through it, and either a Set entry for a hand valve or a note that a controller drives it. Switch and Input tiles do what the flowsheet blocks do. Equipment tiles are read-only values with one or two actions: a pump has a target speed and Start/Stop buttons, a heater or cooler in fixed-duty mode has a Set duty entry, vessels show pressure, temperature and level, columns show their top and bottom conditions and duties. Gauges show their monitored value in their own units, with the alarm level in red when in alarm. The layout follows the usual recommendations for process HMIs : quiet greys, the process value in bright text, colour reserved for alarms.
+A controller tile shows PV, SP (type a value and press Enter), OUT, the manual output (editable while the controller is in manual) and the mode, with a button to switch between AUTO and MANUAL; going to manual is bumpless. A valve tile shows the opening (with *stuck* in red when a malfunction has locked the stem), the flow through it, and either a Set entry for a hand valve or a note that a controller drives it. Switch and Input tiles do what the flowsheet blocks do. Equipment tiles are read-only values with one or two actions: a pump has a target speed and Start/Stop buttons, a heater or cooler in fixed-duty mode has a Set duty entry, vessels show pressure, temperature and level, columns show their top and bottom conditions and duties. Gauges show their monitored value in their own units, with the alarm level in red when in alarm. The layout follows the usual recommendations for process HMIs : quiet grays, the process value in bright text, color reserved for alarms.
 
 Every entry, button and toggle goes through the session as an **operator action**: it is applied at the start of the next step and written to the journal with the trainee wording, so objectives can match on it.
 
@@ -207,7 +207,7 @@ On the operator screens described next, clicking an equipment symbol, an instrum
 
 #### Operator Screens
 
-The panel is generated; the **Operator Screens** are designed. They are P&ID-like pages with equipment symbols, pipes that change colour with the stream, instrument bubbles drawn to ISA-5.1 , live values, buttons, trends and flags that jump from one screen to another. Open the **Operator Screens Designer** from the Operator Training menu.
+The panel is generated; the **Operator Screens** are designed. They are P&ID-like pages with equipment symbols, pipes that change color with the stream, instrument bubbles drawn to ISA-5.1 , live values, buttons, trends and flags that jump from one screen to another. Open the **Operator Screens Designer** from the Operator Training menu.
 
 
 
@@ -218,7 +218,7 @@ The panel is generated; the **Operator Screens** are designed. They are P&ID-lik
 
 
 
-The designer has a list of screens (one of them marked as Home), a palette of widgets, a list of the flowsheet objects, the canvas (drag to move, handles to resize, wheel to zoom, middle button to pan) and a property grid for the selected widget. **Import layout from flowsheet** builds a first screen from what is on the drawing: an equipment symbol for every unit operation at its flowsheet position, and a pipe for every material stream, already bound to the stream and coloured by phase. From there, delete what the operator does not need and add what a control room shows. **Save screens** stores them in the flowsheet file.
+The designer has a list of screens (one of them marked as Home), a palette of widgets, a list of the flowsheet objects, the canvas (drag to move, handles to resize, wheel to zoom, middle button to pan) and a property grid for the selected widget. **Import layout from flowsheet** builds a first screen from what is on the drawing: an equipment symbol for every unit operation at its flowsheet position, and a pipe for every material stream, already bound to the stream and colored by phase. From there, delete what the operator does not need and add what a control room shows. **Save screens** stores them in the flowsheet file.
 
 |  |  |
 |:---|:---|
@@ -226,7 +226,7 @@ The designer has a list of screens (one of them marked as Home), a palette of wi
 | Equipment symbol | The flowsheet drawing of the object with up to three live values under it; clicking it in the operator view opens its faceplate. |
 | Value box | One property of one object, with units. |
 | Text label, box | Static text; a rectangle to group things. |
-| Pipe | A polyline with an arrow head. Bound to a material stream it is coloured by phase, temperature, pressure, vapour fraction or mass flow, with the same scales the flowsheet uses; a stream with no flow is drawn dimmed, so a closed valve shows as a dead line. Line styles for process lines, electric signals (dashed), pneumatic signals and software links, as on a P&ID. |
+| Pipe | A polyline with an arrow head. Bound to a material stream it is colored by phase, temperature, pressure, vapor fraction or mass flow, with the same scales the flowsheet uses; a stream with no flow is drawn dimmed, so a closed valve shows as a dead line. Line styles for process lines, electric signals (dashed), pneumatic signals and software links, as on a P&ID. |
 | Navigation flag | A tag-shaped button that opens another screen. |
 | Button | An action on an object: open faceplate, pump start or stop, valve open or close, or set a property to a value. |
 | Bar indicator | A vertical bar between a minimum and a maximum for one property. |
@@ -246,11 +246,11 @@ The designer has a list of screens (one of them marked as Home), a palette of wi
 
 #### Alarms
 
-Alarms are how the plant talks to the operator. In the OTS they come from the alarm limits of gauges and transmitters (LL, L, H and HH, each with its own enable box in the object editor), are announced on the panel and on the screens, and live in an **alarm summary** with the acknowledgement discipline of a control room, in the spirit of ISA-18.2 and EEMUA 191 .
+Alarms are how the plant talks to the operator. In the OTS they come from the alarm limits of gauges and transmitters (LL, L, H and HH, each with its own enable box in the object editor), are announced on the panel and on the screens, and live in an **alarm summary** with the acknowledgment discipline of a control room, in the spirit of ISA-18.2 and EEMUA 191 .
 
 The gauge computes its flags every step; the session watches the flags and turns each change into an alarm record and a journal line, for instance *PIT-001 H alarm ACTIVE (value 752.3 kPa)* and later *PIT-001 H alarm cleared*. HH and LL have High priority, H and L have Low priority. An alarm leaves the summary only when it is both back to normal and acknowledged. An alarm that returns to normal before anyone acknowledged it stays listed as *normal, unacked*, so a fleeting excursion is still visible when the trainee comes back.
 
-The banner on the operator panel and the alarm line on the screens show the newest unacknowledged alarm and blink red until everything is acknowledged. **Acknowledge** on the panel acknowledges everything at once. **Summary...** opens the alarm summary, with the time raised, tag, level, priority, value when raised, state, time cleared and time acknowledged; **Acknowledge selected** and **Acknowledge all** do what they say. Each acknowledgement is an operator action in the journal.
+The banner on the operator panel and the alarm line on the screens show the newest unacknowledged alarm and blink red until everything is acknowledged. **Acknowledge** on the panel acknowledges everything at once. **Summary...** opens the alarm summary, with the time raised, tag, level, priority, value when raised, state, time cleared and time acknowledged; **Acknowledge selected** and **Acknowledge all** do what they say. Each acknowledgment is an operator action in the journal.
 
 
 
@@ -282,7 +282,7 @@ The **Status** tab lists each interlock with its state (normal; conditions met, 
 
 #### Trends
 
-The session records every pen that any trend widget on any screen asks for, one sample per step, from the moment the session starts (the last 7200 samples per pen: ten hours at a 5 s step). A screen opened later shows the history already recorded. A trend widget draws up to four pens, each scaled to its own range, so a pressure in kPa and a level in metres share one chart without one flattening the other; the width of the time axis is a property of the widget, and the chart fills from the left, then scrolls. Trends are the best tool the trainee has for catching a slow malfunction (a ramped valve failure, a drifting sensor) before the alarm. Put one on the home screen.
+The session records every pen that any trend widget on any screen asks for, one sample per step, from the moment the session starts (the last 7200 samples per pen: ten hours at a 5 s step). A screen opened later shows the history already recorded. A trend widget draws up to four pens, each scaled to its own range, so a pressure in kPa and a level in meters share one chart without one flattening the other; the width of the time axis is a property of the widget, and the chart fills from the left, then scrolls. Trends are the best tool the trainee has for catching a slow malfunction (a ramped valve failure, a drifting sensor) before the alarm. Put one on the home screen.
 
 
 
@@ -334,7 +334,7 @@ On the trainee PC, open the same flowsheet file (a shared folder or a copy; the 
 
 
 
-A station keeps a local copy of the plant in sync with the instructor: each frame carries the whole process state, compressed, and the station loads it into its own objects, so its panel, screens, faceplates, alarm summary, interlock status and trends all work exactly as on the instructor PC. Everything the trainee does travels back as a command, is applied by the session of the instructor and is journaled with the station name. Start, Freeze and Stop, malfunctions, scenarios, snapshots, the screens designer, the interlock configuration and the forced reset stay with the instructor. The frames are throttled so that serialising the plant costs the instructor at most a fifth of the step time; a station shows the plant with a delay of one frame, and commands are applied at the next step of the instructor.
+A station keeps a local copy of the plant in sync with the instructor: each frame carries the whole process state, compressed, and the station loads it into its own objects, so its panel, screens, faceplates, alarm summary, interlock status and trends all work exactly as on the instructor PC. Everything the trainee does travels back as a command, is applied by the session of the instructor and is journaled with the station name. Start, Freeze and Stop, malfunctions, scenarios, snapshots, the screens designer, the interlock configuration and the forced reset stay with the instructor. The frames are throttled so that serializing the plant costs the instructor at most a fifth of the step time; a station shows the plant with a delay of one frame, and commands are applied at the next step of the instructor.
 
 #### The pressure-flow network solver
 
@@ -381,7 +381,7 @@ A control room works with people in the field. When a valve sticks, someone walk
 
 
 
-**Valves:** the field operator turns the manual valves of the flowsheet (valves that a controller does not move), the bypass beside each control valve, and the valves that exist only in the field. Near a valve, E takes its red handwheel; W opens and S closes it at a speed set by its size, since a full stroke takes 6 s plus 0.12 s per millimetre. The opening goes to DWSIM when the hands stop, and every 3 s while they keep turning, so the journal gets one line per movement.
+**Valves:** the field operator turns the manual valves of the flowsheet (valves that a controller does not move), the bypass beside each control valve, and the valves that exist only in the field. Near a valve, E takes its red handwheel; W opens and S closes it at a speed set by its size, since a full stroke takes 6 s plus 0.12 s per millimeter. The opening goes to DWSIM when the hands stop, and every 3 s while they keep turning, so the journal gets one line per movement.
 
 
 
@@ -425,7 +425,7 @@ A control room works with people in the field. When a valve sticks, someone walk
 
 
 
-**Field objectives:** four kinds of objectives judge the field operator. FieldAction asks for a valve turned to an opening between Min and Max before the deadline. FieldReading asks for a dial read within the tolerance in Value, or within half a division of its scale when Value is zero, and each wrong reading costs the penalty. FieldArrive asks the field operator to come within Value metres of an object or a field item (3 m when Value is zero). FieldSafety costs the penalty for each safety fault, and fails at the first one when the penalty is zero. The report shows the score of the board operator and the score of the field operator apart.
+**Field objectives:** four kinds of objectives judge the field operator. FieldAction asks for a valve turned to an opening between Min and Max before the deadline. FieldReading asks for a dial read within the tolerance in Value, or within half a division of its scale when Value is zero, and each wrong reading costs the penalty. FieldArrive asks the field operator to come within Value meters of an object or a field item (3 m when Value is zero). FieldSafety costs the penalty for each safety fault, and fails at the first one when the penalty is zero. The report shows the score of the board operator and the score of the field operator apart.
 
 **The example:** scenario 8 of the two-stage separation plant trains both stations. LV-100 sticks at 01:00 and the feed rises at 01:30. The board takes LIC-100 to manual and calls the field, and the field operator walks to LV-100, opens its bypass, reads the local gauge PI-150 and keeps out of the noise area of PV-100 without ear protection. The Tutorials site describes the whole exercise, with the journal of a run.
 
@@ -481,7 +481,7 @@ While a training session runs, the desks of the control room of DWSIM 3D become 
 
 #### Running a training course
 
-Everything above is equipment. A course is a sequence of sessions of 45 to 60 minutes each: about ten minutes of briefing, twenty-five of exercise at two to five times real time, and fifteen of debriefing over the journal and the report. Start with one or two sessions without any fault, so the trainee learns what normal looks like: a trainee who has not seen the plant behave normally cannot recognise it behaving abnormally. Then one fault per session, ordered by difficulty (a sticking valve, a lying instrument, a feed upset, a trip), and finally an unannounced, scored assessment.
+Everything above is equipment. A course is a sequence of sessions of 45 to 60 minutes each: about ten minutes of briefing, twenty-five of exercise at two to five times real time, and fifteen of debriefing over the journal and the report. Start with one or two sessions without any fault, so the trainee learns what normal looks like: a trainee who has not seen the plant behave normally cannot recognize it behaving abnormally. Then one fault per session, ordered by difficulty (a sticking valve, a lying instrument, a feed upset, a trip), and finally an unannounced, scored assessment.
 
 Before the trainee arrives, open the file and the Instructor Station, load the scenario, start the stations server and connect the trainee station. In the briefing, tell the trainee what the plant is, what normal looks like, what the alarm limits are and what the trip does; do not tell them the fault. During the exercise, speak little and watch the Exercise tab and the journal; freeze to ask what they see, backtrack to undo an error worth discussing, and add faults by hand if they are ahead of the plan. In the debriefing, end the exercise and score it, open the report, and walk the timeline together: every alarm, every action and the time between them. The simulated times of the journal turn *you had ninety seconds between the H alarm and the HH alarm* into a measured fact.
 

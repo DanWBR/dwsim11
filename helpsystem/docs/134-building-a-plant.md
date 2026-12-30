@@ -6,7 +6,7 @@ The *Soybean crushing plant with an oil refinery* case of the Case Library proce
 
 - the lex goes through the Desolventizer-Toaster and the Meal Dryer-Cooler, and part of the hulls is blended back into the meal to hold 48 % protein;
 
-- the miscella goes through a pre-evaporator heated by the DT vapour, a second evaporator and the oil stripper, and the hexane is condensed, decanted and recycled with a make-up;
+- the miscella goes through a pre-evaporator heated by the DT vapor, a second evaporator and the oil stripper, and the hexane is condensed, decanted and recycled with a make-up;
 
 - the crude oil is water-degummed, and part of it is neutralized, bleached and deodorized.
 

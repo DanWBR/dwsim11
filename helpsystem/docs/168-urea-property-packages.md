@@ -9,7 +9,7 @@ The two packages take Ammonia, Carbon dioxide, Water, Urea and Biuret as apparen
 \]
 
 
-Carbamate formation and the bicarbonate equilibrium are fast and stay at equilibrium in every flash. Carbamate dehydration to urea is slow, so only the Urea Reactor and the Urea Stripper change the amount of urea. Other gases (N<sub>2</sub>, O<sub>2</sub>, H<sub>2</sub>, Ar, CH<sub>4</sub>) follow Henry’s law or their vapour pressure, and the vapour is SRK without binary parameters.
+Carbamate formation and the bicarbonate equilibrium are fast and stay at equilibrium in every flash. Carbamate dehydration to urea is slow, so only the Urea Reactor and the Urea Stripper change the amount of urea. Other gases (N<sub>2</sub>, O<sub>2</sub>, H<sub>2</sub>, Ar, CH<sub>4</sub>) follow Henry’s law or their vapor pressure, and the vapor is SRK without binary parameters.
 
 One liquid model can’t cover both pressure regions of a urea plant. Refitted to the 5 to 30 bar data alone, the synthesis model kept 22 % rms in pressure, so each region has its own package on the same ideal gas enthalpy reference. Streams of the two packages therefore mix without an enthalpy jump.
 
@@ -45,11 +45,11 @@ Against the 45 liquids of Ramasamy’s Table 4.1 (5.41 to 30 bar), which Darde d
 
 **Enthalpy:** The liquid enthalpy is the sum of the standard state enthalpies of the true species plus the excess enthalpy of the activity model. Urea and biuret come from their NIST crystals with the fusion data. The package then subtracts the formation enthalpy that DWSIM holds for each compound.
 
-**Urea vapour pressure:** DWSIM’s urea boils at 465 K, which would send the melt into the vapour. The packages use Clausius-Clapeyron with the NIST sublimation and fusion enthalpies, anchored at 34 Pa at 138 °C from the urea that leaves the US 5,273,623 evaporator. That vapour includes entrainment, so the anchor is an upper bound.
+**Urea vapor pressure:** DWSIM’s urea boils at 465 K, which would send the melt into the vapor. The packages use Clausius-Clapeyron with the NIST sublimation and fusion enthalpies, anchored at 34 Pa at 138 °C from the urea that leaves the US 5,273,623 evaporator. That vapor includes entrainment, so the anchor is an upper bound.
 
 **Crystallization:** The flash precipitates urea and biuret until the liquid is saturated, with the NIST fusion enthalpy (13.9 kJ/mol at 405.8 K). An 80 % solution cooled to 50 °C leaves a liquid of 66.96 % against 67.03 % (IUPAC).
 
-**Flash:** The packages have their own flash: successive substitution with adaptive damping and the Rachford-Rice split, a tangent plane test of the feed as a vapour and as a liquid, the candidate with the lowest Gibbs energy, and then the crystallization. PH, PS, PV and TV flashes search the temperature or the pressure around it.
+**Flash:** The packages have their own flash: successive substitution with adaptive damping and the Rachford-Rice split, a tangent plane test of the feed as a vapor and as a liquid, the candidate with the lowest Gibbs energy, and then the crystallization. PH, PS, PV and TV flashes search the temperature or the pressure around it.
 
-**Density:** The liquid uses ideal mixing of estimated molar volumes, because the open sources don’t give urea solution densities; the vapour uses the SRK compressibility.
+**Density:** The liquid uses ideal mixing of estimated molar volumes, because the open sources don’t give urea solution densities; the vapor uses the SRK compressibility.
 

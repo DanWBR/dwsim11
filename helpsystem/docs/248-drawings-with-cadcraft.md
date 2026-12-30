@@ -125,7 +125,7 @@ There is a data sheet for each item of equipment (its operating conditions strea
 
 #### Plot plan
 
-The plot plan shows each item in plan where the 3D model places it, with its tag and coordinates, the pipe rack with its bays, the battery limit, a coordinate grid, the overall dimensions, a north arrow and the equipment location table, at a standard scale. It also draws the site you built in DWSIM 3D: the buildings with their names and a tag (B-1, B-2 and so on) that the location table lists, the roads with their centre lines, the paved areas, the fences and walls, the trees, and the contours of the ground when you shaped it. While the 3D window still draws its own site round the plant, the plot plan draws an access road round the plant as well; once you take the site over as objects, the plot plan draws only your roads.
+The plot plan shows each item in plan where the 3D model places it, with its tag and coordinates, the pipe rack with its bays, the battery limit, a coordinate grid, the overall dimensions, a north arrow and the equipment location table, at a standard scale. It also draws the site you built in DWSIM 3D: the buildings with their names and a tag (B-1, B-2 and so on) that the location table lists, the roads with their center lines, the paved areas, the fences and walls, the trees, and the contours of the ground when you shaped it. While the 3D window still draws its own site round the plant, the plot plan draws an access road round the plant as well; once you take the site over as objects, the plot plan draws only your roads.
 
 
 

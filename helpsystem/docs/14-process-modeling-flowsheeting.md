@@ -6,11 +6,11 @@ An object is added to the flowsheet in any of three ways:
 
 - Drag its icon from the **Objects** palette onto the diagram.
 
-- Double-click its icon on the palette, which drops the object at the centre of the current view.
+- Double-click its icon on the palette, which drops the object at the center of the current view.
 
 - Right-click an empty area of the diagram and pick it from **Add New Object**.
 
-Material and energy streams, property tables, charts and text blocks are also on the **Insert** menu, which places them at the centre of the view. The palette groups the objects by category; the category is chosen at the top of the panel.
+Material and energy streams, property tables, charts and text blocks are also on the **Insert** menu, which places them at the center of the view. The palette groups the objects by category; the category is chosen at the top of the panel.
 
 The elements of a simulation (objects) which can be added to the flowsheet are:
 
@@ -99,7 +99,7 @@ The process data of an object - temperature, pressure, flow, composition and any
 
 - **Results** - the calculated values, available once the object has been solved.
 
-- **Appearance** - the size, rotation, colours and label of the drawing on the diagram.
+- **Appearance** - the size, rotation, colors and label of the drawing on the diagram.
 
 Only the tabs that apply to the selected object are shown. **View \> Close All Opened Editors** clears the panel.
 
@@ -201,7 +201,7 @@ The **Flowsheet Analysis** menu holds the studies that drive the solver repeated
 
 - **Sensitivity Analysis** - varies one independent variable between two limits over a number of points, solving the flowsheet at each one and recording the variables chosen for observation.
 
-- **Multivariate Optimizer** - minimises or maximises an objective function by adjusting a set of decision variables within their bounds.
+- **Multivariate Optimizer** - minimizes or maximizes an objective function by adjusting a set of decision variables within their bounds.
 
 - **Mass and Energy Balance Summary** - what enters and what leaves the flowsheet boundary, and the resulting imbalance.
 
@@ -344,11 +344,11 @@ The Extended UNIQUAC Fitting tool regresses Extended UNIQUAC model parameters ag
 
 The user enters salt stoichiometry (species names, charges, stoichiometric coefficients), the UNIQUAC $r$ and $q$ parameters for the ions, a baseline interaction-parameter set, and the list of interaction pairs to regress (base energy $u_{ij}^{0}$ and/or temperature coefficient $u_{ij}^{T}$ , see Eq. $u_{ij}(T)=u_{ij}^{0}+u_{ij}^{T}(T-298.15)$ ). Experimental points are entered in a tabular grid, with per-point weights and flags indicating which of $\gamma_{\pm}$ , $\phi$ and $K_{\mathrm{sp}}$ apply.
 
-Optimization is performed by a bounded Nelder–Mead simplex that minimises the sum of relative-residual squares across all enabled data types. Progress is reported in a running log, and experimental vs. calculated $\gamma_{\pm}$ and $\phi$ curves are plotted side-by-side with the experimental points. The**Save sidecar…** command writes the fitted parameters to a user-selected JSON file (sidecar) so the canonical`ExtendedUNIQUAC_Parameters.json` database shipped with DWSIM is never overwritten. Sidecar files can be loaded by the Extended UNIQUAC property package at runtime as overrides.
+Optimization is performed by a bounded Nelder–Mead simplex that minimizes the sum of relative-residual squares across all enabled data types. Progress is reported in a running log, and experimental vs. calculated $\gamma_{\pm}$ and $\phi$ curves are plotted side-by-side with the experimental points. The**Save sidecar…** command writes the fitted parameters to a user-selected JSON file (sidecar) so the canonical`ExtendedUNIQUAC_Parameters.json` database shipped with DWSIM is never overwritten. Sidecar files can be loaded by the Extended UNIQUAC property package at runtime as overrides.
 
 ##### eNRTL Parameter Fitting
 
 The eNRTL Fitting tool is the electrolyte-NRTL counterpart of the Extended UNIQUAC tool and shares the same user interface, solver, plotting and sidecar-persistence conventions. The adjustable parameters are the two asymmetric water–electrolyte interaction energies $\tau_{w,ca}$ (water around the cation–anion pair) and $\tau_{ca,w}$ (ion pair around water), and, optionally, the non-randomness parameter $\alpha$ . Baseline values can be loaded from the built-in`ENRTL_Parameters.json` database through the**Populate** button; initial guesses, lower/upper bounds and a flag indicating whether the parameter is active in the regression are all user-editable.
 
-As with the Extended UNIQUAC tool, the objective function is the sum of relative-residual squares over $\gamma_{\pm}$ , $\phi$ and $K_{\mathrm{sp}}$ data enabled in the experimental-data grid, minimised by a bounded Nelder–Mead simplex. Fitted parameters are written to a JSON sidecar that can be picked up at runtime by the eNRTL property package.
+As with the Extended UNIQUAC tool, the objective function is the sum of relative-residual squares over $\gamma_{\pm}$ , $\phi$ and $K_{\mathrm{sp}}$ data enabled in the experimental-data grid, minimized by a bounded Nelder–Mead simplex. Fitted parameters are written to a JSON sidecar that can be picked up at runtime by the eNRTL property package.
 

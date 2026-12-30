@@ -1,6 +1,6 @@
 # Pulp Washer
 
-The pulp and the wash liquor enter, and the washed pulp and the filtrate leave, both at the adiabatic mixing temperature. The fibre and the other solids leave with the washed pulp at the outlet consistency, less the fibre loss. Every dissolved compound meets the Nordén efficiency normalized to 10 % outlet consistency \[12\]:
+The pulp and the wash liquor enter, and the washed pulp and the filtrate leave, both at the adiabatic mixing temperature. The fiber and the other solids leave with the washed pulp at the outlet consistency, less the fiber loss. Every dissolved compound meets the Nordén efficiency normalized to 10 % outlet consistency \[12\]:
 
 
 

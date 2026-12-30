@@ -449,13 +449,75 @@ Tekanan keluaran dihitung sebagai tekanan masukan dikurangi penurunan tekanan ya
 
 Objek ini tidak memiliki parameter keluaran.
 
+#### **Storage Sphere**
+
+The Storage Sphere models a pressurized storage sphere, such as an LPG sphere: a liquid stored under its own vapor. The user gives the diameter of the sphere, the fill level and the storage temperature, and the sphere takes the composition of its inlet streams. It finds the content at saturation that fills the sphere to that level and reports the pressure, the liquid and vapor masses and the inventory. The liquid leaves through the outlet at the bottom and the vapor through the outlet at the top. The sphere also holds design, relief, fire protection and support data, which the Process Safety studies and the 3D plant model read. In dynamic mode it works as the two-phase vessel, with the volume of the sphere.
+
+###### *Parameter Masukan* {#parameter-masukan-2-.unnumbered}
+
+- Sphere diameter: inside diameter of the sphere.
+
+- Fill level: liquid as a percentage of the volume of the sphere.
+
+- Storage temperature: temperature of the content. When the option to store at the temperature of the inlet is on, the sphere takes the mass-weighted temperature of its inlet streams.
+
+- Vapor outlet flow: mass flow drawn through the vapor outlet at the top (zero for a closed equalization line).
+
+- Design pressure, design temperature and set pressure of the relief valve: the sphere shows a warning when the content reaches them.
+
+- Maximum fill level: the sphere shows a warning when the fill level is above it.
+
+- Fire protection: fireproofing on the legs and its fire rating, water spray and insulation.
+
+- Supports and access: number of legs (zero lets the 3D model choose it from the diameter), elevation of the bottom of the sphere above grade, stair to the top and platform on the top.
+
+###### *Metode Perhitungan* {#metode-perhitungan-2-.unnumbered}
+
+The volume of the sphere is $V=\pi D^{3}/6$ , where $D$ is the inside diameter (m) and $V$ is the volume (m $^{3}$ ).
+
+The sphere mixes its inlet streams and takes their overall composition $z$ . At the storage temperature $T$ , a flash at temperature and molar vapor fraction $\beta$ gives the pressure and the molar volumes of the liquid, $v_{L}$ , and of the vapor, $v_{V}$ (m $^{3}$ /mol). The sphere searches for the vapor fraction at which the liquid takes the fill fraction $f$ of the volume:
+
+
+
+\[
+\frac{(1-\beta)\,v_{L}}{(1-\beta)\,v_{L}+\beta\,v_{V}}=f
+\]
+
+
+The pressure of the flash at that vapor fraction is the pressure of the vapor space. The number of moles in the sphere is $n=V/\left[(1-\beta)\,v_{L}+\beta\,v_{V}\right]$ , and the liquid and vapor masses follow from the phase molar masses.
+
+The liquid height $h$ (m) is the height of the spherical cap that holds the liquid volume $V_{L}$ (m $^{3}$ ), with $R=D/2$ :
+
+
+
+\[
+V_{L}=\frac{\pi h^{2}(3R-h)}{3}
+\]
+
+
+The wetted area of the shell is the area of that cap, $A_{w}=2\pi Rh$ (m $^{2}$ ). The liquid outlet leaves at the pressure of the vapor space plus the head of the liquid above the bottom, $P_{b}=P+\rho_{L}\,g\,h$ , where $P$ is the pressure of the vapor space (Pa), $\rho_{L}$ is the density of the liquid (kg/m $^{3}$ ) and $g$ is the standard gravity (9.80665 m/s $^{2}$ ).
+
+The vapor outlet carries the vapor drawn at the top, with the composition of the vapor of the content, and the liquid outlet carries the rest of the inlet. The heat duty is the enthalpy of the outlets minus the enthalpy of the inlets, and an energy stream connected to the sphere receives it.
+
+###### *Parameter Keluaran* {#parameter-keluaran-3-.unnumbered}
+
+- Pressure of the vapor space and pressure at the bottom.
+
+- Temperature and molar vapor fraction of the content.
+
+- Volume of the sphere, liquid and vapor volumes, liquid, vapor and total masses, and the liquid and vapor densities.
+
+- Liquid height and wetted area.
+
+- Heat duty.
+
 #### **Segmen Pipa**
 
 Operasi unit Segmen Pipa memodelkan aliran fluida satu fasa dan dua fasa melalui sistem perpipaan, dengan menghitung penurunan tekanan dan perpindahan panas sepanjang pipa. Beberapa korelasi penurunan tekanan yang banyak digunakan tersedia (lihat di bawah). Profil termal dapat dihitung secara rigorous dengan menentukan koefisien perpindahan panas dan kondisi lingkungan. Dengan menggabungkan beberapa Segmen Pipa dengan operasi logika Recycle, jaringan perpipaan yang kompleks (misalnya sistem distribusi air) dapat dimodelkan.
 
 Pipa dibagi menjadi beberapa bagian, yang masing-masing dapat merepresentasikan pipa lurus, fitting (katup, siku, tee, dan sebagainya), atau perubahan elevasi. Setiap bagian didiskretisasi lebih lanjut menjadi sejumlah inkremen yang ditentukan pengguna untuk integrasi numerik profil tekanan dan suhu.
 
-###### *Parameter Masukan* {#parameter-masukan-2-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-3-.unnumbered}
 
 - Profil hidrolik: editor profil hidrolik pipa memungkinkan pengguna menentukan jenis setiap bagian (pipa lurus, fitting, dan sebagainya), jumlah inkremen komputasi, material pipa, panjang, perubahan elevasi, diameter dalam dan luar, serta, untuk bagian lurus, azimutnya pada denah.
 
@@ -482,7 +544,7 @@ Profil juga menyimpan titik awal pipa di dalam pabrik. Ketika wizard Impor Segme
 
 
 
-###### *Metode Perhitungan* {#metode-perhitungan-2-.unnumbered}
+###### *Metode Perhitungan* {#metode-perhitungan-3-.unnumbered}
 
 Segmen pipa diselesaikan dengan maju secara bertahap sepanjang pipa, dengan melakukan neraca massa dan energi yang terkopel pada setiap inkremen. Algoritma menggunakan tiga loop iterasi bersarang: loop luar maju melalui inkremen berturut-turut, loop tengah mengonvergenkan suhu, dan loop dalam mengonvergenkan tekanan. Prosedur pada setiap inkremen adalah sebagai berikut:
 
@@ -509,7 +571,7 @@ Q=UA\Delta T_{ml}
 
 7.  Setelah tekanan dan suhu konvergen dalam toleransi masing-masing, kondisi keluaran hasil perhitungan menjadi kondisi masukan untuk inkremen berikutnya, dan prosedur diulang.
 
-###### *Parameter Keluaran* {#parameter-keluaran-3-.unnumbered}
+###### *Parameter Keluaran* {#parameter-keluaran-4-.unnumbered}
 
 - Delta-T: variasi suhu pada segmen pipa.
 
@@ -815,15 +877,15 @@ Jika $f_{T}$ lebih kecil dari toleransi konvergensi, suhu telah konvergen dan al
 
 Katup memodelkan proses throttling isentalpik: fluida mengalami penurunan tekanan pada entalpi konstan, dan suhu keluaran serta keadaan fasa ditentukan oleh flash Tekanan–Entalpi (PH) pada tekanan yang diturunkan.
 
-###### *Parameter Masukan* {#parameter-masukan-3-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-4-.unnumbered}
 
 - Penurunan tekanan: selisih tekanan antara aliran keluaran dan masukan.
 
-###### *Metode Perhitungan* {#metode-perhitungan-3-.unnumbered}
+###### *Metode Perhitungan* {#metode-perhitungan-4-.unnumbered}
 
 Tekanan keluaran dihitung sebagai tekanan masukan dikurangi penurunan tekanan yang ditentukan. Flash Tekanan–Entalpi (PH) pada tekanan keluaran dan entalpi masukan kemudian menentukan suhu keluaran dan keadaan fasa. Karena prosesnya isentalpik, suhu keluaran biasanya sama dengan atau lebih rendah dari suhu masukan (pendinginan Joule–Thomson), kecuali untuk fluida yang koefisien Joule–Thomson-nya negatif pada kondisi operasi.
 
-###### *Parameter Keluaran* {#parameter-keluaran-4-.unnumbered}
+###### *Parameter Keluaran* {#parameter-keluaran-5-.unnumbered}
 
 - Delta-T: penurunan suhu yang teramati pada proses ekspansi katup.
 
@@ -891,7 +953,7 @@ Mode perhitungan menentukan nilai mana yang ditentukan pengguna dan mana yang di
 
 - Perpindahan Positif: laju alir berasal dari perpindahan, kecepatan, dan efisiensi volumetrik (lihat di bawah).
 
-###### *Parameter Masukan* {#parameter-masukan-4-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-5-.unnumbered}
 
 - Efisiensi (%): efisiensi adiabatik pompa. Efisiensi ini digunakan pada setiap mode kecuali Kurva Kinerja dengan kurva efisiensi.
 
@@ -901,7 +963,7 @@ Mode perhitungan menentukan nilai mana yang ditentukan pengguna dan mana yang di
 
 - Perpindahan Positif: perpindahan per putaran, efisiensi volumetrik, pengaturan katup pelepas, kecepatan operasi, dan tekanan keluaran.
 
-###### *Metode Perhitungan* {#metode-perhitungan-4-.unnumbered}
+###### *Metode Perhitungan* {#metode-perhitungan-5-.unnumbered}
 
 Pada mode Kenaikan Tekanan dan Tekanan Keluaran, tekanan buang diketahui:
 
@@ -981,7 +1043,7 @@ $g$ percepatan gravitasi
 
 
 
-###### *Parameter Keluaran* {#parameter-keluaran-5-.unnumbered}
+###### *Parameter Keluaran* {#parameter-keluaran-6-.unnumbered}
 
 - Kenaikan Tekanan dan Tekanan Keluaran, ketika bukan merupakan spesifikasi.
 
@@ -1011,7 +1073,7 @@ Laju alir volumetrik dan massa yang dihantarkan dilaporkan sebagai properti pomp
 
 Kompresor/Ekspander memodelkan kompresi atau ekspansi aliran fasa uap. Proses acuan idealnya isentropik (entropi konstan); ketidakreversibelan diperhitungkan melalui efisiensi yang ditentukan pengguna. Pengguna memilih antara lintasan termodinamika adiabatik (isentropik) atau politropik, bergantung pada data kinerja yang tersedia.
 
-###### *Parameter Masukan* {#parameter-masukan-5-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-6-.unnumbered}
 
 - Delta-P: perubahan tekanan pada peralatan.
 
@@ -1021,7 +1083,7 @@ Kompresor/Ekspander memodelkan kompresi atau ekspansi aliran fasa uap. Proses ac
 
 - Lintasan termodinamika: pilih lintasan termodinamika sesuai data eksperimen/lapangan yang tersedia.
 
-###### *Metode Perhitungan* {#metode-perhitungan-5-.unnumbered}
+###### *Metode Perhitungan* {#metode-perhitungan-6-.unnumbered}
 
 Daya Isentropik (Adiabatik) atau Politropik dihitung dari:
 
@@ -1673,7 +1735,7 @@ Untuk absorpsi gas, hubungkan umpan gas ke tahap di dekat bagian bawah dan pelar
 
 Penukar Panas memodelkan perangkat pertukaran panas dua aliran dengan arus berlawanan. Penukar panas mendukung perubahan fasa (pendidihan, kondensasi) dan aliran multifasa di kedua sisi, dengan mengevaluasi perubahan entalpi dari paket properti yang dipilih untuk memperhitungkan efek panas laten dengan benar.
 
-###### *Parameter Masukan* {#parameter-masukan-6-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-7-.unnumbered}
 
 Penukar panas di DWSIM memiliki tujuh mode perhitungan:
 
@@ -2216,7 +2278,7 @@ $\left(1+\frac{Ys}{D_{i}}\right)$ diperoleh dari grafik pada Gambar [1](#fig:She
 
 Pendingin Udara memodelkan penukar panas fin-fan tempat fluida proses mengalir melalui bundel tube dan udara sekitar menjadi media pendingin pada sisi shell (luar). Perhitungan didasarkan pada varian sederhana dari model perpindahan panas shell-and-tube.
 
-###### *Parameter Masukan* {#parameter-masukan-7-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-8-.unnumbered}
 
 Model Pendingin Udara di DWSIM memiliki tiga mode perhitungan:
 
@@ -2256,7 +2318,7 @@ dengan $\dot{m}$ adalah laju alir massa dan $\Delta H$ adalah perubahan entalpi 
 
 Pemisah Komponen adalah operasi unit neraca massa yang diidealkan, yang membagi komponen umpan di antara dua aliran produk sesuai fraksi pembagian atau laju alir absolut yang ditentukan pengguna. Tidak ada kesetimbangan termodinamika yang diselesaikan untuk pemisahan itu sendiri; setelah pembagian komponen diterapkan, neraca energi dan keadaan fasa aliran keluaran dihitung melalui perhitungan flash.
 
-###### *Parameter Masukan* {#parameter-masukan-8-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-9-.unnumbered}
 
 - Aliran yang ditentukan: menetapkan aliran tempat spesifikasi pemisahan akan diterapkan. ”0” sesuai dengan aliran Keluaran 1 (atas) dan ”1” sesuai dengan aliran Keluaran 2 (bawah).
 
@@ -2268,7 +2330,7 @@ Pemisah Komponen adalah operasi unit neraca massa yang diidealkan, yang membagi 
 
 Model ini mengimplementasikan standar ISO 5167 untuk flow meter pelat orifis tipis. Model ini menghitung tekanan diferensial melintasi orifis serta kehilangan tekanan permanen. Ketika digunakan bersama operasi logika Adjust, model ini dapat dipakai untuk menghitung balik laju alir aliran dari tekanan diferensial yang terukur.
 
-###### *Parameter Masukan* {#parameter-masukan-9-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-10-.unnumbered}
 
 - Tapping tekanan: pilih opsi yang sesuai dengan susunan tapping untuk pembacaan tekanan.
 
@@ -2324,13 +2386,13 @@ Bahasa yang didukung adalah IronPython, IronRuby, VBScript, dan JScript. Anda da
 
 Pemisah Padatan membagi aliran umpan multifasa menjadi produk cair dan produk padat, berdasarkan efisiensi pemisahan untuk setiap fasa yang ditentukan pengguna.
 
-###### *Parameter Masukan* {#parameter-masukan-10-.unnumbered}
+###### *Parameter Masukan* {#parameter-masukan-11-.unnumbered}
 
 - Efisiensi Pemisahan Padatan: menentukan jumlah padatan pada aliran cair. Efisiensi 100% berarti aliran cair bebas dari padatan.
 
 - Efisiensi Pemisahan Cairan: menentukan jumlah cairan pada aliran padatan. Efisiensi 100% berarti aliran padatan bebas dari cairan.
 
-###### *Metode Perhitungan* {#metode-perhitungan-6-.unnumbered}
+###### *Metode Perhitungan* {#metode-perhitungan-7-.unnumbered}
 
 Pemisah padatan melakukan neraca massa komponen, dengan mendistribusikan fasa padat dan cair dari aliran masukan ke dua aliran produk terpisah sesuai efisiensi yang ditentukan.
 
@@ -2338,7 +2400,7 @@ Pemisah padatan melakukan neraca massa komponen, dengan mendistribusikan fasa pa
 
 Pada filter kontinu, umpan, filtrat, dan cake bergerak dengan laju tetap yang konstan. Jelas bahwa proses ini terdiri dari beberapa langkah berseri - pembentukan cake, pencucian, pengeringan, dan pembuangan - dan setiap langkah melibatkan perubahan kondisi yang progresif dan terus-menerus. Namun penurunan tekanan melintasi filter selama pembentukan cake dijaga konstan.
 
-###### *Metode Perhitungan* {#metode-perhitungan-7-.unnumbered}
+###### *Metode Perhitungan* {#metode-perhitungan-8-.unnumbered}
 
 Untuk filter cake kontinu, persamaan yang menghubungkan karakteristik filter dengan laju produksi padatan adalah
 
@@ -7154,11 +7216,11 @@ Kondensor dapat berupa kondensor total atau parsial. Umpan dapat masuk ke tahap 
 
 Parameter **Posisi dinding** (*Wall position*) memindahkan dinding ke salah satu ujung shell:
 
-- **Middle (tengah):** kolom memiliki keempat seksi, satu kondensor, dan satu reboiler.
+- **Tengah (*Middle*):** kolom memiliki keempat seksi, satu kondensor, dan satu reboiler.
 
-- **Top (atas):** kolom tidak memiliki seksi atas. Setiap sisi dinding memiliki kondensor dan distilatnya sendiri.
+- **Atas (*Top*):** kolom tidak memiliki seksi atas. Setiap sisi dinding memiliki kondensor dan distilatnya sendiri.
 
-- **Bottom (bawah):** kolom tidak memiliki seksi bawah. Setiap sisi dinding memiliki reboiler dan produk bawahnya sendiri.
+- **Bawah (*Bottom*):** kolom tidak memiliki seksi bawah. Setiap sisi dinding memiliki reboiler dan produk bawahnya sendiri.
 
 Jika dinding berada di salah satu ujung, kondensor kedua atau reboiler kedua menerima spesifikasinya sendiri.
 
@@ -7891,7 +7953,7 @@ Setelah integrasi, aliran keluaran dipisahkan pada fraksi massa uap keluar $\psi
 
 \[
 \begin{align}
-    \dot{m}_{\mathrm{vapour}} &= \dot{m}\,\psi_v
+    \dot{m}_{\mathrm{vapor}} &= \dot{m}\,\psi_v
     \tag{185}\\
     \dot{m}_{\mathrm{liquid}} &= \dot{m}\,(1 - \psi_v)
     \tag{186}
@@ -7901,7 +7963,7 @@ Setelah integrasi, aliran keluaran dipisahkan pada fraksi massa uap keluar $\psi
 
 ##### Profil Penguapan (*Evaporation Profile*). {#profil-penguapan-evaporation-profile.}
 
-Pada setiap langkah integrasi, model mencatat sebuah item profil yang berisi: temperatur, tekanan, panas kumulatif yang ditambahkan, kalor penguapan ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapour}} - h_{\mathrm{liquid}}$), serta fraksi fasa uap/cair, densitas, entalpi, kapasitas panas, dan konduktivitas termal. Profil ini dapat diekspor atau digunakan untuk perhitungan penentuan ukuran penukar yang rinci.
+Pada setiap langkah integrasi, model mencatat sebuah item profil yang berisi: temperatur, tekanan, panas kumulatif yang ditambahkan, kalor penguapan ($\Delta h_{\mathrm{vap}} = h_{\mathrm{vapor}} - h_{\mathrm{liquid}}$), serta fraksi fasa uap/cair, densitas, entalpi, kapasitas panas, dan konduktivitas termal. Profil ini dapat diekspor atau digunakan untuk perhitungan penentuan ukuran penukar yang rinci.
 
 ##### Parameter Model. {#parameter-model.-1}
 

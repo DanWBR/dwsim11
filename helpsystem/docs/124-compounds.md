@@ -12,7 +12,7 @@ The oil is written as the five simple triglycerides of the ChemSep database (tri
 |:---|:---|:---|
 | Soybean Protein | per 100 g, 16 % N | Domalski \[1\]; Choi and Okos \[2\] |
 | Soybean Soluble Sugars | $\ce{C12H22O11}$ | sucrose units; Choi and Okos \[2\] |
-| Soybean Fibre | $\ce{C6H10O5}$ | cellulose units; Choi and Okos \[2\] |
+| Soybean Fiber | $\ce{C6H10O5}$ | cellulose units; Choi and Okos \[2\] |
 | Soybean Ash | $\ce{K2O}$ | lumped minerals; Choi and Okos \[2\] |
 | Squalene | $\ce{C30H50}$ | vapor pressure of Zafar and Chickos \[3\] |
 | alpha-Tocopherol, gamma-Tocopherol | $\ce{C29H50O2}$, $\ce{C28H48O2}$ | boiling points of Damaceno et al. \[4\] |
@@ -25,7 +25,7 @@ The oil is written as the five simple triglycerides of the ChemSep database (tri
 
 
 
-- **Meal solids:** the protein, the soluble sugars, the fibre and the ash take the heat capacity and density polynomials of Choi and Okos \[2\]. They are always solid, and they don’t react in the plant.
+- **Meal solids:** the protein, the soluble sugars, the fiber and the ash take the heat capacity and density polynomials of Choi and Okos \[2\]. They are always solid, and they don’t react in the plant.
 
 - **Fatty acids:** the ChemSep linoleic and linolenic acids give 2.40 and 2.26 times the vapor pressure of Wilson and Chickos \[5\] at 250 °C, which matters in the deodorizer. The two Wilson-Chickos copies carry the corrected curve, and every other property is the ChemSep one. If a flowsheet has both copies, the stream composer and the blocks use the corrected one.
 

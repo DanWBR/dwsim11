@@ -28,7 +28,7 @@ Der Block Vorbehandlung wandelt eine lignocellulosehaltige Aufschlämmung (Cellu
 
 - **Vorbehandelte Aufschlämmung (Austritt)**: Zucker, Inhibitoren, Restfeststoffe und lösliches Lignin.
 
-###### Eingabeparameter {#eingabeparameter-14-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-15-.unnumbered}
 
 - **Allgemein (*General*)**: Technologie, Schweregrad log R $_{0}$ , Verweilzeit (*Residence Time*), Feststoffbeladung, optional Austrittstemperatur (*Outlet Temperature*).
 
@@ -189,7 +189,7 @@ Der Bioreaktor stellt zwei Eintritts- und zwei Austrittsströme bereit:
 
 - **Wärmeleistung** (Energiestrom): gibt die Netto-Wärmeleistung $\dot{Q}_{duty}$ (kW, positiv = Heizen, negativ = Kühlen) aus, die erforderlich ist, um den gewählten thermischen Modus zu erfüllen.
 
-###### Eingabeparameter {#eingabeparameter-15-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-16-.unnumbered}
 
 Der Editor ist in vier Registerkarten gegliedert (Verbindungen, Parameter, Ergebnisse, Anmerkungen). Die Eingabeparameter sind:
 
@@ -290,7 +290,7 @@ Im Substrat gebundener Schwefel braucht hier keine gesonderte Behandlung: Buswel
 
 - **Wärmeleistung (*Heat Duty*) (Energiestrom)**: Netto-Wärmeleistung, die erforderlich ist, um den gewählten Thermischen Modus (*Thermal Mode*) einzuhalten.
 
-###### Eingabeparameter {#eingabeparameter-16-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-17-.unnumbered}
 
 - **Allgemein (*General*)**: Nutzvolumen (*Working Volume*), HRT.
 
@@ -468,7 +468,7 @@ Jede Komponente wird über einen Anteil **RecoveryToHeavy** je Komponente $r_{i}
 
 - **Leichtphase / Geklärte Phase (Austritt)**: Überstand / Zentrat.
 
-###### Eingabeparameter {#eingabeparameter-17-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-18-.unnumbered}
 
 - Technology, Bowl Speed (rpm), Sigma Factor Σ (m²), Default Recovery to Heavy, Tabelle „Recovery“ je Komponente.
 
@@ -503,7 +503,7 @@ Jede Komponente wird auf einen Austritt „Lysat“ (zellfreier Überstand) und 
 
 - **Trümmer (Austritt)**: ganze oder teilweise Zellen sowie nicht freigesetztes Material.
 
-###### Eingabeparameter {#eingabeparameter-18-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-19-.unnumbered}
 
 - Technology (HighPressureHomogenizer / BeadMill / Chemical / Enzymatic / Osmotic / Ultrasound), Anzahl der Durchgänge (*Number of Passes*), Betriebsdruck (*Operating Pressure*), Hetherington k und α, Biomassekomponente (*Biomass Compound*), Default Release Fraction, Tabelle „Release“ je Komponente.
 
@@ -550,7 +550,7 @@ Die vorgeschlagenen σ-Werte richten sich nach der Molmasse: MW \< 200 Da → σ
 
 - **Permeat (Austritt)**: durch die Membran getretene Flüssigkeit und entfernte gelöste Stoffe.
 
-###### Eingabeparameter {#eingabeparameter-19-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-20-.unnumbered}
 
 - Betriebsmodus (*Operating Mode*), VCF, Diavolumes, Default σ, Permeate Flux (kg/m²/s), Transmembrandruck (*Transmembrane Pressure*); Tabelle der σ-Werte je Komponente.
 
@@ -586,7 +586,7 @@ Jeder Komponente wird ein Anteil **RecoveryToProduct** zugewiesen. Die molmassen
 
 - **Abfall (Austritt)**: Durchlauf-, Strip- und Regenerationsfraktionen zusammengefasst.
 
-###### Eingabeparameter {#eingabeparameter-20-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-21-.unnumbered}
 
 - Betriebsmodus (*Operating Mode*), Chemistry, Column Volume, Dynamic Binding Capacity, Default Recovery to Product, Tabelle „Recovery“ je Komponente.
 
@@ -658,7 +658,7 @@ Wenn der gelöste Stoff eine Liste fester Formen (Polymorphe) besitzt, die in de
 
 - **Mutterlauge (Austritt)**: gesättigter Rest mit restlichem gelösten Stoff, Lösungsmittel und Verunreinigungen.
 
-###### Eingabeparameter {#eingabeparameter-21-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-22-.unnumbered}
 
 - Mode, Solubility Source (Correlation oder Stoffdatenpaket), Crystal Form, Gelöste Komponente (*Solute Compound*), Lösungsmittelkomponente, Betriebstemperatur, Apelblat-Konstanten A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
@@ -692,7 +692,7 @@ Ein zweistufiges algebraisches Modell teilt jede Komponente auf einen Austritt �
 
 - **Abgas (Austritt)**: CO $_{2}$ , H $_{2}$ S, Wasser und verlorenes CH $_{4}$ .
 
-###### Eingabeparameter {#eingabeparameter-22-.unnumbered}
+###### Eingabeparameter {#eingabeparameter-23-.unnumbered}
 
 - Technology, H $_{2}$ S Removal, CO $_{2}$ Removal, CH $_{4}$ Loss, H $_{2}$ O Removal, Target CH $_{4}$ Purity (nur zur Ausgabe), Komponentenrollen für CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 

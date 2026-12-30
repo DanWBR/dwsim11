@@ -169,23 +169,23 @@ Each reaction is assigned a reaction phase, which determines the volume in which
 | **Phase** | **Reaction Volume $V_r$** | **Concentration Source** |
 |:---|:---|:---|
 | Liquid | $\dfrac{Q_L}{Q_L + Q_S}\,V$ $\dfrac{Q_L}{Q}\,V$ | Liquid-phase molarity |
-| Vapour | $V_h$ $\dfrac{Q_V}{Q}\,V$ | Vapour-phase molarity |
+| Vapor | $V_h$ $\dfrac{Q_V}{Q}\,V$ | Vapor-phase molarity |
 | Mixture | $V + V_h$ | $C_i = \dot{n}_i / Q$ |
 | Solid | $\dfrac{Q_S}{Q_L + Q_S}\,V$ $\dfrac{Q_S}{Q}\,V$ | $C_i = \dot{n}_{i,S} / Q_S$ |
-| Vapour–Solid | $\dfrac{Q_S}{Q_L + Q_S}\,V$ $\dfrac{Q_S}{Q}\,V$ | $C_i = (\dot{n}_{i,V} + \dot{n}_{i,S}) / (Q_V + Q_S)$ |
+| Vapor–Solid | $\dfrac{Q_S}{Q_L + Q_S}\,V$ $\dfrac{Q_S}{Q}\,V$ | $C_i = (\dot{n}_{i,V} + \dot{n}_{i,S}) / (Q_V + Q_S)$ |
 | Liquid–Solid | $V$ | $C_i = (\dot{n}_{i,L} + \dot{n}_{i,S}) / (Q_L + Q_S)$ |
 
-Table 2: Reaction volume $V_r$ and concentration source for each reaction phase. $V$: reactor liquid volume; $V_h$: headspace volume; $Q_L, Q_V, Q_S, Q$: volumetric flow rates of liquid, vapour, solid, and total mixture.
+Table 2: Reaction volume $V_r$ and concentration source for each reaction phase. $V$: reactor liquid volume; $V_h$: headspace volume; $Q_L, Q_V, Q_S, Q$: volumetric flow rates of liquid, vapor, solid, and total mixture.
 
 
 
-In single-outlet mode, the reaction volume is the fractional share of the total reactor volume $V$ (using total flow $Q$ as denominator). In two-outlet mode, the liquid volume $V$ is partitioned between liquid and solid using their flow fractions, and the vapour reaction takes place in the headspace $V_{h}$ .
+In single-outlet mode, the reaction volume is the fractional share of the total reactor volume $V$ (using total flow $Q$ as denominator). In two-outlet mode, the liquid volume $V$ is partitioned between liquid and solid using their flow fractions, and the vapor reaction takes place in the headspace $V_{h}$ .
 
 ##### Continuous Stirred-Tank Reactor (CSTR)
 
 The CSTR models an ideally mixed reactor where the composition and temperature inside the vessel are uniform and equal to the outlet conditions. In DWSIM, the steady-state solution is obtained by a pseudo-transient algorithm that integrates the unsteady molar balance forward in time until steady state is reached.
 
-###### Input Parameters {#input-parameters-12-.unnumbered}
+###### Input Parameters {#input-parameters-13-.unnumbered}
 
 
 
@@ -214,7 +214,7 @@ The CSTR models an ideally mixed reactor where the composition and temperature i
 <td style="text-align: left;">Headspace</td>
 <td style="text-align: left;"><span class="math inline">\(V_h\)</span></td>
 <td style="text-align: left;">m<span class="math inline">\(^3\)</span></td>
-<td style="text-align: left;">Vapour-phase volume (above liquid level)</td>
+<td style="text-align: left;">Vapor-phase volume (above liquid level)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Catalyst amount</td>
@@ -715,7 +715,7 @@ When running in dynamic mode, the CSTR performs a single iteration per integrati
 
 The PFR models a tubular reactor in which the fluid flows through the tube with no axial mixing. Composition and temperature vary along the reactor length. The governing equations are a system of ordinary differential equations (ODEs) integrated over the reactor volume.
 
-###### Input Parameters {#input-parameters-13-.unnumbered}
+###### Input Parameters {#input-parameters-14-.unnumbered}
 
 
 

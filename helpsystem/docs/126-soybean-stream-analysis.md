@@ -2,9 +2,9 @@
 
 The utility is on the Utilities menu. It works on the overall composition of a stream and reports:
 
-- **Composition:** the moisture, the oil (triglycerides, free fatty acids, phosphatides, sterols, tocopherols and squalene), the hexane in ppm, the protein (N $\times$ 6.25), the soluble carbohydrate, the fibre, the ash, the oil in a miscella (oil over oil and hexane), the soap and the refining chemicals;
+- **Composition:** the moisture, the oil (triglycerides, free fatty acids, phosphatides, sterols, tocopherols and squalene), the hexane in ppm, the protein (N $\times$ 6.25), the soluble carbohydrate, the fiber, the ash, the oil in a miscella (oil over oil and hexane), the soap and the refining chemicals;
 
-- **Meal on a dry basis:** the protein, the oil, the fibre and the ash without the water and the hexane;
+- **Meal on a dry basis:** the protein, the oil, the fiber and the ash without the water and the hexane;
 
 - **Oil quality:** the free fatty acids as oleic acid, the acid, iodine and saponification values, the unsaponifiable matter, the tocopherols, sterols and squalene in mg/kg of oil, the phosphorus in mg/kg of oil, the phosphatides, the soap and the fatty acid profile.
 

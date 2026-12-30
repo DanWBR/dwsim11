@@ -32,7 +32,7 @@ The stream composition can be specified on any of the following bases: mole frac
 
 When specifying composition as mole or mass fractions, the values must sum to unity. DWSIM normalizes the input only after the user presses the "Apply / Commit Changes" button.
 
-The molarity and molality input options are intended for electrolyte simulations. For molarity, the solute amounts are entered in moles and the solvent volume in litres; for molality, the solute amounts are entered in moles and the solvent mass in kilograms.
+The molarity and molality input options are intended for electrolyte simulations. For molarity, the solute amounts are entered in moles and the solvent volume in liters; for molality, the solute amounts are entered in moles and the solvent mass in kilograms.
 
 ###### Flow
 

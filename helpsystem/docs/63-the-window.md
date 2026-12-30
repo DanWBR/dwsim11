@@ -33,7 +33,7 @@ Measured solubilities:
 solubilities from the laboratory or from the literature, to compare with the model (see below).
 
 Results basis:  
-how the solubility is shown: mass of solute per 100 g of solvent, weight percent, grams per litre of solution or mole fraction. Changing it redraws the results without calculating again.
+how the solubility is shown: mass of solute per 100 g of solvent, weight percent, grams per liter of solution or mole fraction. Changing it redraws the results without calculating again.
 
 **Fit NRTL to measured points** and **Store in package** are described below. **Run** calculates the study, **Stop** interrupts it and **Export** writes all the tables to a text file. **Load case** and **Save case** read and write the inputs as a `.dwsol` file. A case file saved next to the flowsheet with the same name is loaded when the window opens.
 

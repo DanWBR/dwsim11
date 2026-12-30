@@ -2,7 +2,7 @@
 
 **Panduan Pengguna**
 
-**Versi 11.1.1**
+**Versi 11.0.1**
 
 Desember 2026
 

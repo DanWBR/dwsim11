@@ -58,9 +58,15 @@ La pestaña **Liberaciones** (*Releases*) abre los orificios estándar en cada e
 
 La última columna es la frecuencia de la liberación por año, de las tablas del Purple Book neerlandés \[4\]: la tabla 3.3 para los recipientes y la tabla 3.7 para las líneas. El Purple Book no asigna una frecuencia a los orificios mediano y grande de un recipiente, por lo que esas filas tienen una frecuencia de cero. DWSIM igualmente calcula sus efectos, pero no cuentan en el riesgo y no se convierten en líneas de la hoja de trabajo.
 
+#### Leak points {#sec:pha_leak_points}
+
+A release point leaks from the center of its item, at the release height of the Settings tab and with its jet going up, until you put it on the item. The **Leak points** tab lists the release points of the inventory with their place and the direction of their jet. **Show the leak points in 3D** draws a marker with the arrow of its jet for each point, green when you put it on the item and gray at the item’s center, and the legend lists the points. Pick a point in the legend and click on the shell, a nozzle or a line of the item where it leaks: DWSIM keeps that point and the outward normal of the surface there as the direction of the jet. Drag a marker over the surfaces to move it. When a group of the imported plant model stands for the item, the click takes the surface of the model. In the tab, **Turn the jet** sets the direction of the picked point, in degrees from north and above the horizontal, and **Back to the item’s center** takes the point back. Each change builds the inventory again.
+
+The effects, their 3D pictures, the escalation, the risk contours, the building siting, the fire water coverage and the runs in DisperSim 3D start the release at its point, and a run in DisperSim 3D also takes the direction of the jet. A liquid point on a storage sphere takes the head of the liquid above it, from the height of the point and the level of the sphere. The Yellow Book’s jet fire takes the jet in the vertical plane of the wind, with the angle between the axis of the hole and the horizontal in the direction of the wind (\[5\], eq. 6.44 to 6.48). A jet that isn’t vertical therefore burns with the wind along it, at the angle of its elevation, or against it, at 180 degrees less that angle, and the effects and the escalation take the worse of the two. The pictures of the escalation draw the jet with the wind along it or against it, whichever is nearer the wind that you choose.
+
 #### Efectos
 
-La pestaña **Efectos** (*Effects*) sigue cada liberación en cada caso meteorológico. Una ignición inmediata da un incendio de chorro (Chamberlain), un incendio de charco o una bola de fuego (Yellow Book \[5\]). Una ignición retardada quema la nube como una llamarada hasta su límite inferior de inflamabilidad, y la parte de la nube entre los límites explota (multienergía de TNO). Si el fluido es tóxico, la nube llega hasta el límite tóxico de su peor compuesto. La pestaña Configuración (*Settings*) define los casos meteorológicos.
+The **Effects** tab follows each release in each weather case. An immediate ignition gives a jet fire (Chamberlain), a pool fire or a fireball (Yellow Book \[5\]). A two-phase jet burns as a vapor jet of the whole release (Yellow Book \[5\], p. 2.46), so DWSIM sizes its flame with the effective source diameter of its mass flow (eq. 6.39). The diameter of the hole (eq. 6.41) holds only for the choked gas flow that the hole carries. A delayed ignition burns the cloud as a flash fire out to its lower flammable limit, and the part of the cloud between the limits explodes (TNO multi-energy). If the fluid is toxic, the cloud reaches the toxic limit of its worst compound. The Settings tab defines the weather cases.
 
 Para cada efecto, la tabla da el modelo, el tamaño de la llama, del charco o de la bola de fuego, la masa que participa, las distancias hasta los niveles del estudio (37.5, 12.5 y 5 kW/m$^{2}$ para el calor, 0.3, 0.1 y 0.03 bar para la sobrepresión, el LFL y la mitad de este para la nube), las distancias hasta el 1 % y el 50 % de letalidad, la gravedad y la frecuencia. La columna **Notas** (*Notes*) explica el resultado, por ejemplo por qué el efecto tiene su gravedad.
 
@@ -73,7 +79,7 @@ Para cada efecto, la tabla da el modelo, el tamaño de la llama, del charco o de
 
 
 
-Elija una fila y pulse **Mostrar en 3D** (*Show in 3D*), o haga doble clic en la fila, para ver el efecto en la ventana 3D. Si la ventana 3D no está abierta, DWSIM la abre. La ventana dibuja la llama, el charco, la bola de fuego o la nube en el elemento que fuga, pone anillos en el suelo en los niveles del estudio y escribe el nombre del efecto encima de él (figura [3](#fig:pha_3d_fireball)). El efecto permanece en la ventana hasta que usted muestre otro o pulse **Borrar la vista 3D** (*Clear the 3D view*). Una nube se desplaza en la dirección que indica **Viento hacia, en los dibujos 3D** (*Wind toward, in the 3D drawings*) de la pestaña Configuración (*Settings*), en grados desde el eje +X del modelo 3D y en sentido antihorario.
+Pick a row and press **Show in 3D**, or double-click the row, to see the effect in the 3D window. If the 3D window isn’t open, DWSIM opens it. The window draws the flame, the pool, the fireball or the cloud at the item that leaks, puts rings on the ground at the levels of the study, and writes the name of the effect above it (figure [3](#fig:pha_3d_fireball)). The effect stays in the window until you show another one or press **Clear the 3D view**. A cloud drifts in the direction that **Wind toward, in the 3D drawings** of the Settings tab gives, in degrees from the +X axis of the 3D model and counterclockwise. The effects move: the jet of the leak follows the release rate, and droplets fall from it when the release is two-phase; a continuous cloud grows from the leak to its extent and starts again; and heat shimmers over the flames of the jet and pool fires. While an effect moves, a bar at the bottom of the window works like the controls of a video: **Restart** takes the animation back to its start, **Pause** and **Play** stop and resume it, the time line moves it to any moment when you drag it, the list sets the speed from a quarter to four times, and **Loop** chooses whether it starts again at its end.
 
 
 
@@ -90,7 +96,7 @@ Los efectos pueden seguir dos conjuntos de modelos, que elige el **Modelo de dis
 
 Con los modelos de DisperSim, una fuga continua sigue el modelo integral unificado de Witlox y Holt \[36\]: un único conjunto de ecuaciones a lo largo de la línea central de la nube la lleva desde un chorro con cantidad de movimiento, pasando por el contacto con el suelo y la fase de gas denso, hasta la dispersión pasiva. Un chorro de gas sale por su fuente expandida, que lleva la cantidad de movimiento del chorro \[37\], así que un chorro a alta presión se diluye hasta su límite inferior de inflamabilidad a unos pocos cientos de diámetros del orificio. Si un líquido se vaporiza súbitamente en el orificio, la nube lleva las gotas que el estudio mantiene en el aire, y estas se evaporan a medida que la nube incorpora aire. La presión de vapor y el calor de vaporización del líquido provienen del paquete de propiedades de la corriente. Un derrame que solo forma un charco es una fuente de área del tamaño del charco. Las fugas instantáneas conservan la bocanada del Yellow Book.
 
-Los incendios de chorro y de charco irradian desde las mismas llamas que los modelos del Yellow Book, pero la llama se divide en paneles y el factor de vista se suma panel por panel. Por eso, un blanco solo ve el lado de la llama que está frente a él, y la punta de una llama inclinada se suma al flujo. En la ubicación de edificios, los equipos de la planta 3D dan sombra a los edificios que están detrás de ellos: si una caja de la planta oculta un panel a la pared de un edificio, ese panel no la alcanza, y el viento orienta la llama hacia el edificio en el peor caso. Una bola de fuego se ve entera o no se ve.
+The jet and pool fires radiate from the same flames as the Yellow Book’s models, but the flame is cut into panels and the view factor is summed panel by panel. A target therefore sees only the side of the flame that faces it, and the tip of a leaning flame adds to the flux. In the building siting, the equipment of the 3D plant shades the buildings behind it: a panel that a box of the plant hides from the wall of a building doesn’t reach it, and the wind turns the flame toward the building in the worst case. A fireball is seen whole or not at all. A point inside the solid flame, such as the ground just beyond a pool under its leaning flame, takes the surface emissive power of the flame, because the panels around it all face away from it.
 
 Un incendio flash se quema sobre una malla alrededor de su equipo, con el viento de los dibujos 3D. Se enciende en el borde más lejano de la nube, y la llama retrocede a través de la parte de la nube por encima de la mitad del LFL que está conectada con ese punto, rodeando los equipos de la planta 3D, que no contienen gas. La columna Notas da el volumen quemado, el gas que se quema y el tiempo que tarda la llama en llegar a la fuga, y la ventana 3D dibuja el contorno de la nube quemada.
 
@@ -176,6 +182,52 @@ La tabla del medio da el agua contra incendios de cada incendio que tiene una fr
 
 El PrHA y la red de agua contra incendios de la planta, que es una red de tuberías de DWSIM, comparten sus resultados a través del diagrama de flujo. **Enviar a la red contra incendios** (*Send to the fire network*) escribe en el diagrama de flujo los incendios del PrHA, las salidas que abre cada incendio con sus caudales, y las sugerencias. En la ventana **Protección contra incendios** (*Fire Protection*) de la red de tuberías, **Plant from the 3D Model** dibuja las áreas de planta del modelo 3D en el plano de la red, **Add PrHA Suggestions** agrega cada salida sugerida con una nueva rama desde el nodo más cercano, e **Import PrHA Fires** convierte cada incendio del PrHA en un escenario de la red, con las salidas de ese incendio abiertas con los caudales que necesita. Cuando usted vuelve a construir el inventario del PrHA después de esto, la cobertura cuenta las salidas de la red y sus caudales resueltos.
 
+#### Equipment escalation {#sec:pha_escalation}
+
+The **Equipment escalation** tab checks whether a fire of one item can spread to another item of the plant (domino effect). For each jet fire, pool fire and fireball of the PrHA, DWSIM takes every other item of the 3D plant model and finds the point of its shell that receives the most heat radiation from the fire. It turns the flame through the wind directions, so that the flame leans toward the item in the worst wind. With the DisperSim models of the study, the flame is cut into radiating panels, and the other equipment hides the panels behind it. With the Yellow Book models, the flux is the radial flux of the fire at the distance of the nearest point of the shell, so the other equipment doesn’t shade the item. A storage sphere or a vessel more than 0.1 bar above the atmosphere is a pressurized item. A storage sphere with water spray, insulation or fireproofing on its legs is a protected item.
+
+DWSIM compares the flux with the escalation threshold of the item. The defaults are those of Table 21 of Cozzani, Gubinelli and Salzano \[40\] for unprotected vessels: 15 kW/m$^{2}$ on an atmospheric item and 40 kW/m$^{2}$ on a pressurized item for the stationary radiation of a jet fire or a pool fire, and 100 kW/m$^{2}$ on an atmospheric item for a fireball. The same table takes the escalation of a fireball to a pressurized vessel as unlikely. When the flux at a point reaches the surface emissive power of the flame, the point is inside the flame, and DWSIM reports a flame impingement, which can always escalate according to that table. The paper doesn’t give a threshold for a protected item, so the field for it starts empty; when you leave it empty, a protected item takes the threshold of its class. Type other values in the fields above the table and press **Apply** to classify the pairs again.
+
+
+
+<a id="fig:pha_escalation"></a>
+![The Equipment escalation tab of a park of four LPG spheres.](images/screens_pha/pha_09b_escalation.png)
+
+*Figura 7: The Equipment escalation tab of a park of four LPG spheres.*
+
+
+
+**Show the items in 3D** draws a ring round each item that a fire heats and a label at the worst point of its shell, in red when a fire escalates to it, in green when every fire stays below its threshold, and in gray when it doesn’t have a threshold. A red line joins each fire to each item it escalates to. **Show the picked fire in 3D** takes the fire of the row that you pick in the table and draws it with one wind, which you choose in the list next to the button. The first entry leans the flame toward the item that the fire heats most, and the others take the wind from each of the eight points of the compass, with the plant’s $y$ axis pointing north. The picture shows the flame, its heat radiation on the ground as colored bands, the contours and the isosurfaces of the escalation thresholds, and the surfaces of the items that the fire heats, colored by the flux that each part of the surface receives. DWSIM computes that flux at each vertex of the surface with the orientation of the surface there: the flame is cut into panels whatever models the study uses, each panel that the vertex sees adds its share, and the other equipment hides the panels behind it. A fireball takes the view factor of a sphere on a small surface of the Yellow Book (\[5\], Appendix 6.1, eq. 6.A.2 and 6.A.4). The bands of the surfaces are the escalation thresholds of the study and 1 kW/m$^{2}$, and a label gives the highest flux on each item. When a group of the imported plant model stands for an item, the picture colors the model’s own surface, so a sphere of a CAD model keeps its shape, its stairs and its legs. A fireball much larger than the plant is drawn faint, so that the plant under it shows. The flux on the surfaces is that of one wind, so it can differ from the flux of the table, which is that of the worst wind.
+
+For a jet fire or a pool fire, which last, a switch at the top of the legend goes from the heat flux to the steady temperature of the wall. Above the liquid level the wall reaches the temperature where it re-radiates what it absorbs, $\alpha q = \varepsilon \sigma (T^{4} - T_{\infty}^{4})$, where $q$ is the incident flux (W/m$^{2}$), $\sigma$ the Stefan-Boltzmann constant (5.67$\times$<!-- -->10$^{-8}$ W/m$^{2}$K$^{4}$), $T$ the wall temperature and $T_{\infty}$ the ambient temperature of the study (K). The absorptivity $\alpha$ of the surface equals its emissivity $\varepsilon$ \[42\], so $T = (q/\sigma + T_{\infty}^{4})^{1/4}$. The heat that the wall gives to the vapor and to the air outside is left out, since the heat flow from an unwetted wall to the contained gas is low \[41\], so the temperature is an upper bound. Below the liquid level of a storage sphere the wall takes the liquid temperature, because the liquid cools the wall far better than the vapor does \[43\]; the other items are taken as dry. The bands are 100, 200 and 400 $^{\circ}$C and the **maximum wall temperature** of the field above the table, and the parts above it are purple, with a label that gives the highest temperature on each item. The field starts at 593 $^{\circ}$C, the maximum that API RP 521 recommends for the usual carbon steel plates \[41\]; type another value for a shell of an alloy steel. A fireball lasts too short a time for a wall to reach a steady temperature, so its picture shows only the flux. In both pictures the items that a fire escalates to light up one after the other, the hottest first, and the sequence starts again.
+
+
+
+<a id="fig:pha_3d_walltemp"></a>
+![The steady wall temperature of the spheres under a jet fire of a line, with the part of TK-103 above the maximum of 593 <span class="math inline">\(^{\circ}\)</span>C in purple.](images/screens_pha/pha_3d_walltemp.jpg)
+
+*Figura 8: The steady wall temperature of the spheres under a jet fire of a line, with the part of TK-103 above the maximum of 593 <span class="math inline">\(^{\circ}\)</span>C in purple.*
+
+
+
+
+
+<a id="fig:pha_3d_surfaces"></a>
+![The heat flux of the fireball of a sphere on the shells of the other three spheres of an imported plant model.](images/screens_pha/pha_3d_surfaces.jpg)
+
+*Figura 9: The heat flux of the fireball of a sphere on the shells of the other three spheres of an imported plant model.*
+
+
+
+
+
+<a id="fig:pha_3d_escalation"></a>
+![The radiation of a jet fire of a sphere in the 3D window, with the isosurfaces and contours of 15 and 40 kW/m<span class="math inline">\(^{2}\)</span>.](images/screens_pha/pha_3d_escalation.jpg)
+
+*Figura 10: The radiation of a jet fire of a sphere in the 3D window, with the isosurfaces and contours of 15 and 40 kW/m<span class="math inline">\(^{2}\)</span>.*
+
+
+
 #### Mapeo de fuego y gas
 
 La pestaña **Fuego y gas** (*Fire and gas*) mapea los detectores de gas y de llama de la planta frente a sus liberaciones, según ISA TR84.00.07 \[35\]. **Iniciar el mapeo** (*Start the mapping*) asigna una zona graduada a cada área del inventario que contiene un fluido inflamable o tóxico: el contorno alrededor de sus equipos, 3 m más allá, a la altura de las liberaciones. Una zona se gradúa como A cuando uno de sus resultados es catastrófico, como B cuando uno es crítico, y como C en los demás casos, y una zona de grado A o B necesita dos detectores para actuar (2ooN). También puede asignar a una zona el grado A\*, para las áreas cuyo riesgo exige más que el grado A; en ese caso, el informe técnico también exige un análisis cuantitativo de riesgos. El confinamiento de una zona (alto, moderado o bajo) define el tamaño de su nube de gas de diseño, y sigue el grado a menos que usted lo defina: A y A\* se consideran de confinamiento alto, B de confinamiento moderado y C abierto. Cuando usted cambia el grado, la votación, la altura, el confinamiento o la nube tóxica de una zona, la zona se queda como usted la definió, y **Volver a las zonas de DWSIM** (*Go back to DWSIM’s zones*) las propone de nuevo a partir de las liberaciones.
@@ -195,7 +247,7 @@ DWSIM da dos coberturas para cada zona y peligro, con la votación de la zona:
 <a id="fig:pha_firegas"></a>
 ![La pestaña Fuego y gas del ejemplo después de aceptar las propuestas: la cobertura geográfica y la de escenarios de cada zona.](images/screens_pha/pha_firegas_tab.png)
 
-*Figura 7: La pestaña Fuego y gas del ejemplo después de aceptar las propuestas: la cobertura geográfica y la de escenarios de cada zona.*
+*Figura 11: La pestaña Fuego y gas del ejemplo después de aceptar las propuestas: la cobertura geográfica y la de escenarios de cada zona.*
 
 
 
@@ -206,7 +258,7 @@ La pestaña **Liberaciones no vistas** lista las liberaciones más frecuentes qu
 <a id="fig:pha_3d_firegas"></a>
 ![El mapeo de fuego y gas en la ventana 3D: las zonas coloreadas por la cobertura de gas, los detectores de gas con sus esferas y los detectores de llama con sus conos.](images/screens_pha/pha_3d_firegas.jpg)
 
-*Figura 8: El mapeo de fuego y gas en la ventana 3D: las zonas coloreadas por la cobertura de gas, los detectores de gas con sus esferas y los detectores de llama con sus conos.*
+*Figura 12: El mapeo de fuego y gas en la ventana 3D: las zonas coloreadas por la cobertura de gas, los detectores de gas con sus esferas y los detectores de llama con sus conos.*
 
 
 
@@ -237,14 +289,14 @@ Tabla 3: El estado de una ruta de escape.
 
 
 
-**Mostrar las rutas en 3D** (*Show the routes in 3D*) dibuja las rutas sobre el sitio: verde para las rutas sin peligro, naranja para los desvíos y rojo para las rutas que atraviesan una zona o salen demasiado tarde. El botón **Rutas de escape** (*Escape routes*) del plano de implantación dibuja las mismas rutas vistas desde arriba (figura [9](#fig:pha_escape)).
+**Mostrar las rutas en 3D** (*Show the routes in 3D*) dibuja las rutas sobre el sitio: verde para las rutas sin peligro, naranja para los desvíos y rojo para las rutas que atraviesan una zona o salen demasiado tarde. El botón **Rutas de escape** (*Escape routes*) del plano de implantación dibuja las mismas rutas vistas desde arriba (figura [13](#fig:pha_escape)).
 
 
 
 <a id="fig:pha_escape"></a>
 ![Las rutas de escape del ejemplo en el plano de implantación.](images/screens_pha/pha_06_plot_escape.png)
 
-*Figura 9: Las rutas de escape del ejemplo en el plano de implantación.*
+*Figura 13: Las rutas de escape del ejemplo en el plano de implantación.*
 
 
 
@@ -277,7 +329,7 @@ Tabla 4: Las columnas de la hoja de trabajo del PrHA.
 <a id="fig:pha_worksheet"></a>
 ![La hoja de trabajo del PrHA del ejemplo.](images/screens_pha/pha_11_worksheet.png)
 
-*Figura 10: La hoja de trabajo del PrHA del ejemplo.*
+*Figura 14: La hoja de trabajo del PrHA del ejemplo.*
 
 
 
@@ -316,18 +368,18 @@ La tabla de la izquierda de la pestaña da el riesgo en la cerca y en cada edifi
 <a id="fig:pha_risk"></a>
 ![La pestaña Contornos de riesgo del ejemplo: el riesgo en la cerca y en los edificios, las personas alrededor de la planta y la curva F-N.](images/screens_pha/pha_15_risk.png)
 
-*Figura 11: La pestaña Contornos de riesgo del ejemplo: el riesgo en la cerca y en los edificios, las personas alrededor de la planta y la curva F-N.*
+*Figura 15: La pestaña Contornos de riesgo del ejemplo: el riesgo en la cerca y en los edificios, las personas alrededor de la planta y la curva F-N.*
 
 
 
-**Mostrar en el plano de implantación** (*Show on the plot plan*) dibuja las bandas de cada década con las líneas de contorno, la cerca y los lugares, y **Mostrar los contornos en 3D** (*Show the contours in 3D*) dibuja las mismas bandas sobre el suelo de la ventana 3D (figura [12](#fig:pha_3d_risk)). La configuración del riesgo es la rosa de los vientos (la fracción del tiempo en que el viento sopla desde cada una de 8 direcciones), el norte del sitio 3D, la celda de la malla, el riesgo individual al público ($10^{-5}$ no tolerable y $10^{-6}$ despreciable por año por defecto) y las líneas F-N ($F = 10^{-3}/N^{2}$ y $F = 10^{-5}/N^{2}$ por defecto). Los valores predeterminados de los criterios son los de CETESB P4.261 \[12\] tal como los citan fuentes secundarias, así que verifíquelos con la edición que se aplica a la planta.
+**Mostrar en el plano de implantación** (*Show on the plot plan*) dibuja las bandas de cada década con las líneas de contorno, la cerca y los lugares, y **Mostrar los contornos en 3D** (*Show the contours in 3D*) dibuja las mismas bandas sobre el suelo de la ventana 3D (figura [16](#fig:pha_3d_risk)). La configuración del riesgo es la rosa de los vientos (la fracción del tiempo en que el viento sopla desde cada una de 8 direcciones), el norte del sitio 3D, la celda de la malla, el riesgo individual al público ($10^{-5}$ no tolerable y $10^{-6}$ despreciable por año por defecto) y las líneas F-N ($F = 10^{-3}/N^{2}$ y $F = 10^{-5}/N^{2}$ por defecto). Los valores predeterminados de los criterios son los de CETESB P4.261 \[12\] tal como los citan fuentes secundarias, así que verifíquelos con la edición que se aplica a la planta.
 
 
 
 <a id="fig:pha_3d_risk"></a>
 ![Los contornos de riesgo individual del ejemplo en la ventana 3D.](images/screens_pha/pha_3d_risk.jpg)
 
-*Figura 12: Los contornos de riesgo individual del ejemplo en la ventana 3D.*
+*Figura 16: Los contornos de riesgo individual del ejemplo en la ventana 3D.*
 
 
 
@@ -352,7 +404,7 @@ La pestaña **Integridad** es una inspección basada en riesgo de la planta al e
 <a id="fig:pha_integrity"></a>
 ![Los puntos de medición de espesor del ejemplo con sus velocidades, vidas remanentes, riesgo y próximas inspecciones, y las lecturas de la carcasa de V-100.](images/screens_pha/integrity_points.png)
 
-*Figura 13: Los puntos de medición de espesor del ejemplo con sus velocidades, vidas remanentes, riesgo y próximas inspecciones, y las lecturas de la carcasa de V-100.*
+*Figura 17: Los puntos de medición de espesor del ejemplo con sus velocidades, vidas remanentes, riesgo y próximas inspecciones, y las lecturas de la carcasa de V-100.*
 
 
 
@@ -397,7 +449,7 @@ La pestaña **Ruido** (*Noise*) calcula la potencia sonora de las válvulas de c
 <a id="fig:pha_noise"></a>
 ![La pestaña Ruido del ejemplo: las fuentes, la dosis diaria de los grupos y el nivel en los puntos de trabajo.](images/screens_pha/pha_17_noise.png)
 
-*Figura 14: La pestaña Ruido del ejemplo: las fuentes, la dosis diaria de los grupos y el nivel en los puntos de trabajo.*
+*Figura 18: La pestaña Ruido del ejemplo: las fuentes, la dosis diaria de los grupos y el nivel en los puntos de trabajo.*
 
 
 
@@ -414,7 +466,7 @@ La pestaña **Calor** (*Heat*) encuentra las superficies calientes del modelo 3D
 <a id="fig:pha_heat"></a>
 ![La pestaña Calor del ejemplo: la superficie caliente, la hora más calurosa de cada grupo y el ambiente térmico en los puntos de trabajo.](images/screens_pha/pha_19_heat.png)
 
-*Figura 15: La pestaña Calor del ejemplo: la superficie caliente, la hora más calurosa de cada grupo y el ambiente térmico en los puntos de trabajo.*
+*Figura 19: La pestaña Calor del ejemplo: la superficie caliente, la hora más calurosa de cada grupo y el ambiente térmico en los puntos de trabajo.*
 
 
 
@@ -441,7 +493,7 @@ La pestaña **Inventario de riesgos** (**Inventario del PGR** en el marco de Bra
 <a id="fig:pha_pgr"></a>
 ![El inventario de riesgos del ejemplo, con su matriz de probabilidad y severidad.](images/screens_pha/pha_21_pgr.png)
 
-*Figura 16: El inventario de riesgos del ejemplo, con su matriz de probabilidad y severidad.*
+*Figura 20: El inventario de riesgos del ejemplo, con su matriz de probabilidad y severidad.*
 
 
 
@@ -454,18 +506,18 @@ Un mapa de riesgos es un dibujo de la planta con un círculo en cada lugar donde
 <a id="fig:pha_riskmap"></a>
 ![La pestaña Mapa de riesgos del ejemplo: los 10 riesgos que DWSIM propone en 6 lugares.](images/screens_pha/pha_22_risk_map.png)
 
-*Figura 17: La pestaña Mapa de riesgos del ejemplo: los 10 riesgos que DWSIM propone en 6 lugares.*
+*Figura 21: La pestaña Mapa de riesgos del ejemplo: los 10 riesgos que DWSIM propone en 6 lugares.*
 
 
 
-**Mostrar en el plano de implantación** (*Show on the plot plan*) dibuja los círculos debajo de cada lugar, y **Mostrar en 3D** (*Show in 3D*) dibuja un anillo sobre el suelo para cada riesgo en el color de su grupo (figura [18](#fig:pha_3d_riskmap)). **Guardar el cartel...** (*Save the poster...*) escribe el mapa en páginas A3 apaisadas, en PDF o PNG, con el plano y la tabla de los riesgos (figura [19](#fig:pha_poster)). **Formato del documento...** (*Document form...*), junto a **Exportar a Excel...**, elige el formato del libro y del cartel, Petrobras N-381 o ISO 7200, y llena sus campos (sección [Formatos de los documentos](248-planos-con-cadcraft.md#sec:document_forms)).
+**Mostrar en el plano de implantación** (*Show on the plot plan*) dibuja los círculos debajo de cada lugar, y **Mostrar en 3D** (*Show in 3D*) dibuja un anillo sobre el suelo para cada riesgo en el color de su grupo (figura [22](#fig:pha_3d_riskmap)). **Guardar el cartel...** (*Save the poster...*) escribe el mapa en páginas A3 apaisadas, en PDF o PNG, con el plano y la tabla de los riesgos (figura [23](#fig:pha_poster)). **Formato del documento...** (*Document form...*), junto a **Exportar a Excel...**, elige el formato del libro y del cartel, Petrobras N-381 o ISO 7200, y llena sus campos (sección [Formatos de los documentos](248-planos-con-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![El mapa de riesgos del ejemplo en la ventana 3D.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Figura 18: El mapa de riesgos del ejemplo en la ventana 3D.*
+*Figura 22: El mapa de riesgos del ejemplo en la ventana 3D.*
 
 
 
@@ -474,7 +526,7 @@ Un mapa de riesgos es un dibujo de la planta con un círculo en cada lugar donde
 <a id="fig:pha_poster"></a>
 ![El cartel del mapa de riesgos del ejemplo, en una página A3.](images/screens_pha/pha_22b_poster.png)
 
-*Figura 19: El cartel del mapa de riesgos del ejemplo, en una página A3.*
+*Figura 23: El cartel del mapa de riesgos del ejemplo, en una página A3.*
 
 
 
@@ -499,7 +551,7 @@ Los botones bajo el panel envían una solicitud al asistente de IA de DWSIM sobr
 <a id="fig:pha_hints"></a>
 ![La sugerencia de la hipótesis 3 del ejemplo: una línea de gravedad IV sin una recomendación que aísle el inventario.](images/screens_pha/pha_14_hints.png)
 
-*Figura 20: La sugerencia de la hipótesis 3 del ejemplo: una línea de gravedad IV sin una recomendación que aísle el inventario.*
+*Figura 24: La sugerencia de la hipótesis 3 del ejemplo: una línea de gravedad IV sin una recomendación que aísle el inventario.*
 
 
 
@@ -529,37 +581,39 @@ Tabla 7: Algunos efectos del ejemplo.
 
 La clasificación de áreas peligrosas encuentra 35 fuentes de liberación: 22 de ellas forman una Zona 2 que llega hasta 3.6 m, y 13 son de extensión despreciable. En la ubicación de edificios (figura [5](#fig:pha_siting)), la sala de control tiene un riesgo individual de $1.6\times10^{-5}$ por año y la decisión *Reducir (ALARP)* (*Reduce (ALARP)*); las explosiones dan el 99 % de su riesgo. La oficina de planta es un tráiler ligero de madera dentro de la zona 1 de API RP 753, y su decisión es *Reubicar* (*Relocate*). El almacén no está ocupado, y el edificio de administración tiene $2.0\times10^{-6}$ por año y *Reducir (ALARP)*. La pérdida potencial de vidas de todos los edificios es $4.7\times10^{-4}$ por año.
 
-Ambos hidrantes llegan a V-100 y a V-200, pero el incendio de charco de V-100 pone 139.1 kW/m$^{2}$ sobre V-100 y el incendio de chorro de V-200 pone 149.5 kW/m$^{2}$ sobre V-200, de modo que ambos recipientes necesitan enfriamiento fijo, y DWSIM sugiere un sistema de rociado en cada uno. El incendio de diseño es la bola de fuego de la ruptura del espacio de gas de V-100, que requiere 223 L/min de enfriamiento y 1900 L/min de chorros de manguera, o 255 m$^{3}$ de agua para los 120 minutos del incendio (figura [6](#fig:pha_coverage)). Las rutas de escape tienen 5 puestos, 1 punto de reunión y 24 zonas de peligro. La llamarada de una ruptura de la línea 8 cubre el único punto de reunión con las condiciones meteorológicas F, por lo que la recomendación es un segundo punto de reunión al otro lado de la planta.
+Both hydrants reach V-100 and V-200, but the pool fire of V-100 puts 139.1 kW/m$^{2}$ on V-100 and the pool fire of V-200 puts 135.0 kW/m$^{2}$ on V-200, so both vessels need fixed cooling, and DWSIM suggests a spray system on each. The design fire is the fireball of the rupture of the gas space of V-100, which asks for 223 L/min of cooling and 1900 L/min of hose streams, or 255 m$^{3}$ of water for the 120 minutes of the fire (figure [6](#fig:pha_coverage)). The escape routes have 5 posts, 1 muster point and 24 hazard zones. The flash fire of a rupture of line 8 covers the single muster point in the F weather, so a second assembly point on the other side of the plant is the recommendation.
 
-La hoja de trabajo tiene 28 hipótesis de accidente (figura [10](#fig:pha_worksheet)): 7 son tolerables y 21 son moderadas, y la matriz no tiene ningún riesgo que no sea tolerable. Para la ruptura del espacio de gas de V-100, de frecuencia A y gravedad IV, DWSIM recomienda detectores de gas inflamable con alarma, una válvula de bloqueo operada a distancia para aislar el inventario de V-100, protección pasiva contra incendios y el enfriamiento de los equipos cercanos, una revisión de la ubicación de la sala de control y un análisis cuantitativo del riesgo para el público más allá del límite del sitio. Las verificaciones del panel de sugerencias encuentran que la oficina de planta tiene que trasladarse, que la llamarada de la línea 8 cubre el único punto de reunión y que cuatro líneas de gravedad IV no tienen una válvula de bloqueo operada a distancia entre sus recomendaciones.
+La hoja de trabajo tiene 28 hipótesis de accidente (figura [14](#fig:pha_worksheet)): 7 son tolerables y 21 son moderadas, y la matriz no tiene ningún riesgo que no sea tolerable. Para la ruptura del espacio de gas de V-100, de frecuencia A y gravedad IV, DWSIM recomienda detectores de gas inflamable con alarma, una válvula de bloqueo operada a distancia para aislar el inventario de V-100, protección pasiva contra incendios y el enfriamiento de los equipos cercanos, una revisión de la ubicación de la sala de control y un análisis cuantitativo del riesgo para el público más allá del límite del sitio. Las verificaciones del panel de sugerencias encuentran que la oficina de planta tiene que trasladarse, que la llamarada de la línea 8 cubre el único punto de reunión y que cuatro líneas de gravedad IV no tienen una válvula de bloqueo operada a distancia entre sus recomendaciones.
 
-Los contornos de riesgo cuentan 172 escenarios con una frecuencia (figura [11](#fig:pha_risk)). El mayor riesgo individual es $1.7\times10^{-4}$ por año, en los equipos, y la cerca llega a $6.9\times10^{-6}$ por año, lo que está en la banda ALARP del criterio para el público. La sala de control tiene un riesgo del lugar de $2.2\times10^{-5}$ y un riesgo de la persona de $5.1\times10^{-6}$ por año. La curva F-N llega a 6 muertes, por las explosiones de las rupturas de las líneas con la condición meteorológica F, y se mantiene en la banda ALARP, y la pérdida potencial de vidas es $1.9\times10^{-4}$ por año.
+Los contornos de riesgo cuentan 172 escenarios con una frecuencia (figura [15](#fig:pha_risk)). El mayor riesgo individual es $1.7\times10^{-4}$ por año, en los equipos, y la cerca llega a $6.9\times10^{-6}$ por año, lo que está en la banda ALARP del criterio para el público. La sala de control tiene un riesgo del lugar de $2.2\times10^{-5}$ y un riesgo de la persona de $5.1\times10^{-6}$ por año. La curva F-N llega a 6 muertes, por las explosiones de las rupturas de las líneas con la condición meteorológica F, y se mantiene en la banda ALARP, y la pérdida potencial de vidas es $1.9\times10^{-4}$ por año.
 
-Cuando DWSIM propone los puntos de trabajo y los grupos, agrega 5 puntos y los dos grupos. Las cinco válvulas de control son las únicas fuentes de ruido: PV-200 es la más ruidosa, con 89.7 dB(A) de potencia sonora, y el nivel más alto del mapa es 80.1 dB(A) junto a ella (figura [14](#fig:pha_noise)). Los 17 puntos de emisión se fugan 0.632 kg/h en total, y los grupos respiran 0.076 y 0.078 ppm de n-hexano frente al REL de NIOSH de 50 ppm. V-100 es la única superficie caliente, a 31.5 °C, y la hora más calurosa de los dos grupos tiene un WBGT de 22.5 °C frente a límites de 30.8 y 30.0 °C (figura [15](#fig:pha_heat)). La única válvula manual, FV-100, tiene su volante a 2020 mm sobre el nivel del suelo, lo que está fuera de alcance, así que necesita una plataforma, una rueda de cadena o un vástago de extensión. El inventario de riesgos tiene 17 riesgos, todos bajos salvo las válvulas manuales de los operadores de campo, que son altos (figura [16](#fig:pha_pgr)). El mapa de riesgos tiene 10 riesgos en 6 lugares: 2 grandes, 5 medianos y 3 pequeños (figura [17](#fig:pha_riskmap)).
+Cuando DWSIM propone los puntos de trabajo y los grupos, agrega 5 puntos y los dos grupos. Las cinco válvulas de control son las únicas fuentes de ruido: PV-200 es la más ruidosa, con 89.7 dB(A) de potencia sonora, y el nivel más alto del mapa es 80.1 dB(A) junto a ella (figura [18](#fig:pha_noise)). Los 17 puntos de emisión se fugan 0.632 kg/h en total, y los grupos respiran 0.076 y 0.078 ppm de n-hexano frente al REL de NIOSH de 50 ppm. V-100 es la única superficie caliente, a 31.5 °C, y la hora más calurosa de los dos grupos tiene un WBGT de 22.5 °C frente a límites de 30.8 y 30.0 °C (figura [19](#fig:pha_heat)). La única válvula manual, FV-100, tiene su volante a 2020 mm sobre el nivel del suelo, lo que está fuera de alcance, así que necesita una plataforma, una rueda de cadena o un vástago de extensión. El inventario de riesgos tiene 17 riesgos, todos bajos salvo las válvulas manuales de los operadores de campo, que son altos (figura [20](#fig:pha_pgr)). El mapa de riesgos tiene 10 riesgos en 6 lugares: 2 grandes, 5 medianos y 3 pequeños (figura [21](#fig:pha_riskmap)).
 
 #### Limitaciones
 
-- Las frecuencias son las genéricas del Purple Book. Los orificios mediano y grande de un recipiente no tienen una frecuencia allí, por lo que no se convierten en líneas de la hoja de trabajo.
+- The frequencies are the generic ones of the Purple Book. The medium and large holes of a vessel don’t have a frequency there, so they don’t become lines of the worksheet.
 
-- Los modelos de efectos son modelos de evaluación preliminar sobre terreno plano. Las nubes siguen la pluma gaussiana del Yellow Book o el modelo integral de DisperSim 3D, y ninguno de los dos ve los equipos. Las explosiones siguen el método multienergía de TNO con una sola intensidad de explosión para toda la planta. Una simulación en DisperSim 3D sí ve la planta, y cubre un efecto con un viento.
+- The effect models are screening models over flat ground. The clouds follow the Gaussian plume of the Yellow Book or the integral model of DisperSim 3D, neither of which sees the equipment, and the explosions follow the TNO multi-energy method with one blast strength for the whole plant. A run in DisperSim 3D sees the plant, and it covers one effect in one wind.
 
-- Con los modelos de DisperSim, la nube bifásica toma el líquido liberado como un único pseudocompuesto, y el agua del aire no se condensa en ella.
+- With the DisperSim models, the two-phase cloud takes the released liquid as one pseudo-compound, and the water of the air doesn’t condense in it.
 
-- Las posiciones provienen del modelo 3D de la planta y del área de la planta de la ventana 3D. Si DWSIM estima un volumen o una longitud a partir de la disposición, el valor lleva un asterisco.
+- The positions come from the 3D plant model and from the site of the 3D window. A volume or a length that DWSIM estimates from the layout carries an asterisk.
 
-- La clasificación de áreas peligrosas es una primera propuesta, y el equipo de trabajo la verifica frente a la norma antes de que pase a los planos.
+- The hazardous area classification is a first proposal, and the team checks it against the standard before it goes to the drawings.
 
-- DWSIM no sabe cuánto reduce una recomendación la frecuencia o la severidad, por lo que el equipo de trabajo define las categorías posteriores a las recomendaciones.
+- DWSIM doesn’t know how much a recommendation lowers the frequency or the severity, so the team sets the categories after the recommendations.
 
-- La hoja de trabajo del PrHA se exporta a un libro de Excel. La ventana Informe tiene secciones para el riesgo cuantitativo, el estudio de salud ocupacional y el mapa de riesgos, pero no tiene una para la hoja de trabajo.
+- The worksheet of the PrHA exports to an Excel workbook. The Report window has sections for the quantitative risk, the occupational health study and the risk map, and it doesn’t have one for the worksheet.
 
-- El riesgo individual se calcula para una persona al aire libre que no escapa, a partir de los modelos de evaluación preliminar sobre terreno plano, así que los contornos son una primera estimación para la ubicación de edificios y la planificación del uso del suelo.
+- The individual risk is computed for a person outdoors who doesn’t escape, from the screening models over flat ground, so the contours are a first estimate for the siting and the land use planning.
 
-- Las exposiciones ocupacionales son estimaciones de modelos para una planta en operación normal. Los factores de emisión describen una planta que no tiene un programa de detección y reparación de fugas, la pestaña de calor toma un solo conjunto de condiciones meteorológicas, y el par de una válvula es una estimación preliminar. El equipo de trabajo verifica los riesgos altos y críticos con mediciones antes de actuar sobre ellos.
+- The occupational exposures are estimates from models for a plant in normal operation. The emission factors describe a plant without a leak detection and repair program, the heat tab takes one set of weather conditions, and the torque of a valve is a screening estimate. The team checks the high and critical risks with measurements before it acts on them.
 
-- El inventario de riesgos y el mapa de riesgos cubren los agentes que DWSIM puede encontrar en el estudio, en el modelo 3D de la planta y en el área de la planta. La vibración, la radiación, los espacios confinados, el contacto con la piel y los riesgos de las tareas no están incluidos, así que el equipo de trabajo los agrega.
+- The risk inventory and the risk map cover the agents that DWSIM can find in the study, the 3D plant model and the site. Vibration, radiation, confined spaces, skin contact and the risks of the tasks aren’t in them, so the team adds them.
 
-- El mapeo de fuego y gas toma las nubes de los modelos de evaluación preliminar a la altura de liberación de los ajustes, sin obstáculos ni confinamiento, y el alcance de un detector de llama a partir de la raíz cuadrada de la liberación de calor. Sus metas y sus incendios de diseño son valores por defecto que define el equipo de trabajo.
+- The escalation check takes the stationary radiation of the fires on the shell of the items, with the thresholds of unprotected vessels by default. It doesn’t model the heating of the wall in time, the fragments of a vessel that bursts or the blast of an explosion on the other items. The wall temperature of the pictures is the steady one, without the heat that the dry wall gives to the vapor and to the air, so it is an upper bound that a short fire doesn’t reach.
+
+- The fire and gas mapping takes the clouds of the screening models at the release height of the settings, without obstacles or confinement, and a flame detector’s range from the square root of the heat release. Its targets and design fires are defaults that the team sets.
 
 #### Referencias
 
@@ -640,4 +694,12 @@ A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Com
 S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
 
 D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
+
+V. Cozzani, G. Gubinelli, E. Salzano, Escalation thresholds in the assessment of domino accidental events, Journal of Hazardous Materials A129 (2006) 1-21, doi:10.1016/j.jhazmat.2005.08.012.
+
+API Recommended Practice 521, Guide for Pressure-Relieving and Depressuring Systems, 4th ed., American Petroleum Institute, Washington, 1997, sections 3.15.1.2 and 3.15.2.
+
+P. Salater, S.J. Overaa, E. Kjensjord, Size depressurization and relief devices for pressurized segments exposed to fire, Chemical Engineering Progress, September 2002, 38-45.
+
+G.V. Beynon, L.T. Cowley, L.M. Small, I. Williams, Fire engulfment of LPG tanks: HEATUP, a predictive model, Journal of Hazardous Materials 20 (1988) 227-238.
 

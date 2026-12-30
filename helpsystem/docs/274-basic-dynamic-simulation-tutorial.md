@@ -69,7 +69,7 @@ With the above settings, the flow rate of water entering the tank will be fixed 
 
 ##### Adding a PID Controller
 
-1.  Add a PID Controller to the flowsheet and set the V-02’s opening as the manipulated variable and the Tank’s liquid level as the controlled one. The set-point should be equal to 1 (m). Set Kp to 100, Ki and Kd to 0 (a new controller starts with Kp 10, Ki 2 and Kd 2) and tick Reverse Acting. Leave the Manipulated Variable Span on the Advanced tab at 0: the controller then scales its output by the set-point, so with a set-point of 1 m the valve opening is 1 % plus Kp % per metre of level error (Kp 100 opens V-02 by 100 % per metre).
+1.  Add a PID Controller to the flowsheet and set the V-02’s opening as the manipulated variable and the Tank’s liquid level as the controlled one. The set-point should be equal to 1 (m). Set Kp to 100, Ki and Kd to 0 (a new controller starts with Kp 10, Ki 2 and Kd 2) and tick Reverse Acting. Leave the Manipulated Variable Span on the Advanced tab at 0: the controller then scales its output by the set-point, so with a set-point of 1 m the valve opening is 1 % plus Kp % per meter of level error (Kp 100 opens V-02 by 100 % per meter).
 
 2.  Add a new Chart to the flowsheet and associate it with the PID’s History item.
 

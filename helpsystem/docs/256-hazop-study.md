@@ -6,7 +6,7 @@ A hazard and operability study (HAZOP) goes through a plant one part at a time a
 
 A HAZOP team spends much of its time copying information that already sits in the simulation: the operating conditions of each line, the loops, the alarm limits, the interlocks and the relief valves. The HAZOP study of DWSIM starts from that information. DWSIM proposes the nodes, writes the causes it can find in the flowsheet with their safeguards, and gives each cause its numbers from the steady model and, when the flowsheet has a dynamic setup, from a dynamic run. The team reads, corrects and completes the worksheet, ranks the risks and writes the recommendations. Whatever the program or the AI assistant proposes stays a draft until the team accepts it.
 
-The HAZOP study is part of DWSIM Patreon, level 2 (Premium), in the Classic interface and in the cross-platform interface. The **Process Safety** menu of the main menu bar has the **HAZOP Study** entry at every membership level; below level 2 the study runs, but DWSIM doesn’t save it in the simulation file, export it or add it to reports. The studies are kept inside the simulation file, so they travel with the flowsheet, and a flowsheet can hold several studies. The grey line at the foot of the window says where the study stands: the nodes, the deviations without a cause, the drafts to review, the causes without a rank and the open actions.
+The HAZOP study is part of DWSIM Patreon, level 2 (Premium), in the Classic interface and in the cross-platform interface. The **Process Safety** menu of the main menu bar has the **HAZOP Study** entry at every membership level; below level 2 the study runs, but DWSIM doesn’t save it in the simulation file, export it or add it to reports. The studies are kept inside the simulation file, so they travel with the flowsheet, and a flowsheet can hold several studies. The gray line at the foot of the window says where the study stands: the nodes, the deviations without a cause, the drafts to review, the causes without a rank and the open actions.
 
 #### The study and its template
 
@@ -27,7 +27,7 @@ DWSIM ships the IEC 61882 template in English and in Portuguese. It has the elev
 
 **Propose nodes** divides the flowsheet into nodes. Each node starts at a main item (a vessel, tank, column, exchanger, heater or cooler, reactor, pump, compressor or expander) and takes the lines around it up to a boundary. A boundary is a control valve, a valve whose pressure drop is above a limit (3 bar by default), a relief valve or another main item. The valve at a boundary goes with the node upstream of it, a mixer goes with the node it feeds, and a splitter goes with the node that feeds it. The controllers and the instruments go with the node of what they measure, and DWSIM writes a design intent for each node from its operating conditions.
 
-The team then shapes the nodes. It can merge nodes, make a new node of some objects of another (**Make a node of these**), rename them, change their design intent and colour, and add or remove objects. The objects of the flowsheet that aren’t in a node are listed under the node grid. When a node is selected, it shows in its colour on the 2D flowsheet, in the 3D window (**Show in 3D**) and on the P&ID (**P&ID of the node**, which CADCraft draws with every node in its colour and number).
+The team then shapes the nodes. It can merge nodes, make a new node of some objects of another (**Make a node of these**), rename them, change their design intent and color, and add or remove objects. The objects of the flowsheet that aren’t in a node are listed under the node grid. When a node is selected, it shows in its color on the 2D flowsheet, in the 3D window (**Show in 3D**) and on the P&ID (**P&ID of the node**, which CADCraft draws with every node in its color and number).
 
 Under the objects, the Nodes tab has the design limits of the node’s equipment. Until the team writes the values of the data sheets, DWSIM estimates them as 1.1 times the operating pressure (at least 1 bar above it) and the operating temperature plus 25 °C, and marks them as estimates. Below the design limits, the manual isolation grid gives the valves where the field operator can isolate the node and the walk to each one (section [Manual isolation and the 3D window](#sec:hazop_3d)).
 
@@ -106,15 +106,15 @@ When a row of the worksheet is selected, the 3D window puts pins over the place 
 
 
 <a id="fig:hazop_3d"></a>
-![The 3D window with node V-100 in its colour and the pins of the stuck LV-100: the level limit of V-100, and the cause with the walk to the LV-100 bypass.](images/screens_hazop/hazop_3d_pins.jpg)
+![The 3D window with node V-100 in its color and the pins of the stuck LV-100: the level limit of V-100, and the cause with the walk to the LV-100 bypass.](images/screens_hazop/hazop_3d_pins.jpg)
 
-*Figure 4: The 3D window with node V-100 in its colour and the pins of the stuck LV-100: the level limit of V-100, and the cause with the walk to the LV-100 bypass.*
+*Figure 4: The 3D window with node V-100 in its color and the pins of the stuck LV-100: the level limit of V-100, and the cause with the walk to the LV-100 bypass.*
 
 
 
 #### Ranks, recommendations and actions
 
-Each cause has a severity and a likelihood before the recommendations and again after them, and the matrix of the template gives the risk category of each pair. The worksheet colours the risk cells by category. Each line of the Recommendations column becomes an action with a number, an owner, a due date, a status (open, in progress, closed) and a response. The **Actions** tab lists them with filters by node, risk and status, and the **Risk matrix** tab counts the causes in each cell of the matrix, before and after the recommendations.
+Each cause has a severity and a likelihood before the recommendations and again after them, and the matrix of the template gives the risk category of each pair. The worksheet colors the risk cells by category. Each line of the Recommendations column becomes an action with a number, an owner, a due date, a status (open, in progress, closed) and a response. The **Actions** tab lists them with filters by node, risk and status, and the **Risk matrix** tab counts the causes in each cell of the matrix, before and after the recommendations.
 
 
 
@@ -136,7 +136,7 @@ Each cause has a severity and a likelihood before the recommendations and again 
 
 #### Reports
 
-**Export report** writes, into a folder, the report in Word and in PDF, the Excel workbook with the study, a sheet per node and the action list, the action list on its own, and the P&IDs with the nodes in their colours (one with every node, and one per node). The report has the study details, the team and sessions, the template, a picture of the flowsheet with the nodes, one worksheet per node with the numbers of the model, the scenarios of the dynamic runs grouped by fault with their trends, the risk matrix and the action list. When the AI assistant brought items to the study, the report ends with them and with the team’s answer to each (section [Hints and reviews](#sec:hazop_hints)). **Document form...** chooses the form of the report, Petrobras N-381 or ISO 7200, and fills in its fields (section [Document forms](248-drawings-with-cadcraft.md#sec:document_forms)).
+**Export report** writes, into a folder, the report in Word and in PDF, the Excel workbook with the study, a sheet per node and the action list, the action list on its own, and the P&IDs with the nodes in their colors (one with every node, and one per node). The report has the study details, the team and sessions, the template, a picture of the flowsheet with the nodes, one worksheet per node with the numbers of the model, the scenarios of the dynamic runs grouped by fault with their trends, the risk matrix and the action list. When the AI assistant brought items to the study, the report ends with them and with the team’s answer to each (section [Hints and reviews](#sec:hazop_hints)). **Document form...** chooses the form of the report, Petrobras N-381 or ISO 7200, and fills in its fields (section [Document forms](248-drawings-with-cadcraft.md#sec:document_forms)).
 
 The HAZOP studies also go to the simulation report. When the flowsheet has a HAZOP study, the Report window of the Results menu offers the section **HAZOP Study**, in which you tick the studies that the report brings; below Premium the section only says which level it needs. The section is written with the other sections of the report, as PDF, Word, Excel or HTML.
 

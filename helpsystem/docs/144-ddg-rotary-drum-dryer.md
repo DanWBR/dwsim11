@@ -4,7 +4,7 @@ The block is a direct-fired, co-current rotary drum that dries the wet cake and 
 
 - **Product:** the DDG keeps all the solids and the water of the product moisture, and it leaves at the product temperature (95 °C by default; 93 to 102 °C in plants \[15\]).
 
-- **Exhaust:** the evaporated water, the volatile compounds of the feed and the hot gas leave at the exhaust temperature. The water is counted as a vapour, because it stays a vapour at its low partial pressure even below 100 °C.
+- **Exhaust:** the evaporated water, the volatile compounds of the feed and the hot gas leave at the exhaust temperature. The water is counted as a vapor, because it stays a vapor at its low partial pressure even below 100 °C.
 
 - **Heat loss:** 5 % of the heat that the gas gives up is lost through the shell and the cyclones (an estimate).
 

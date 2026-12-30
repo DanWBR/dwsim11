@@ -33,7 +33,7 @@ The activity coefficient is the regular-solution expression $\ln\gamma_{i}=V_{i}
 \]
 
 
-The vapour phase of both correlations is Redlich-Kwong, and two properties of that equation do most of the work. First, $a_{i}\propto T^{-1/2}$ while $b_{i}$ is constant, so the mixture $a_{m}$ inherits the same power and
+The vapor phase of both correlations is Redlich-Kwong, and two properties of that equation do most of the work. First, $a_{i}\propto T^{-1/2}$ while $b_{i}$ is constant, so the mixture $a_{m}$ inherits the same power and
 
 
 

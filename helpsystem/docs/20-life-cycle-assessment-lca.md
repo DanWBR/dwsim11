@@ -2,7 +2,7 @@
 
 #### Overview
 
-The **Life Cycle Assessment** (LCA) extension performs environmental impact assessment of chemical processes following the ISO 14040/14044 framework . It automates the construction of a Life Cycle Inventory (LCI) from the converged DWSIM flowsheet, applies the CML 2001 baseline midpoint characterisation method , and normalises results to a user-defined functional unit.
+The **Life Cycle Assessment** (LCA) extension performs environmental impact assessment of chemical processes following the ISO 14040/14044 framework . It automates the construction of a Life Cycle Inventory (LCI) from the converged DWSIM flowsheet, applies the CML 2001 baseline midpoint characterization method , and normalizes results to a user-defined functional unit.
 
 #### LCA Methodology {#sec:lca_method}
 
@@ -72,11 +72,11 @@ The six bio/biotech unit operations are detected by class name (independent of `
 
 - **BioReactor**: the net heat duty `Result_Q_duty_kW` (computed from the metabolic heat balance and thermal mode) is added as either a *Heating* or *Cooling* item depending on sign. For aerobic fermentation this is typically cooling because the metabolic oxidation is exothermic ($\sim$<!-- -->450 kJ/mol O$_2$). Agitation/aeration electricity is estimated at $\sim$<!-- -->1 kW/m$^3$ working volume (standard stirred-tank bioreactor design basis).
 
-- **Anaerobic Digester**: heating duty for maintaining mesophilic ($\sim$<!-- -->35 °C) or thermophilic ($\sim$<!-- -->55 °C) operating temperature is taken from `Result_Q_duty_kW`. The biogenic CO$_2$ output (`Result_CO2_kgs`) is flagged as a *DirectEmission* with CAS 124-38-9; the biogenic characterisation factor is conventionally zero under ISO 14067 but the flow is listed for transparency. Mixing electricity is estimated at $\sim$<!-- -->0.2 kW/m$^3$.
+- **Anaerobic Digester**: heating duty for maintaining mesophilic ($\sim$<!-- -->35 °C) or thermophilic ($\sim$<!-- -->55 °C) operating temperature is taken from `Result_Q_duty_kW`. The biogenic CO$_2$ output (`Result_CO2_kgs`) is flagged as a *DirectEmission* with CAS 124-38-9; the biogenic characterization factor is conventionally zero under ISO 14067 but the flow is listed for transparency. Mixing electricity is estimated at $\sim$<!-- -->0.2 kW/m$^3$.
 
 - **Biomass Pretreatment**: heating duty scales with feed mass flow via a technology-specific specific energy (DiluteAcid 500 kJ/kg, SteamExplosion 1500 kJ/kg, Alkaline 300 kJ/kg, Organosolv 800 kJ/kg). Chemical consumption is added as a *Raw Material* input with its upstream cradle-to-gate emission factor: 1 wt % H$_2$SO$_4$ for DiluteAcid (CAS 7664-93-9), 2 wt % NaOH for Alkaline (CAS 1310-73-2), or 5 % of 0.5 kg/kg Ethanol make-up for Organosolv (CAS 64-17-5).
 
-- **Cell Lysis**: electricity depends on technology: high-pressure homogeniser uses $0.0005 \times\mathrm{passes}\times
+- **Cell Lysis**: electricity depends on technology: high-pressure homogenizer uses $0.0005 \times\mathrm{passes}\times
       p_{\mathrm{MPa}}$ kWh/kg (which gives $\sim$<!-- -->0.08 kWh/kg at 2 passes and 80 MPa); bead-mill $\sim$<!-- -->0.1 kWh/kg; ultrasound uses `Ultrasound_PowerDensity_WmL` directly scaled by flow; chemical / enzymatic / osmotic modes have negligible direct energy.
 
 - **Biogas Upgrader**: technology-dependent electricity and heat (per kg raw biogas):
@@ -96,9 +96,9 @@ The six bio/biotech unit operations are detected by class name (independent of `
   - *External* mode: the net pyrolysis duty `Result_PyrolysisDuty_kW` is supplied by an external heat source (natural-gas boiler or high-temperature utility sand) and is added as a *Heating* item.
 
   - *InternalCharCombustor* mode: the reactor is autothermal: char is burned in-situ to regenerate hot sand. No external heat is consumed, but the combustion generates a biogenic CO$_2$ direct emission estimated at $m_{\mathrm{CO_2}} = 3.12 \, m_{\mathrm{char}}$ (from $m_{\mathrm{char}} = m_{\mathrm{biomass}} \times
-            w_{\mathrm{char,yield}}$, assuming $\sim$<!-- -->85 % carbon in char and full conversion to CO$_2$). Biogenic CO$_2$ has a characterisation factor of 0 under ISO 14067 but is listed for transparency.
+            w_{\mathrm{char,yield}}$, assuming $\sim$<!-- -->85 % carbon in char and full conversion to CO$_2$). Biogenic CO$_2$ has a characterization factor of 0 under ISO 14067 but is listed for transparency.
 
-  Both modes share: carrier-gas blower electricity for the fluidisation N$_2$ stream ($\sim$<!-- -->0.05 kWh per kg biomass feed) and pneumatic sand-lift electricity ($\sim$<!-- -->0.02 kWh per kg sand circulated, using `Result_SandCirculation_kgps`). The reactor is also covered by the double-count guard.
+  Both modes share: carrier-gas blower electricity for the fluidization N$_2$ stream ($\sim$<!-- -->0.05 kWh per kg biomass feed) and pneumatic sand-lift electricity ($\sim$<!-- -->0.02 kWh per kg sand circulated, using `Result_SandCirculation_kgps`). The reactor is also covered by the double-count guard.
 
 To prevent double-counting, the reactor-outlet emission scanner in the inventory builder skips any object whose class name matches a bio unit operation; their emissions are already captured explicitly above.
 
@@ -114,7 +114,7 @@ I_j = \sum_{i} m_i \times \mathrm{CF}_{i,j}\tag{1}
 \]
 
 
-where $m_i$ is the annual mass of substance $i$ (kg/year) and $\mathrm{CF}_{i,j}$ is the characterisation factor for substance $i$ in impact category $j$.
+where $m_i$ is the annual mass of substance $i$ (kg/year) and $\mathrm{CF}_{i,j}$ is the characterization factor for substance $i$ in impact category $j$.
 
 The seven impact categories are:
 
@@ -140,9 +140,9 @@ The seven impact categories are:
 
 GWP$_{100}$ values follow IPCC AR5 : CO$_2 = 1$, CH$_4 = 28$, N$_2$O $= 265$, CFC-11 $= 4660$, CFC-12 $= 10200$, HCFC-22 $= 1760$, CO $= 1.57$.
 
-###### Normalisation to functional unit
+###### Normalization to functional unit
 
-Total annual impacts are normalised to the functional unit:
+Total annual impacts are normalized to the functional unit:
 
 
 <a id="eq:norm"></a>
@@ -168,11 +168,11 @@ The plant-wide form provides:
 
 #### Normalization and Weighting {#sec:lca_normweight}
 
-Characterised impacts can be normalised and aggregated into a single score.
+Characterized impacts can be normalized and aggregated into a single score.
 
-###### Normalisation
+###### Normalization
 
-Normalised impacts are computed as:
+Normalized impacts are computed as:
 
 
 <a id="eq:lca_norm"></a>
@@ -228,9 +228,9 @@ Includes the environmental burden of producing all raw materials (upstream impac
 
 Includes only on-site process impacts. Upstream raw material impacts are excluded; raw material flows are still listed in the inventory for mass-balance purposes but carry zero environmental burden.
 
-#### Characterisation Factor Database
+#### Characterization Factor Database
 
-The embedded characterisation factor database contains CML 2001 baseline midpoint factors for 15 common direct-emission substances (to air compartment). Key entries include:
+The embedded characterization factor database contains CML 2001 baseline midpoint factors for 15 common direct-emission substances (to air compartment). Key entries include:
 
 
 
@@ -285,7 +285,7 @@ The plant-wide LCA is launched from the **Flowsheet Analysis** menu of the flows
 
 - **Hotspots**: top 3 contributors per impact category.
 
-- **Normalization and weighting**: normalised scores using CML 2001 world references, with editable weights per category and the aggregate single score (see §[Normalization and Weighting](#sec:lca_normweight)). An edited weight updates the score at once; **Default weights** restores the defaults.
+- **Normalization and weighting**: normalized scores using CML 2001 world references, with editable weights per category and the aggregate single score (see §[Normalization and Weighting](#sec:lca_normweight)). An edited weight updates the score at once; **Default weights** restores the defaults.
 
 - **Report**: the whole assessment as one document (impact results, contribution analysis, per-category hotspots, full life cycle inventory, and normalization/weighting results). **Copy report** puts it on the clipboard as Markdown.
 
@@ -313,7 +313,7 @@ The study (name, description, settings and weights) is stored in the flowsheet a
 
 ##### AI-Assisted Analysis
 
-The “Analyze with AI” button on the Report tab sends the full report to the DWSIM AI assistant, which provides expert insights on key environmental hotspots, improvement opportunities, benchmarking against typical values, data quality assessment, and prioritised recommendations. The AI response is streamed in real time and appended to the report.
+The “Analyze with AI” button on the Report tab sends the full report to the DWSIM AI assistant, which provides expert insights on key environmental hotspots, improvement opportunities, benchmarking against typical values, data quality assessment, and prioritized recommendations. The AI response is streamed in real time and appended to the report.
 
 ##### CSV Export
 

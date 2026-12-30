@@ -1,8 +1,8 @@
 # Notes and limitations
 
-- The vapour is always an ideal gas, whatever the vapour setting of the package.
+- The vapor is always an ideal gas, whatever the vapor setting of the package.
 
-- If a feed without $\ce{SO3}$ is stronger than the azeotrope and boils above about 250 °C, its vapour is richer in $\ce{SO3}$ than $\ce{H2SO4}$ itself. The flash can’t write that vapour with water and $\ce{H2SO4}$ alone, so the vapour’s $\ce{SO3}$ units come out short.
+- If a feed without $\ce{SO3}$ is stronger than the azeotrope and boils above about 250 °C, its vapor is richer in $\ce{SO3}$ than $\ce{H2SO4}$ itself. The flash can’t write that vapor with water and $\ce{H2SO4}$ alone, so the vapor’s $\ce{SO3}$ units come out short.
 
 - The dissolved gases ($\ce{SO2}$, $\ce{O2}$, $\ce{N2}$) follow Henry’s law in water, without anything specific to strong acid.
 

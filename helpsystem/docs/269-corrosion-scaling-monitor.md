@@ -2,7 +2,7 @@
 
 The *Corrosion & Scaling Monitor* (CSM) evaluates corrosion and scaling risks in pipes, heat exchangers, and metallic equipment from an aqueous DWSIM material stream. It is a unit operation extension: it is attached to a Pipe Segment, a Heat Exchanger or an Advanced Shell-and-Tube Heat Exchanger through **Tools** $\rightarrow$ **Unit Operation Extension Manager**, and it runs each time the host unit operation is calculated. It reads the host’s inlet stream and its calculated temperature, pressure and velocity profiles, and it leaves every stream unchanged. Results are written as extra properties of the host unit operation (keys starting with `CSA_`) and as a Markdown report in `CSA_MarkdownReport`, which opens in the Markdown Report Viewer.
 
-The calculation is organised in four sequential modules: (1) ionic speciation; (2) corrosion rates; (3) scaling indices; (4) remaining useful life and inhibitor dosing.
+The calculation is organized in four sequential modules: (1) ionic speciation; (2) corrosion rates; (3) scaling indices; (4) remaining useful life and inhibitor dosing.
 
 #### Ionic Speciation {#sec:csm:speciation}
 

@@ -2,7 +2,7 @@
 
 The soybean tools model a solvent extraction plant for soybean, from the conditioned flakes to the meal and the crude oil, and a chemical refinery that takes the crude oil to refined, bleached and deodorized (RBD) oil. They are part of the Patreon edition, for Premium and Premium+ members, in the Classic and in the Cross-Platform interfaces:
 
-- **Vegetable Oils (NRTL)**, a property package for the oil, the miscella, the meal, the hexane and water vapours and the refining streams;
+- **Vegetable Oils (NRTL)**, a property package for the oil, the miscella, the meal, the hexane and water vapors and the refining streams;
 
 - the **Soybean Stream Analysis** utility, which reads a stream in the quantities of a crushing plant and a refinery and writes a stream from them;
 

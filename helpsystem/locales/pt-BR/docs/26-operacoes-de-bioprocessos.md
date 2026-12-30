@@ -28,7 +28,7 @@ O bloco Pré-tratamento (*Pretreatment*) converte uma suspensão lignocelulósic
 
 - **Pretreated Slurry (saída)**: açúcares, inibidores, sólidos residuais e lignina solúvel.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-14-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-15-.unnumbered}
 
 - **Geral** (*General*): Tecnologia, Gravidade log R $_{0}$ , Tempo de Residência (*Residence Time*), Solids Loading e, opcionalmente, Temperatura de Saída (*Outlet Temperature*).
 
@@ -189,7 +189,7 @@ O Biorreator tem duas correntes de entrada e duas de saída:
 
 - **Carga Térmica** (corrente de energia): publica a carga térmica líquida $\dot{Q}_{duty}$ (kW, positiva = aquecimento, negativa = resfriamento) necessária para satisfazer o modo térmico selecionado.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-15-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-16-.unnumbered}
 
 O editor está organizado em quatro abas, Conexões, Parâmetros, Resultados e Anotações (*Connections, Parameters, Results, Annotations*). Os parâmetros de entrada são:
 
@@ -290,7 +290,7 @@ O enxofre ligado à fórmula do substrato não precisa de um tratamento separado
 
 - **Carga Térmica (corrente de energia)** (*Heat Duty*): carga térmica líquida necessária para manter o Modo Térmico (*Thermal Mode*) selecionado.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-16-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-17-.unnumbered}
 
 - **Geral** (*General*): Volume Útil (*Working Volume*), HRT.
 
@@ -468,7 +468,7 @@ Cada componente é dividido entre uma saída Pesado (*Heavy*) (concentrado) e um
 
 - **Leve / Clarificado (saída)**: sobrenadante / centrifugado.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-17-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-18-.unnumbered}
 
 - Tecnologia, Bowl Speed (rpm), Sigma Factor Σ (m²), Default Recovery to Heavy, tabela de recuperação por componente.
 
@@ -503,7 +503,7 @@ Cada componente é direcionado para uma saída Lisado (*Lysate*) (sobrenadante s
 
 - **Detritos (saída)**: células inteiras ou parcialmente rompidas mais o material não liberado.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-18-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-19-.unnumbered}
 
 - Tecnologia (HighPressureHomogenizer / BeadMill / Chemical / Enzymatic / Osmotic / Ultrasound), Número de Passes (*Number of Passes*), Pressão de Operação (*Operating Pressure*), k e α de Hetherington, Componente de Biomassa (*Biomass Compound*), Default Release Fraction, tabela de liberação por componente.
 
@@ -550,7 +550,7 @@ Os valores sugeridos de σ dependem da massa molar: MW \< 200 Da → σ = 1 (pas
 
 - **Permeate (saída)**: líquido que atravessou a membrana + solutos removidos.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-19-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-20-.unnumbered}
 
 - Modo de Operação (*Operating Mode*), VCF, Diavolumes, σ padrão, Permeate Flux (kg/m²/s), Pressão Transmembrana (*Transmembrane Pressure*); tabela de σ por componente.
 
@@ -586,7 +586,7 @@ Cada componente recebe uma fração **RecoveryToProduct**. Os valores padrão ba
 
 - **Waste (saída)**: frações de passagem direta, de stripping e de regeneração agrupadas.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-20-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-21-.unnumbered}
 
 - Modo de Operação (*Operating Mode*), Química, Column Volume, Dynamic Binding Capacity, Default Recovery to Product, tabela de recuperação por componente.
 
@@ -658,7 +658,7 @@ Quando o soluto tem uma lista de formas sólidas (polimorfos), inserida no grupo
 
 - **Licor-mãe (saída)**: restante saturado que contém o soluto residual, o solvente e as impurezas.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-21-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-22-.unnumbered}
 
 - Modo, Solubility Source (Correlação ou Pacote de Propriedades), Forma Cristalina, Componente Soluto (*Solute Compound*), Componente Solvente, Temperatura de Operação, constantes de Apelblat A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
@@ -692,7 +692,7 @@ Um modelo algébrico de dois estágios divide cada componente entre uma saída d
 
 - **Gás Residual (saída)**: CO $_{2}$ , H $_{2}$ S, água e o CH $_{4}$ perdido.
 
-###### Parâmetros de entrada {#parâmetros-de-entrada-22-.unnumbered}
+###### Parâmetros de entrada {#parâmetros-de-entrada-23-.unnumbered}
 
 - Tecnologia, remoção de H $_{2}$ S, remoção de CO $_{2}$ , perda de CH $_{4}$ , remoção de H $_{2}$ O, pureza alvo de CH $_{4}$ (apenas informativa), funções de componentes para CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 

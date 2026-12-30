@@ -185,7 +185,7 @@ En mode à sortie unique, le volume réactionnel est la part fractionnaire du vo
 
 Le CSTR modélise un réacteur idéalement mélangé, dans lequel la composition et la température à l’intérieur de la cuve sont uniformes et égales aux conditions de sortie. Dans DWSIM, la solution en régime permanent est obtenue par un algorithme pseudo-transitoire qui intègre le bilan molaire instationnaire dans le temps jusqu’à ce que le régime permanent soit atteint.
 
-###### Paramètres d’entrée {#paramètres-dentrée-11-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-12-.unnumbered}
 
 
 
@@ -715,7 +715,7 @@ En mode dynamique, le CSTR effectue une seule itération par pas d’intégratio
 
 Le PFR modélise un réacteur tubulaire dans lequel le fluide s’écoule dans le tube sans mélange axial. La composition et la température varient sur la longueur du réacteur. Les équations de bilan forment un système d’équations différentielles ordinaires (EDO) intégré sur le volume du réacteur.
 
-###### Paramètres d’entrée {#paramètres-dentrée-12-.unnumbered}
+###### Paramètres d’entrée {#paramètres-dentrée-13-.unnumbered}
 
 
 

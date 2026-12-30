@@ -40,15 +40,15 @@ The simulation window is a set of dockable panels. Any of them can be resized, m
 
 - **Editor** (left) - the property editor of the object selected on the flowsheet. Streams and unit operations open an editor laid out like the one in the Classic UI; other objects use a generic editor with tabs for Connections, Properties, Custom Properties, Dynamics, Results and Appearance, showing only the tabs that apply.
 
-- **Flowsheet** (centre) - the process flow diagram.
+- **Flowsheet** (center) - the process flow diagram.
 
-- **Results** (centre) - the list of flowsheet objects, with a property grid and a text report for the selected one.
+- **Results** (center) - the list of flowsheet objects, with a property grid and a text report for the selected one.
 
-- **Material Streams** (centre) - one column per material stream and one row per property. The specified properties of feed streams can be edited directly in this grid.
+- **Material Streams** (center) - one column per material stream and one row per property. The specified properties of feed streams can be edited directly in this grid.
 
-- **Spreadsheet** (centre) - a spreadsheet whose cells can read from and write to the flowsheet.
+- **Spreadsheet** (center) - a spreadsheet whose cells can read from and write to the flowsheet.
 
-- **Dynamics Manager** (centre) - event sets, cause-and-effect matrices, integrators and schedules.
+- **Dynamics Manager** (center) - event sets, cause-and-effect matrices, integrators and schedules.
 
 - **Objects** (right) - the object palette, grouped by category. Objects are added by dragging them onto the diagram or by double-clicking them.
 
