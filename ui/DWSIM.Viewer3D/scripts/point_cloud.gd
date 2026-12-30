@@ -20,7 +20,7 @@ const SHADER := preload("res://shaders/point_cloud.gdshader")
 const SETTINGS := "user://point_cloud.cfg"
 ## The points drawn at most, by the quality of the picture (Low, Medium, High).
 const BUDGETS := [2000000, 5000000, 10000000]
-const COLOR_NAMES := ["Colour", "Intensity", "Height", "Class", "Deviation"]
+const COLOR_NAMES := ["Color", "Intensity", "Height", "Class", "Deviation"]
 const DEVIATION := 4
 const MOST_HIDES := 16
 ## The record of a node in hierarchy.bin, bytes, and the grid that thins an inner node.
@@ -851,7 +851,7 @@ func add_rows(g: GridContainer, owner_main: Node) -> void:
 	_check_button = Button.new()
 	_check_button.text = "Existing plant..."
 	_check_button.focus_mode = Control.FOCUS_NONE
-	_check_button.tooltip_text = "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point coloured by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
+	_check_button.tooltip_text = "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point colored by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
 	_check_button.pressed.connect(func(): main.cloud_check.toggle())
 	row.add_child(_check_button)
 
@@ -877,7 +877,7 @@ func add_rows(g: GridContainer, owner_main: Node) -> void:
 			main.link.send({"type": "cloud.show", "id": c.id, "hidden": not on}))
 	row.add_child(_show_box)
 
-	_label(g, "Cloud colour")
+	_label(g, "Cloud color")
 	row = _row(g)
 	_color_pick = OptionButton.new()
 	_color_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -885,7 +885,7 @@ func add_rows(g: GridContainer, owner_main: Node) -> void:
 	for n in COLOR_NAMES:
 		_color_pick.add_item(n)
 	_color_pick.select(color_mode)
-	_color_pick.tooltip_text = "What colours the points: the colour the scanner took, the intensity of the return (grey), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms grey, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark grey for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, grey beyond it)."
+	_color_pick.tooltip_text = "What colors the points: the color the scanner took, the intensity of the return (gray), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms gray, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark gray for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, gray beyond it)."
 	_color_pick.item_selected.connect(func(i):
 		set_color_mode(i)
 		_save_settings())

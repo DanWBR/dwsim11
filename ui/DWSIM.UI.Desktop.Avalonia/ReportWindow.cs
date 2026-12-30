@@ -216,7 +216,7 @@ namespace DWSIM.UI.Desktop.Avalonia
                 try
                 {
                     _editor.SaveBrandingAsDefault();
-                    ShowWarnings(new[] { "New reports will start with this company, author, logo, colour and footer note." });
+                    ShowWarnings(new[] { "New reports will start with this company, author, logo, color and footer note." });
                 }
                 catch (Exception ex) { ShowWarnings(new[] { "The branding could not be saved: " + ex.Message }); }
             };
@@ -562,7 +562,7 @@ namespace DWSIM.UI.Desktop.Avalonia
             var colour = (_accent.Text ?? "").Trim();
             var valid = R.ReportStyle.TryParse(colour.Length == 0 ? R.ReportStyle.DefaultAccent : colour, out var r, out var g, out var b);
             _accentSwatch.Background = valid ? new SolidColorBrush(Color.FromRgb((byte)r, (byte)g, (byte)b)) : Brushes.Transparent;
-            ToolTip.SetTip(_accent, valid ? null : L10n.T("Write the colour as #RRGGBB, or leave it empty for the colour of the program."));
+            ToolTip.SetTip(_accent, valid ? null : L10n.T("Write the color as #RRGGBB, or leave it empty for the color of the program."));
         }
 
         private void ShowNewMenu(Control anchor)

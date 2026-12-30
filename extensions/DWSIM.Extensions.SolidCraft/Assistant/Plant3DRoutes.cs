@@ -904,8 +904,8 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
             }
             if (action != "raise" && action != "lower" && action != "level" && action != "water")
                 throw new ArgumentException("The action is raise, lower, level, water or clear.");
-            var x = Need(p, "x", "the centre east, m");
-            var y = Need(p, "y", "the centre north, m");
+            var x = Need(p, "x", "the center east, m");
+            var y = Need(p, "y", "the center north, m");
             var radius = Need(p, "radius", "the radius, m");
             if (radius <= 0 || radius > 500) throw new ArgumentException("The radius goes from above 0 to 500 m.");
             var t = plant.Site.EditTerrain() ?? NewTerrain(plant);

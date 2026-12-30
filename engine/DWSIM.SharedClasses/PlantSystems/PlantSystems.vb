@@ -443,7 +443,7 @@ Namespace PlantSystems
                 If ms Is Nothing Then Continue For
                 Dim cas = MainCompound(ms)
                 If cas = CasWater AndAlso VapourFraction(ms) > 0.999 Then
-                    addProposal(o, PlantSystemKind.Steam, L10n.T("It is pure water vapour."))
+                    addProposal(o, PlantSystemKind.Steam, L10n.T("It is pure water vapor."))
                 ElseIf cas = CasNitrogen Then
                     addProposal(o, PlantSystemKind.Nitrogen, L10n.T("It is pure nitrogen."))
                 End If

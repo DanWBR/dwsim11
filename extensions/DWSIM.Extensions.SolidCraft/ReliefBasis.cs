@@ -408,7 +408,7 @@ namespace DWSIM.Extensions.SolidCraft
             else c.Warnings.Add(L10n.T("It needs more than a T orifice: split the relief over several valves."));
             c.LateralNps = Math.Max(c.OutletNps, Nps(c, back, 0.5));
             var warn = PsvSizing.IdealGasWarning(c.Z, c.K);
-            if (warn != null && c.Phase != "liquid") c.Warnings.Add(L10n.T("The relieved vapour is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B.", c.Z.ToString("0.00", ci), c.K.ToString("0.00", ci)));
+            if (warn != null && c.Phase != "liquid") c.Warnings.Add(L10n.T("The relieved vapor is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B.", c.Z.ToString("0.00", ci), c.K.ToString("0.00", ci)));
             return c;
         }
 
@@ -541,7 +541,7 @@ namespace DWSIM.Extensions.SolidCraft
                 var mu = liq.viscosity.GetValueOrDefault();
                 if (rho > 1 && c.RelievingPa > back)
                     area += PsvSizing.LiquidArea(W * (1 - vapourShare) / rho, c.RelievingPa, back, rho, mu, 0.65, 1, 1) * 645.16;
-                if (c.Phase == "two-phase") c.Warnings.Add(L10n.T("A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."));
+                if (c.Phase == "two-phase") c.Warnings.Add(L10n.T("A two-phase relief: the orifice adds the areas of its vapor and its liquid, a screening; check it by the omega method of API 520 Annex C."));
             }
             c.AreaMm2 = area;
         }

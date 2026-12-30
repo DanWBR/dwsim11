@@ -110,7 +110,7 @@ namespace DWSIM.Automation.FluentAPI.Dynamics
             {
                 findings.Add(new Finding("NAN_IN_SERIES", DiagnosticSeverity.Blocker, series.ObjectTag,
                     "'" + series.Name + "' contains NaN or infinity.",
-                    "Reduce the integration step, or check that the object feeding it is initialised."));
+                    "Reduce the integration step, or check that the object feeding it is initialized."));
                 return;
             }
 

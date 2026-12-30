@@ -49,11 +49,11 @@ msgid "Drawn by the user"
 msgstr "Нарисовано пользователем"
 
 #: scripts/access_tools.gd
-msgid "Recognised in the imported model"
+msgid "Recognized in the imported model"
 msgstr "Распознано в импортированной модели"
 
 #: scripts/access_tools.gd
-msgid "Recognised in the point cloud"
+msgid "Recognized in the point cloud"
 msgstr "Распознано в облаке точек"
 
 #: scripts/access_tools.gd
@@ -657,7 +657,7 @@ msgid "Compare"
 msgstr "Сравнить"
 
 #: scripts/cloud_check.gd
-msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
+msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then colored by it (Cloud color, Deviation). The simulation is not changed."
 msgstr "DWSIM измеряет расстояние от каждой точки облака до эталона и сохраняет его рядом с кэшем облака; затем облако окрашивается по этому расстоянию (Цвет облака, Отклонение). Моделирование не изменяется."
 
 #: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
@@ -733,7 +733,7 @@ msgid "The places where the scanner stood, when the file of the cloud says them 
 msgstr "Места, где стоял сканер, если файл облака их содержит (E57 с позицией каждого скана, PTX)."
 
 #: scripts/cloud_check.gd
-msgid "The distance the colours go over: blue on the reference, red at this distance from it. A point farther than this is grey."
+msgid "The distance the colors go over: blue on the reference, red at this distance from it. A point farther than this is gray."
 msgstr "Расстояние, которое охватывают цвета: синий на эталоне, красный на этом расстоянии от него. Если точка дальше, она окрашивается серым."
 
 #: scripts/cloud_check.gd
@@ -813,7 +813,7 @@ msgid "Fit within %.1f mm over %d points, %d %% of the turn seen"
 msgstr "Подгонка в пределах %.1f mm по %d точкам, видно %d %% окружности"
 
 #: scripts/cloud_tools.gd
-msgid "Length along the centre line [b]%s[/b]"
+msgid "Length along the center line [b]%s[/b]"
 msgstr "Длина по осевой линии [b]%s[/b]"
 
 #: scripts/cloud_tools.gd
@@ -841,7 +841,7 @@ msgid "Diameter [b]%s[/b]"
 msgstr "Диаметр [b]%s[/b]"
 
 #: scripts/cloud_tools.gd
-msgid "Centre east %s, north %s, elevation %s"
+msgid "Center east %s, north %s, elevation %s"
 msgstr "Центр: восток %s, север %s, отметка %s"
 
 #: scripts/cloud_tools.gd
@@ -1117,7 +1117,7 @@ msgid "The top of the scale must be above its bottom."
 msgstr "Верхняя граница шкалы должна быть выше нижней."
 
 #: scripts/colour_mode.gd
-msgid "Colour by"
+msgid "Color by"
 msgstr "Окрасить по"
 
 #: scripts/colour_mode.gd
@@ -1437,7 +1437,7 @@ msgid "Character D"
 msgstr "Персонаж D"
 
 #: scripts/crew.gd
-msgid "Colours of the role"
+msgid "Colors of the role"
 msgstr "Цвета роли"
 
 #: scripts/crew.gd
@@ -1457,7 +1457,7 @@ msgid "Navy"
 msgstr "Тёмно-синий"
 
 #: scripts/crew.gd
-msgid "Grey"
+msgid "Gray"
 msgstr "Серый"
 
 #: scripts/crew.gd
@@ -1489,7 +1489,7 @@ msgid "Values on the plant"
 msgstr "Значения на установке"
 
 #: scripts/dock.gd scripts/main.gd
-msgid "Colour the plant by a process variable"
+msgid "Color the plant by a process variable"
 msgstr "Окрасить установку по технологическому параметру"
 
 #: scripts/dock.gd scripts/main.gd
@@ -3415,7 +3415,7 @@ msgid "Review"
 msgstr "Проверить"
 
 #: scripts/plant_model.gd
-msgid "Shows the model's groups coloured by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
+msgid "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 msgstr "Показывает группы модели, раскрашенные по типу, со списком оборудования и инструментами для выбора, объединения, разделения и создания объектов схемы."
 
 #: scripts/plant_model.gd
@@ -3471,7 +3471,7 @@ msgid "Cloud"
 msgstr "Облако"
 
 #: scripts/point_cloud.gd
-msgid "Cloud colour"
+msgid "Cloud color"
 msgstr "Цвет облака"
 
 #: scripts/point_cloud.gd
@@ -3547,7 +3547,7 @@ msgid "Existing plant..."
 msgstr "Существующая установка..."
 
 #: scripts/point_cloud.gd
-msgid "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point coloured by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
+msgid "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point colored by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
 msgstr "Открывает проверки существующей установки по ее скану: объемы облака, которые нужно скрыть (то, что было демонтировано), карту отклонений (каждая точка окрашена по расстоянию до оборудования или до модели установки), новое оборудование и линии, внутри которых есть точки облака, и места, где стоял сканер."
 
 #: scripts/point_cloud.gd
@@ -3555,7 +3555,7 @@ msgid "The point cloud that Remove and the show box act on."
 msgstr "Облако точек, на которое действуют «Удалить» и флажок «показать»."
 
 #: scripts/point_cloud.gd
-msgid "What colours the points: the colour the scanner took, the intensity of the return (grey), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms grey, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark grey for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, grey beyond it)."
+msgid "What colors the points: the color the scanner took, the intensity of the return (gray), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms gray, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark gray for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, gray beyond it)."
 msgstr "Чем окрашиваются точки: цвет, снятый сканером, интенсивность отражения (серым), высота (синий внизу, красный вверху), или класс, присвоенный каждой точке командой «Найти установку» (земля коричневая, стены и площадки серые, трубы зеленые, корпуса синие, сферы фиолетовые, тела оранжевые, фитинги желтые; темно-серым то, что осталось без класса), или карта отклонений, построенная в разделе «Существующая установка» (синий на оборудовании, красный на границе диапазона карты, серый за ней)."
 
 #: scripts/point_cloud.gd
@@ -3583,7 +3583,7 @@ msgid "Replace"
 msgstr "Заменить"
 
 #: scripts/point_cloud.gd
-msgid "Colour"
+msgid "Color"
 msgstr "Цвет"
 
 #: scripts/point_cloud.gd
@@ -4306,7 +4306,7 @@ msgid "Waiting for the reconciliation."
 msgstr "Ожидание согласования."
 
 #: scripts/twin3d.gd
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "Отменено."
 
 #: scripts/twin3d.gd

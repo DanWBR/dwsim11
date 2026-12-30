@@ -341,7 +341,7 @@ internal sealed class PhaseEqDownloadDialog : Window
         _btnCancel.Click += (_, _) =>
         {
             _btnCancel.IsEnabled = false;
-            _statusLabel.Text = "Cancelling...";
+            _statusLabel.Text = "Canceling...";
             _cts?.Cancel();
         };
         Closed += (_, _) => _cts?.Cancel();

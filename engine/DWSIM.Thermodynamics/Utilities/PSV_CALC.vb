@@ -52,7 +52,7 @@
         Public Shared Function IdealGasWarning(Z As Double, k As Double) As String
             If Z < 0.8 OrElse Z > 1.1 OrElse k < 1.0 OrElse k > 1.7 Then
                 Return String.Format(Globalization.CultureInfo.InvariantCulture,
-                    "The relieved vapour has Z = {0:0.00} and Cp/Cv = {1:0.00}. The API 520 gas equation assumes an ideal gas with an ideal-gas k, and this state is far from one. " &
+                    "The relieved vapor has Z = {0:0.00} and Cp/Cv = {1:0.00}. The API 520 gas equation assumes an ideal gas with an ideal-gas k, and this state is far from one. " &
                     "Check the orifice area with the direct integration (HDI) method of API 520 Annex B.", Z, k)
             End If
             Return Nothing

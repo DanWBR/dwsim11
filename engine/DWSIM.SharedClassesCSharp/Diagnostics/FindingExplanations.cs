@@ -221,7 +221,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
 
                 Entry(FlowsheetCodes.NoPropertyPackage, L10n.T("No property package"),
                     L10n.T("The flowsheet doesn't have a thermodynamic model, so streams can't be flashed and properties can't be computed."),
-                    L10n.T("A property package is the set of equations that turns temperature, pressure and composition into phases, enthalpies, densities and everything else. Without one the simulator cannot say whether a stream is liquid or vapour."),
+                    L10n.T("A property package is the set of equations that turns temperature, pressure and composition into phases, enthalpies, densities and everything else. Without one the simulator cannot say whether a stream is liquid or vapor."),
                     L10n.T("Add a property package in the simulation settings. The choice depends on the compounds and the conditions: an equation of state such as Peng-Robinson for hydrocarbons and gases, an activity coefficient model such as NRTL or UNIQUAC for polar liquids at low pressure, Steam Tables for water only."),
                     "reference/property-packages-guide.html"),
 
@@ -266,7 +266,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                 Entry(FlowsheetCodes.FeedNoTemperature, L10n.T("Feed without a temperature"),
                     L10n.T("A feed stream is specified by temperature and doesn't have one."),
                     L10n.T("With temperature and pressure the simulator runs a flash and finds the phases, the enthalpy and every other property. Without the temperature it cannot start."),
-                    L10n.T("Enter the temperature, or change the specification to pressure and vapour fraction if what you know is that the feed is a saturated liquid or vapour."),
+                    L10n.T("Enter the temperature, or change the specification to pressure and vapor fraction if what you know is that the feed is a saturated liquid or vapor."),
                     "beginner/01-your-first-simulation.html"),
 
                 Entry(FlowsheetCodes.FeedNoFlow, L10n.T("Feed without a flow"),
@@ -278,19 +278,19 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                 Entry(FlowsheetCodes.FeedNoComposition, L10n.T("Feed without a composition"),
                     L10n.T("Every compound in a feed stream is at zero."),
                     L10n.T("The composition says which compounds the stream carries and in what proportion. All zeros means there isn't any material at all, so the flash doesn't have anything to work with."),
-                    L10n.T("Open the stream, choose a basis (mole or mass fractions, or flows per compound) and enter the composition. The fractions are normalised to sum to 1."),
+                    L10n.T("Open the stream, choose a basis (mole or mass fractions, or flows per compound) and enter the composition. The fractions are normalized to sum to 1."),
                     "beginner/01-your-first-simulation.html"),
 
                 Entry(FlowsheetCodes.FeedCompositionNotNormalised, L10n.T("Composition does not sum to 1"),
                     L10n.T("The mole fractions of a feed do not add up to 1."),
                     L10n.T("Fractions are relative amounts, so they have to sum to one. This usually happens after editing one compound without adjusting the others, or after entering percentages where fractions were expected."),
-                    L10n.T("Re-enter the composition and let the editor normalise it, or enter flows per compound instead and let the simulator compute the fractions."),
+                    L10n.T("Re-enter the composition and let the editor normalize it, or enter flows per compound instead and let the simulator compute the fractions."),
                     "beginner/01-your-first-simulation.html"),
 
-                Entry(FlowsheetCodes.VaporFractionOutOfRange, L10n.T("Vapour fraction outside 0 to 1"),
-                    L10n.T("A feed is specified by a vapour fraction below 0 or above 1."),
-                    L10n.T("The vapour fraction is the mole fraction of the stream that is vapour: 0 for a saturated liquid, 1 for a saturated vapour, anything between for a two-phase mixture. Values outside that range don't have any physical meaning, and 50 was probably meant as 0.5."),
-                    L10n.T("Enter a value between 0 and 1. If the feed is a subcooled liquid or a superheated vapour, specify temperature and pressure instead."),
+                Entry(FlowsheetCodes.VaporFractionOutOfRange, L10n.T("Vapor fraction outside 0 to 1"),
+                    L10n.T("A feed is specified by a vapor fraction below 0 or above 1."),
+                    L10n.T("The vapor fraction is the mole fraction of the stream that is vapor: 0 for a saturated liquid, 1 for a saturated vapor, anything between for a two-phase mixture. Values outside that range don't have any physical meaning, and 50 was probably meant as 0.5."),
+                    L10n.T("Enter a value between 0 and 1. If the feed is a subcooled liquid or a superheated vapor, specify temperature and pressure instead."),
                     "beginner/04-simple-flash-drum.html"),
 
                 // ── Specifications ─────────────────────────────────────────────
@@ -407,7 +407,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
 
                 Entry(FlowsheetCodes.TemperatureBelowFreezing, L10n.T("Liquid below its freezing point"),
                     L10n.T("A liquid stream is colder than the melting point of its main compound."),
-                    L10n.T("Most property packages model vapour and liquid only. Below the freezing point they keep reporting a liquid, with properties extrapolated from above the melting point, where a real process would have ice, wax or a solid deposit."),
+                    L10n.T("Most property packages model vapor and liquid only. Below the freezing point they keep reporting a liquid, with properties extrapolated from above the melting point, where a real process would have ice, wax or a solid deposit."),
                     L10n.T("Check the temperature. If the stream really is that cold, expect a solid there, and use a property package with solids if the solid matters to the result."),
                     "reference/property-packages-guide.html"),
 
@@ -423,10 +423,10 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     L10n.T("Put a valve on the high-pressure inlet, or a pump on the low-pressure one, so the mixing pressure is a decision. If the drop is intended, the finding can be ignored."),
                     "beginner/02-mixer-basics.html"),
 
-                Entry(FlowsheetCodes.PumpVaporInlet, L10n.T("Vapour in the pump feed"),
-                    L10n.T("The stream feeding a pump carries vapour: part of it, or all of it, in which case the pump cannot be solved."),
-                    L10n.T("A pump moves liquid. Its head and power come from the liquid volumetric flow and density, so any vapour in the feed is left out of the calculation, and in a real pump it cavitates or vapour-locks the impeller. A feed that is all vapour doesn't leave anything to pump, and the solver stops."),
-                    L10n.T("Cool or pressurise the feed until it is liquid, connect the pump to the liquid product of the separator, or use a compressor if the stream really is a gas."),
+                Entry(FlowsheetCodes.PumpVaporInlet, L10n.T("Vapor in the pump feed"),
+                    L10n.T("The stream feeding a pump carries vapor: part of it, or all of it, in which case the pump cannot be solved."),
+                    L10n.T("A pump moves liquid. Its head and power come from the liquid volumetric flow and density, so any vapor in the feed is left out of the calculation, and in a real pump it cavitates or vapor-locks the impeller. A feed that is all vapor doesn't leave anything to pump, and the solver stops."),
+                    L10n.T("Cool or pressurize the feed until it is liquid, connect the pump to the liquid product of the separator, or use a compressor if the stream really is a gas."),
                     "beginner/04-simple-flash-drum.html"),
 
                 Entry(FlowsheetCodes.PropertyPackageChanged, L10n.T("Results from a replaced property package"),

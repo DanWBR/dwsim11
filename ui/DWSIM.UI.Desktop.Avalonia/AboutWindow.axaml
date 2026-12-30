@@ -72,7 +72,7 @@
         </DockPanel>
       </TabItem>
 
-      <TabItem Header="Acknowledgements">
+      <TabItem Header="Acknowledgments">
         <TextBox Name="TbAcknowledgements" Margin="6" IsReadOnly="True" AcceptsReturn="True"
                  FontFamily="Consolas,Courier New,monospace" FontSize="{DynamicResource FontSizeSmall}"
                  TextWrapping="Wrap" />

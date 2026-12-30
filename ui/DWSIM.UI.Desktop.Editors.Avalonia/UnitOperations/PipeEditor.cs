@@ -688,7 +688,7 @@ namespace DWSIM.UI.Desktop.Editors
                     Edit(() => sec.Azimuth = ((v % 360.0) + 360.0) % 360.0, false);
                     return true;
                 });
-                ToolTip.SetTip(azimuth, "Direction in plan, degrees from +X towards +Y (east = 0, north = 90)");
+                ToolTip.SetTip(azimuth, "Direction in plan, degrees from +X toward +Y (east = 0, north = 90)");
                 Place(grid, azimuth, 9, col);
 
                 Place(grid, Cell(Format(cv.Convert("in", su.diameter, sec.DE)), straight, text =>

@@ -450,7 +450,7 @@ namespace DWSIM.UI.Desktop.Editors
             panel.CreateAndAddNumericEditorRow("Font size", text.Size, 4, 200, 1,
                 (s, e) => text.Size = (double)(s.Value ?? 14));
 
-            panel.CreateAndAddColorPickerRow("Colour", ToAvalonia(text.Color),
+            panel.CreateAndAddColorPickerRow("Color", ToAvalonia(text.Color),
                 (s, e) => text.Color = ToSkia(s.Color));
         }
 
@@ -475,7 +475,7 @@ namespace DWSIM.UI.Desktop.Editors
             panel.CreateAndAddNumericEditorRow("Font size", text.Size, 4, 200, 1,
                 (s, e) => text.Size = (double)(s.Value ?? 14));
 
-            panel.CreateAndAddColorPickerRow("Colour", ToAvalonia(text.Color),
+            panel.CreateAndAddColorPickerRow("Color", ToAvalonia(text.Color),
                 (s, e) => text.Color = ToSkia(s.Color));
         }
 
@@ -517,19 +517,19 @@ namespace DWSIM.UI.Desktop.Editors
             panel.CreateAndAddNumericEditorRow("Font size", text.Size, 4, 200, 1,
                 (s, e) => text.Size = (double)(s.Value ?? 13));
 
-            panel.CreateAndAddColorPickerRow("Text colour", ToAvalonia(text.Color),
+            panel.CreateAndAddColorPickerRow("Text color", ToAvalonia(text.Color),
                 (s, e) => text.Color = ToSkia(s.Color));
 
             panel.CreateAndAddCheckBoxRow("Background", text.Fill,
                 (s, e) => text.Fill = s.IsChecked.GetValueOrDefault());
 
-            panel.CreateAndAddColorPickerRow("Background colour", ToAvalonia(text.FillColor),
+            panel.CreateAndAddColorPickerRow("Background color", ToAvalonia(text.FillColor),
                 (s, e) => text.FillColor = ToSkia(s.Color));
 
             panel.CreateAndAddCheckBoxRow("Border", text.Border,
                 (s, e) => text.Border = s.IsChecked.GetValueOrDefault());
 
-            panel.CreateAndAddColorPickerRow("Border colour", ToAvalonia(text.BorderColor),
+            panel.CreateAndAddColorPickerRow("Border color", ToAvalonia(text.BorderColor),
                 (s, e) => text.BorderColor = ToSkia(s.Color));
         }
 
@@ -540,10 +540,10 @@ namespace DWSIM.UI.Desktop.Editors
             panel.CreateAndAddStringEditorRow("Text", rect.Text,
                 (s, e) => rect.Text = s.Text ?? "");
 
-            panel.CreateAndAddColorPickerRow("Text colour", ToAvalonia(rect.FontColor),
+            panel.CreateAndAddColorPickerRow("Text color", ToAvalonia(rect.FontColor),
                 (s, e) => rect.FontColor = ToSkia(s.Color));
 
-            panel.CreateAndAddColorPickerRow("Fill colour", ToAvalonia(rect.Fill ? rect.FillColor : SKColors.Transparent),
+            panel.CreateAndAddColorPickerRow("Fill color", ToAvalonia(rect.Fill ? rect.FillColor : SKColors.Transparent),
                 (s, e) => { rect.FillColor = ToSkia(s.Color); rect.Fill = true; });
 
             panel.CreateAndAddCheckBoxRow("Rounded corners", rect.RoundEdges,

@@ -95,7 +95,7 @@ msgstr "穩態控制器"
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/Ajustecanceladopelou"
-msgid "Variable adjustment cancelled by the user."
+msgid "Variable adjustment canceled by the user."
 msgstr "使用者已取消變數調節。"
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
@@ -430,7 +430,7 @@ msgstr "交換的熱量"
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/Cancelado"
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "已取消。"
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
@@ -7121,7 +7121,7 @@ msgstr "這將移除當前的物性包。是否繼續？"
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/DescPCSAFTPP"
 msgid ""
-"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modelling mixtures of all types of substances: gases, solvents and polymers.\n"
+"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modeling mixtures of all types of substances: gases, solvents and polymers.\n"
 "\n"
 "Perturbed-Chain SAFT is suitable for the calculation of phase equilibria and thermophysical properties of pure components and mixtures. It has been tested against experimental data for numerous systems and found to give excellent results. When compared to other equations of state, we find Perturbed-Chain SAFT to be more precise for correlation of experimental data and more predictive when applied to mixtures. It is very reliable for extrapolations over the regions where parameters were fitted.\n"
 "\n"
@@ -8403,7 +8403,7 @@ msgctxt "Strings/DescSourWaterPP"
 msgid ""
 "The Sour Water Property Package is based on the SWEQ model described in the USEPA Report EPA-600/2-80-067: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', by Wilson, Grant M., available online at http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
-"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapour phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
+"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapor phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
 msgstr ""
 "酸性水物性包基於 USEPA 報告 EPA-600/2-80-067 中描述的 SWEQ 模型：Wilson, Grant M. 所著的「A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems」，可線上獲取：http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
@@ -12661,7 +12661,7 @@ msgstr "報告了適用於 89 個主基團和 984 個基團-基團相互作用�
 #: engine/DWSIM.Thermodynamics/Languages/Strings.en.resx
 msgctxt "Thermodynamics/DescPCSAFTPP"
 msgid ""
-"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modelling mixtures of all types of substances: gases, solvents and polymers.\n"
+"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modeling mixtures of all types of substances: gases, solvents and polymers.\n"
 "\n"
 "Perturbed-Chain SAFT is suitable for the calculation of phase equilibria and thermophysical properties of pure components and mixtures. It has been tested against experimental data for numerous systems and found to give excellent results. When compared to other equations of state, we find Perturbed-Chain SAFT to be more precise for correlation of experimental data and more predictive when applied to mixtures. It is very reliable for extrapolations over the regions where parameters were fitted.\n"
 "\n"
@@ -12767,7 +12767,7 @@ msgctxt "Thermodynamics/DescSourWaterPP"
 msgid ""
 "The Sour Water Property Package is based on the SWEQ model described in the USEPA Report EPA-600/2-80-067: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', by Wilson, Grant M., available online at http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
-"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapour phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
+"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapor phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
 msgstr ""
 "酸性水物性包基於 USEPA 報告 EPA-600/2-80-067 中描述的 SWEQ 模型：'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems'，作者 Wilson, Grant M.，可線上獲取：http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
@@ -14885,7 +14885,7 @@ msgid "The source didn't find anything for {0}. Try another name, the CAS number
 msgstr "資料來源未找到與 {0} 相關的結果。請嘗試其他名稱、CAS 號或其他資料來源。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The search was cancelled."
+msgid "The search was canceled."
 msgstr "搜尋已取消。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -14909,7 +14909,7 @@ msgid "The database is installed at {0}."
 msgstr "資料庫已安裝到 {0}。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The download was cancelled."
+msgid "The download was canceled."
 msgstr "下載已取消。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -14936,7 +14936,7 @@ msgid "The source didn't return the data of {0}."
 msgstr "資料來源未返回 {0} 的資料。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The import was cancelled."
+msgid "The import was canceled."
 msgstr "匯入已取消。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -16457,7 +16457,7 @@ msgid "The data, the model or the options changed after the last run."
 msgstr "資料、模型或選項在上次執行後已更改。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "The last run was cancelled; the best parameters found until then are kept."
+msgid "The last run was canceled; the best parameters found until then are kept."
 msgstr "上次執行已取消；程式保留了到那時為止找到的最佳參數。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
@@ -16500,7 +16500,7 @@ msgid "Calculating the curves of the phase diagram..."
 msgstr "正在計算相圖曲線..."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "已取消。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
@@ -19717,7 +19717,7 @@ msgid "It leaves the relief valve {0}."
 msgstr "它來自安全閥 {0}。"
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
-msgid "It is pure water vapour."
+msgid "It is pure water vapor."
 msgstr "這是純水蒸汽。"
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
@@ -19953,7 +19953,7 @@ msgid "The file is not a column internals case."
 msgstr "該檔案不是塔內件案例。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "The specifications of this type are not catalogued; check its editor."
+msgid "The specifications of this type are not cataloged; check its editor."
 msgstr "此類型的規定未編入目錄；請檢查其編輯器。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -19986,11 +19986,11 @@ msgid "Mass entropy"
 msgstr "質量熵"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Vapour fraction"
+msgid "Vapor fraction"
 msgstr "汽化分率"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Molar basis, 0 for a saturated liquid and 1 for a saturated vapour."
+msgid "Molar basis, 0 for a saturated liquid and 1 for a saturated vapor."
 msgstr "摩爾基準，飽和液體為0，飽和蒸氣為1。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20007,7 +20007,7 @@ msgid "One basis is enough; the others follow from it. Mass {0} kg/s, molar {1} 
 msgstr "一種基準即可；其他基準由其推得。質量{0} kg/s，摩爾{1} mol/s，體積{2} m3/s。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Sum of the overall mole fractions; the fractions are normalised on the way in."
+msgid "Sum of the overall mole fractions; the fractions are normalized on the way in."
 msgstr "總摩爾分數之和；輸入時會對分數進行歸一化。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20089,11 +20089,11 @@ msgid "Outlet temperature"
 msgstr "出口溫度"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction"
+msgid "Outlet vapor fraction"
 msgstr "出口汽化分率"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "0 condenses everything, 1 vaporises everything."
+msgid "0 condenses everything, 1 vaporizes everything."
 msgstr "0表示全部冷凝，1表示全部汽化。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20245,11 +20245,11 @@ msgid "Heat exchanged as a fraction of the maximum possible."
 msgstr "換熱量佔最大可能換熱量的比例。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction, stream 1"
+msgid "Outlet vapor fraction, stream 1"
 msgstr "出口汽化分率，物流1"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction, stream 2"
+msgid "Outlet vapor fraction, stream 2"
 msgstr "出口汽化分率，物流2"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20349,7 +20349,7 @@ msgid "Reaction set"
 msgstr "反應集"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "A Gibbs reactor can minimise over the elements alone, without any reactions listed."
+msgid "A Gibbs reactor can minimize over the elements alone, without any reactions listed."
 msgstr "吉布斯反應器可以僅基於元素進行最小化，無需列出任何反應。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20386,7 +20386,7 @@ msgid "Reactor volume"
 msgstr "反應器體積"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Vapour space above the liquid."
+msgid "Vapor space above the liquid."
 msgstr "液體上方的氣相空間。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20414,7 +20414,7 @@ msgid "The equilibrium constants come from the reactions; the reactor adds only 
 msgstr "平衡常數來自反應；反應器僅增加熱模式。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Minimises Gibbs energy at the outlet temperature and pressure."
+msgid "Minimizes Gibbs energy at the outlet temperature and pressure."
 msgstr "在出口溫度和壓力下最小化吉布斯自由能。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20647,7 +20647,7 @@ msgid "The flowsheet doesn't have a thermodynamic model, so streams can't be fla
 msgstr "流程圖沒有熱力學模型，因此無法對物流進行閃蒸，也無法計算性質。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A property package is the set of equations that turns temperature, pressure and composition into phases, enthalpies, densities and everything else. Without one the simulator cannot say whether a stream is liquid or vapour."
+msgid "A property package is the set of equations that turns temperature, pressure and composition into phases, enthalpies, densities and everything else. Without one the simulator cannot say whether a stream is liquid or vapor."
 msgstr "物性包是一組方程，它根據溫度、壓力和組成計算出相態、焓、密度以及其他所有性質。沒有物性包，模擬器就無法判斷物流是液相還是氣相。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20763,7 +20763,7 @@ msgid "With temperature and pressure the simulator runs a flash and finds the ph
 msgstr "有了溫度和壓力，模擬器才能進行閃蒸計算，求出相態、焓及其他所有性質。沒有溫度，計算無法開始。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Enter the temperature, or change the specification to pressure and vapour fraction if what you know is that the feed is a saturated liquid or vapour."
+msgid "Enter the temperature, or change the specification to pressure and vapor fraction if what you know is that the feed is a saturated liquid or vapor."
 msgstr "請輸入溫度；如果已知進料為飽和液體或飽和蒸氣，也可以將規定改為壓力和汽化分率。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20795,7 +20795,7 @@ msgid "The composition says which compounds the stream carries and in what propo
 msgstr "組成說明物流含有哪些組分以及各自的比例。如果全部為零，就表示根本沒有物料，閃蒸計算也就無從進行。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Open the stream, choose a basis (mole or mass fractions, or flows per compound) and enter the composition. The fractions are normalised to sum to 1."
+msgid "Open the stream, choose a basis (mole or mass fractions, or flows per compound) and enter the composition. The fractions are normalized to sum to 1."
 msgstr "請開啟物流，選擇基準（摩爾分數或質量分數，或各組分流量）並輸入組成。各分數會被歸一化，使其總和為 1。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20811,23 +20811,23 @@ msgid "Fractions are relative amounts, so they have to sum to one. This usually 
 msgstr "分數是相對量，因此總和必須為一。這種情況通常發生在修改了一個組分卻沒有調整其他組分之後，或在應輸入分數的地方輸入了百分數之後。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Re-enter the composition and let the editor normalise it, or enter flows per compound instead and let the simulator compute the fractions."
+msgid "Re-enter the composition and let the editor normalize it, or enter flows per compound instead and let the simulator compute the fractions."
 msgstr "請重新輸入組成並讓編輯器進行歸一化，或者改為輸入各組分流量，讓模擬器計算分數。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Vapour fraction outside 0 to 1"
+msgid "Vapor fraction outside 0 to 1"
 msgstr "汽化分率超出 0 到 1 範圍"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A feed is specified by a vapour fraction below 0 or above 1."
+msgid "A feed is specified by a vapor fraction below 0 or above 1."
 msgstr "進料規定的汽化分率小於 0 或大於 1。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "The vapour fraction is the mole fraction of the stream that is vapour: 0 for a saturated liquid, 1 for a saturated vapour, anything between for a two-phase mixture. Values outside that range don't have any physical meaning, and 50 was probably meant as 0.5."
+msgid "The vapor fraction is the mole fraction of the stream that is vapor: 0 for a saturated liquid, 1 for a saturated vapor, anything between for a two-phase mixture. Values outside that range don't have any physical meaning, and 50 was probably meant as 0.5."
 msgstr "汽化分率是物流中處於氣相部分的摩爾分數：飽和液體為 0，飽和蒸氣為 1，兩相混合物介於兩者之間。超出該範圍的值沒有物理意義，輸入 50 時很可能本意是 0.5。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Enter a value between 0 and 1. If the feed is a subcooled liquid or a superheated vapour, specify temperature and pressure instead."
+msgid "Enter a value between 0 and 1. If the feed is a subcooled liquid or a superheated vapor, specify temperature and pressure instead."
 msgstr "請輸入 0 到 1 之間的值。如果進料是過冷液體或過熱蒸氣，請改為規定溫度和壓力。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21127,7 +21127,7 @@ msgid "A liquid stream is colder than the melting point of its main compound."
 msgstr "液相物流的溫度低於其主要組分的熔點。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Most property packages model vapour and liquid only. Below the freezing point they keep reporting a liquid, with properties extrapolated from above the melting point, where a real process would have ice, wax or a solid deposit."
+msgid "Most property packages model vapor and liquid only. Below the freezing point they keep reporting a liquid, with properties extrapolated from above the melting point, where a real process would have ice, wax or a solid deposit."
 msgstr "大多數物性包只模擬氣相和液相。在凝固點以下，它們仍然報告為液體，其性質是從熔點以上外推得到的，而實際過程中此時會出現冰、蠟或固體沉積。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21167,19 +21167,19 @@ msgid "Put a valve on the high-pressure inlet, or a pump on the low-pressure one
 msgstr "請在高壓入口上加裝閥門，或在低壓入口上加裝泵，使混合壓力成為有意的設定。如果該壓降是有意為之，可以忽略此項檢查結果。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Vapour in the pump feed"
+msgid "Vapor in the pump feed"
 msgstr "泵進料中含有氣相"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "The stream feeding a pump carries vapour: part of it, or all of it, in which case the pump cannot be solved."
+msgid "The stream feeding a pump carries vapor: part of it, or all of it, in which case the pump cannot be solved."
 msgstr "泵的進料物流中含有氣相：部分為氣相或全部為氣相；後一種情況下泵無法求解。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A pump moves liquid. Its head and power come from the liquid volumetric flow and density, so any vapour in the feed is left out of the calculation, and in a real pump it cavitates or vapour-locks the impeller. A feed that is all vapour doesn't leave anything to pump, and the solver stops."
+msgid "A pump moves liquid. Its head and power come from the liquid volumetric flow and density, so any vapor in the feed is left out of the calculation, and in a real pump it cavitates or vapor-locks the impeller. A feed that is all vapor doesn't leave anything to pump, and the solver stops."
 msgstr "泵用於輸送液體。其揚程和功率由液體的體積流量和密度計算，因此進料中的任何氣相都不計入計算；在實際泵中，氣相會引起汽蝕或使葉輪發生氣阻。如果進料全部為氣相，就沒有可輸送的液體，求解器會停止計算。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Cool or pressurise the feed until it is liquid, connect the pump to the liquid product of the separator, or use a compressor if the stream really is a gas."
+msgid "Cool or pressurize the feed until it is liquid, connect the pump to the liquid product of the separator, or use a compressor if the stream really is a gas."
 msgstr "請冷卻進料或提高其壓力直至成為液體，或將泵連接到分離器的液相產品上；如果物流確實是氣體，請改用壓縮機。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21330,16 +21330,16 @@ msgid "This feed doesn't have a temperature, so it cannot be flashed."
 msgstr "此進料沒有溫度，因此無法進行閃蒸計算。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Set its temperature, or specify a vapour fraction instead."
+msgid "Set its temperature, or specify a vapor fraction instead."
 msgstr "請設定其溫度，或改為規定汽化分率。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 #, csharp-format
-msgid "This feed is specified by a vapour fraction of {0}, which is outside 0 to 1."
+msgid "This feed is specified by a vapor fraction of {0}, which is outside 0 to 1."
 msgstr "此進料規定的汽化分率為 {0}，超出了 0 到 1 的範圍。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "A vapour fraction is a mole fraction: 0 for a saturated liquid, 1 for a saturated vapour."
+msgid "A vapor fraction is a mole fraction: 0 for a saturated liquid, 1 for a saturated vapor."
 msgstr "汽化分率是一個摩爾分數：飽和液體為 0，飽和蒸氣為 1。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21364,7 +21364,7 @@ msgid "The mole fractions of this feed sum to {0}, not 1."
 msgstr "此進料的摩爾分數總和為 {0}，而不是 1。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Set the composition again; the fractions are normalised on the way in."
+msgid "Set the composition again; the fractions are normalized on the way in."
 msgstr "請重新設定組成；輸入時各分數會被歸一化。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21442,7 +21442,7 @@ msgid "Put a Recycle block on one stream of the loop."
 msgstr "請在迴路中的一股物流上放置循環模組。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
-msgid "The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurise the feed until it condenses, or use a compressor if it is a gas."
+msgid "The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurize the feed until it condenses, or use a compressor if it is a gas."
 msgstr "入口物流不含任何液體，因此泵沒有可輸送的物料。請冷卻進料或提高其壓力直至冷凝；如果是氣體，請改用壓縮機。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21490,11 +21490,11 @@ msgstr "冷卻器用於移除熱量，因此其熱負荷為正，出口溫度低
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 #, csharp-format
-msgid "Its feed is {0} mol% vapour; the head and the power were computed from the liquid part alone."
+msgid "Its feed is {0} mol% vapor; the head and the power were computed from the liquid part alone."
 msgstr "其進料中氣相佔 {0} mol%；揚程和功率僅按液相部分計算。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Cool or pressurise the feed until it is all liquid, or take the pump feed from the liquid product of a separator."
+msgid "Cool or pressurize the feed until it is all liquid, or take the pump feed from the liquid product of a separator."
 msgstr "請冷卻進料或提高其壓力，直至全部成為液體，或從分離器的液相產品為泵供料。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21747,12 +21747,12 @@ msgstr "{0}：無法計算 P = {1}、S = {2} 下的 PS 閃蒸，摩爾分數 = {
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
 #, csharp-format
-msgid "PH Flash [NL]: Invalid result: the enthalpy isn't met at any vapour fraction between the bubble and dew points (P = {0} Pa)."
+msgid "PH Flash [NL]: Invalid result: the enthalpy isn't met at any vapor fraction between the bubble and dew points (P = {0} Pa)."
 msgstr "PH 閃蒸 [NL]：結果無效：在泡點與露點之間的任何汽化分率下都無法達到該焓值（P = {0} Pa）。"
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
 #, csharp-format
-msgid "PS Flash [NL]: Invalid result: the entropy isn't met at any vapour fraction between the bubble and dew points (P = {0} Pa)."
+msgid "PS Flash [NL]: Invalid result: the entropy isn't met at any vapor fraction between the bubble and dew points (P = {0} Pa)."
 msgstr "PS 閃蒸 [NL]：結果無效：在泡點與露點之間的任何汽化分率下都無法達到該熵值（P = {0} Pa）。"
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
@@ -21800,7 +21800,7 @@ msgstr "PS 閃蒸 [NL3P]：在 {0} Pa 下不存在能得到規定熵值的溫度
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops3PV3.vb
 #, csharp-format
-msgid "{0} Flash [NL3P]: there isn't a {1} that gives a vapour fraction of {2}. The vapour fraction of the PT flash jumps across it at {1} = {3:G8}."
+msgid "{0} Flash [NL3P]: there isn't a {1} that gives a vapor fraction of {2}. The vapor fraction of the PT flash jumps across it at {1} = {3:G8}."
 msgstr "{0} 閃蒸 [NL3P]：不存在能使汽化分率為 {2} 的 {1} 值。PT 閃蒸的汽化分率在 {1} = {3:G8} 處跳過了該值。"
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoopsSLE.vb
@@ -23080,12 +23080,12 @@ msgstr "{0}（物流：{1}，名稱：熵，值：{2}）"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fraction of {1} is not a number. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fraction of {1} is not a number. Enter the composition and normalize it."
 msgstr "物流{0}的組成未定義：{1}的摩爾分數不是數字。請輸入組成並歸一化。"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fractions add up to zero. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fractions add up to zero. Enter the composition and normalize it."
 msgstr "物流{0}的組成未定義：摩爾分數之和為零。請輸入組成並歸一化。"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
@@ -23094,7 +23094,7 @@ msgstr "物流需要一個DWSIM物性包。"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fractions add up to {1}. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fractions add up to {1}. Enter the composition and normalize it."
 msgstr "物流{0}的組成未定義：摩爾分數之和為{1}。請輸入組成並歸一化。"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
@@ -24077,12 +24077,12 @@ msgstr "請從模擬中刪除該組分，或嘗試其他物性包。"
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
 #, csharp-format
-msgid "CoolProp Warning: couldn't get the saturation line for {0} at P = {1} Pa. Taking the heat of vaporisation as zero."
+msgid "CoolProp Warning: couldn't get the saturation line for {0} at P = {1} Pa. Taking the heat of vaporization as zero."
 msgstr "CoolProp警告：無法獲得{0}在P = {1} Pa下的飽和線。汽化熱取為零。"
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
 #, csharp-format
-msgid "CoolProp Warning: couldn't get the vapour pressure for {0} at T = {1} K. Taking the solution as entirely liquid."
+msgid "CoolProp Warning: couldn't get the vapor pressure for {0} at T = {1} K. Taking the solution as entirely liquid."
 msgstr "CoolProp警告：無法獲得{0}在T = {1} K下的蒸氣壓。將溶液視為全部液相。"
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
@@ -27265,7 +27265,7 @@ msgid "Current rotational speed (RPM)."
 msgstr "當前轉速（RPM）。"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
-msgid "Target rotational speed (RPM). Speed ramps towards this value based on inertia."
+msgid "Target rotational speed (RPM). Speed ramps toward this value based on inertia."
 msgstr "目標轉速（RPM）。轉速根據慣量逐漸趨近此值。"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
@@ -29366,11 +29366,11 @@ msgid "Could not converge to a valid solution. Please check the column specs"
 msgstr "無法收斂到有效解。請檢查塔的規定"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
-msgid "Invalid bottom-feed vapour fraction from PH flash."
+msgid "Invalid bottom-feed vapor fraction from PH flash."
 msgstr "PH閃蒸得到的塔底進料汽化分率無效。"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
-msgid "Invalid bottom-feed vapour composition from PH flash."
+msgid "Invalid bottom-feed vapor composition from PH flash."
 msgstr "PH閃蒸得到的塔底進料氣相組成無效。"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
@@ -29790,7 +29790,7 @@ msgid "First-order lag time constant for actuator response (s). Set to 0 for ins
 msgstr "執行機構響應的一階滯後時間常數（s）。設為0表示瞬時響應。"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-msgid "Target valve opening (%). Actuator moves towards this value."
+msgid "Target valve opening (%). Actuator moves toward this value."
 msgstr "目標閥門開度（%）。執行機構向此值移動。"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
@@ -29978,7 +29978,7 @@ msgid "True: adequate drainage and prompt firefighting, C = 43200 W/m2 basis. Fa
 msgstr "True：排液充分且消防及時，基準C = 43200 W/m2。False：C = 70900"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapour"
+msgid "Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapor"
 msgstr "未潤溼壁面吸收的火災熱量，W/m2（0 = 無）。乾燥金屬升溫並向氣相傳熱"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
@@ -29998,7 +29998,7 @@ msgid "Liquid-side film coefficient used on the wetted wall (read-only)"
 msgstr "潤溼壁面上採用的液側膜傳熱係數（只讀）"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "Vapour-side film coefficient used on the dry wall (read-only)"
+msgid "Vapor-side film coefficient used on the dry wall (read-only)"
 msgstr "幹壁上採用的氣側膜傳熱係數（只讀）"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
@@ -30030,7 +30030,7 @@ msgid "Height of the heavy liquid layer above the vessel bottom when a third out
 msgstr "當第三個出口採出重液層時，重液層距容器底部的高度（只讀）"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "With Initialize using Inlet Stream, build the first content with the inlet liquid up to the Liquid Level and its vapour above it (an all-liquid inlet gets a blanket of the vapour it would first give off, at the inlet pressure), instead of the inlet mixture filling the volume"
+msgid "With Initialize using Inlet Stream, build the first content with the inlet liquid up to the Liquid Level and its vapor above it (an all-liquid inlet gets a blanket of the vapor it would first give off, at the inlet pressure), instead of the inlet mixture filling the volume"
 msgstr "啟用「使用入口物流初始化」時，以入口液體充至液位、上方為其蒸氣來建立初始物料（全液相入口會在入口壓力下獲得一層由其最先釋放的蒸氣構成的覆蓋層），而不是用入口混合物充滿整個容積"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb

@@ -93,7 +93,7 @@ Namespace DWSIM.Thermodynamics.AdvancedEOS
         Public Sub New()
 
             ComponentName = "PC-SAFT (with Association Support) (.NET Code)"
-            ComponentDescription = "The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modelling mixtures of all types of substances: gases, solvents and polymers."
+            ComponentDescription = "The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modeling mixtures of all types of substances: gases, solvents and polymers."
 
             IsConfigurable = True
 

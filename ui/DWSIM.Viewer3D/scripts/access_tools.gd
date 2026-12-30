@@ -597,9 +597,9 @@ func source_text(it: Dictionary) -> String:
 		"user":
 			return tr("Drawn by the user")
 		"model":
-			return tr("Recognised in the imported model")
+			return tr("Recognized in the imported model")
 		"cloud":
-			return tr("Recognised in the point cloud")
+			return tr("Recognized in the point cloud")
 	return tr("Accepted from DWSIM's proposal") if bool(it.get("saved", false)) else tr("DWSIM's own")
 
 

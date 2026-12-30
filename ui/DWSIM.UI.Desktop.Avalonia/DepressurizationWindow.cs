@@ -176,7 +176,7 @@ public sealed class DepressurizationWindow : Window
             (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.InitialTemperature = cv.ConvertToSI(_su.temperature, v); });
         p.CreateAndAddTextBoxRow(_nf, "Initial liquid level (volume fraction, 0 to 1)", _in.InitialLiquidVolumeFraction,
             (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.InitialLiquidVolumeFraction = v; });
-        p.CreateAndAddDescriptionRow("With a two-phase flash the liquid fills this share of the volume and the vapour the rest. A single-phase fluid fills the whole vessel.");
+        p.CreateAndAddDescriptionRow("With a two-phase flash the liquid fills this share of the volume and the vapor the rest. A single-phase fluid fills the whole vessel.");
 
         p.CreateAndAddLabelRow("Vessel");
         p.CreateAndAddDropDownRow("Orientation", new List<string> { "Vertical", "Horizontal" }, _in.Horizontal ? 1 : 0, (dd, _) => _in.Horizontal = dd.SelectedIndex == 1);
@@ -484,7 +484,7 @@ public sealed class DepressurizationWindow : Window
         var sb = new StringBuilder();
         sb.AppendLine(string.Join(";", "time (s)", "pressure (" + _su.pressure + ")", "content T (" + _su.temperature + ")",
             "wetted wall T (" + _su.temperature + ")", "dry wall T (" + _su.temperature + ")", "mass flow (" + _su.massflow + ")",
-            "released (" + _su.mass + ")", "liquid level (" + _su.distance + ")", "liquid volume fraction", "fire heat (" + _su.heatflow + ")", "valve opening (%)", "vapour fraction out"));
+            "released (" + _su.mass + ")", "liquid level (" + _su.distance + ")", "liquid volume fraction", "fire heat (" + _su.heatflow + ")", "valve opening (%)", "vapor fraction out"));
         var ci = CultureInfo.InvariantCulture;
         foreach (var x in _result.Points)
             sb.AppendLine(string.Join(";",

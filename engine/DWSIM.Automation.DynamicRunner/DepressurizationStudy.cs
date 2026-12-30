@@ -513,7 +513,7 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
             double mass;
             if (vapFrac >= 1.0 - 1e-6 || rl <= 0.0)
             {
-                if (f > 0) result.Warnings.Add("The fluid is all vapour at the initial condition; the vessel starts gas-filled.");
+                if (f > 0) result.Warnings.Add("The fluid is all vapor at the initial condition; the vessel starts gas-filled.");
                 f = 0.0;
                 w = wg; mass = rg * volume;
                 // a dense fluid the flash calls vapour (CO2 + 6 % N2 at 298 K and 140 bar): the vessel's volume

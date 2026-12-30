@@ -65,7 +65,7 @@ public sealed class FlowsheetAppearanceWindow : Window
         panel.Children.Add(Header("Background"));
 
         _followTheme = new CheckBox { Content = "Same as the interface theme" };
-        ToolTip.SetTip(_followTheme, "White, or dark grey with the dark theme.");
+        ToolTip.SetTip(_followTheme, "White, or dark gray with the dark theme.");
         panel.Children.Add(_followTheme);
 
         SKColor current = SKColors.White;

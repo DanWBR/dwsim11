@@ -152,7 +152,7 @@ func add_rows(g: GridContainer, owner_main: Node) -> void:
 	_review_button = Button.new()
 	_review_button.text = "Review"
 	_review_button.focus_mode = Control.FOCUS_NONE
-	_review_button.tooltip_text = "Shows the model's groups coloured by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
+	_review_button.tooltip_text = "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 	_review_button.pressed.connect(func(): main.model_review.toggle())
 	row.add_child(_review_button)
 	_label(g, "Show")

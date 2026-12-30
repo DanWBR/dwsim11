@@ -13,7 +13,7 @@ Namespace UnitOperations
 
         Friend Const PropertyName As String = "Incompressible Liquid Holdup"
 
-        Friend Const PropertyDescription As String = "Liquid service: keep the mass that fills the volume (any vapour leaves with the liquid) and set the pressure the downstream valve needs to pass the inflow, instead of a volume flash (which fails or rings on a liquid-full holdup)"
+        Friend Const PropertyDescription As String = "Liquid service: keep the mass that fills the volume (any vapor leaves with the liquid) and set the pressure the downstream valve needs to pass the inflow, instead of a volume flash (which fails or rings on a liquid-full holdup)"
 
         ''' <summary>True when the unit has the option switched on.</summary>
         Friend Function Enabled(uo As UnitOpBaseClass) As Boolean

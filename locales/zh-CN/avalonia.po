@@ -1123,7 +1123,7 @@ msgid "Memory Usage:"
 msgstr "内存使用："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AboutWindow.axaml
-msgid "Acknowledgements"
+msgid "Acknowledgments"
 msgstr "致谢"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AboutWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
@@ -1945,7 +1945,7 @@ msgid "Models"
 msgstr "模型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "The rating reads the vapour and liquid flows and properties of every stage from the last solution of the column. Solve the flowsheet first."
+msgid "The rating reads the vapor and liquid flows and properties of every stage from the last solution of the column. Solve the flowsheet first."
 msgstr "核算从塔的最近一次求解结果中读取每一级的气相和液相流量及性质。请先求解流程图。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
@@ -1969,7 +1969,7 @@ msgid "Usual values: 130 to 170 valves per m2 (12 to 16 per ft2), 1.5 in holes, 
 msgstr "常用值：每 m2 130 至 170 个阀（每 ft2 12 至 16 个），孔径 1.5 in，16 号（1.5 mm）碳钢四腿阀，12 号（2.6 mm）塔板。关阀点和开阀点由阀片重量得出；两者之间干板压降保持不变。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "Dauphine: riser, reversal and dry slot drops corrected for the wet cap (Ludwig eqs. 8-232 to 8-237); the cap must not exceed the riser plus reversal plus slot height, or the vapour blows under the shroud ring."
+msgid "Dauphine: riser, reversal and dry slot drops corrected for the wet cap (Ludwig eqs. 8-232 to 8-237); the cap must not exceed the riser plus reversal plus slot height, or the vapor blows under the shroud ring."
 msgstr "Dauphine：升气管、折流和齿缝的干板压降，针对湿泡罩进行校正（Ludwig 式 8-232 至 8-237）；泡罩不得超过升气管、折流和齿缝高度之和，否则蒸气会从裙环下方穿过。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
@@ -1981,7 +1981,7 @@ msgid "Fair's chart on the net area, with the surface tension correction; it was
 msgstr "Fair 图，基于净面积并带表面张力校正；它是针对泡罩塔盘和筛板塔盘绘制的。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "Glitsch: the vapour capacity factor CAF_0 of Bulletin 4900 Figure 5 for the tray spacing and vapour density, times the system factor below."
+msgid "Glitsch: the vapor capacity factor CAF_0 of Bulletin 4900 Figure 5 for the tray spacing and vapor density, times the system factor below."
 msgstr "Glitsch：根据塔盘间距和蒸气密度，取 Bulletin 4900 图 5 中的蒸气负荷因子 CAF_0，再乘以下面的系统因子。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
@@ -2013,7 +2013,7 @@ msgid "Minimum downcomer residence time (s)"
 msgstr "降液管最短停留时间 (s)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "Turndown for the weeping check (min / design vapour)"
+msgid "Turndown for the weeping check (min / design vapor)"
 msgstr "漏液检查的操作弹性比（最小 / 设计蒸气量）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
@@ -2093,7 +2093,7 @@ msgid "Liquid diffusivity (m2/s, 0 = estimate)"
 msgstr "液相扩散系数 (m2/s，0 = 估算)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "Vapour diffusivity (m2/s, 0 = estimate)"
+msgid "Vapor diffusivity (m2/s, 0 = estimate)"
 msgstr "气相扩散系数 (m2/s，0 = 估算)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
@@ -2825,7 +2825,7 @@ msgid "The vessel is filled with the composition of the stream you pick, flashed
 msgstr "容器内装入所选物流的组成，并在下面的初始压力和温度下进行闪蒸。物流自身的流量无关紧要。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
-msgid "With a two-phase flash the liquid fills this share of the volume and the vapour the rest. A single-phase fluid fills the whole vessel."
+msgid "With a two-phase flash the liquid fills this share of the volume and the vapor the rest. A single-phase fluid fills the whole vessel."
 msgstr "对于两相闪蒸，液体占据该比例的体积，其余由蒸气占据。单相流体充满整个容器。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
@@ -3351,11 +3351,11 @@ msgid "The equation is evaluated in its textbook form, P = RT/(V - b) - a(T)/((V
 msgstr "方程按其教科书形式求值，P = RT/(V - b) - a(T)/((V + eps b)(V + sigma b))，所用数据为组分的临界温度、临界压力和偏心因子。该工具不使用物性包中的其他任何内容，因此您看到的就是方程本身。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs
-msgid "van der Waals (1873) has the loop and the critical point but a poor vapour pressure and Zc = 3/8. Redlich-Kwong adds the 1/sqrt(T) attraction. Soave replaced it by alpha(T, omega) fitted to vapour pressures; Peng-Robinson moved the volume terms to fix liquid densities and gives Zc = 0.307."
+msgid "van der Waals (1873) has the loop and the critical point but a poor vapor pressure and Zc = 3/8. Redlich-Kwong adds the 1/sqrt(T) attraction. Soave replaced it by alpha(T, omega) fitted to vapor pressures; Peng-Robinson moved the volume terms to fix liquid densities and gives Zc = 0.307."
 msgstr "范德华方程（1873）有回环和临界点，但蒸气压较差，且 Zc = 3/8。Redlich-Kwong 加入了 1/sqrt(T) 形式的引力项。Soave 用拟合蒸气压得到的 alpha(T, omega) 取代了它；Peng-Robinson 调整了体积项以修正液体密度，并给出 Zc = 0.307。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs
-msgid "Below Tc the isotherm loops: the equation has three volume roots between the liquid and the vapour, and the flat line the Maxwell construction draws across the loop, at equal fugacity of the two roots, is the saturation pressure the equation predicts. At Tc the loop shrinks to an inflection; above it there is one root at every pressure and the fluid doesn't condense."
+msgid "Below Tc the isotherm loops: the equation has three volume roots between the liquid and the vapor, and the flat line the Maxwell construction draws across the loop, at equal fugacity of the two roots, is the saturation pressure the equation predicts. At Tc the loop shrinks to an inflection; above it there is one root at every pressure and the fluid doesn't condense."
 msgstr "在 Tc 以下，等温线出现回环：方程在液体和蒸气之间有三个体积根，麦克斯韦构造在两个根逸度相等处横穿回环画出的水平线，就是方程预测的饱和压力。在 Tc 处，回环收缩为一个拐点；高于 Tc 时，每个压力下只有一个根，流体不会冷凝。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs
@@ -3440,7 +3440,7 @@ msgid "Streams, separators, heaters and coolers, heat exchangers, pumps, compres
 msgstr "物流、分离器、加热器和冷却器、换热器、泵、压缩机和膨胀机、阀门、混合器和分流器、反应器、简捷塔和严格塔。对象必须已求解。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs
-msgid "White, or dark grey with the dark theme."
+msgid "White, or dark gray with the dark theme."
 msgstr "白色，使用深色主题时为深灰色。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs
@@ -3455,7 +3455,7 @@ msgstr "流程图外观"
 msgid "Same as the interface theme"
 msgstr "与界面主题相同"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Color"
 msgstr "颜色"
 
@@ -3595,7 +3595,7 @@ msgid "{0}: {1} blocker(s), {2} warning(s), {3} note(s)."
 msgstr "{0}：{1} 个阻塞问题，{2} 条警告，{3} 条备注。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
-msgid "Every catalogued object has all the values its calculation mode reads."
+msgid "Every cataloged object has all the values its calculation mode reads."
 msgstr "所有已编目的对象都具有其计算模式所读取的全部值。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
@@ -3605,7 +3605,7 @@ msgstr "{1} 个对象中共缺少 {0} 项规定。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
 #, csharp-format
-msgid "{0} object(s) of types not catalogued; check their editors."
+msgid "{0} object(s) of types not cataloged; check their editors."
 msgstr "{0} 个对象的类型未编目；请检查它们的编辑器。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
@@ -3623,7 +3623,7 @@ msgid "{0} of {1} required specification(s) set"
 msgstr "已设置 {1} 项必需规定中的 {0} 项"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
-msgid "specifications not catalogued for this type"
+msgid "specifications not cataloged for this type"
 msgstr "此类型的规定未编目"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
@@ -4076,7 +4076,7 @@ msgid "Close All Opened _Editors"
 msgstr "关闭所有已打开的编辑器(_E)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Colour Streams _By"
+msgid "Color Streams _By"
 msgstr "物流着色依据(_B)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
@@ -4092,7 +4092,7 @@ msgid "_Pressure"
 msgstr "压力(_P)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "_Vapour Fraction"
+msgid "_Vapor Fraction"
 msgstr "汽化分率(_V)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
@@ -4112,7 +4112,7 @@ msgid "_Hide the Systems"
 msgstr "隐藏系统(_H)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "_Colour by System"
+msgid "_Color by System"
 msgstr "按系统着色(_C)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
@@ -5905,7 +5905,7 @@ msgid "The diagram is drawn in the mole fraction of the light key, the more vola
 msgstr "图以轻关键组分（两者中挥发性较强者）的摩尔分数绘制。平衡曲线来自物性包在塔压下的泡点闪蒸计算，因此模型所能描述的一切（包括共沸物）都会显示出来。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs
-msgid "q is the liquid fraction the feed adds to the stripping section: 1 for a saturated liquid, 0 for a saturated vapour, between them for a two-phase feed, above 1 for a subcooled liquid, below 0 for a superheated vapour. The q-line through (xF, xF) has slope q/(q - 1)."
+msgid "q is the liquid fraction the feed adds to the stripping section: 1 for a saturated liquid, 0 for a saturated vapor, between them for a two-phase feed, above 1 for a subcooled liquid, below 0 for a superheated vapor. The q-line through (xF, xF) has slope q/(q - 1)."
 msgstr "q是进料加入提馏段的液体分数：饱和液体为1，饱和蒸气为0，两相进料介于两者之间，过冷液体大于1，过热蒸气小于0。通过(xF, xF)的q线斜率为q/(q - 1)。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs
@@ -5941,7 +5941,7 @@ msgid "R / Rmin"
 msgstr "R / Rmin"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs
-msgid "Murphree vapour efficiency (1 = ideal stages)"
+msgid "Murphree vapor efficiency (1 = ideal stages)"
 msgstr "默弗里气相效率(1 = 理想级)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs
@@ -6562,7 +6562,7 @@ msgid "Plant systems"
 msgstr "装置系统"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
-msgid "Choose the colour of the system."
+msgid "Choose the color of the system."
 msgstr "选择系统的颜色。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
@@ -6582,7 +6582,7 @@ msgid "Opens the wizard that adds relief, drainage, effluent treatment and utili
 msgstr "打开向导,为装置添加泄放、排放、污水处理和公用工程系统。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
-msgid "Lists the objects that DWSIM recognises as parts of an auxiliary system. Nothing changes until you apply them."
+msgid "Lists the objects that DWSIM recognizes as parts of an auxiliary system. Nothing changes until you apply them."
 msgstr "列出 DWSIM 识别为辅助系统组成部分的对象。在您应用之前不会有任何更改。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
@@ -6621,7 +6621,7 @@ msgid "The documents couldn't be made: {0}"
 msgstr "无法生成文档:{0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
-msgid "DWSIM didn't find any object to propose: the objects it recognises are already in a system."
+msgid "DWSIM didn't find any object to propose: the objects it recognizes are already in a system."
 msgstr "DWSIM 没有找到可建议的对象:它识别的对象已在某个系统中。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
@@ -6647,16 +6647,12 @@ msgid "Hide the systems"
 msgstr "隐藏系统"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
-msgid "Colour by system"
+msgid "Color by system"
 msgstr "按系统着色"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Show one system"
 msgstr "显示单个系统"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Colour"
-msgstr "颜色"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Kind"
@@ -7568,7 +7564,7 @@ msgid "API 520 relieving pressure: P1 = set pressure (gauge) x (1 + overpressure
 msgstr "API 520泄放压力：P1 = 整定压力（表压）x（1 + 超压）+ 1 atm，绝对压力。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs
-msgid "The API 520 gas equation assumes an ideal gas with an ideal-gas k = Cp/Cv. The tool passes the real Cp/Cv of the vapour, so near-critical or dense gases (Z far from 1, large Cp/Cv) need a check by the direct integration (HDI) method of API 520 Annex B."
+msgid "The API 520 gas equation assumes an ideal gas with an ideal-gas k = Cp/Cv. The tool passes the real Cp/Cv of the vapor, so near-critical or dense gases (Z far from 1, large Cp/Cv) need a check by the direct integration (HDI) method of API 520 Annex B."
 msgstr "API 520的气体方程假定为理想气体，并使用理想气体的k = Cp/Cv。该工具传入的是蒸气的真实Cp/Cv，因此接近临界点的气体或高密度气体（Z远离1，Cp/Cv较大）需要用API 520附录B的直接积分（HDI）方法进行核验。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs
@@ -7970,7 +7966,7 @@ msgid "Downloading Phase-Equilibrium Database"
 msgstr "正在下载相平衡数据库"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
-msgid "Cancelling..."
+msgid "Canceling..."
 msgstr "正在取消..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
@@ -8014,7 +8010,7 @@ msgid "No logo"
 msgstr "无徽标"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
-msgid "Write the colour as #RRGGBB, or leave it empty for the colour of the program."
+msgid "Write the color as #RRGGBB, or leave it empty for the color of the program."
 msgstr "以#RRGGBB格式输入颜色，留空则使用程序的颜色。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
@@ -8465,7 +8461,7 @@ msgid "The vessel must be connected and solved: the inlet and the two outlet str
 msgstr "容器必须已连接并已求解：入口物流和两股出口物流提供密度和流量。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
-msgid "Vessel: the diameter is the larger of what the gas velocity needs (Souders-Brown) and what holds the liquid for the residence time at the aspect ratio below, with one diameter of vapour space above the liquid. Vertical: height = L/D x diameter. Horizontal: length = L/D x diameter, liquid level found where gas area and liquid holdup agree."
+msgid "Vessel: the diameter is the larger of what the gas velocity needs (Souders-Brown) and what holds the liquid for the residence time at the aspect ratio below, with one diameter of vapor space above the liquid. Vertical: height = L/D x diameter. Horizontal: length = L/D x diameter, liquid level found where gas area and liquid holdup agree."
 msgstr "容器：直径取气体速度所需直径（Souders-Brown）与在下述长径比下满足液体停留时间所需直径二者中的较大值，液面上方留有一个直径的气相空间。立式：高度 = L/D x 直径。卧式：长度 = L/D x 直径，液位取气相面积与持液量一致处。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
@@ -9312,7 +9308,7 @@ msgid "The D1160 conversion (API figure 3A2.1) works at 10 mmHg; other pressures
 msgstr "D1160 换算（API 图 3A2.1）适用于 10 mmHg；其他压力通过 Maxwell-Bonnell 关系式得到。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs
-msgid "By flash, each EFV point is the temperature where the vapour is that share of the stream's standard liquid volume."
+msgid "By flash, each EFV point is the temperature where the vapor is that share of the stream's standard liquid volume."
 msgstr "通过闪蒸计算，每个 EFV 点是蒸气占物流标准液体体积该份额时的温度。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs
@@ -10157,19 +10153,19 @@ msgid "Convert to a Markdown text block"
 msgstr "转换为 Markdown 文本块"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Text colour"
+msgid "Text color"
 msgstr "文本颜色"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Background colour"
+msgid "Background color"
 msgstr "背景颜色"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Border colour"
+msgid "Border color"
 msgstr "边框颜色"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Fill colour"
+msgid "Fill color"
 msgstr "填充颜色"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs
@@ -13001,7 +12997,7 @@ msgid "Ambient T ({0})"
 msgstr "环境 T ({0})"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
-msgid "Direction in plan, degrees from +X towards +Y (east = 0, north = 90)"
+msgid "Direction in plan, degrees from +X toward +Y (east = 0, north = 90)"
 msgstr "平面方向，从 +X 向 +Y 的角度（东 = 0，北 = 90）"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs

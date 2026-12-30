@@ -235,7 +235,7 @@ public sealed class ColumnInternalsWindow : Window
         var p = new AvaloniaEditorPanel();
 
         p.CreateAndAddLabelRow("Column");
-        p.CreateAndAddDescriptionRow("The rating reads the vapour and liquid flows and properties of every stage from the last solution of the column. Solve the flowsheet first.");
+        p.CreateAndAddDescriptionRow("The rating reads the vapor and liquid flows and properties of every stage from the last solution of the column. Solve the flowsheet first.");
         _columnBox = p.CreateAndAddDropDownRow("Column", _columns, Math.Max(-1, _columns.IndexOf(_in.ColumnName)), (dd, _) =>
         {
             if (dd.SelectedIndex < 0 || _columns[dd.SelectedIndex] == _in.ColumnName) return;
@@ -254,7 +254,7 @@ public sealed class ColumnInternalsWindow : Window
             (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v) && v > 0 && v < 1) _in.TargetFloodFractionPackings = v; });
         p.CreateAndAddTextBoxRow(_nf, "Minimum downcomer residence time (s)", _in.MinDowncomerResidenceTime,
             (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v) && v > 0) _in.MinDowncomerResidenceTime = v; });
-        p.CreateAndAddTextBoxRow(_nf, "Turndown for the weeping check (min / design vapour)", _in.Turndown,
+        p.CreateAndAddTextBoxRow(_nf, "Turndown for the weeping check (min / design vapor)", _in.Turndown,
             (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v) && v > 0 && v <= 1) _in.Turndown = v; });
         p.CreateAndAddDescriptionRow("A section with diameter 0 is sized so that its worst stage sits at the target fraction of flood; a section with a diameter is rated as it is.");
         p.CreateAndAddLabelRow("Iteration with the solver");
@@ -383,7 +383,7 @@ public sealed class ColumnInternalsWindow : Window
                         (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v) && v > 0) s.RiserHeight = cv.ConvertToSI(_su.distance, v); });
                     p.CreateAndAddTextBoxRow(_nf, L10n.T("Cap inside height above the tray ({0})", _su.distance), Show(_su.distance, s.CapInsideHeight),
                         (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v) && v > 0) s.CapInsideHeight = cv.ConvertToSI(_su.distance, v); });
-                    p.CreateAndAddDescriptionRow("Dauphine: riser, reversal and dry slot drops corrected for the wet cap (Ludwig eqs. 8-232 to 8-237); the cap must not exceed the riser plus reversal plus slot height, or the vapour blows under the shroud ring.");
+                    p.CreateAndAddDescriptionRow("Dauphine: riser, reversal and dry slot drops corrected for the wet cap (Ludwig eqs. 8-232 to 8-237); the cap must not exceed the riser plus reversal plus slot height, or the vapor blows under the shroud ring.");
                 }
                 p.CreateAndAddTextBoxRow(_nf, L10n.T("Static slot seal, weir top above the slots ({0})", _su.distance), Show(_su.distance, s.StaticSeal),
                     (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v) && v >= 0) s.StaticSeal = cv.ConvertToSI(_su.distance, v); });
@@ -397,7 +397,7 @@ public sealed class ColumnInternalsWindow : Window
             if (s.Type == InternalType.BubbleCapTray)
                 p.CreateAndAddDescriptionRow("Fair's chart on the net area, with the surface tension correction; it was drawn for bubble-cap and sieve trays.");
             else if (s.Type == InternalType.ValveTray && s.ValveModel == ValveTrayModel.Glitsch)
-                p.CreateAndAddDescriptionRow("Glitsch: the vapour capacity factor CAF_0 of Bulletin 4900 Figure 5 for the tray spacing and vapour density, times the system factor below.");
+                p.CreateAndAddDescriptionRow("Glitsch: the vapor capacity factor CAF_0 of Bulletin 4900 Figure 5 for the tray spacing and vapor density, times the system factor below.");
             else
             {
                 p.CreateAndAddDropDownRow("Entrainment flooding correlation", FloodModels, (int)s.FloodModel, (dd, _) => { if (dd.SelectedIndex >= 0) { s.FloodModel = (TrayFloodModel)dd.SelectedIndex; Rebuild(); } });
@@ -458,7 +458,7 @@ public sealed class ColumnInternalsWindow : Window
                 BC("C_s (loading)", () => c.Cs, v => c.Cs = v);
                 BC("C_Fl (flooding)", () => c.CFl, v => c.CFl = v);
                 BC("C_L (liquid mass transfer)", () => c.CL, v => c.CL = v);
-                BC("C_V (vapour mass transfer)", () => c.CV, v => c.CV = v);
+                BC("C_V (vapor mass transfer)", () => c.CV, v => c.CV = v);
             }
             else if (pk != null)
             {
@@ -482,7 +482,7 @@ public sealed class ColumnInternalsWindow : Window
             p.CreateAndAddDescriptionRow("Kister's advice: measured HETP data first, rules of thumb next (1.5 times the packing size for Pall-type rings; 100/a + 4 in for structured packings), mass transfer models last. The rule-of-thumb value is always shown beside the model. Rocha, Bravo and Fair (1996) is the mass transfer model for corrugated sheets.");
             p.CreateAndAddTextBoxRow(_nf, "Liquid diffusivity (m2/s, 0 = estimate)", s.LiquidDiffusivity,
                 (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) s.LiquidDiffusivity = Math.Max(0, v); });
-            p.CreateAndAddTextBoxRow(_nf, "Vapour diffusivity (m2/s, 0 = estimate)", s.VapourDiffusivity,
+            p.CreateAndAddTextBoxRow(_nf, "Vapor diffusivity (m2/s, 0 = estimate)", s.VapourDiffusivity,
                 (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) s.VapourDiffusivity = Math.Max(0, v); });
             p.CreateAndAddDescriptionRow("Typical values: 1e-9 m2/s for liquids, 1e-5 m2/s for gases at 1 atm. The estimates scale these with temperature, pressure and liquid viscosity.");
         }

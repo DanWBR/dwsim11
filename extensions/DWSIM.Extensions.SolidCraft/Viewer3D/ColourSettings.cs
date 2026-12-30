@@ -77,7 +77,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case "variable":
                     {
                         var v = (string)m["value"] ?? "";
-                        if (v != "" && !Variables.Contains(v)) return L10n.T("The lines can't be coloured by {0}.", v);
+                        if (v != "" && !Variables.Contains(v)) return L10n.T("The lines can't be colored by {0}.", v);
                         if (v != Variable) { Min = null; Max = null; Log = v == "massFlow"; }
                         Variable = v;
                         if (v == "fraction" && string.IsNullOrEmpty(Compound)) Compound = fs?.SelectedCompounds?.Keys.FirstOrDefault();
@@ -111,7 +111,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     Log = (bool?)m["value"] ?? false;
                     return null;
                 default:
-                    return L10n.T("The colour mode doesn't have a change called {0}.", op);
+                    return L10n.T("The color mode doesn't have a change called {0}.", op);
             }
         }
 

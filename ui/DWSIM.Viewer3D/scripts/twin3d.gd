@@ -539,7 +539,7 @@ func _update_round() -> void:
 			else:
 				text += " " + tr("Waiting for the reconciliation.")
 		"cancelled":
-			text = str(round.get("verdict", tr("Cancelled.")))
+			text = str(round.get("verdict", tr("Canceled.")))
 	_round_state.text = text
 	var can_act: bool = main.link == null or not main.link.is_view()
 	_round_start.visible = state == "proposed" and can_act

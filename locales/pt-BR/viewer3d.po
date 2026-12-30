@@ -50,11 +50,11 @@ msgid "Drawn by the user"
 msgstr "Desenhada pelo usuário"
 
 #: scripts/access_tools.gd
-msgid "Recognised in the imported model"
+msgid "Recognized in the imported model"
 msgstr "Reconhecida no modelo importado"
 
 #: scripts/access_tools.gd
-msgid "Recognised in the point cloud"
+msgid "Recognized in the point cloud"
 msgstr "Reconhecida na nuvem de pontos"
 
 #: scripts/access_tools.gd
@@ -658,7 +658,7 @@ msgid "Compare"
 msgstr "Comparar"
 
 #: scripts/cloud_check.gd
-msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
+msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then colored by it (Cloud color, Deviation). The simulation is not changed."
 msgstr "O DWSIM mede a distância de cada ponto da nuvem até a referência e a guarda junto ao cache da nuvem; depois a nuvem é colorida por essa distância (Cor da nuvem, Desvio). A simulação não é alterada."
 
 #: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
@@ -734,7 +734,7 @@ msgid "The places where the scanner stood, when the file of the cloud says them 
 msgstr "Os lugares onde o scanner estava, quando o arquivo da nuvem os informa (um E57 com a pose de cada escaneamento, um PTX)."
 
 #: scripts/cloud_check.gd
-msgid "The distance the colours go over: blue on the reference, red at this distance from it. A point farther than this is grey."
+msgid "The distance the colors go over: blue on the reference, red at this distance from it. A point farther than this is gray."
 msgstr "A distância que as cores cobrem: azul na referência e vermelho a esta distância dela. Um ponto mais distante que isso fica cinza."
 
 #: scripts/cloud_check.gd
@@ -814,7 +814,7 @@ msgid "Fit within %.1f mm over %d points, %d %% of the turn seen"
 msgstr "Ajuste dentro de %.1f mm em %d pontos, %d %% da volta visível"
 
 #: scripts/cloud_tools.gd
-msgid "Length along the centre line [b]%s[/b]"
+msgid "Length along the center line [b]%s[/b]"
 msgstr "Comprimento pela linha de centro [b]%s[/b]"
 
 #: scripts/cloud_tools.gd
@@ -842,7 +842,7 @@ msgid "Diameter [b]%s[/b]"
 msgstr "Diâmetro [b]%s[/b]"
 
 #: scripts/cloud_tools.gd
-msgid "Centre east %s, north %s, elevation %s"
+msgid "Center east %s, north %s, elevation %s"
 msgstr "Centro a leste %s, a norte %s, na elevação %s"
 
 #: scripts/cloud_tools.gd
@@ -1118,7 +1118,7 @@ msgid "The top of the scale must be above its bottom."
 msgstr "O topo da escala deve ficar acima da base."
 
 #: scripts/colour_mode.gd
-msgid "Colour by"
+msgid "Color by"
 msgstr "Colorir por"
 
 #: scripts/colour_mode.gd
@@ -1438,7 +1438,7 @@ msgid "Character D"
 msgstr "Personagem D"
 
 #: scripts/crew.gd
-msgid "Colours of the role"
+msgid "Colors of the role"
 msgstr "Cores da função"
 
 #: scripts/crew.gd
@@ -1458,7 +1458,7 @@ msgid "Navy"
 msgstr "Azul-marinho"
 
 #: scripts/crew.gd
-msgid "Grey"
+msgid "Gray"
 msgstr "Cinza"
 
 #: scripts/crew.gd
@@ -1490,7 +1490,7 @@ msgid "Values on the plant"
 msgstr "Valores na planta"
 
 #: scripts/dock.gd scripts/main.gd
-msgid "Colour the plant by a process variable"
+msgid "Color the plant by a process variable"
 msgstr "Colorir a planta por uma variável de processo"
 
 #: scripts/dock.gd scripts/main.gd
@@ -3416,7 +3416,7 @@ msgid "Review"
 msgstr "Revisar"
 
 #: scripts/plant_model.gd
-msgid "Shows the model's groups coloured by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
+msgid "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 msgstr "Mostra os grupos do modelo coloridos pelo que são, com a lista de equipamentos e as ferramentas para escolher, unir, separar e criar objetos do fluxograma."
 
 #: scripts/plant_model.gd
@@ -3472,7 +3472,7 @@ msgid "Cloud"
 msgstr "Nuvem"
 
 #: scripts/point_cloud.gd
-msgid "Cloud colour"
+msgid "Cloud color"
 msgstr "Cor da nuvem"
 
 #: scripts/point_cloud.gd
@@ -3548,7 +3548,7 @@ msgid "Existing plant..."
 msgstr "Planta existente..."
 
 #: scripts/point_cloud.gd
-msgid "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point coloured by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
+msgid "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point colored by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
 msgstr "Abre as verificações de uma planta existente contra o escaneamento dela: volumes da nuvem a ocultar (o que foi demolido), o mapa de desvios (cada ponto colorido pela distância até o equipamento ou até o modelo da planta), os equipamentos e linhas novos que têm pontos da nuvem dentro deles, e os lugares onde o scanner ficou."
 
 #: scripts/point_cloud.gd
@@ -3556,7 +3556,7 @@ msgid "The point cloud that Remove and the show box act on."
 msgstr "A nuvem de pontos sobre a qual Remover e a caixa mostrar atuam."
 
 #: scripts/point_cloud.gd
-msgid "What colours the points: the colour the scanner took, the intensity of the return (grey), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms grey, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark grey for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, grey beyond it)."
+msgid "What colors the points: the color the scanner took, the intensity of the return (gray), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms gray, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark gray for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, gray beyond it)."
 msgstr "O que colore os pontos: a cor que o scanner captou, a intensidade do retorno (cinza), a altura (azul embaixo, vermelho em cima), ou a classe que Encontrar planta deu a cada ponto (chão marrom, paredes e plataformas cinza, tubos verdes, cascos azuis, esferas violeta, corpos laranja, acessórios amarelos; cinza escuro para o que ele deixou de lado), ou o mapa de desvios feito em Planta existente (azul no equipamento, vermelho no limite do mapa, cinza além dele)."
 
 #: scripts/point_cloud.gd
@@ -3584,7 +3584,7 @@ msgid "Replace"
 msgstr "Substituir"
 
 #: scripts/point_cloud.gd
-msgid "Colour"
+msgid "Color"
 msgstr "Cor"
 
 #: scripts/point_cloud.gd
@@ -4307,7 +4307,7 @@ msgid "Waiting for the reconciliation."
 msgstr "Aguardando a reconciliação."
 
 #: scripts/twin3d.gd
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "Cancelada."
 
 #: scripts/twin3d.gd

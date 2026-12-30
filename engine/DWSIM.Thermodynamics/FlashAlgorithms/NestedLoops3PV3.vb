@@ -2210,7 +2210,7 @@ out:
                     Dim vfb As Double = rb(1), vfa As Double = ra(1)
                     If (V <= 0.0 AndAlso vfb > 0.0 AndAlso vfb < 0.01) OrElse (V >= 1.0 AndAlso vfb < 1.0 AndAlso vfb > 0.99) Then Return VFResult(rb, b, isPV, count, PP)
                     If (V <= 0.0 AndAlso vfa > 0.0 AndAlso vfa < 0.01) OrElse (V >= 1.0 AndAlso vfa < 1.0 AndAlso vfa > 0.99) Then Return VFResult(ra, a, isPV, count, PP)
-                    Throw New Exception(L10n.T("{0} Flash [NL3P]: there isn't a {1} that gives a vapour fraction of {2}. The vapour fraction of the PT flash jumps across it at {1} = {3:G8}.", If(isPV, "PV", "TV"), If(isPV, "temperature", "pressure"), V, If(isPV, b, Exp(b))))
+                    Throw New Exception(L10n.T("{0} Flash [NL3P]: there isn't a {1} that gives a vapor fraction of {2}. The vapor fraction of the PT flash jumps across it at {1} = {3:G8}.", If(isPV, "PV", "TV"), If(isPV, "temperature", "pressure"), V, If(isPV, b, Exp(b))))
                 End If
                 If count >= maxit Then Throw New Exception(Calculator.GetLocalString("PropPack_FlashMaxIt"))
             Loop

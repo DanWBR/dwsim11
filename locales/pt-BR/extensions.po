@@ -58,7 +58,7 @@ msgid "the edit must name what it takes away"
 msgstr "a edição deve indicar o que ela remove"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
-msgid "the proposal must have the centre and the size of its deck"
+msgid "the proposal must have the center and the size of its deck"
 msgstr "a proposta deve ter o centro e o tamanho da sua plataforma"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
@@ -117,12 +117,12 @@ msgstr "Concluído em {0}. As mensagens do fluxograma listam o que foi salvo."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 #, csharp-format
-msgid "Cancelled after {0}."
+msgid "Canceled after {0}."
 msgstr "Cancelado após {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 #, csharp-format
-msgid "{0}: cancelled."
+msgid "{0}: canceled."
 msgstr "{0}: cancelado."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolProgress.Designer.cs
@@ -1289,7 +1289,7 @@ msgstr "O equipamento precisa de mais que um orifício T: divida o alívio entre
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format
-msgid "The relieved vapour is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
+msgid "The relieved vapor is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
 msgstr "O vapor aliviado está longe de um gás ideal (Z = {0}, Cp/Cv = {1}): verifique o orifício pela integração direta do Anexo B da API 520."
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
@@ -1301,7 +1301,7 @@ msgid "Its fluid doesn't flash at the relieving pressure; the orifice is a rough
 msgstr "O fluido não sofre flash na pressão de alívio, por isso o orifício é uma estimativa aproximada a partir do seu estado atual."
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
+msgid "A two-phase relief: the orifice adds the areas of its vapor and its liquid, a screening; check it by the omega method of API 520 Annex C."
 msgstr "Um alívio bifásico: o orifício soma as áreas do vapor e do líquido, o que é uma triagem; verifique-o pelo método ômega do Anexo C da API 520."
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
@@ -1749,7 +1749,7 @@ msgid "Read with the local model"
 msgstr "Ler com o modelo local"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.cs
-msgid "Reading cancelled."
+msgid "Reading canceled."
 msgstr "Leitura cancelada."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs
@@ -2423,10 +2423,6 @@ msgid "To"
 msgstr "Para"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Vapor fraction"
-msgstr "Fração de vapor"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Kind of process"
 msgstr "Tipo de processo"
 
@@ -2536,7 +2532,7 @@ msgstr "DE / DI (pol)"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
 #, csharp-format
-msgid "The lines can't be coloured by {0}."
+msgid "The lines can't be colored by {0}."
 msgstr "As linhas não podem ser coloridas por {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
@@ -2555,7 +2551,7 @@ msgstr "O topo da escala deve ficar acima da base."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
 #, csharp-format
-msgid "The colour mode doesn't have a change called {0}."
+msgid "The color mode doesn't have a change called {0}."
 msgstr "O modo de cores não tem uma alteração chamada {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
@@ -2579,7 +2575,7 @@ msgstr "O personagem é um de {0}, ou vazio."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
 #, csharp-format
-msgid "The colour of the coverall is one of {0}, or empty."
+msgid "The color of the coverall is one of {0}, or empty."
 msgstr "A cor do macacão é uma de {0}, ou vazia."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
@@ -2911,7 +2907,7 @@ msgstr "Gravando a classe de cada ponto..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
-msgid "The extraction of {0} was cancelled."
+msgid "The extraction of {0} was canceled."
 msgstr "A extração de {0} foi cancelada."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
@@ -3057,7 +3053,7 @@ msgid "a fitted cylinder has two ends"
 msgstr "um cilindro ajustado tem duas extremidades"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-msgid "a fitted sphere has a centre"
+msgid "a fitted sphere has a center"
 msgstr "uma esfera ajustada tem um centro"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
@@ -4084,7 +4080,7 @@ msgstr "Indexando os pontos"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudScene.cs
 #, csharp-format
-msgid "{0}: {1}, with colour."
+msgid "{0}: {1}, with color."
 msgstr "{0}: {1}, com cor."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudScene.cs
@@ -4195,7 +4191,7 @@ msgid "The file has a value type DWSIM does not read ({0})."
 msgstr "O arquivo tem um tipo de valor que o DWSIM não lê ({0})."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/PointCloudReader.cs
-msgid "DWSIM did not find any point in the file: it expects one point per line, as x y z and then the intensity and the colour."
+msgid "DWSIM did not find any point in the file: it expects one point per line, as x y z and then the intensity and the color."
 msgstr "O DWSIM não encontrou nenhum ponto no arquivo: ele espera um ponto por linha, como x y z e depois a intensidade e a cor."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/PointCloudReader.cs
@@ -4364,6 +4360,9 @@ msgstr "Exportar Planta 3D (GLB, IFC, Página Web, OBJ)..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "O DWSIM 3D fechou inesperadamente com Vulkan ou Direct3D, o que acontece com alguns drivers de vídeo. Ele abre de novo com OpenGL, e o DWSIM vai usar OpenGL no DWSIM 3D daqui em diante. Você pode mudar isso nas configurações."
+
+#~ msgid "Vapor fraction"
+#~ msgstr "Fração de vapor"
 
 #~ msgid "Make"
 #~ msgstr "Fazer"

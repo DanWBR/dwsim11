@@ -95,7 +95,7 @@ msgstr "Pengendali Keadaan Tunak"
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/Ajustecanceladopelou"
-msgid "Variable adjustment cancelled by the user."
+msgid "Variable adjustment canceled by the user."
 msgstr "Penyesuaian variabel dibatalkan oleh pengguna."
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
@@ -430,7 +430,7 @@ msgstr "Panas yang dipertukarkan"
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/Cancelado"
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "Dibatalkan."
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
@@ -7121,7 +7121,7 @@ msgstr "Tindakan ini akan menghapus Paket Properti saat ini. Lanjutkan?"
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/DescPCSAFTPP"
 msgid ""
-"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modelling mixtures of all types of substances: gases, solvents and polymers.\n"
+"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modeling mixtures of all types of substances: gases, solvents and polymers.\n"
 "\n"
 "Perturbed-Chain SAFT is suitable for the calculation of phase equilibria and thermophysical properties of pure components and mixtures. It has been tested against experimental data for numerous systems and found to give excellent results. When compared to other equations of state, we find Perturbed-Chain SAFT to be more precise for correlation of experimental data and more predictive when applied to mixtures. It is very reliable for extrapolations over the regions where parameters were fitted.\n"
 "\n"
@@ -8403,7 +8403,7 @@ msgctxt "Strings/DescSourWaterPP"
 msgid ""
 "The Sour Water Property Package is based on the SWEQ model described in the USEPA Report EPA-600/2-80-067: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', by Wilson, Grant M., available online at http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
-"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapour phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
+"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapor phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
 msgstr ""
 "Paket Properti Sour Water didasarkan pada model SWEQ yang dijelaskan dalam Laporan USEPA EPA-600/2-80-067: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', oleh Wilson, Grant M., tersedia daring di http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
@@ -12661,7 +12661,7 @@ msgstr "Parameter model prediksi properti UNIFAC termodifikasi yang baru dilapor
 #: engine/DWSIM.Thermodynamics/Languages/Strings.en.resx
 msgctxt "Thermodynamics/DescPCSAFTPP"
 msgid ""
-"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modelling mixtures of all types of substances: gases, solvents and polymers.\n"
+"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modeling mixtures of all types of substances: gases, solvents and polymers.\n"
 "\n"
 "Perturbed-Chain SAFT is suitable for the calculation of phase equilibria and thermophysical properties of pure components and mixtures. It has been tested against experimental data for numerous systems and found to give excellent results. When compared to other equations of state, we find Perturbed-Chain SAFT to be more precise for correlation of experimental data and more predictive when applied to mixtures. It is very reliable for extrapolations over the regions where parameters were fitted.\n"
 "\n"
@@ -12767,7 +12767,7 @@ msgctxt "Thermodynamics/DescSourWaterPP"
 msgid ""
 "The Sour Water Property Package is based on the SWEQ model described in the USEPA Report EPA-600/2-80-067: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', by Wilson, Grant M., available online at http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
-"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapour phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
+"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapor phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
 msgstr ""
 "Paket properti Sour Water didasarkan pada model SWEQ yang dijelaskan dalam Laporan USEPA EPA-600/2-80-067: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', oleh Wilson, Grant M., tersedia secara daring di http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
@@ -14885,7 +14885,7 @@ msgid "The source didn't find anything for {0}. Try another name, the CAS number
 msgstr "Sumber tidak menemukan apa pun untuk {0}. Coba nama lain, nomor CAS, atau sumber lain."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The search was cancelled."
+msgid "The search was canceled."
 msgstr "Pencarian dibatalkan."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -14909,7 +14909,7 @@ msgid "The database is installed at {0}."
 msgstr "Basis data terpasang di {0}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The download was cancelled."
+msgid "The download was canceled."
 msgstr "Unduhan dibatalkan."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -14936,7 +14936,7 @@ msgid "The source didn't return the data of {0}."
 msgstr "Sumber tidak mengembalikan data {0}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The import was cancelled."
+msgid "The import was canceled."
 msgstr "Impor dibatalkan."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -16457,7 +16457,7 @@ msgid "The data, the model or the options changed after the last run."
 msgstr "Data, model, atau opsi berubah setelah eksekusi terakhir."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "The last run was cancelled; the best parameters found until then are kept."
+msgid "The last run was canceled; the best parameters found until then are kept."
 msgstr "Eksekusi terakhir dibatalkan; parameter terbaik yang ditemukan hingga saat itu tetap disimpan."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
@@ -16500,7 +16500,7 @@ msgid "Calculating the curves of the phase diagram..."
 msgstr "Menghitung kurva diagram fasa..."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "Dibatalkan."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
@@ -19717,7 +19717,7 @@ msgid "It leaves the relief valve {0}."
 msgstr "Aliran ini keluar dari katup pelepas {0}."
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
-msgid "It is pure water vapour."
+msgid "It is pure water vapor."
 msgstr "Ini adalah uap air murni."
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
@@ -19953,7 +19953,7 @@ msgid "The file is not a column internals case."
 msgstr "Berkas ini bukan kasus internal kolom."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "The specifications of this type are not catalogued; check its editor."
+msgid "The specifications of this type are not cataloged; check its editor."
 msgstr "Spesifikasi tipe ini tidak terkatalogkan; periksa editornya."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -19986,11 +19986,11 @@ msgid "Mass entropy"
 msgstr "Entropi massa"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Vapour fraction"
+msgid "Vapor fraction"
 msgstr "Fraksi uap"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Molar basis, 0 for a saturated liquid and 1 for a saturated vapour."
+msgid "Molar basis, 0 for a saturated liquid and 1 for a saturated vapor."
 msgstr "Basis molar, 0 untuk cairan jenuh dan 1 untuk uap jenuh."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20007,7 +20007,7 @@ msgid "One basis is enough; the others follow from it. Mass {0} kg/s, molar {1} 
 msgstr "Satu basis sudah cukup; basis lainnya mengikuti. Massa {0} kg/s, molar {1} mol/s, volumetrik {2} m3/s."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Sum of the overall mole fractions; the fractions are normalised on the way in."
+msgid "Sum of the overall mole fractions; the fractions are normalized on the way in."
 msgstr "Jumlah fraksi mol keseluruhan; fraksi dinormalisasi saat dimasukkan."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20089,11 +20089,11 @@ msgid "Outlet temperature"
 msgstr "Suhu keluaran"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction"
+msgid "Outlet vapor fraction"
 msgstr "Fraksi uap keluaran"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "0 condenses everything, 1 vaporises everything."
+msgid "0 condenses everything, 1 vaporizes everything."
 msgstr "0 mengembunkan semuanya, 1 menguapkan semuanya."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20245,11 +20245,11 @@ msgid "Heat exchanged as a fraction of the maximum possible."
 msgstr "Panas yang dipertukarkan sebagai fraksi dari maksimum yang mungkin."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction, stream 1"
+msgid "Outlet vapor fraction, stream 1"
 msgstr "Fraksi uap keluaran, aliran 1"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction, stream 2"
+msgid "Outlet vapor fraction, stream 2"
 msgstr "Fraksi uap keluaran, aliran 2"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20349,7 +20349,7 @@ msgid "Reaction set"
 msgstr "Set reaksi"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "A Gibbs reactor can minimise over the elements alone, without any reactions listed."
+msgid "A Gibbs reactor can minimize over the elements alone, without any reactions listed."
 msgstr "Reaktor Gibbs dapat melakukan minimisasi berdasarkan unsur saja, tanpa perlu mencantumkan reaksi."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20386,7 +20386,7 @@ msgid "Reactor volume"
 msgstr "Volume reaktor"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Vapour space above the liquid."
+msgid "Vapor space above the liquid."
 msgstr "Ruang uap di atas cairan."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20414,7 +20414,7 @@ msgid "The equilibrium constants come from the reactions; the reactor adds only 
 msgstr "Konstanta kesetimbangan berasal dari reaksi; reaktor hanya menambahkan mode termal."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Minimises Gibbs energy at the outlet temperature and pressure."
+msgid "Minimizes Gibbs energy at the outlet temperature and pressure."
 msgstr "Meminimalkan energi Gibbs pada suhu dan tekanan keluaran."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20647,7 +20647,7 @@ msgid "The flowsheet doesn't have a thermodynamic model, so streams can't be fla
 msgstr "Diagram alir tidak memiliki model termodinamika, sehingga flash pada aliran tidak dapat dilakukan dan properti tidak dapat dihitung."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A property package is the set of equations that turns temperature, pressure and composition into phases, enthalpies, densities and everything else. Without one the simulator cannot say whether a stream is liquid or vapour."
+msgid "A property package is the set of equations that turns temperature, pressure and composition into phases, enthalpies, densities and everything else. Without one the simulator cannot say whether a stream is liquid or vapor."
 msgstr "Paket properti adalah sekumpulan persamaan yang mengubah suhu, tekanan, dan komposisi menjadi fasa, entalpi, densitas, dan semua besaran lainnya. Tanpa paket properti, simulator tidak dapat menentukan apakah sebuah aliran berupa cairan atau uap."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20763,7 +20763,7 @@ msgid "With temperature and pressure the simulator runs a flash and finds the ph
 msgstr "Dengan suhu dan tekanan, simulator menjalankan flash dan menentukan fasa, entalpi, dan semua properti lainnya. Tanpa suhu, simulator tidak dapat memulai."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Enter the temperature, or change the specification to pressure and vapour fraction if what you know is that the feed is a saturated liquid or vapour."
+msgid "Enter the temperature, or change the specification to pressure and vapor fraction if what you know is that the feed is a saturated liquid or vapor."
 msgstr "Masukkan suhu, atau ubah spesifikasi menjadi tekanan dan fraksi uap jika yang Anda ketahui adalah bahwa umpan berupa cairan jenuh atau uap jenuh."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20795,7 +20795,7 @@ msgid "The composition says which compounds the stream carries and in what propo
 msgstr "Komposisi menyatakan senyawa apa yang dibawa aliran dan dalam proporsi berapa. Jika semuanya nol, tidak ada material sama sekali, sehingga flash tidak memiliki apa pun untuk dihitung."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Open the stream, choose a basis (mole or mass fractions, or flows per compound) and enter the composition. The fractions are normalised to sum to 1."
+msgid "Open the stream, choose a basis (mole or mass fractions, or flows per compound) and enter the composition. The fractions are normalized to sum to 1."
 msgstr "Buka aliran, pilih basis (fraksi mol atau fraksi massa, atau laju alir per senyawa), lalu masukkan komposisi. Fraksi dinormalisasi agar jumlahnya 1."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20811,23 +20811,23 @@ msgid "Fractions are relative amounts, so they have to sum to one. This usually 
 msgstr "Fraksi adalah jumlah relatif, sehingga jumlahnya harus satu. Hal ini biasanya terjadi setelah mengubah satu senyawa tanpa menyesuaikan yang lain, atau setelah memasukkan persentase di tempat yang seharusnya fraksi."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Re-enter the composition and let the editor normalise it, or enter flows per compound instead and let the simulator compute the fractions."
+msgid "Re-enter the composition and let the editor normalize it, or enter flows per compound instead and let the simulator compute the fractions."
 msgstr "Masukkan ulang komposisi dan biarkan editor menormalisasinya, atau masukkan laju alir per senyawa dan biarkan simulator menghitung fraksinya."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Vapour fraction outside 0 to 1"
+msgid "Vapor fraction outside 0 to 1"
 msgstr "Fraksi uap di luar 0 sampai 1"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A feed is specified by a vapour fraction below 0 or above 1."
+msgid "A feed is specified by a vapor fraction below 0 or above 1."
 msgstr "Sebuah umpan dispesifikasikan dengan fraksi uap di bawah 0 atau di atas 1."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "The vapour fraction is the mole fraction of the stream that is vapour: 0 for a saturated liquid, 1 for a saturated vapour, anything between for a two-phase mixture. Values outside that range don't have any physical meaning, and 50 was probably meant as 0.5."
+msgid "The vapor fraction is the mole fraction of the stream that is vapor: 0 for a saturated liquid, 1 for a saturated vapor, anything between for a two-phase mixture. Values outside that range don't have any physical meaning, and 50 was probably meant as 0.5."
 msgstr "Fraksi uap adalah fraksi mol aliran yang berupa uap: 0 untuk cairan jenuh, 1 untuk uap jenuh, dan nilai di antaranya untuk campuran dua fasa. Nilai di luar rentang tersebut tidak memiliki arti fisik, dan 50 kemungkinan dimaksudkan sebagai 0.5."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Enter a value between 0 and 1. If the feed is a subcooled liquid or a superheated vapour, specify temperature and pressure instead."
+msgid "Enter a value between 0 and 1. If the feed is a subcooled liquid or a superheated vapor, specify temperature and pressure instead."
 msgstr "Masukkan nilai antara 0 dan 1. Jika umpan berupa cairan subdingin atau uap lewat jenuh, spesifikasikan suhu dan tekanan sebagai gantinya."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21127,7 +21127,7 @@ msgid "A liquid stream is colder than the melting point of its main compound."
 msgstr "Sebuah aliran cair lebih dingin daripada titik leleh senyawa utamanya."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Most property packages model vapour and liquid only. Below the freezing point they keep reporting a liquid, with properties extrapolated from above the melting point, where a real process would have ice, wax or a solid deposit."
+msgid "Most property packages model vapor and liquid only. Below the freezing point they keep reporting a liquid, with properties extrapolated from above the melting point, where a real process would have ice, wax or a solid deposit."
 msgstr "Sebagian besar paket properti hanya memodelkan uap dan cairan. Di bawah titik beku, paket tersebut tetap melaporkan cairan, dengan properti yang diekstrapolasi dari atas titik leleh, padahal proses nyata akan memiliki es, lilin, atau endapan padat."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21167,19 +21167,19 @@ msgid "Put a valve on the high-pressure inlet, or a pump on the low-pressure one
 msgstr "Pasang katup pada masukan bertekanan tinggi, atau pompa pada masukan bertekanan rendah, agar tekanan pencampuran menjadi keputusan yang disengaja. Jika penurunan tekanan memang disengaja, temuan ini dapat diabaikan."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Vapour in the pump feed"
+msgid "Vapor in the pump feed"
 msgstr "Uap dalam umpan pompa"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "The stream feeding a pump carries vapour: part of it, or all of it, in which case the pump cannot be solved."
+msgid "The stream feeding a pump carries vapor: part of it, or all of it, in which case the pump cannot be solved."
 msgstr "Aliran yang mengumpani pompa membawa uap: sebagian atau seluruhnya, dan dalam kasus terakhir pompa tidak dapat diselesaikan."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A pump moves liquid. Its head and power come from the liquid volumetric flow and density, so any vapour in the feed is left out of the calculation, and in a real pump it cavitates or vapour-locks the impeller. A feed that is all vapour doesn't leave anything to pump, and the solver stops."
+msgid "A pump moves liquid. Its head and power come from the liquid volumetric flow and density, so any vapor in the feed is left out of the calculation, and in a real pump it cavitates or vapor-locks the impeller. A feed that is all vapor doesn't leave anything to pump, and the solver stops."
 msgstr "Pompa memindahkan cairan. Head dan dayanya berasal dari laju alir volumetrik dan densitas cairan, sehingga uap apa pun dalam umpan tidak ikut dihitung, dan pada pompa nyata uap tersebut menyebabkan kavitasi atau vapour lock pada impeler. Jika umpan seluruhnya uap, tidak ada yang dapat dipompa, dan solver berhenti."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Cool or pressurise the feed until it is liquid, connect the pump to the liquid product of the separator, or use a compressor if the stream really is a gas."
+msgid "Cool or pressurize the feed until it is liquid, connect the pump to the liquid product of the separator, or use a compressor if the stream really is a gas."
 msgstr "Dinginkan atau naikkan tekanan umpan sampai menjadi cair, hubungkan pompa ke produk cair separator, atau gunakan kompresor jika aliran tersebut memang gas."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21330,16 +21330,16 @@ msgid "This feed doesn't have a temperature, so it cannot be flashed."
 msgstr "Umpan ini tidak memiliki suhu, sehingga flash tidak dapat dihitung."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Set its temperature, or specify a vapour fraction instead."
+msgid "Set its temperature, or specify a vapor fraction instead."
 msgstr "Tetapkan suhunya, atau spesifikasikan fraksi uap sebagai gantinya."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 #, csharp-format
-msgid "This feed is specified by a vapour fraction of {0}, which is outside 0 to 1."
+msgid "This feed is specified by a vapor fraction of {0}, which is outside 0 to 1."
 msgstr "Umpan ini dispesifikasikan dengan fraksi uap {0}, yang berada di luar 0 sampai 1."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "A vapour fraction is a mole fraction: 0 for a saturated liquid, 1 for a saturated vapour."
+msgid "A vapor fraction is a mole fraction: 0 for a saturated liquid, 1 for a saturated vapor."
 msgstr "Fraksi uap adalah fraksi mol: 0 untuk cairan jenuh, 1 untuk uap jenuh."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21364,7 +21364,7 @@ msgid "The mole fractions of this feed sum to {0}, not 1."
 msgstr "Jumlah fraksi mol umpan ini adalah {0}, bukan 1."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Set the composition again; the fractions are normalised on the way in."
+msgid "Set the composition again; the fractions are normalized on the way in."
 msgstr "Tetapkan komposisi kembali; fraksi dinormalisasi saat dimasukkan."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21442,7 +21442,7 @@ msgid "Put a Recycle block on one stream of the loop."
 msgstr "Pasang blok Recycle pada salah satu aliran dalam loop."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
-msgid "The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurise the feed until it condenses, or use a compressor if it is a gas."
+msgid "The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurize the feed until it condenses, or use a compressor if it is a gas."
 msgstr "Aliran masukan tidak membawa cairan, sehingga pompa tidak memiliki apa pun untuk dipindahkan. Dinginkan atau naikkan tekanan umpan sampai terkondensasi, atau gunakan kompresor jika umpan berupa gas."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21490,11 +21490,11 @@ msgstr "Pendingin melepaskan panas, sehingga beban panasnya positif dan suhu kel
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 #, csharp-format
-msgid "Its feed is {0} mol% vapour; the head and the power were computed from the liquid part alone."
+msgid "Its feed is {0} mol% vapor; the head and the power were computed from the liquid part alone."
 msgstr "Umpannya mengandung {0} mol% uap; head dan daya dihitung hanya dari bagian cairnya."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Cool or pressurise the feed until it is all liquid, or take the pump feed from the liquid product of a separator."
+msgid "Cool or pressurize the feed until it is all liquid, or take the pump feed from the liquid product of a separator."
 msgstr "Dinginkan atau naikkan tekanan umpan sampai seluruhnya cair, atau ambil umpan pompa dari produk cair separator."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21747,12 +21747,12 @@ msgstr "{0}: Tidak dapat menghitung flash PS dengan P = {1} dan S = {2}, fraksi 
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
 #, csharp-format
-msgid "PH Flash [NL]: Invalid result: the enthalpy isn't met at any vapour fraction between the bubble and dew points (P = {0} Pa)."
+msgid "PH Flash [NL]: Invalid result: the enthalpy isn't met at any vapor fraction between the bubble and dew points (P = {0} Pa)."
 msgstr "Flash PH [NL]: Hasil tidak valid: entalpi tidak tercapai pada fraksi uap mana pun di antara titik gelembung dan titik embun (P = {0} Pa)."
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
 #, csharp-format
-msgid "PS Flash [NL]: Invalid result: the entropy isn't met at any vapour fraction between the bubble and dew points (P = {0} Pa)."
+msgid "PS Flash [NL]: Invalid result: the entropy isn't met at any vapor fraction between the bubble and dew points (P = {0} Pa)."
 msgstr "Flash PS [NL]: Hasil tidak valid: entropi tidak tercapai pada fraksi uap mana pun di antara titik gelembung dan titik embun (P = {0} Pa)."
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
@@ -21800,7 +21800,7 @@ msgstr "Flash PS [NL3P]: tidak ada suhu yang menghasilkan entropi yang dispesifi
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops3PV3.vb
 #, csharp-format
-msgid "{0} Flash [NL3P]: there isn't a {1} that gives a vapour fraction of {2}. The vapour fraction of the PT flash jumps across it at {1} = {3:G8}."
+msgid "{0} Flash [NL3P]: there isn't a {1} that gives a vapor fraction of {2}. The vapor fraction of the PT flash jumps across it at {1} = {3:G8}."
 msgstr "Flash {0} [NL3P]: tidak ada nilai {1} yang menghasilkan fraksi uap {2}. Fraksi uap flash PT melompati nilai tersebut pada {1} = {3:G8}."
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoopsSLE.vb
@@ -23080,12 +23080,12 @@ msgstr "{0} (aliran: {1}, nama: entropi, nilai: {2})"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fraction of {1} is not a number. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fraction of {1} is not a number. Enter the composition and normalize it."
 msgstr "Komposisi aliran {0} belum ditentukan: fraksi mol {1} bukan angka. Masukkan komposisi dan normalisasikan."
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fractions add up to zero. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fractions add up to zero. Enter the composition and normalize it."
 msgstr "Komposisi aliran {0} belum ditentukan: jumlah fraksi mol adalah nol. Masukkan komposisi dan normalisasikan."
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
@@ -23094,7 +23094,7 @@ msgstr "Aliran material memerlukan paket properti DWSIM."
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fractions add up to {1}. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fractions add up to {1}. Enter the composition and normalize it."
 msgstr "Komposisi aliran {0} belum ditentukan: jumlah fraksi mol adalah {1}. Masukkan komposisi dan normalisasikan."
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
@@ -24077,12 +24077,12 @@ msgstr "Hapus senyawa dari simulasi atau coba paket properti lain."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
 #, csharp-format
-msgid "CoolProp Warning: couldn't get the saturation line for {0} at P = {1} Pa. Taking the heat of vaporisation as zero."
+msgid "CoolProp Warning: couldn't get the saturation line for {0} at P = {1} Pa. Taking the heat of vaporization as zero."
 msgstr "Peringatan CoolProp: tidak dapat memperoleh garis saturasi untuk {0} pada P = {1} Pa. Panas penguapan dianggap nol."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
 #, csharp-format
-msgid "CoolProp Warning: couldn't get the vapour pressure for {0} at T = {1} K. Taking the solution as entirely liquid."
+msgid "CoolProp Warning: couldn't get the vapor pressure for {0} at T = {1} K. Taking the solution as entirely liquid."
 msgstr "Peringatan CoolProp: tidak dapat memperoleh tekanan uap untuk {0} pada T = {1} K. Larutan dianggap seluruhnya cair."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
@@ -27265,7 +27265,7 @@ msgid "Current rotational speed (RPM)."
 msgstr "Kecepatan putar saat ini (RPM)."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
-msgid "Target rotational speed (RPM). Speed ramps towards this value based on inertia."
+msgid "Target rotational speed (RPM). Speed ramps toward this value based on inertia."
 msgstr "Kecepatan putar target (RPM). Kecepatan bergerak bertahap menuju nilai ini sesuai inersia."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
@@ -29366,11 +29366,11 @@ msgid "Could not converge to a valid solution. Please check the column specs"
 msgstr "Tidak dapat konvergen ke solusi yang valid. Periksa spesifikasi kolom"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
-msgid "Invalid bottom-feed vapour fraction from PH flash."
+msgid "Invalid bottom-feed vapor fraction from PH flash."
 msgstr "Fraksi uap umpan bawah dari flash PH tidak valid."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
-msgid "Invalid bottom-feed vapour composition from PH flash."
+msgid "Invalid bottom-feed vapor composition from PH flash."
 msgstr "Komposisi uap umpan bawah dari flash PH tidak valid."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
@@ -29790,7 +29790,7 @@ msgid "First-order lag time constant for actuator response (s). Set to 0 for ins
 msgstr "Konstanta waktu lag orde pertama untuk respons aktuator (s). Atur ke 0 untuk respons seketika."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-msgid "Target valve opening (%). Actuator moves towards this value."
+msgid "Target valve opening (%). Actuator moves toward this value."
 msgstr "Bukaan katup target (%). Aktuator bergerak menuju nilai ini."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
@@ -29978,7 +29978,7 @@ msgid "True: adequate drainage and prompt firefighting, C = 43200 W/m2 basis. Fa
 msgstr "True: drainase memadai dan pemadaman kebakaran cepat, basis C = 43200 W/m2. False: C = 70900"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapour"
+msgid "Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapor"
 msgstr "Panas kebakaran yang diserap dinding tidak basah, W/m2 (0 = tidak ada). Logam kering memanas dan meneruskan panas ke uap"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
@@ -29998,7 +29998,7 @@ msgid "Liquid-side film coefficient used on the wetted wall (read-only)"
 msgstr "Koefisien film sisi cairan yang digunakan pada dinding basah (hanya-baca)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "Vapour-side film coefficient used on the dry wall (read-only)"
+msgid "Vapor-side film coefficient used on the dry wall (read-only)"
 msgstr "Koefisien film sisi uap yang digunakan pada dinding kering (hanya-baca)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
@@ -30030,7 +30030,7 @@ msgid "Height of the heavy liquid layer above the vessel bottom when a third out
 msgstr "Tinggi lapisan cairan berat di atas dasar bejana saat keluaran ketiga mengambilnya (hanya-baca)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "With Initialize using Inlet Stream, build the first content with the inlet liquid up to the Liquid Level and its vapour above it (an all-liquid inlet gets a blanket of the vapour it would first give off, at the inlet pressure), instead of the inlet mixture filling the volume"
+msgid "With Initialize using Inlet Stream, build the first content with the inlet liquid up to the Liquid Level and its vapor above it (an all-liquid inlet gets a blanket of the vapor it would first give off, at the inlet pressure), instead of the inlet mixture filling the volume"
 msgstr "Dengan Inisialisasi menggunakan Aliran Masuk, bangun isi pertama dengan cairan masuk hingga Level Cairan dan uapnya di atasnya (masukan yang seluruhnya cair mendapat selimut uap yang pertama kali akan dilepaskannya, pada tekanan masukan), alih-alih campuran masuk mengisi volume"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb

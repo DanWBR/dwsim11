@@ -150,7 +150,7 @@ namespace DWSIM.Engine.SmokeTests
             input.InitialTemperature = 650.0;   // above the critical temperature of n-octane: all vapour
             input.Duration = 60.0;
             var r = DepressurizationStudy.Run(_host, input);
-            Assert.That(r.Warnings.Any(w => w.Contains("all vapour")), Is.True);
+            Assert.That(r.Warnings.Any(w => w.Contains("all vapor")), Is.True);
             Assert.That(r.WettedAreaAtStart, Is.EqualTo(0.0));
             Assert.That(r.FinalPressure, Is.LessThan(40e5));
         }

@@ -366,7 +366,7 @@ Namespace UnitOperations
             AddDynamicProperty("Reset Content", L10n.T("Discards the current holdup at the next run step and builds it again as on a first run (see Initialize using Inlet Stream)."), False, UnitOfMeasure.none, True.GetType())
             AddDynamicProperty("Rotational Inertia", L10n.T("Moment of inertia J of the compressor+motor assembly (kg.m2). Set to 0 for instantaneous speed changes."), 0.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Current Speed", L10n.T("Current rotational speed (RPM)."), 3000.0, UnitOfMeasure.none, 1.0.GetType())
-            AddDynamicProperty("Target Speed", L10n.T("Target rotational speed (RPM). Speed ramps towards this value based on inertia."), 3000.0, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Target Speed", L10n.T("Target rotational speed (RPM). Speed ramps toward this value based on inertia."), 3000.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Motor Torque", L10n.T("Available motor torque (N.m)."), 200.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Surge Flow Fraction", L10n.T("Fraction of design flow below which surge occurs (0-1). Set to 0 to disable."), 0.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Surge Alarm", L10n.T("True when operating below surge flow limit."), False, UnitOfMeasure.none, True.GetType())

@@ -164,7 +164,7 @@ namespace DWSIM.Engine.SmokeTests
             var h = Explain(fs, "H-1");
             Assert.That(h.Lines.Any(l => l.Contains("is calculated in the mode")));
             Assert.That(h.Charts.Any(c => c.Title.StartsWith("Heating curve")), "heating curve drawn");
-            var vf = h.Charts.First(c => c.Title.Contains("Vapour fraction")).Series[0];
+            var vf = h.Charts.First(c => c.Title.Contains("Vapor fraction")).Series[0];
             Assert.That(vf.Y.First(), Is.EqualTo(0).Within(1e-6), "starts liquid");
             Assert.That(vf.Y.Last(), Is.EqualTo(1).Within(1e-6), "ends vapour");
 

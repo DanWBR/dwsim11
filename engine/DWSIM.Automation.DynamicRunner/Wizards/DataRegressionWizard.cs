@@ -1773,7 +1773,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             if (Result != null)
             {
                 if (!IsCurrent) sb.AppendLine(L10n.T("The data, the model or the options changed after the last run."));
-                else if (Result.Cancelled) sb.AppendLine(L10n.T("The last run was cancelled; the best parameters found until then are kept."));
+                else if (Result.Cancelled) sb.AppendLine(L10n.T("The last run was canceled; the best parameters found until then are kept."));
                 else if (!string.IsNullOrEmpty(Result.ErrorMessage)) sb.AppendLine(L10n.T("The last run failed: {0}", Result.ErrorMessage));
                 else sb.AppendLine(L10n.T("The last run finished in {0} s. Click Next to see the results.", Result.Elapsed.TotalSeconds.ToString("0.0", CultureInfo.CurrentCulture)));
             }
@@ -1829,7 +1829,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             Result = result;
             _resultSignature = signature;
             _resultKept = false;
-            if (result.Cancelled) Log(L10n.T("Cancelled."));
+            if (result.Cancelled) Log(L10n.T("Canceled."));
             if (!string.IsNullOrEmpty(result.ErrorMessage)) Log(L10n.T("Error: {0}", result.ErrorMessage));
             if (result.Parameters.Count > 0)
             {

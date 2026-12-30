@@ -181,7 +181,7 @@ namespace DWSIM.Extensions.SolidCraft
             catch (Exception ex) when (token.IsCancellationRequested || ex is OperationCanceledException)
             {
                 work.Stop();
-                readStatus.Text = "Reading cancelled.";
+                readStatus.Text = "Reading canceled.";
             }
             catch (Exception ex)
             {

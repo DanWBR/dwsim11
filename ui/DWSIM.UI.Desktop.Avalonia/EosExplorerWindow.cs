@@ -176,12 +176,12 @@ public sealed class EosExplorerWindow : Window
             if (string.IsNullOrWhiteSpace(_in.Temperatures)) ShowDefaultTemperatures();
         });
         p.CreateAndAddDropDownRow("Equation of state", Equations, (int)_in.Equation, (dd, _) => { if (dd.SelectedIndex >= 0) _in.Equation = (CubicEos)dd.SelectedIndex; });
-        p.CreateAndAddDescriptionRow("van der Waals (1873) has the loop and the critical point but a poor vapour pressure and Zc = 3/8. Redlich-Kwong adds the 1/sqrt(T) attraction. Soave replaced it by alpha(T, omega) fitted to vapour pressures; Peng-Robinson moved the volume terms to fix liquid densities and gives Zc = 0.307.");
+        p.CreateAndAddDescriptionRow("van der Waals (1873) has the loop and the critical point but a poor vapor pressure and Zc = 3/8. Redlich-Kwong adds the 1/sqrt(T) attraction. Soave replaced it by alpha(T, omega) fitted to vapor pressures; Peng-Robinson moved the volume terms to fix liquid densities and gives Zc = 0.307.");
 
         p.CreateAndAddLabelRow("Isotherms");
         _tempBox = p.CreateAndAddStringEditorRow(L10n.T("Temperatures ({0}), separated by ;", _su.temperature), TemperaturesShown(), (tb, _) => ReadTemperatures(tb.Text));
         p.CreateAndAddButtonRow("Use 0.8, 0.9, 1.0 and 1.1 Tc", null, (_, _) => { _in.Temperatures = ""; ShowDefaultTemperatures(); });
-        p.CreateAndAddDescriptionRow("Below Tc the isotherm loops: the equation has three volume roots between the liquid and the vapour, and the flat line the Maxwell construction draws across the loop, at equal fugacity of the two roots, is the saturation pressure the equation predicts. At Tc the loop shrinks to an inflection; above it there is one root at every pressure and the fluid doesn't condense.");
+        p.CreateAndAddDescriptionRow("Below Tc the isotherm loops: the equation has three volume roots between the liquid and the vapor, and the flat line the Maxwell construction draws across the loop, at equal fugacity of the two roots, is the saturation pressure the equation predicts. At Tc the loop shrinks to an inflection; above it there is one root at every pressure and the fluid doesn't condense.");
         p.CreateAndAddTextBoxRow(_nf, "Largest volume, in critical volumes", _in.VolumeRangeInCriticalVolumes, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.VolumeRangeInCriticalVolumes = v; });
         p.CreateAndAddTextBoxRow(_nf, "Points per isotherm", _in.Points, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.Points = (int)v; });
         return p;

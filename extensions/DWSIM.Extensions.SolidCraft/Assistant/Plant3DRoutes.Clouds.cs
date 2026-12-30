@@ -188,7 +188,7 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
                     ["success"] = true,
                     ["cloud"] = row,
                     ["message"] = (string)row["file"] + " is in the flowsheet with " + ((long)row["points"]).ToString("N0", CultureInfo.InvariantCulture)
-                        + " points, centred on the plant. The flowsheet keeps the path of the file and not its points. The user aligns the cloud with the plant in the 3D window "
+                        + " points, centered on the plant. The flowsheet keeps the path of the file and not its points. The user aligns the cloud with the plant in the 3D window "
                         + "(three pairs of points, or the place and the turn)."
                 };
             });

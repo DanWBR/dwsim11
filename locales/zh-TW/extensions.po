@@ -59,7 +59,7 @@ msgid "the edit must name what it takes away"
 msgstr "編輯必須指明要刪除的對象"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
-msgid "the proposal must have the centre and the size of its deck"
+msgid "the proposal must have the center and the size of its deck"
 msgstr "建議必須包含其平臺的中心和尺寸"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
@@ -118,12 +118,12 @@ msgstr "已在 {0} 內完成。流程圖訊息列出了已儲存的內容。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 #, csharp-format
-msgid "Cancelled after {0}."
+msgid "Canceled after {0}."
 msgstr "已在 {0} 後取消。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 #, csharp-format
-msgid "{0}: cancelled."
+msgid "{0}: canceled."
 msgstr "{0}：已取消。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolProgress.Designer.cs
@@ -1287,7 +1287,7 @@ msgstr "此設備需要比 T 孔口更大的面積：請將洩放分配到多個
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format
-msgid "The relieved vapour is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
+msgid "The relieved vapor is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
 msgstr "洩放的蒸氣遠離理想氣體（Z = {0}，Cp/Cv = {1}）：請依 API 520 附錄 B 的直接積分法核算孔口。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
@@ -1299,7 +1299,7 @@ msgid "Its fluid doesn't flash at the relieving pressure; the orifice is a rough
 msgstr "其流體在洩放壓力下不會閃蒸，因此孔口只是根據其目前狀態得到的粗略估算。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
+msgid "A two-phase relief: the orifice adds the areas of its vapor and its liquid, a screening; check it by the omega method of API 520 Annex C."
 msgstr "兩相洩放：孔口將其蒸氣和液體所需的面積相加，這只是初步篩選；請依 API 520 附錄 C 的 omega 法核算。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
@@ -1747,7 +1747,7 @@ msgid "Read with the local model"
 msgstr "使用本地模型讀取"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.cs
-msgid "Reading cancelled."
+msgid "Reading canceled."
 msgstr "讀取已取消。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs
@@ -2421,10 +2421,6 @@ msgid "To"
 msgstr "到"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Vapor fraction"
-msgstr "氣相分率"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Kind of process"
 msgstr "工藝類型"
 
@@ -2534,7 +2530,7 @@ msgstr "外徑 / 內徑 (in)"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
 #, csharp-format
-msgid "The lines can't be coloured by {0}."
+msgid "The lines can't be colored by {0}."
 msgstr "管線不能按{0}著色。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
@@ -2553,7 +2549,7 @@ msgstr "色標的上限必須高於下限。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
 #, csharp-format
-msgid "The colour mode doesn't have a change called {0}."
+msgid "The color mode doesn't have a change called {0}."
 msgstr "著色模式沒有名為{0}的更改。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
@@ -2577,7 +2573,7 @@ msgstr "人物為以下之一：{0}，或留空。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
 #, csharp-format
-msgid "The colour of the coverall is one of {0}, or empty."
+msgid "The color of the coverall is one of {0}, or empty."
 msgstr "工作服顏色為以下之一：{0}，或留空。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
@@ -2909,7 +2905,7 @@ msgstr "正在寫入每個點的類別..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
-msgid "The extraction of {0} was cancelled."
+msgid "The extraction of {0} was canceled."
 msgstr "{0} 的提取已取消。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
@@ -3055,7 +3051,7 @@ msgid "a fitted cylinder has two ends"
 msgstr "擬合的圓柱有兩個端點"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-msgid "a fitted sphere has a centre"
+msgid "a fitted sphere has a center"
 msgstr "擬合的球體有一個球心"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
@@ -4061,7 +4057,7 @@ msgstr "正在為點建立索引"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudScene.cs
 #, csharp-format
-msgid "{0}: {1}, with colour."
+msgid "{0}: {1}, with color."
 msgstr "{0}：{1}，帶顏色。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudScene.cs
@@ -4170,7 +4166,7 @@ msgid "The file has a value type DWSIM does not read ({0})."
 msgstr "該檔案的值類型 DWSIM 無法讀取（{0}）。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/PointCloudReader.cs
-msgid "DWSIM did not find any point in the file: it expects one point per line, as x y z and then the intensity and the colour."
+msgid "DWSIM did not find any point in the file: it expects one point per line, as x y z and then the intensity and the color."
 msgstr "DWSIM 在該檔案中未找到任何點：它要求每行一個點，依次為 x y z，然後是強度和顏色。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/PointCloudReader.cs
@@ -4339,6 +4335,9 @@ msgstr "匯出 3D 裝置（GLB、IFC、網頁、OBJ）..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D 在使用 Vulkan 或 Direct3D 時意外關閉，某些顯示卡驅動程式會出現這種情況。它將使用 OpenGL 重新開啟，從現在起 DWSIM 將為 DWSIM 3D 使用 OpenGL。您可以在設定中變更此項。"
+
+#~ msgid "Vapor fraction"
+#~ msgstr "氣相分率"
 
 #~ msgid "Make"
 #~ msgstr "執行"

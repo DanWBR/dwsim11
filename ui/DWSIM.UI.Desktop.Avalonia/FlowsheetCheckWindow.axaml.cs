@@ -133,9 +133,9 @@ public partial class FlowsheetCheckWindow : Window
         GridObjects.ItemsSource = objects.Select(o => new ObjectRow(o)).ToList();
         LblDofSummary.Text = _dof == null ? "" :
             (_dof.IsFullySpecified
-                ? L10n.T("Every catalogued object has all the values its calculation mode reads.")
+                ? L10n.T("Every cataloged object has all the values its calculation mode reads.")
                 : L10n.T("{0} specification(s) missing across {1} object(s).", _dof.Remaining, objects.Count(o => o.Remaining > 0))) +
-            (_dof.Unsupported > 0 ? " " + L10n.T("{0} object(s) of types not catalogued; check their editors.", _dof.Unsupported) : "");
+            (_dof.Unsupported > 0 ? " " + L10n.T("{0} object(s) of types not cataloged; check their editors.", _dof.Unsupported) : "");
         ShowObject(null);
     }
 
@@ -186,7 +186,7 @@ public partial class FlowsheetCheckWindow : Window
         LblObjectTitle.Text = dof.ObjectTag + ": " +
             (dof.Supported
                 ? L10n.T("{0} of {1} required specification(s) set", dof.Specified, dof.Required)
-                : L10n.T("specifications not catalogued for this type"));
+                : L10n.T("specifications not cataloged for this type"));
         LblObjectMode.Text = dof.ObjectType + (string.IsNullOrEmpty(dof.Mode) ? "" : ", " + L10n.T("mode {0}", dof.Mode));
         LblObjectNote.Text = dof.Note;
 
@@ -264,7 +264,7 @@ public partial class FlowsheetCheckWindow : Window
             foreach (var o in _dof.Objects)
             {
                 sb.AppendLine(o.ObjectTag + " (" + o.ObjectType + (string.IsNullOrEmpty(o.Mode) ? "" : ", " + o.Mode) + "): " +
-                    (o.Supported ? o.Specified + "/" + o.Required + " set" : "not catalogued"));
+                    (o.Supported ? o.Specified + "/" + o.Required + " set" : "not cataloged"));
                 foreach (var s in o.Slots)
                 {
                     sb.AppendLine("    " + s.Name + " = " + Display(s, su) + "  [" +

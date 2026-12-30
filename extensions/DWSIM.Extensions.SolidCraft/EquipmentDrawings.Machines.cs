@@ -214,7 +214,7 @@ namespace DWSIM.Extensions.SolidCraft
             else if (double.TryParse(power, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var kw))
                 Add("Driver", "Electric motor, " + DataSheets.Motor(kw) + " kW");
             Add("Skid L x W x H (mm)", Mm(skL) + " x " + Mm(skW) + " x " + Mm(skH));
-            Add("Shaft centre line (mm)", Mm(zc));
+            Add("Shaft center line (mm)", Mm(zc));
             Add("Casing material", design.Casting);
             Add("Flange rating", design.Class + " RF");
             Add("Anchor bolts", "4 x M24, " + Mm(bx1 - bx0) + " x " + Mm(by1 - by0));

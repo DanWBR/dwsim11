@@ -180,7 +180,7 @@ public sealed class StreamDistillationCurvesWindow : Window
             (dd, _) => { if (dd.SelectedIndex >= 0) _settings.SetPropertyValue(DistillationCurvesUtility.KeyEFVMethod, dd.SelectedIndex); });
         p.CreateAndAddTextBoxRow(_nf, L10n.T("EFV pressure ({0})", _su.pressure), cv.ConvertFromSI(_su.pressure, SettingValue(DistillationCurvesUtility.KeyEFVPressure)),
             (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v) && v > 0) _settings.SetPropertyValue(DistillationCurvesUtility.KeyEFVPressure, cv.ConvertToSI(_su.pressure, v)); });
-        p.CreateAndAddDescriptionRow("By flash, each EFV point is the temperature where the vapour is that share of the stream's standard liquid volume.");
+        p.CreateAndAddDescriptionRow("By flash, each EFV point is the temperature where the vapor is that share of the stream's standard liquid volume.");
 
         p.CreateAndAddLabelRow("Methods");
         p.CreateAndAddDescriptionRow("D86: API procedure 3A1.1. D2887: API procedure 3A3.1. D1160: API figure 3A2.1 and procedure 5A1.19. Flash point: API 2B7.1 from the D86 10 % point. Pour, cloud, freezing, aniline and smoke points, refraction and cetane index: API chapter 2. Calculated cetane index: ASTM D4737. Densities: the compounds' specific gravity, corrected for temperature by the stream's property package. Viscosities: the property package.");

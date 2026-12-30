@@ -447,7 +447,7 @@ namespace DWSIM.Automation.DynamicRunner.ColumnInternals
                 r.FloodingVelocity = RbfFloodingVelocity(sp.LiquidMassFlow / Math.Max(sp.VaporMassFlow, 1e-12), rhoV, rhoL, muV, muL, sp.SurfaceTension, S, p.Epsilon, p.CorrugationAngle, dpFlood);
                 r.FloodFraction = uV / r.FloodingVelocity;
                 r.LiquidHoldup = rbfHoldup;
-                if (double.IsNaN(dp)) { r.PressureDrop = dpFlood; r.Warnings.Add("The bed floods at this vapour rate (no Rocha-Bravo-Fair solution below the flood pressure drop " + dpFlood.ToString("0") + " Pa/m)."); }
+                if (double.IsNaN(dp)) { r.PressureDrop = dpFlood; r.Warnings.Add("The bed floods at this vapor rate (no Rocha-Bravo-Fair solution below the flood pressure drop " + dpFlood.ToString("0") + " Pa/m)."); }
                 else r.PressureDrop = dp;
             }
             else if (billet)
@@ -529,7 +529,7 @@ namespace DWSIM.Automation.DynamicRunner.ColumnInternals
             if (r.HETP <= 0 || double.IsNaN(r.HETP)) r.HETP = r.HETPRuleOfThumb;
             r.PressureDropTotal = r.PressureDrop * r.HETP;
 
-            if (r.FloodFraction > 1.0) r.Warnings.Add("Flooding: the vapour velocity exceeds the flooding velocity.");
+            if (r.FloodFraction > 1.0) r.Warnings.Add("Flooding: the vapor velocity exceeds the flooding velocity.");
             else if (r.FloodFraction > 0.8) r.Warnings.Add("Fraction of flood above 0.8.");
             return r;
         }

@@ -59,7 +59,7 @@ msgid "the edit must name what it takes away"
 msgstr "suntingan harus menyebutkan apa yang dihapus"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
-msgid "the proposal must have the centre and the size of its deck"
+msgid "the proposal must have the center and the size of its deck"
 msgstr "usulan harus memuat titik pusat dan ukuran platformnya"
 
 #: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
@@ -118,12 +118,12 @@ msgstr "Selesai dalam {0}. Pesan diagram alir mencantumkan apa yang disimpan."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 #, csharp-format
-msgid "Cancelled after {0}."
+msgid "Canceled after {0}."
 msgstr "Dibatalkan setelah {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs
 #, csharp-format
-msgid "{0}: cancelled."
+msgid "{0}: canceled."
 msgstr "{0}: dibatalkan."
 
 #: extensions/DWSIM.Extensions.SolidCraft/CadJob.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolProgress.Designer.cs
@@ -1287,7 +1287,7 @@ msgstr "Peralatan ini memerlukan lebih dari satu orifis T: bagi pelepasan ke beb
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
 #, csharp-format
-msgid "The relieved vapour is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
+msgid "The relieved vapor is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
 msgstr "Uap yang dilepaskan jauh dari gas ideal (Z = {0}, Cp/Cv = {1}): periksa orifis dengan metode integrasi langsung API 520 Lampiran B."
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
@@ -1299,7 +1299,7 @@ msgid "Its fluid doesn't flash at the relieving pressure; the orifice is a rough
 msgstr "Fluidanya tidak mengalami flash pada tekanan pelepasan, sehingga orifis hanya merupakan perkiraan kasar dari kondisinya saat ini."
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
-msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
+msgid "A two-phase relief: the orifice adds the areas of its vapor and its liquid, a screening; check it by the omega method of API 520 Annex C."
 msgstr "Pelepasan dua fase: orifis menjumlahkan luas untuk uap dan cairannya, sebagai penapisan awal; periksa dengan metode omega API 520 Lampiran C."
 
 #: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
@@ -1747,7 +1747,7 @@ msgid "Read with the local model"
 msgstr "Baca dengan model lokal"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/IsometricImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.cs
-msgid "Reading cancelled."
+msgid "Reading canceled."
 msgstr "Pembacaan dibatalkan."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DataSheetImportWindow.cs
@@ -2421,10 +2421,6 @@ msgid "To"
 msgstr "Ke"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Vapor fraction"
-msgstr "Fraksi uap"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Kind of process"
 msgstr "Jenis proses"
 
@@ -2534,7 +2530,7 @@ msgstr "OD / ID (in)"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
 #, csharp-format
-msgid "The lines can't be coloured by {0}."
+msgid "The lines can't be colored by {0}."
 msgstr "Jalur tidak dapat diwarnai menurut {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
@@ -2553,7 +2549,7 @@ msgstr "Batas atas skala harus berada di atas batas bawahnya."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
 #, csharp-format
-msgid "The colour mode doesn't have a change called {0}."
+msgid "The color mode doesn't have a change called {0}."
 msgstr "Mode warna tidak memiliki perubahan bernama {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
@@ -2577,7 +2573,7 @@ msgstr "Karakternya salah satu dari {0}, atau kosong."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
 #, csharp-format
-msgid "The colour of the coverall is one of {0}, or empty."
+msgid "The color of the coverall is one of {0}, or empty."
 msgstr "Warna coverall salah satu dari {0}, atau kosong."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
@@ -2909,7 +2905,7 @@ msgstr "Menulis kelas setiap titik..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
-msgid "The extraction of {0} was cancelled."
+msgid "The extraction of {0} was canceled."
 msgstr "Ekstraksi {0} dibatalkan."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
@@ -3055,7 +3051,7 @@ msgid "a fitted cylinder has two ends"
 msgstr "silinder yang dicocokkan memiliki dua ujung"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
-msgid "a fitted sphere has a centre"
+msgid "a fitted sphere has a center"
 msgstr "bola yang dicocokkan memiliki pusat"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
@@ -4061,7 +4057,7 @@ msgstr "Mengindeks titik"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudScene.cs
 #, csharp-format
-msgid "{0}: {1}, with colour."
+msgid "{0}: {1}, with color."
 msgstr "{0}: {1}, dengan warna."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudScene.cs
@@ -4170,7 +4166,7 @@ msgid "The file has a value type DWSIM does not read ({0})."
 msgstr "File memiliki jenis nilai yang tidak dibaca DWSIM ({0})."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/PointCloudReader.cs
-msgid "DWSIM did not find any point in the file: it expects one point per line, as x y z and then the intensity and the colour."
+msgid "DWSIM did not find any point in the file: it expects one point per line, as x y z and then the intensity and the color."
 msgstr "DWSIM tidak menemukan titik apa pun di file: DWSIM mengharapkan satu titik per baris, sebagai x y z lalu intensitas dan warna."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/PointCloudReader.cs
@@ -4339,6 +4335,9 @@ msgstr "Ekspor Pabrik 3D (GLB, IFC, Halaman Web, OBJ)..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D tertutup secara tak terduga dengan Vulkan atau Direct3D, yang terjadi pada beberapa driver grafis. DWSIM 3D dibuka lagi dengan OpenGL, dan DWSIM akan menggunakan OpenGL untuk DWSIM 3D mulai sekarang. Anda dapat mengubahnya di pengaturan."
+
+#~ msgid "Vapor fraction"
+#~ msgstr "Fraksi uap"
 
 #~ msgid "Make"
 #~ msgstr "Terapkan"

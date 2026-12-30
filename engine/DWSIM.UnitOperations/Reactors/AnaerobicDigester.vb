@@ -2763,7 +2763,7 @@ Namespace Reactors
                 Case "K_S_IN" : Return "Inorganic nitrogen half-saturation (kmol N/m³)"
                 Case "K_I_nh3" : Return "Free ammonia inhibition of the acetoclastic methanogens (kmol N/m³). " &
                                         "0.0018 is the ADM1 value for an inoculum that isn't adapted to ammonia; " &
-                                        "an acclimatised manure digester tolerates more."
+                                        "an acclimatized manure digester tolerates more."
                 Case "K_La" : Return "Gas-liquid mass transfer (1/d)"
                 Case "V_liq" : Return "Liquid volume (m³); the digester volume replaces it when set"
                 Case "V_gas" : Return "Headspace volume (m³)"

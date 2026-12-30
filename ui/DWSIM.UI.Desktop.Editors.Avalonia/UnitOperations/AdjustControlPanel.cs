@@ -209,7 +209,7 @@ namespace DWSIM.UI.Desktop.Editors
 
             Func<double, double> residual = x =>
             {
-                if (cancelled()) throw new TaskCanceledException("Adjust cancelled by the user.");
+                if (cancelled()) throw new TaskCanceledException("Adjust canceled by the user.");
 
                 adjust.ManipulatedObject.SetPropertyValue(adjust.ManipulatedObjectData.PropertyName, x);
 

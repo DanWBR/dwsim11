@@ -435,7 +435,7 @@ static func _mat_name(c: Color) -> String:
 func _write_obj(path: String) -> String:
 	var mtl_path := path.get_basename() + ".mtl"
 	var out := PackedStringArray(["# DWSIM 3D: %s" % (str(main.scene_name) if str(main.scene_name) != "" else "plant"),
-		"# metres, x east, y north, z up", "mtllib %s" % mtl_path.get_file()])
+		"# meters, x east, y north, z up", "mtllib %s" % mtl_path.get_file()])
 	var colours := {}
 	var base := 1
 	var groups := []

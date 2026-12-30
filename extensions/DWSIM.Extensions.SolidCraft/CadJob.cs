@@ -108,8 +108,8 @@ namespace DWSIM.Extensions.SolidCraft
                 }
                 catch (OperationCanceledException)
                 {
-                    outcome = L10n.T("Cancelled after {0}.", Duration(DateTime.Now - started));
-                    fs.ShowMessage(L10n.T("{0}: cancelled.", what), IFlowsheet.MessageType.Warning);
+                    outcome = L10n.T("Canceled after {0}.", Duration(DateTime.Now - started));
+                    fs.ShowMessage(L10n.T("{0}: canceled.", what), IFlowsheet.MessageType.Warning);
                 }
                 catch (Exception ex)
                 {
@@ -130,7 +130,7 @@ namespace DWSIM.Extensions.SolidCraft
         public void Cancel()
         {
             if (finished || cancel.IsCancellationRequested) return;
-            step = L10n.T("Cancelling...");
+            step = L10n.T("Canceling...");
             cancel.Cancel();
             lock (processes)
                 foreach (var p in processes) Kill(p);

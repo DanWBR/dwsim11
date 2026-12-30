@@ -263,12 +263,12 @@ Namespace UnitOperations
             AddDynamicProperty("Fire Case (API 521)", L10n.T("Pool fire around the vessel: heat to the liquid Q = C F A^0.82 on the wetted area within 7.6 m of grade (API 521), plus the flux below on the dry wall"), False, UnitOfMeasure.none, True.GetType())
             AddDynamicProperty("Fire Environment Factor", L10n.T("API 521 environment factor F: 1.0 bare vessel, 0.3 to 0.03 with insulation credit, 0 for earth-covered"), 1.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Fire Adequate Drainage", L10n.T("True: adequate drainage and prompt firefighting, C = 43200 W/m2 basis. False: C = 70900"), True, UnitOfMeasure.none, True.GetType())
-            AddDynamicProperty("Fire Dry Wall Heat Flux", L10n.T("Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapour"), 0.0, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Fire Dry Wall Heat Flux", L10n.T("Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapor"), 0.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Vessel Bottom Elevation", L10n.T("Height of the vessel bottom above grade; only wetted area below 7.6 m of grade counts for the fire heat"), 0.0, UnitOfMeasure.distance, 1.0.GetType())
             AddDynamicProperty("Wetted Area", L10n.T("Wall area in contact with liquid (read-only)"), 0.0, UnitOfMeasure.area, 1.0.GetType())
             AddDynamicProperty("Fire Heat Input", L10n.T("Heat from the fire absorbed by the liquid (read-only)"), 0.0, UnitOfMeasure.heatflow, 1.0.GetType())
             AddDynamicProperty("Wetted Wall Heat Transfer Coefficient", L10n.T("Liquid-side film coefficient used on the wetted wall (read-only)"), 0.0, UnitOfMeasure.heat_transf_coeff, 1.0.GetType())
-            AddDynamicProperty("Dry Wall Heat Transfer Coefficient", L10n.T("Vapour-side film coefficient used on the dry wall (read-only)"), 0.0, UnitOfMeasure.heat_transf_coeff, 1.0.GetType())
+            AddDynamicProperty("Dry Wall Heat Transfer Coefficient", L10n.T("Vapor-side film coefficient used on the dry wall (read-only)"), 0.0, UnitOfMeasure.heat_transf_coeff, 1.0.GetType())
             AddDynamicProperty("Wetted Wall Temperature", L10n.T("Temperature of the wetted wall segment (read-only)"), 298.15, UnitOfMeasure.temperature, 1.0.GetType())
             AddDynamicProperty("Dry Wall Temperature", L10n.T("Temperature of the dry wall segment (read-only)"), 298.15, UnitOfMeasure.temperature, 1.0.GetType())
             AddDynamicProperty("Minimum Fluid Temperature", L10n.T("Lowest content temperature seen since the content was (re)initialized (read-only)"), 0.0, UnitOfMeasure.temperature, 1.0.GetType())
@@ -276,7 +276,7 @@ Namespace UnitOperations
             AddDynamicProperty("Minimum Dry Wall Temperature", L10n.T("Lowest dry-wall temperature since the content was (re)initialized (read-only)"), 0.0, UnitOfMeasure.temperature, 1.0.GetType())
             AddDynamicProperty("Maximum Dry Wall Temperature", L10n.T("Highest dry-wall temperature since the content was (re)initialized; the fire-case metal check (read-only)"), 0.0, UnitOfMeasure.temperature, 1.0.GetType())
             AddDynamicProperty("Interface Level", L10n.T("Height of the heavy liquid layer above the vessel bottom when a third outlet draws it (read-only)"), 0.0, UnitOfMeasure.distance, 1.0.GetType())
-            AddDynamicProperty("Initialize at Liquid Level", L10n.T("With Initialize using Inlet Stream, build the first content with the inlet liquid up to the Liquid Level and its vapour above it (an all-liquid inlet gets a blanket of the vapour it would first give off, at the inlet pressure), instead of the inlet mixture filling the volume"), False, UnitOfMeasure.none, True.GetType())
+            AddDynamicProperty("Initialize at Liquid Level", L10n.T("With Initialize using Inlet Stream, build the first content with the inlet liquid up to the Liquid Level and its vapor above it (an all-liquid inlet gets a blanket of the vapor it would first give off, at the inlet pressure), instead of the inlet mixture filling the volume"), False, UnitOfMeasure.none, True.GetType())
 
         End Sub
 

@@ -74,7 +74,7 @@ const SHORTCUTS := [
 	["Layers", [
 		["L", "All labels (else the selected ones)"],
 		["V", "Values on the plant"],
-		["Shift+V", "Colour the plant by a process variable"],
+		["Shift+V", "Color the plant by a process variable"],
 		["X", "Spacing check between the equipment"],
 		["Shift+X", "Maintenance envelopes and crane pads"],
 		["Shift+M", "Measure between two points of the plant"],

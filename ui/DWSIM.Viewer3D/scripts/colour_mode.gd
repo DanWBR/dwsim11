@@ -383,7 +383,7 @@ func _build_panel() -> void:
 	head.add_theme_constant_override("separation", 8)
 	box.add_child(head)
 	var by := Label.new()
-	by.text = "Colour by"
+	by.text = "Color by"
 	by.add_theme_color_override("font_color", Color(0.11, 0.15, 0.2))
 	by.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(by)

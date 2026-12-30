@@ -295,7 +295,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud
                 }
             }
             block.Flush();
-            if (info.Count == 0) throw new InvalidDataException(L10n.T("DWSIM did not find any point in the file: it expects one point per line, as x y z and then the intensity and the colour."));
+            if (info.Count == 0) throw new InvalidDataException(L10n.T("DWSIM did not find any point in the file: it expects one point per line, as x y z and then the intensity and the color."));
             return info;
         }
 

@@ -338,7 +338,7 @@ Namespace Reactors.ADM1
             Try
                 xsol = splex.ComputeMin(Function(xi) evalObjective(xi), vars.ToArray())
             Catch ex As Exception
-                res.Message = "Optimiser failed: " & ex.Message
+                res.Message = "Optimizer failed: " & ex.Message
                 xsol = bestX
             End Try
 

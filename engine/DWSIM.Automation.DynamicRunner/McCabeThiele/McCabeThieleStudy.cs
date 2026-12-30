@@ -555,7 +555,7 @@ namespace DWSIM.Automation.DynamicRunner.McCabeThiele
             sb.AppendLine("Minimum stages at total reflux Nmin = " + r.MinimumStages + " (including the reboiler)");
             sb.AppendLine("Theoretical stages N = " + r.TheoreticalStages + " (including the reboiler), feed on stage " + r.FeedStage + " from the top");
             sb.AppendLine("Operating lines meet at x = " + r.IntersectionX.ToString("F4", ci) + ", y = " + r.IntersectionY.ToString("F4", ci));
-            if (input.MurphreeEfficiency < 1) sb.AppendLine("Murphree vapour efficiency " + input.MurphreeEfficiency.ToString("F3", ci) + ": stages stepped on the pseudo-equilibrium curve");
+            if (input.MurphreeEfficiency < 1) sb.AppendLine("Murphree vapor efficiency " + input.MurphreeEfficiency.ToString("F3", ci) + ": stages stepped on the pseudo-equilibrium curve");
             if (!double.IsNaN(r.Azeotrope)) sb.AppendLine("Azeotrope at x = " + r.Azeotrope.ToString("F4", ci));
             sb.AppendLine();
             sb.AppendLine("Stage   x        y        T (K)    section");

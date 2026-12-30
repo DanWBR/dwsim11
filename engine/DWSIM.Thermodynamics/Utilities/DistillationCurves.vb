@@ -580,7 +580,7 @@ Namespace Utilities.PetroleumProperties
                 props.TrueVaporPressure = Convert.ToDouble(pp.DW_CalcBubP(z, 310.95, Patm)(4))
                 props.ReidVaporPressure = PetroleumCorrelations.ReidVaporPressure(props.TrueVaporPressure)
             Catch ex As Exception
-                res.Messages.Add("The vapour pressure could not be calculated (" & ex.Message & ").")
+                res.Messages.Add("The vapor pressure could not be calculated (" & ex.Message & ").")
             End Try
 
             Dim meabp = props.MeanAverageBoilingPoint

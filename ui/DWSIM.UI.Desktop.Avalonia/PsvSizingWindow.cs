@@ -77,7 +77,7 @@ public sealed class PsvSizingWindow : Window
         p.CreateAndAddTextBoxRow(_nf, "Overpressure (% of the gauge set pressure)", _overpressure,
             (tb, e) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _overpressure = v; });
         p.CreateAndAddDescriptionRow("API 520 relieving pressure: P1 = set pressure (gauge) x (1 + overpressure) + 1 atm, absolute.");
-        p.CreateAndAddDescriptionRow("The API 520 gas equation assumes an ideal gas with an ideal-gas k = Cp/Cv. The tool passes the real Cp/Cv of the vapour, so near-critical or dense gases (Z far from 1, large Cp/Cv) need a check by the direct integration (HDI) method of API 520 Annex B.");
+        p.CreateAndAddDescriptionRow("The API 520 gas equation assumes an ideal gas with an ideal-gas k = Cp/Cv. The tool passes the real Cp/Cv of the vapor, so near-critical or dense gases (Z far from 1, large Cp/Cv) need a check by the direct integration (HDI) method of API 520 Annex B.");
 
         _btnRun = new Button
         {

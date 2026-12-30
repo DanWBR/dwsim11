@@ -218,7 +218,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud
             var points = index.Stations.Count > 1
                 ? L10n.N("{0} point from {1} scanner positions", "{0} points from {1} scanner positions", index.Count, count, index.Stations.Count.ToString(inv))
                 : L10n.N("{0} point", "{0} points", index.Count, count);
-            var text = index.HasColor ? L10n.T("{0}: {1}, with colour.", file, points)
+            var text = index.HasColor ? L10n.T("{0}: {1}, with color.", file, points)
                 : index.HasIntensity ? L10n.T("{0}: {1}, with intensity.", file, points)
                 : L10n.T("{0}: {1}.", file, points);
             if (index.Warnings.Count > 0) text += " " + string.Join(" ", index.Warnings);

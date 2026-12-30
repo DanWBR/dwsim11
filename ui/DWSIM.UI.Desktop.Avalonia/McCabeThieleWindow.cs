@@ -191,7 +191,7 @@ public sealed class McCabeThieleWindow : Window
         p.CreateAndAddLabelRow("Feed and products (mole fraction of the light key)");
         _xfBox = p.CreateAndAddTextBoxRow(_nf, "Feed composition xF", _in.FeedComposition, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.FeedComposition = v; });
         _qBox = p.CreateAndAddTextBoxRow(_nf, "Feed quality q", _in.FeedQuality, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.FeedQuality = v; });
-        p.CreateAndAddDescriptionRow("q is the liquid fraction the feed adds to the stripping section: 1 for a saturated liquid, 0 for a saturated vapour, between them for a two-phase feed, above 1 for a subcooled liquid, below 0 for a superheated vapour. The q-line through (xF, xF) has slope q/(q - 1).");
+        p.CreateAndAddDescriptionRow("q is the liquid fraction the feed adds to the stripping section: 1 for a saturated liquid, 0 for a saturated vapor, between them for a two-phase feed, above 1 for a subcooled liquid, below 0 for a superheated vapor. The q-line through (xF, xF) has slope q/(q - 1).");
         _xdBox = p.CreateAndAddTextBoxRow(_nf, "Distillate composition xD", _in.DistillateComposition, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.DistillateComposition = v; });
         _xbBox = p.CreateAndAddTextBoxRow(_nf, "Bottoms composition xB", _in.BottomsComposition, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.BottomsComposition = v; });
 
@@ -203,7 +203,7 @@ public sealed class McCabeThieleWindow : Window
         p.CreateAndAddDescriptionRow("The rectifying line runs from (xD, xD) with slope R/(R + 1). At the minimum reflux it passes through the point where the q-line meets the equilibrium curve, the pinch, and the stages there never end. Design columns run at 1.2 to 1.5 times the minimum.");
 
         p.CreateAndAddLabelRow("Stages");
-        p.CreateAndAddTextBoxRow(_nf, "Murphree vapour efficiency (1 = ideal stages)", _in.MurphreeEfficiency, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.MurphreeEfficiency = v; });
+        p.CreateAndAddTextBoxRow(_nf, "Murphree vapor efficiency (1 = ideal stages)", _in.MurphreeEfficiency, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.MurphreeEfficiency = v; });
         p.CreateAndAddDescriptionRow("Below 1 the stages are stepped between the operating line and a pseudo-equilibrium curve that covers only that fraction of the distance to the true curve, which is how real trays fall short of equilibrium.");
         p.CreateAndAddTextBoxRow(_nf, "Points on the equilibrium curve", _in.Points, (tb, _) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _in.Points = (int)v; });
         return p;
@@ -309,7 +309,7 @@ public sealed class McCabeThieleWindow : Window
         _plot.Clear();
         _plot.PlotTitle = "McCabe-Thiele diagram: " + _in.LightKey + " / " + _in.HeavyKey;
         _plot.XAxisTitle = "x, mole fraction of " + _in.LightKey + " in the liquid";
-        _plot.YAxisTitle = "y, mole fraction of " + _in.LightKey + " in the vapour";
+        _plot.YAxisTitle = "y, mole fraction of " + _in.LightKey + " in the vapor";
         _plot.AddSeries(L10n.T("Equilibrium"), r.EquilibriumX, r.EquilibriumY);
         _plot.AddSeries(L10n.T("y = x"), new[] { 0.0, 1.0 }, new[] { 0.0, 1.0 }, false, new[] { 3.0, 3.0 });
         _plot.AddSeries(L10n.T("Rectifying line"), r.RectifyingX, r.RectifyingY);

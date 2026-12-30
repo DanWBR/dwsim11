@@ -65,7 +65,7 @@ public sealed class SeparatorSizingWindow : Window
         _orientation = p.CreateAndAddDropDownRow("Orientation", new List<string> { "Vertical", "Horizontal" }, 0, null);
 
         p.CreateAndAddLabelRow("Design Parameters");
-        p.CreateAndAddDescriptionRow("Vessel: the diameter is the larger of what the gas velocity needs (Souders-Brown) and what holds the liquid for the residence time at the aspect ratio below, with one diameter of vapour space above the liquid. Vertical: height = L/D x diameter. Horizontal: length = L/D x diameter, liquid level found where gas area and liquid holdup agree.");
+        p.CreateAndAddDescriptionRow("Vessel: the diameter is the larger of what the gas velocity needs (Souders-Brown) and what holds the liquid for the residence time at the aspect ratio below, with one diameter of vapor space above the liquid. Vertical: height = L/D x diameter. Horizontal: length = L/D x diameter, liquid level found where gas area and liquid holdup agree.");
         p.CreateAndAddTextBoxRow(_nf, "Length / Diameter Ratio", _input.LengthToDiameter,
             (tb, e) => { if (UtilityHelpers.TryVal(tb.Text, out var v)) _input.LengthToDiameter = v; });
         p.CreateAndAddTextBoxRow(_nf, "Souders-Brown K (m/s)", _input.KFactor,

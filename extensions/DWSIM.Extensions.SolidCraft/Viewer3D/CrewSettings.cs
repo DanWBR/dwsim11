@@ -130,7 +130,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (string.IsNullOrWhiteSpace(m.Name)) throw new ArgumentException(L10n.T("A member of the crew needs a name."));
             if (!Roles.Contains(m.Role)) throw new ArgumentException(L10n.T("The role is one of {0}.", string.Join(", ", Roles)));
             if (!string.IsNullOrEmpty(m.Model) && !Models.Contains(m.Model)) throw new ArgumentException(L10n.T("The character is one of {0}, or empty.", string.Join(", ", Models)));
-            if (!string.IsNullOrEmpty(m.Cloth) && !Cloths.Contains(m.Cloth)) throw new ArgumentException(L10n.T("The colour of the coverall is one of {0}, or empty.", string.Join(", ", Cloths)));
+            if (!string.IsNullOrEmpty(m.Cloth) && !Cloths.Contains(m.Cloth)) throw new ArgumentException(L10n.T("The color of the coverall is one of {0}, or empty.", string.Join(", ", Cloths)));
         }
 
         /// <summary>The crew as the scene carries it ("crew").</summary>

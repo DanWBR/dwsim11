@@ -55,7 +55,7 @@ public sealed class PlantSystemsWindow : Window
     private readonly DataGrid _proposals = new();
     private readonly ComboBox _filter = new() { MinWidth = 220 };
     private readonly RadioButton _viewOff = new() { Content = "Hide the systems", GroupName = "PlantSystemsView" };
-    private readonly RadioButton _viewColour = new() { Content = "Colour by system", GroupName = "PlantSystemsView" };
+    private readonly RadioButton _viewColour = new() { Content = "Color by system", GroupName = "PlantSystemsView" };
     private readonly RadioButton _viewFocus = new() { Content = "Show one system", GroupName = "PlantSystemsView" };
     private readonly ComboBox _focus = new() { MinWidth = 220 };
     private readonly Border _proposalPanel = new() { IsVisible = false };
@@ -82,12 +82,12 @@ public sealed class PlantSystemsWindow : Window
         _systems.Height = 200;
         _systems.Columns.Add(new DataGridTemplateColumn
         {
-            Header = "Colour",
+            Header = "Color",
             Width = new DataGridLength(84),
             CellTemplate = new FuncDataTemplate<SysRow>((row, _) =>
             {
                 var b = new Button { Width = 40, Height = 20, Padding = new Thickness(0), Background = row?.Swatch, BorderBrush = Brushes.Gray, BorderThickness = new Thickness(1) };
-                ToolTip.SetTip(b, L10n.T("Choose the colour of the system."));
+                ToolTip.SetTip(b, L10n.T("Choose the color of the system."));
                 b.Click += (_, _) => { if (row != null) PickColour(row, b); };
                 return b;
             })
@@ -185,7 +185,7 @@ public sealed class PlantSystemsWindow : Window
 
         var propose = new Button { Content = "Propose Systems" };
         propose.Classes.Add("panel");
-        ToolTip.SetTip(propose, L10n.T("Lists the objects that DWSIM recognises as parts of an auxiliary system. Nothing changes until you apply them."));
+        ToolTip.SetTip(propose, L10n.T("Lists the objects that DWSIM recognizes as parts of an auxiliary system. Nothing changes until you apply them."));
         propose.Click += (_, _) => ShowProposals();
         var filterRow = new DockPanel();
         var filterLabel = new TextBlock { Text = "Show", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
@@ -484,7 +484,7 @@ public sealed class PlantSystemsWindow : Window
         _proposals.ItemsSource = rows;
         _proposals.IsVisible = rows.Count > 0;
         _proposalNote.Text = rows.Count == 0
-            ? L10n.T("DWSIM didn't find any object to propose: the objects it recognises are already in a system.")
+            ? L10n.T("DWSIM didn't find any object to propose: the objects it recognizes are already in a system.")
             : L10n.N("DWSIM proposes a system for {0} object. Uncheck the ones you don't want and apply the rest.",
                      "DWSIM proposes a system for {0} objects. Uncheck the ones you don't want and apply the rest.", rows.Count, rows.Count);
         _proposalPanel.IsVisible = true;

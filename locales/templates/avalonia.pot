@@ -1058,7 +1058,7 @@ msgid "Memory Usage:"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AboutWindow.axaml
-msgid "Acknowledgements"
+msgid "Acknowledgments"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AboutWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
@@ -1880,7 +1880,7 @@ msgid "Models"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "The rating reads the vapour and liquid flows and properties of every stage from the last solution of the column. Solve the flowsheet first."
+msgid "The rating reads the vapor and liquid flows and properties of every stage from the last solution of the column. Solve the flowsheet first."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
@@ -1904,7 +1904,7 @@ msgid "Usual values: 130 to 170 valves per m2 (12 to 16 per ft2), 1.5 in holes, 
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "Dauphine: riser, reversal and dry slot drops corrected for the wet cap (Ludwig eqs. 8-232 to 8-237); the cap must not exceed the riser plus reversal plus slot height, or the vapour blows under the shroud ring."
+msgid "Dauphine: riser, reversal and dry slot drops corrected for the wet cap (Ludwig eqs. 8-232 to 8-237); the cap must not exceed the riser plus reversal plus slot height, or the vapor blows under the shroud ring."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
@@ -1916,7 +1916,7 @@ msgid "Fair's chart on the net area, with the surface tension correction; it was
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "Glitsch: the vapour capacity factor CAF_0 of Bulletin 4900 Figure 5 for the tray spacing and vapour density, times the system factor below."
+msgid "Glitsch: the vapor capacity factor CAF_0 of Bulletin 4900 Figure 5 for the tray spacing and vapor density, times the system factor below."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
@@ -1948,7 +1948,7 @@ msgid "Minimum downcomer residence time (s)"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "Turndown for the weeping check (min / design vapour)"
+msgid "Turndown for the weeping check (min / design vapor)"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
@@ -2028,7 +2028,7 @@ msgid "Liquid diffusivity (m2/s, 0 = estimate)"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
-msgid "Vapour diffusivity (m2/s, 0 = estimate)"
+msgid "Vapor diffusivity (m2/s, 0 = estimate)"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
@@ -2761,7 +2761,7 @@ msgid "The vessel is filled with the composition of the stream you pick, flashed
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
-msgid "With a two-phase flash the liquid fills this share of the volume and the vapour the rest. A single-phase fluid fills the whole vessel."
+msgid "With a two-phase flash the liquid fills this share of the volume and the vapor the rest. A single-phase fluid fills the whole vessel."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
@@ -3288,11 +3288,11 @@ msgid "The equation is evaluated in its textbook form, P = RT/(V - b) - a(T)/((V
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs
-msgid "van der Waals (1873) has the loop and the critical point but a poor vapour pressure and Zc = 3/8. Redlich-Kwong adds the 1/sqrt(T) attraction. Soave replaced it by alpha(T, omega) fitted to vapour pressures; Peng-Robinson moved the volume terms to fix liquid densities and gives Zc = 0.307."
+msgid "van der Waals (1873) has the loop and the critical point but a poor vapor pressure and Zc = 3/8. Redlich-Kwong adds the 1/sqrt(T) attraction. Soave replaced it by alpha(T, omega) fitted to vapor pressures; Peng-Robinson moved the volume terms to fix liquid densities and gives Zc = 0.307."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs
-msgid "Below Tc the isotherm loops: the equation has three volume roots between the liquid and the vapour, and the flat line the Maxwell construction draws across the loop, at equal fugacity of the two roots, is the saturation pressure the equation predicts. At Tc the loop shrinks to an inflection; above it there is one root at every pressure and the fluid doesn't condense."
+msgid "Below Tc the isotherm loops: the equation has three volume roots between the liquid and the vapor, and the flat line the Maxwell construction draws across the loop, at equal fugacity of the two roots, is the saturation pressure the equation predicts. At Tc the loop shrinks to an inflection; above it there is one root at every pressure and the fluid doesn't condense."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs
@@ -3377,7 +3377,7 @@ msgid "Streams, separators, heaters and coolers, heat exchangers, pumps, compres
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs
-msgid "White, or dark grey with the dark theme."
+msgid "White, or dark gray with the dark theme."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs
@@ -3392,7 +3392,7 @@ msgstr ""
 msgid "Same as the interface theme"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Color"
 msgstr ""
 
@@ -3532,7 +3532,7 @@ msgid "{0}: {1} blocker(s), {2} warning(s), {3} note(s)."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
-msgid "Every catalogued object has all the values its calculation mode reads."
+msgid "Every cataloged object has all the values its calculation mode reads."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
@@ -3542,7 +3542,7 @@ msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
 #, csharp-format
-msgid "{0} object(s) of types not catalogued; check their editors."
+msgid "{0} object(s) of types not cataloged; check their editors."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
@@ -3560,7 +3560,7 @@ msgid "{0} of {1} required specification(s) set"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
-msgid "specifications not catalogued for this type"
+msgid "specifications not cataloged for this type"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml.cs
@@ -4013,7 +4013,7 @@ msgid "Close All Opened _Editors"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Colour Streams _By"
+msgid "Color Streams _By"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
@@ -4029,7 +4029,7 @@ msgid "_Pressure"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "_Vapour Fraction"
+msgid "_Vapor Fraction"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
@@ -4049,7 +4049,7 @@ msgid "_Hide the Systems"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "_Colour by System"
+msgid "_Color by System"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
@@ -5826,7 +5826,7 @@ msgid "The diagram is drawn in the mole fraction of the light key, the more vola
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs
-msgid "q is the liquid fraction the feed adds to the stripping section: 1 for a saturated liquid, 0 for a saturated vapour, between them for a two-phase feed, above 1 for a subcooled liquid, below 0 for a superheated vapour. The q-line through (xF, xF) has slope q/(q - 1)."
+msgid "q is the liquid fraction the feed adds to the stripping section: 1 for a saturated liquid, 0 for a saturated vapor, between them for a two-phase feed, above 1 for a subcooled liquid, below 0 for a superheated vapor. The q-line through (xF, xF) has slope q/(q - 1)."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs
@@ -5862,7 +5862,7 @@ msgid "R / Rmin"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs
-msgid "Murphree vapour efficiency (1 = ideal stages)"
+msgid "Murphree vapor efficiency (1 = ideal stages)"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs
@@ -6483,7 +6483,7 @@ msgid "Plant systems"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
-msgid "Choose the colour of the system."
+msgid "Choose the color of the system."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
@@ -6503,7 +6503,7 @@ msgid "Opens the wizard that adds relief, drainage, effluent treatment and utili
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
-msgid "Lists the objects that DWSIM recognises as parts of an auxiliary system. Nothing changes until you apply them."
+msgid "Lists the objects that DWSIM recognizes as parts of an auxiliary system. Nothing changes until you apply them."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
@@ -6542,7 +6542,7 @@ msgid "The documents couldn't be made: {0}"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
-msgid "DWSIM didn't find any object to propose: the objects it recognises are already in a system."
+msgid "DWSIM didn't find any object to propose: the objects it recognizes are already in a system."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
@@ -6571,15 +6571,11 @@ msgid "Hide the systems"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
-msgid "Colour by system"
+msgid "Color by system"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Show one system"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Colour"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
@@ -7487,7 +7483,7 @@ msgid "API 520 relieving pressure: P1 = set pressure (gauge) x (1 + overpressure
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs
-msgid "The API 520 gas equation assumes an ideal gas with an ideal-gas k = Cp/Cv. The tool passes the real Cp/Cv of the vapour, so near-critical or dense gases (Z far from 1, large Cp/Cv) need a check by the direct integration (HDI) method of API 520 Annex B."
+msgid "The API 520 gas equation assumes an ideal gas with an ideal-gas k = Cp/Cv. The tool passes the real Cp/Cv of the vapor, so near-critical or dense gases (Z far from 1, large Cp/Cv) need a check by the direct integration (HDI) method of API 520 Annex B."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs
@@ -7885,7 +7881,7 @@ msgid "Downloading Phase-Equilibrium Database"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
-msgid "Cancelling..."
+msgid "Canceling..."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
@@ -7929,7 +7925,7 @@ msgid "No logo"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
-msgid "Write the colour as #RRGGBB, or leave it empty for the colour of the program."
+msgid "Write the color as #RRGGBB, or leave it empty for the color of the program."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
@@ -8380,7 +8376,7 @@ msgid "The vessel must be connected and solved: the inlet and the two outlet str
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
-msgid "Vessel: the diameter is the larger of what the gas velocity needs (Souders-Brown) and what holds the liquid for the residence time at the aspect ratio below, with one diameter of vapour space above the liquid. Vertical: height = L/D x diameter. Horizontal: length = L/D x diameter, liquid level found where gas area and liquid holdup agree."
+msgid "Vessel: the diameter is the larger of what the gas velocity needs (Souders-Brown) and what holds the liquid for the residence time at the aspect ratio below, with one diameter of vapor space above the liquid. Vertical: height = L/D x diameter. Horizontal: length = L/D x diameter, liquid level found where gas area and liquid holdup agree."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs
@@ -9227,7 +9223,7 @@ msgid "The D1160 conversion (API figure 3A2.1) works at 10 mmHg; other pressures
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs
-msgid "By flash, each EFV point is the temperature where the vapour is that share of the stream's standard liquid volume."
+msgid "By flash, each EFV point is the temperature where the vapor is that share of the stream's standard liquid volume."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs
@@ -10074,19 +10070,19 @@ msgid "Convert to a Markdown text block"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Text colour"
+msgid "Text color"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Background colour"
+msgid "Background color"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Border colour"
+msgid "Border color"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
-msgid "Fill colour"
+msgid "Fill color"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs
@@ -12918,7 +12914,7 @@ msgid "Ambient T ({0})"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs
-msgid "Direction in plan, degrees from +X towards +Y (east = 0, north = 90)"
+msgid "Direction in plan, degrees from +X toward +Y (east = 0, north = 90)"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs

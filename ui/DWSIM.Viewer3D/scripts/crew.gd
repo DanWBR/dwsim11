@@ -45,7 +45,7 @@ const ROLE_IDS := ["operator", "mechanic", "engineer"]
 const MODEL_NAMES := ["Any character", "Character A", "Character B", "Character C", "Character D"]
 const MODEL_IDS := ["", "operator-a", "operator-b", "operator-c", "operator-d"]
 const CLOTH_IDS := ["", "orange", "red", "royal blue", "navy", "grey", "green", "khaki"]
-const CLOTH_NAMES := ["Colours of the role", "Orange", "Red", "Royal blue", "Navy", "Grey", "Green", "Khaki"]
+const CLOTH_NAMES := ["Colors of the role", "Orange", "Red", "Royal blue", "Navy", "Gray", "Green", "Khaki"]
 
 
 func _init(owner_main: Node3D) -> void:

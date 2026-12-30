@@ -587,7 +587,7 @@ namespace DWSIM.Automation.DynamicRunner.ColumnInternals
             r.Entrainment = FairEntrainment(r.FlowParameter, r.FloodFraction);
             r.EntrainmentEfficiencyFactor = EntrainmentEfficiencyFactor(r.Entrainment, murphreeEfficiency);
 
-            if (r.FloodFraction > 1.0) r.Warnings.Add("Entrainment flooding: the vapour velocity exceeds the flooding velocity.");
+            if (r.FloodFraction > 1.0) r.Warnings.Add("Entrainment flooding: the vapor velocity exceeds the flooding velocity.");
             else if (r.FloodFraction > 0.85) r.Warnings.Add("Fraction of flood above 0.85.");
             if (r.DowncomerBackup > r.DowncomerBackupLimit) r.Warnings.Add("Downcomer backup exceeds half the tray spacing plus the weir height (downcomer flooding).");
             if (r.DowncomerResidenceTime < minResidenceTime) r.Warnings.Add("Downcomer residence time below " + minResidenceTime.ToString("0.#") + " s.");
@@ -677,7 +677,7 @@ namespace DWSIM.Automation.DynamicRunner.ColumnInternals
 
             TrayFinish(s, sp, r, Ad, lw, minResidenceTime, murphreeEfficiency, 0.0);
             if (r.WeepRatioTurndown < 1.0) r.Warnings.Add("At turndown the valves stay closed: expect weeping through the valve crevices.");
-            else if (r.UnitReference * turndown < 0.4) r.Warnings.Add("Unit reference below 40 % at turndown: the vapour may channel through part of the valves (Kister asks 40, 60 and 80 % for one, two and four passes).");
+            else if (r.UnitReference * turndown < 0.4) r.Warnings.Add("Unit reference below 40 % at turndown: the vapor may channel through part of the valves (Kister asks 40, 60 and 80 % for one, two and four passes).");
             return r;
         }
 
@@ -759,11 +759,11 @@ namespace DWSIM.Automation.DynamicRunner.ColumnInternals
             r.Regime = "Glitsch " + (s.ValveVenturi ? "V-4" : "V-1") + ": jet flood " + (r.FloodFraction * 100).ToString("0") + " %, downcomer " + (r.DowncomerFloodFraction * 100).ToString("0")
                 + " %, dry drop " + (r.DryDropLimitRatio * 100).ToString("0") + " % of its limit, " + (partOpen > k2 * x ? "units part open" : "units fully open");
 
-            if (r.FloodFraction > 1.0) r.Warnings.Add("Jet flooding: the vapour load exceeds the Glitsch flood capacity at this liquid rate.");
+            if (r.FloodFraction > 1.0) r.Warnings.Add("Jet flooding: the vapor load exceeds the Glitsch flood capacity at this liquid rate.");
             else if (r.FloodFraction > 0.82) r.Warnings.Add("Per cent of flood above 82, the most the manual recommends for a new design (77 in vacuum).");
             if (r.DowncomerFloodFraction > 1.0) r.Warnings.Add("The liquid load exceeds the downcomer design velocity times the downcomer area.");
             if (r.DryDropLimitRatio > 1.0) r.Warnings.Add("Dry pressure drop above 0.2 times the tray spacing, the Glitsch capacity limit by pressure drop (too few valves).");
-            if (r.DowncomerBackup > r.DowncomerBackupLimit) r.Warnings.Add("Downcomer backup above " + (limitFrac * 100).ToString("0") + " % of the tray spacing, the manual's limit at this vapour density.");
+            if (r.DowncomerBackup > r.DowncomerBackupLimit) r.Warnings.Add("Downcomer backup above " + (limitFrac * 100).ToString("0") + " % of the tray spacing, the manual's limit at this vapor density.");
             if (r.DowncomerResidenceTime < minResidenceTime) r.Warnings.Add("Downcomer residence time below " + minResidenceTime.ToString("0.#") + " s.");
             if (r.WeepRatioTurndown < 1.0) r.Warnings.Add("Below the Glitsch leakage point at turndown: about 25 % of the liquid leaks and the efficiency drops by about 10 %.");
             if (r.Entrainment > 0.1) r.Warnings.Add("Fractional entrainment above 0.1 (Fair's chart); the efficiency penalty is large.");
@@ -868,8 +868,8 @@ namespace DWSIM.Automation.DynamicRunner.ColumnInternals
             r.Regime = "slots " + (r.SlotOpeningFraction * 100.0).ToString("0") + " % open, " + (r.SlotLoad * 100.0).ToString("0") + " % of the slot capacity";
 
             TrayFinish(s, sp, r, Ad, lw, minResidenceTime, murphreeEfficiency, r.LiquidGradient);   // Ludwig eq. 8-245
-            if (r.SlotLoad > 1.0) r.Warnings.Add("Vapour load above the slot capacity: the slots are fully open and the vapour blows under the cap skirt.");
-            if (!double.IsNaN(r.CapDropLimit) && r.DryPressureDrop > r.CapDropLimit) r.Warnings.Add("Wet cap drop above the riser, reversal and slot height sum: the vapour blows under the shroud ring.");
+            if (r.SlotLoad > 1.0) r.Warnings.Add("Vapor load above the slot capacity: the slots are fully open and the vapor blows under the cap skirt.");
+            if (!double.IsNaN(r.CapDropLimit) && r.DryPressureDrop > r.CapDropLimit) r.Warnings.Add("Wet cap drop above the riser, reversal and slot height sum: the vapor blows under the shroud ring.");
             if (r.SlotOpening * Math.Pow(turndown, 2.0 / 3.0) < 12.7) r.Warnings.Add("Slot opening below 0.5 in at turndown: the tray may pulse.");
             if (r.VaporDistributionRatio > 0.5) r.Warnings.Add("Liquid gradient above half the cap drop: the inlet caps may stop bubbling (Bolles keeps delta/h_c below 0.5).");
             if (r.DynamicSeal < 12.7) r.Warnings.Add("Dynamic slot seal below 0.5 in; the caps may cone (Bolles' Table 8-18 asks 0.5 to 1.5 in in vacuum, more at pressure).");

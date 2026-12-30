@@ -484,7 +484,7 @@ Namespace UnitOperations
 
             AddDynamicProperty("Actuator Delay", L10n.T("Valve Actuator Delay (dead time in seconds). Set to 0 to disable."), 0, UnitOfMeasure.time, 1.0.GetType())
             AddDynamicProperty("Actuator Time Constant", L10n.T("First-order lag time constant for actuator response (s). Set to 0 for instantaneous."), 0.0, UnitOfMeasure.time, 1.0.GetType())
-            AddDynamicProperty("Opening Setpoint", L10n.T("Target valve opening (%). Actuator moves towards this value."), 100.0, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Opening Setpoint", L10n.T("Target valve opening (%). Actuator moves toward this value."), 100.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Cavitation Alarm", L10n.T("True if cavitation is detected (dP > FL^2*(P1-Pv))."), False, UnitOfMeasure.none, True.GetType())
             AddDynamicProperty("Liquid Pressure Recovery Factor FL", L10n.T("Liquid pressure recovery factor (typically 0.8-0.95)."), 0.9, UnitOfMeasure.none, 1.0.GetType())
 

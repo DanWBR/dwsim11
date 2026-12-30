@@ -741,7 +741,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             }
             catch (OperationCanceledException)
             {
-                _importNote = L10n.T("The search was cancelled.");
+                _importNote = L10n.T("The search was canceled.");
             }
             catch (Exception ex)
             {
@@ -762,7 +762,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             }
             catch (OperationCanceledException)
             {
-                _importNote = L10n.T("The download was cancelled.");
+                _importNote = L10n.T("The download was canceled.");
             }
             catch (Exception ex)
             {
@@ -802,7 +802,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             }
             catch (OperationCanceledException)
             {
-                _importNote = L10n.T("The import was cancelled.");
+                _importNote = L10n.T("The import was canceled.");
             }
             catch (Exception ex)
             {

@@ -805,7 +805,7 @@ Namespace UnitOperations
             AddDynamicProperty("Reset Content", L10n.T("Discards the current holdup at the next run step and builds it again as on a first run (see Initialize using Inlet Stream)."), False, UnitOfMeasure.none, True.GetType())
             AddDynamicProperty("Rotational Inertia", L10n.T("Moment of inertia J of the pump+motor assembly (kg.m2). Set to 0 for instantaneous speed changes."), 0.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Current Speed", L10n.T("Current rotational speed (RPM)."), 1450.0, UnitOfMeasure.none, 1.0.GetType())
-            AddDynamicProperty("Target Speed", L10n.T("Target rotational speed (RPM). Speed ramps towards this value based on inertia."), 1450.0, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Target Speed", L10n.T("Target rotational speed (RPM). Speed ramps toward this value based on inertia."), 1450.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Motor Torque", L10n.T("Available motor torque (N.m)."), 100.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Rated Speed", L10n.T("Speed (RPM) at which the pump delivers its full pressure rise. The dynamic pressure rise scales with (Current Speed / Rated Speed)^2, so a pump coasting down loses head."), 1450.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Integrate Casing Holdup", L10n.T("Integrates the casing volume as a capacity. When False (default) the pump passes the flow through and adds its head to the inlet pressure."), False, UnitOfMeasure.none, True.GetType())
@@ -1528,7 +1528,7 @@ Namespace UnitOperations
             'pump would report zero power and a meaningless outlet, so it stops here instead.
             If msin.Phases(0).Properties.massflow.GetValueOrDefault() > 0.0 AndAlso
                 msin.Phases(1).Properties.massflow.GetValueOrDefault() <= 0.0 Then
-                Throw New ArgumentException(L10n.T("The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurise the feed until it condenses, or use a compressor if it is a gas."))
+                Throw New ArgumentException(L10n.T("The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurize the feed until it condenses, or use a compressor if it is a gas."))
             End If
 
             Me.PropertyPackage.CurrentMaterialStream = msin

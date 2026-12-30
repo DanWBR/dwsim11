@@ -828,7 +828,7 @@ out:        d2 = Date.Now
             IObj?.Paragraphs.Add("where:")
 
             IObj?.Paragraphs.Add("<math_inline>z_{i}</math_inline> is the mole fraction of component i in the feed liquid (assumed to be known);")
-            IObj?.Paragraphs.Add("<math_inline>\beta</math_inline> is the fraction of feed that is vaporised;")
+            IObj?.Paragraphs.Add("<math_inline>\beta</math_inline> is the fraction of feed that is vaporized;")
             IObj?.Paragraphs.Add("<math_inline>K_{i}</math_inline> is the equilibrium constant of component i.")
 
             IObj?.Paragraphs.Add("The equilibrium constants K<sub>i</sub> are in general functions of many parameters, though the most important is arguably temperature; they are defined as:")

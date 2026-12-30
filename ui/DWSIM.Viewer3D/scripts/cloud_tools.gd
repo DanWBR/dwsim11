@@ -359,7 +359,7 @@ func result_text() -> String:
 			"line":
 				var path: Array = fit.get("path", [])
 				lines.append_array(_pipe_lines(float(fit.get("radius", 0.0)), fit.get("nominal")))
-				lines.append(tr("Length along the centre line [b]%s[/b]") % _len(float(fit.get("length", 0.0))))
+				lines.append(tr("Length along the center line [b]%s[/b]") % _len(float(fit.get("length", 0.0))))
 				lines.append(tr("%d straight runs, %d bends") % [path.size() - 1, maxi(path.size() - 2, 0)])
 				if path.size() >= 2:
 					lines.append(tr("From %s to %s of elevation") % [_len(_vec(path[0]).z), _len(_vec(path[path.size() - 1]).z)])
@@ -372,7 +372,7 @@ func result_text() -> String:
 				var c := _vec(fit.get("centre"))
 				var r := float(fit.get("radius", 0.0))
 				lines.append(tr("Diameter [b]%s[/b]") % _len(2.0 * r))
-				lines.append(tr("Centre east %s, north %s, elevation %s") % [_len(c.x), _len(c.y), _len(c.z)])
+				lines.append(tr("Center east %s, north %s, elevation %s") % [_len(c.x), _len(c.y), _len(c.z)])
 				lines.append(tr("Fit within %.1f mm over %d points") % [float(fit.get("rms", 0.0)) * 1000.0, int(fit.get("count", 0))])
 	elif mode == "point" and points.size() >= 1:
 		var p: Vector3 = points[0]

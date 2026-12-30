@@ -86,12 +86,12 @@ Namespace UnitOperations.Auxiliary.SepOps.SolvingMethods
             Dim result = DirectCast(pp.FlashBase.Flash_PH(z, pressure, massEnthalpy, temperatureEstimate, pp), Object())
             Dim fraction = CDbl(result(1))
             If Double.IsNaN(fraction) OrElse Double.IsInfinity(fraction) OrElse fraction < 0.0 OrElse fraction > 1.0 Then
-                Throw New InvalidOperationException(L10n.T("Invalid bottom-feed vapour fraction from PH flash."))
+                Throw New InvalidOperationException(L10n.T("Invalid bottom-feed vapor fraction from PH flash."))
             End If
             If fraction = 0.0 Then Return Nothing
             Dim y = DirectCast(result(3), Double())
             If y.Length <> z.Length OrElse y.Any(Function(v) Double.IsNaN(v) OrElse Double.IsInfinity(v) OrElse v < 0.0) OrElse y.Sum() <= 0.0 Then
-                Throw New InvalidOperationException(L10n.T("Invalid bottom-feed vapour composition from PH flash."))
+                Throw New InvalidOperationException(L10n.T("Invalid bottom-feed vapor composition from PH flash."))
             End If
             Return y.NormalizeY()
         End Function

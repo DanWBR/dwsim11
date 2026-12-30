@@ -386,7 +386,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             {
                 findings.Add(new Finding(FlowsheetCodes.FeedNoTemperature, DiagnosticSeverity.Blocker, tag,
                     L10n.T("This feed doesn't have a temperature, so it cannot be flashed."),
-                    L10n.T("Set its temperature, or specify a vapour fraction instead.")));
+                    L10n.T("Set its temperature, or specify a vapor fraction instead.")));
             }
 
             if (spec == StreamSpec.Pressure_and_VaporFraction || spec == StreamSpec.Temperature_and_VaporFraction)
@@ -396,8 +396,8 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                 if (vf.HasValue && (vf.Value < 0.0 || vf.Value > 1.0))
                 {
                     findings.Add(new Finding(FlowsheetCodes.VaporFractionOutOfRange, DiagnosticSeverity.Blocker, tag,
-                        L10n.T("This feed is specified by a vapour fraction of {0}, which is outside 0 to 1.", vf.Value.ToString("G4", CultureInfo.InvariantCulture)),
-                        L10n.T("A vapour fraction is a mole fraction: 0 for a saturated liquid, 1 for a saturated vapour.")));
+                        L10n.T("This feed is specified by a vapor fraction of {0}, which is outside 0 to 1.", vf.Value.ToString("G4", CultureInfo.InvariantCulture)),
+                        L10n.T("A vapor fraction is a mole fraction: 0 for a saturated liquid, 1 for a saturated vapor.")));
                 }
             }
 
@@ -431,7 +431,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             {
                 findings.Add(new Finding(FlowsheetCodes.FeedCompositionNotNormalised, DiagnosticSeverity.Warning, tag,
                     L10n.T("The mole fractions of this feed sum to {0}, not 1.", total.ToString("G6", CultureInfo.InvariantCulture)),
-                    L10n.T("Set the composition again; the fractions are normalised on the way in.")));
+                    L10n.T("Set the composition again; the fractions are normalized on the way in.")));
             }
         }
 
@@ -654,7 +654,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                 // The pump refuses a feed with no liquid in it. That is a process fault with a
                 // remedy of its own, so it gets its own code.
                 if (message.IndexOf("doesn't have anything to move", StringComparison.OrdinalIgnoreCase) >= 0
-                    || message.Contains(L10n.T("The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurise the feed until it condenses, or use a compressor if it is a gas.")))
+                    || message.Contains(L10n.T("The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurize the feed until it condenses, or use a compressor if it is a gas.")))
                 {
                     findings.Add(new Finding(FlowsheetCodes.PumpVaporInlet, DiagnosticSeverity.Blocker,
                         OwnerOf(flowsheet, error), message,
@@ -844,8 +844,8 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             if (double.IsNaN(vapour) || vapour <= 0.001) return;
 
             findings.Add(new Finding(FlowsheetCodes.PumpVaporInlet, DiagnosticSeverity.Warning, tag,
-                L10n.T("Its feed is {0} mol% vapour; the head and the power were computed from the liquid part alone.", (vapour * 100.0).ToString("0.#")),
-                L10n.T("Cool or pressurise the feed until it is all liquid, or take the pump feed from the liquid product of a separator.")));
+                L10n.T("Its feed is {0} mol% vapor; the head and the power were computed from the liquid part alone.", (vapour * 100.0).ToString("0.#")),
+                L10n.T("Cool or pressurize the feed until it is all liquid, or take the pump feed from the liquid product of a separator.")));
         }
 
         private static void CheckPressureDirection(IFlowsheet flowsheet, ISimulationObject obj, string tag, ObjectType type, List<Finding> findings)

@@ -500,10 +500,10 @@ Namespace Streams
             Dim sumx As Double = 0.0
             For Each comp In Me.Phases(0).Compounds.Values
                 Dim x = comp.MoleFraction.GetValueOrDefault
-                If Double.IsNaN(x) OrElse Double.IsInfinity(x) Then Throw New ArgumentException(L10n.T("The composition of stream {0} is not defined: the mole fraction of {1} is not a number. Enter the composition and normalise it.", mytag, comp.Name))
+                If Double.IsNaN(x) OrElse Double.IsInfinity(x) Then Throw New ArgumentException(L10n.T("The composition of stream {0} is not defined: the mole fraction of {1} is not a number. Enter the composition and normalize it.", mytag, comp.Name))
                 sumx += x
             Next
-            If sumx <= 0.0 AndAlso CarriesFlow() Then Throw New ArgumentException(L10n.T("The composition of stream {0} is not defined: the mole fractions add up to zero. Enter the composition and normalise it.", mytag))
+            If sumx <= 0.0 AndAlso CarriesFlow() Then Throw New ArgumentException(L10n.T("The composition of stream {0} is not defined: the mole fractions add up to zero. Enter the composition and normalize it.", mytag))
 
         End Sub
 
@@ -1059,7 +1059,7 @@ Namespace Streams
             'empty vessel carries no composition, and a dynamic run starts from exactly that.
             If (Double.IsNaN(comp) OrElse comp <= 0.0) AndAlso CarriesFlow() Then
                 Dim tag = If(GraphicObject IsNot Nothing, GraphicObject.Tag, Name)
-                Throw New ArgumentException(L10n.T("The composition of stream {0} is not defined: the mole fractions add up to {1}. Enter the composition and normalise it.", tag, comp.ToString()))
+                Throw New ArgumentException(L10n.T("The composition of stream {0} is not defined: the mole fractions add up to {1}. Enter the composition and normalize it.", tag, comp.ToString()))
             End If
 
             IObj?.Paragraphs.Add(String.Format("Total Molar Composition: {0}", comp.ToString))

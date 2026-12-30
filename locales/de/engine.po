@@ -95,7 +95,7 @@ msgstr "Stationärer Regler"
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/Ajustecanceladopelou"
-msgid "Variable adjustment cancelled by the user."
+msgid "Variable adjustment canceled by the user."
 msgstr "Variablenanpassung vom Benutzer abgebrochen."
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
@@ -430,7 +430,7 @@ msgstr "Ausgetauschte Wärme"
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/Cancelado"
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "Abgebrochen."
 
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
@@ -7121,7 +7121,7 @@ msgstr "Dadurch wird das aktuelle Stoffdatenpaket entfernt. Fortfahren?"
 #: engine/DWSIM.FlowsheetBase/Strings/Strings.resx
 msgctxt "Strings/DescPCSAFTPP"
 msgid ""
-"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modelling mixtures of all types of substances: gases, solvents and polymers.\n"
+"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modeling mixtures of all types of substances: gases, solvents and polymers.\n"
 "\n"
 "Perturbed-Chain SAFT is suitable for the calculation of phase equilibria and thermophysical properties of pure components and mixtures. It has been tested against experimental data for numerous systems and found to give excellent results. When compared to other equations of state, we find Perturbed-Chain SAFT to be more precise for correlation of experimental data and more predictive when applied to mixtures. It is very reliable for extrapolations over the regions where parameters were fitted.\n"
 "\n"
@@ -8403,7 +8403,7 @@ msgctxt "Strings/DescSourWaterPP"
 msgid ""
 "The Sour Water Property Package is based on the SWEQ model described in the USEPA Report EPA-600/2-80-067: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', by Wilson, Grant M., available online at http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
-"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapour phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
+"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapor phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
 msgstr ""
 "Das Stoffdatenpaket für saures Wasser basiert auf dem SWEQ-Modell, das im USEPA-Bericht EPA-600/2-80-067 beschrieben ist: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems' von Wilson, Grant M., online verfügbar unter http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
@@ -12661,7 +12661,7 @@ msgstr "Für 89 Hauptgruppen und 984 Gruppe-Gruppe-Wechselwirkungen werden neue 
 #: engine/DWSIM.Thermodynamics/Languages/Strings.en.resx
 msgctxt "Thermodynamics/DescPCSAFTPP"
 msgid ""
-"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modelling mixtures of all types of substances: gases, solvents and polymers.\n"
+"The Perturbed Chain SAFT model is a state-of-the-art, engineering-like equation of state. It is designed for modeling mixtures of all types of substances: gases, solvents and polymers.\n"
 "\n"
 "Perturbed-Chain SAFT is suitable for the calculation of phase equilibria and thermophysical properties of pure components and mixtures. It has been tested against experimental data for numerous systems and found to give excellent results. When compared to other equations of state, we find Perturbed-Chain SAFT to be more precise for correlation of experimental data and more predictive when applied to mixtures. It is very reliable for extrapolations over the regions where parameters were fitted.\n"
 "\n"
@@ -12767,7 +12767,7 @@ msgctxt "Thermodynamics/DescSourWaterPP"
 msgid ""
 "The Sour Water Property Package is based on the SWEQ model described in the USEPA Report EPA-600/2-80-067: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', by Wilson, Grant M., available online at http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
-"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapour phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
+"In this model, chemical and physical equilibria of NH3, CO2, and H2S in sour water systems including the effects of release by caustic (NaOH) addition are considered. The original model is applicable for temperatures between 20°C (68°F) and 140°C (285°F), and pressures up to 50 psi. in DWSIM, use of the PR EOS to correct vapor phase non-idealities extends this range but, due to lack of experimental data, exact ranges cannot be specified."
 msgstr ""
 "Das Sauerwasser-Stoffdatenpaket basiert auf dem SWEQ-Modell, das im USEPA-Bericht EPA-600/2-80-067 beschrieben ist: 'A new correlation of NH3, CO2, and H2S volatility data from aqueous sour water systems', von Wilson, Grant M., online verfügbar unter http://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=9101B309.PDF  \n"
 "\n"
@@ -14888,7 +14888,7 @@ msgid "The source didn't find anything for {0}. Try another name, the CAS number
 msgstr "Die Quelle hat für {0} nichts gefunden. Versuchen Sie einen anderen Namen, die CAS-Nummer oder eine andere Quelle."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The search was cancelled."
+msgid "The search was canceled."
 msgstr "Die Suche wurde abgebrochen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -14912,7 +14912,7 @@ msgid "The database is installed at {0}."
 msgstr "Die Datenbank ist unter {0} installiert."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The download was cancelled."
+msgid "The download was canceled."
 msgstr "Der Download wurde abgebrochen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -14939,7 +14939,7 @@ msgid "The source didn't return the data of {0}."
 msgstr "Die Quelle hat die Daten von {0} nicht geliefert."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "The import was cancelled."
+msgid "The import was canceled."
 msgstr "Der Import wurde abgebrochen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
@@ -16463,7 +16463,7 @@ msgid "The data, the model or the options changed after the last run."
 msgstr "Die Daten, das Modell oder die Optionen haben sich nach dem letzten Lauf geändert."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "The last run was cancelled; the best parameters found until then are kept."
+msgid "The last run was canceled; the best parameters found until then are kept."
 msgstr "Der letzte Lauf wurde abgebrochen; die bis dahin besten gefundenen Parameter bleiben erhalten."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
@@ -16506,7 +16506,7 @@ msgid "Calculating the curves of the phase diagram..."
 msgstr "Die Kurven des Phasendiagramms werden berechnet..."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "Abgebrochen."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
@@ -19754,7 +19754,7 @@ msgid "It leaves the relief valve {0}."
 msgstr "Es kommt aus dem Sicherheitsventil {0}."
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
-msgid "It is pure water vapour."
+msgid "It is pure water vapor."
 msgstr "Es ist reiner Wasserdampf."
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
@@ -19990,7 +19990,7 @@ msgid "The file is not a column internals case."
 msgstr "Die Datei ist kein Fall für Kolonneneinbauten."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "The specifications of this type are not catalogued; check its editor."
+msgid "The specifications of this type are not cataloged; check its editor."
 msgstr "Die Spezifikationen dieses Typs sind nicht katalogisiert; prüfen Sie seinen Editor."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20023,11 +20023,11 @@ msgid "Mass entropy"
 msgstr "Massenspezifische Entropie"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Vapour fraction"
+msgid "Vapor fraction"
 msgstr "Dampfanteil"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Molar basis, 0 for a saturated liquid and 1 for a saturated vapour."
+msgid "Molar basis, 0 for a saturated liquid and 1 for a saturated vapor."
 msgstr "Molare Basis, 0 für eine gesättigte Flüssigkeit und 1 für einen gesättigten Dampf."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20044,7 +20044,7 @@ msgid "One basis is enough; the others follow from it. Mass {0} kg/s, molar {1} 
 msgstr "Eine Basis genügt; die anderen ergeben sich daraus. Masse {0} kg/s, molar {1} mol/s, Volumen {2} m3/s."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Sum of the overall mole fractions; the fractions are normalised on the way in."
+msgid "Sum of the overall mole fractions; the fractions are normalized on the way in."
 msgstr "Summe der Gesamt-Stoffmengenanteile; die Anteile werden bei der Eingabe normiert."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20126,11 +20126,11 @@ msgid "Outlet temperature"
 msgstr "Austrittstemperatur"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction"
+msgid "Outlet vapor fraction"
 msgstr "Dampfanteil am Austritt"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "0 condenses everything, 1 vaporises everything."
+msgid "0 condenses everything, 1 vaporizes everything."
 msgstr "0 kondensiert alles, 1 verdampft alles."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20282,11 +20282,11 @@ msgid "Heat exchanged as a fraction of the maximum possible."
 msgstr "Übertragene Wärme als Anteil des maximal möglichen Werts."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction, stream 1"
+msgid "Outlet vapor fraction, stream 1"
 msgstr "Dampfanteil am Austritt, Strom 1"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Outlet vapour fraction, stream 2"
+msgid "Outlet vapor fraction, stream 2"
 msgstr "Dampfanteil am Austritt, Strom 2"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20386,7 +20386,7 @@ msgid "Reaction set"
 msgstr "Reaktionssatz"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "A Gibbs reactor can minimise over the elements alone, without any reactions listed."
+msgid "A Gibbs reactor can minimize over the elements alone, without any reactions listed."
 msgstr "Ein Gibbs-Reaktor kann allein über die Elemente minimieren, ohne dass Reaktionen aufgeführt sind."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20423,7 +20423,7 @@ msgid "Reactor volume"
 msgstr "Reaktorvolumen"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Vapour space above the liquid."
+msgid "Vapor space above the liquid."
 msgstr "Dampfraum über der Flüssigkeit."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20451,7 +20451,7 @@ msgid "The equilibrium constants come from the reactions; the reactor adds only 
 msgstr "Die Gleichgewichtskonstanten stammen aus den Reaktionen; der Reaktor fügt nur den thermischen Modus hinzu."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Minimises Gibbs energy at the outlet temperature and pressure."
+msgid "Minimizes Gibbs energy at the outlet temperature and pressure."
 msgstr "Minimiert die Gibbs-Energie bei Austrittstemperatur und -druck."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20684,7 +20684,7 @@ msgid "The flowsheet doesn't have a thermodynamic model, so streams can't be fla
 msgstr "Das Fließbild hat kein thermodynamisches Modell, daher können für die Ströme keine Flash-Berechnungen durchgeführt und keine Eigenschaften berechnet werden."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A property package is the set of equations that turns temperature, pressure and composition into phases, enthalpies, densities and everything else. Without one the simulator cannot say whether a stream is liquid or vapour."
+msgid "A property package is the set of equations that turns temperature, pressure and composition into phases, enthalpies, densities and everything else. Without one the simulator cannot say whether a stream is liquid or vapor."
 msgstr "Ein Stoffdatenpaket ist der Satz von Gleichungen, der aus Temperatur, Druck und Zusammensetzung Phasen, Enthalpien, Dichten und alles Weitere berechnet. Ohne ein Stoffdatenpaket kann der Simulator nicht sagen, ob ein Strom flüssig oder dampfförmig ist."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20800,7 +20800,7 @@ msgid "With temperature and pressure the simulator runs a flash and finds the ph
 msgstr "Mit Temperatur und Druck führt der Simulator einen Flash durch und ermittelt die Phasen, die Enthalpie und alle anderen Eigenschaften. Ohne die Temperatur kann er nicht beginnen."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Enter the temperature, or change the specification to pressure and vapour fraction if what you know is that the feed is a saturated liquid or vapour."
+msgid "Enter the temperature, or change the specification to pressure and vapor fraction if what you know is that the feed is a saturated liquid or vapor."
 msgstr "Geben Sie die Temperatur ein, oder ändern Sie die Spezifikation auf Druck und Dampfanteil, wenn Sie wissen, dass der Zulauf eine gesättigte Flüssigkeit oder ein gesättigter Dampf ist."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20832,7 +20832,7 @@ msgid "The composition says which compounds the stream carries and in what propo
 msgstr "Die Zusammensetzung gibt an, welche Komponenten der Strom führt und in welchem Verhältnis. Wenn alle Werte null sind, ist überhaupt kein Material vorhanden, und der Flash hat keine Grundlage."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Open the stream, choose a basis (mole or mass fractions, or flows per compound) and enter the composition. The fractions are normalised to sum to 1."
+msgid "Open the stream, choose a basis (mole or mass fractions, or flows per compound) and enter the composition. The fractions are normalized to sum to 1."
 msgstr "Öffnen Sie den Strom, wählen Sie eine Basis (Stoffmengen- oder Massenanteile oder Ströme je Komponente) und geben Sie die Zusammensetzung ein. Die Anteile werden so normiert, dass ihre Summe 1 ist."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -20848,23 +20848,23 @@ msgid "Fractions are relative amounts, so they have to sum to one. This usually 
 msgstr "Anteile sind relative Mengen, daher muss ihre Summe eins sein. Das passiert meist, wenn eine Komponente geändert wurde, ohne die anderen anzupassen, oder wenn Prozentwerte eingegeben wurden, wo Anteile erwartet waren."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Re-enter the composition and let the editor normalise it, or enter flows per compound instead and let the simulator compute the fractions."
+msgid "Re-enter the composition and let the editor normalize it, or enter flows per compound instead and let the simulator compute the fractions."
 msgstr "Geben Sie die Zusammensetzung erneut ein und lassen Sie den Editor sie normieren, oder geben Sie stattdessen Ströme je Komponente ein und lassen Sie den Simulator die Anteile berechnen."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Vapour fraction outside 0 to 1"
+msgid "Vapor fraction outside 0 to 1"
 msgstr "Dampfanteil außerhalb von 0 bis 1"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A feed is specified by a vapour fraction below 0 or above 1."
+msgid "A feed is specified by a vapor fraction below 0 or above 1."
 msgstr "Ein Zulauf ist mit einem Dampfanteil unter 0 oder über 1 spezifiziert."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "The vapour fraction is the mole fraction of the stream that is vapour: 0 for a saturated liquid, 1 for a saturated vapour, anything between for a two-phase mixture. Values outside that range don't have any physical meaning, and 50 was probably meant as 0.5."
+msgid "The vapor fraction is the mole fraction of the stream that is vapor: 0 for a saturated liquid, 1 for a saturated vapor, anything between for a two-phase mixture. Values outside that range don't have any physical meaning, and 50 was probably meant as 0.5."
 msgstr "Der Dampfanteil ist der Stoffmengenanteil des Stroms, der dampfförmig ist: 0 für eine gesättigte Flüssigkeit, 1 für einen gesättigten Dampf und jeder Wert dazwischen für ein Zweiphasengemisch. Werte außerhalb dieses Bereichs haben keine physikalische Bedeutung, und mit 50 war wahrscheinlich 0.5 gemeint."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Enter a value between 0 and 1. If the feed is a subcooled liquid or a superheated vapour, specify temperature and pressure instead."
+msgid "Enter a value between 0 and 1. If the feed is a subcooled liquid or a superheated vapor, specify temperature and pressure instead."
 msgstr "Geben Sie einen Wert zwischen 0 und 1 ein. Wenn der Zulauf eine unterkühlte Flüssigkeit oder ein überhitzter Dampf ist, spezifizieren Sie stattdessen Temperatur und Druck."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21164,7 +21164,7 @@ msgid "A liquid stream is colder than the melting point of its main compound."
 msgstr "Ein flüssiger Strom ist kälter als der Schmelzpunkt seiner Hauptkomponente."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Most property packages model vapour and liquid only. Below the freezing point they keep reporting a liquid, with properties extrapolated from above the melting point, where a real process would have ice, wax or a solid deposit."
+msgid "Most property packages model vapor and liquid only. Below the freezing point they keep reporting a liquid, with properties extrapolated from above the melting point, where a real process would have ice, wax or a solid deposit."
 msgstr "Die meisten Stoffdatenpakete modellieren nur Dampf und Flüssigkeit. Unterhalb des Gefrierpunkts melden sie weiterhin eine Flüssigkeit, mit Eigenschaften, die von oberhalb des Schmelzpunkts extrapoliert sind, während ein realer Prozess dort Eis, Wachs oder eine feste Ablagerung hätte."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21204,19 +21204,19 @@ msgid "Put a valve on the high-pressure inlet, or a pump on the low-pressure one
 msgstr "Setzen Sie ein Ventil in den Hochdruckeintritt oder eine Pumpe in den Niederdruckeintritt, damit der Mischdruck eine bewusste Entscheidung ist. Wenn der Druckabfall beabsichtigt ist, können Sie diesen Befund ignorieren."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Vapour in the pump feed"
+msgid "Vapor in the pump feed"
 msgstr "Dampf im Pumpenzulauf"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "The stream feeding a pump carries vapour: part of it, or all of it, in which case the pump cannot be solved."
+msgid "The stream feeding a pump carries vapor: part of it, or all of it, in which case the pump cannot be solved."
 msgstr "Der Strom, der eine Pumpe speist, führt Dampf: entweder teilweise oder vollständig, und im zweiten Fall kann die Pumpe nicht gelöst werden."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "A pump moves liquid. Its head and power come from the liquid volumetric flow and density, so any vapour in the feed is left out of the calculation, and in a real pump it cavitates or vapour-locks the impeller. A feed that is all vapour doesn't leave anything to pump, and the solver stops."
+msgid "A pump moves liquid. Its head and power come from the liquid volumetric flow and density, so any vapor in the feed is left out of the calculation, and in a real pump it cavitates or vapor-locks the impeller. A feed that is all vapor doesn't leave anything to pump, and the solver stops."
 msgstr "Eine Pumpe fördert Flüssigkeit. Förderhöhe und Leistung ergeben sich aus dem Volumenstrom und der Dichte der Flüssigkeit, daher bleibt jeder Dampf im Zulauf bei der Berechnung unberücksichtigt, und in einer realen Pumpe führt er zu Kavitation oder blockiert das Laufrad mit Dampf. Wenn der Zulauf vollständig dampfförmig ist, gibt es nichts zu fördern, und der Löser bricht ab."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
-msgid "Cool or pressurise the feed until it is liquid, connect the pump to the liquid product of the separator, or use a compressor if the stream really is a gas."
+msgid "Cool or pressurize the feed until it is liquid, connect the pump to the liquid product of the separator, or use a compressor if the stream really is a gas."
 msgstr "Kühlen Sie den Zulauf oder erhöhen Sie seinen Druck, bis er flüssig ist, schließen Sie die Pumpe an das Flüssigprodukt des Abscheiders an, oder verwenden Sie einen Verdichter, wenn der Strom tatsächlich ein Gas ist."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
@@ -21367,16 +21367,16 @@ msgid "This feed doesn't have a temperature, so it cannot be flashed."
 msgstr "Dieser Zulauf hat keine Temperatur, daher kann kein Flash berechnet werden."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Set its temperature, or specify a vapour fraction instead."
+msgid "Set its temperature, or specify a vapor fraction instead."
 msgstr "Legen Sie seine Temperatur fest, oder spezifizieren Sie stattdessen einen Dampfanteil."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 #, csharp-format
-msgid "This feed is specified by a vapour fraction of {0}, which is outside 0 to 1."
+msgid "This feed is specified by a vapor fraction of {0}, which is outside 0 to 1."
 msgstr "Dieser Zulauf ist mit einem Dampfanteil von {0} spezifiziert, der außerhalb von 0 bis 1 liegt."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "A vapour fraction is a mole fraction: 0 for a saturated liquid, 1 for a saturated vapour."
+msgid "A vapor fraction is a mole fraction: 0 for a saturated liquid, 1 for a saturated vapor."
 msgstr "Ein Dampfanteil ist ein Stoffmengenanteil: 0 für eine gesättigte Flüssigkeit, 1 für einen gesättigten Dampf."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21401,7 +21401,7 @@ msgid "The mole fractions of this feed sum to {0}, not 1."
 msgstr "Die Stoffmengenanteile dieses Zulaufs ergeben in der Summe {0}, nicht 1."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Set the composition again; the fractions are normalised on the way in."
+msgid "Set the composition again; the fractions are normalized on the way in."
 msgstr "Legen Sie die Zusammensetzung erneut fest; die Anteile werden bei der Eingabe normiert."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21479,7 +21479,7 @@ msgid "Put a Recycle block on one stream of the loop."
 msgstr "Setzen Sie einen Rückführungsblock in einen Strom der Schleife."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
-msgid "The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurise the feed until it condenses, or use a compressor if it is a gas."
+msgid "The inlet stream doesn't carry any liquid, so the pump doesn't have anything to move. Cool or pressurize the feed until it condenses, or use a compressor if it is a gas."
 msgstr "Der Eintrittsstrom führt keine Flüssigkeit, daher hat die Pumpe nichts zu fördern. Kühlen Sie den Zulauf oder erhöhen Sie seinen Druck, bis er kondensiert, oder verwenden Sie einen Verdichter, wenn es ein Gas ist."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21527,11 +21527,11 @@ msgstr "Ein Kühler führt Wärme ab, daher ist seine Wärmeleistung positiv und
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 #, csharp-format
-msgid "Its feed is {0} mol% vapour; the head and the power were computed from the liquid part alone."
+msgid "Its feed is {0} mol% vapor; the head and the power were computed from the liquid part alone."
 msgstr "Sein Zulauf ist zu {0} mol% dampfförmig; Förderhöhe und Leistung wurden nur aus dem flüssigen Anteil berechnet."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
-msgid "Cool or pressurise the feed until it is all liquid, or take the pump feed from the liquid product of a separator."
+msgid "Cool or pressurize the feed until it is all liquid, or take the pump feed from the liquid product of a separator."
 msgstr "Kühlen Sie den Zulauf oder erhöhen Sie seinen Druck, bis er vollständig flüssig ist, oder speisen Sie die Pumpe aus dem Flüssigprodukt eines Abscheiders."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
@@ -21784,12 +21784,12 @@ msgstr "{0}: PS-Flash mit P = {1} und S = {2} kann nicht berechnet werden, Stoff
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
 #, csharp-format
-msgid "PH Flash [NL]: Invalid result: the enthalpy isn't met at any vapour fraction between the bubble and dew points (P = {0} Pa)."
+msgid "PH Flash [NL]: Invalid result: the enthalpy isn't met at any vapor fraction between the bubble and dew points (P = {0} Pa)."
 msgstr "PH-Flash [NL]: Ungültiges Ergebnis: Die Enthalpie wird bei keinem Dampfanteil zwischen Siede- und Taupunkt erreicht (P = {0} Pa)."
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
 #, csharp-format
-msgid "PS Flash [NL]: Invalid result: the entropy isn't met at any vapour fraction between the bubble and dew points (P = {0} Pa)."
+msgid "PS Flash [NL]: Invalid result: the entropy isn't met at any vapor fraction between the bubble and dew points (P = {0} Pa)."
 msgstr "PS-Flash [NL]: Ungültiges Ergebnis: Die Entropie wird bei keinem Dampfanteil zwischen Siede- und Taupunkt erreicht (P = {0} Pa)."
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops.vb engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops_v2.vb
@@ -21837,7 +21837,7 @@ msgstr "PS-Flash [NL3P]: Es gibt bei {0} Pa keine Temperatur, die die spezifizie
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoops3PV3.vb
 #, csharp-format
-msgid "{0} Flash [NL3P]: there isn't a {1} that gives a vapour fraction of {2}. The vapour fraction of the PT flash jumps across it at {1} = {3:G8}."
+msgid "{0} Flash [NL3P]: there isn't a {1} that gives a vapor fraction of {2}. The vapor fraction of the PT flash jumps across it at {1} = {3:G8}."
 msgstr "{0}-Flash [NL3P]: Es gibt keinen Wert von {1}, der einen Dampfanteil von {2} ergibt. Der Dampfanteil des PT-Flashs springt bei {1} = {3:G8} über diesen Wert hinweg."
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/NestedLoopsSLE.vb
@@ -23117,12 +23117,12 @@ msgstr "{0} (Strom: {1}, Name: Entropie, Wert: {2})"
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fraction of {1} is not a number. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fraction of {1} is not a number. Enter the composition and normalize it."
 msgstr "Die Zusammensetzung des Stroms {0} ist nicht definiert: Der Stoffmengenanteil von {1} ist keine Zahl. Geben Sie die Zusammensetzung ein und normieren Sie sie."
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fractions add up to zero. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fractions add up to zero. Enter the composition and normalize it."
 msgstr "Die Zusammensetzung des Stroms {0} ist nicht definiert: Die Stoffmengenanteile ergeben in Summe null. Geben Sie die Zusammensetzung ein und normieren Sie sie."
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
@@ -23131,7 +23131,7 @@ msgstr "Ein Stoffstrom benötigt ein DWSIM-Stoffdatenpaket."
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
 #, csharp-format
-msgid "The composition of stream {0} is not defined: the mole fractions add up to {1}. Enter the composition and normalise it."
+msgid "The composition of stream {0} is not defined: the mole fractions add up to {1}. Enter the composition and normalize it."
 msgstr "Die Zusammensetzung des Stroms {0} ist nicht definiert: Die Stoffmengenanteile ergeben in Summe {1}. Geben Sie die Zusammensetzung ein und normieren Sie sie."
 
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
@@ -24114,12 +24114,12 @@ msgstr "Entfernen Sie die Komponente aus der Simulation oder versuchen Sie ein a
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
 #, csharp-format
-msgid "CoolProp Warning: couldn't get the saturation line for {0} at P = {1} Pa. Taking the heat of vaporisation as zero."
+msgid "CoolProp Warning: couldn't get the saturation line for {0} at P = {1} Pa. Taking the heat of vaporization as zero."
 msgstr "CoolProp-Warnung: Die Sättigungslinie von {0} bei P = {1} Pa konnte nicht ermittelt werden. Die Verdampfungswärme wird mit null angesetzt."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
 #, csharp-format
-msgid "CoolProp Warning: couldn't get the vapour pressure for {0} at T = {1} K. Taking the solution as entirely liquid."
+msgid "CoolProp Warning: couldn't get the vapor pressure for {0} at T = {1} K. Taking the solution as entirely liquid."
 msgstr "CoolProp-Warnung: Der Dampfdruck von {0} bei T = {1} K konnte nicht ermittelt werden. Die Lösung wird als vollständig flüssig angenommen."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolPropIncompressibleMixture.vb
@@ -27302,7 +27302,7 @@ msgid "Current rotational speed (RPM)."
 msgstr "Aktuelle Drehzahl (RPM)."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
-msgid "Target rotational speed (RPM). Speed ramps towards this value based on inertia."
+msgid "Target rotational speed (RPM). Speed ramps toward this value based on inertia."
 msgstr "Solldrehzahl (RPM). Die Drehzahl nähert sich diesem Wert entsprechend der Trägheit an."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb
@@ -29403,11 +29403,11 @@ msgid "Could not converge to a valid solution. Please check the column specs"
 msgstr "Es konnte keine gültige Lösung gefunden werden. Bitte prüfen Sie die Kolonnenspezifikationen"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
-msgid "Invalid bottom-feed vapour fraction from PH flash."
+msgid "Invalid bottom-feed vapor fraction from PH flash."
 msgstr "Ungültiger Dampfanteil des Sumpfzulaufs aus dem PH-Flash."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
-msgid "Invalid bottom-feed vapour composition from PH flash."
+msgid "Invalid bottom-feed vapor composition from PH flash."
 msgstr "Ungültige Dampfzusammensetzung des Sumpfzulaufs aus dem PH-Flash."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumnSolvers/NewtonRaphson.vb
@@ -29827,7 +29827,7 @@ msgid "First-order lag time constant for actuator response (s). Set to 0 for ins
 msgstr "Zeitkonstante der Verzögerung erster Ordnung für die Antwort des Stellantriebs (s). Für eine sofortige Antwort auf 0 setzen."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-msgid "Target valve opening (%). Actuator moves towards this value."
+msgid "Target valve opening (%). Actuator moves toward this value."
 msgstr "Soll-Ventilöffnung (%). Der Stellantrieb bewegt sich auf diesen Wert zu."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
@@ -30015,7 +30015,7 @@ msgid "True: adequate drainage and prompt firefighting, C = 43200 W/m2 basis. Fa
 msgstr "True: ausreichende Entwässerung und schnelle Brandbekämpfung, Basis C = 43200 W/m2. False: C = 70900"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapour"
+msgid "Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapor"
 msgstr "Von der unbenetzten Wand aufgenommene Brandwärme, W/m2 (0 = keine). Das trockene Metall erwärmt sich und gibt Wärme an den Dampf ab"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
@@ -30035,7 +30035,7 @@ msgid "Liquid-side film coefficient used on the wetted wall (read-only)"
 msgstr "Flüssigkeitsseitiger Wärmeübergangskoeffizient an der benetzten Wand (schreibgeschützt)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "Vapour-side film coefficient used on the dry wall (read-only)"
+msgid "Vapor-side film coefficient used on the dry wall (read-only)"
 msgstr "Dampfseitiger Wärmeübergangskoeffizient an der trockenen Wand (schreibgeschützt)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
@@ -30067,7 +30067,7 @@ msgid "Height of the heavy liquid layer above the vessel bottom when a third out
 msgstr "Höhe der schweren Flüssigkeitsschicht über dem Behälterboden, wenn ein dritter Austritt sie abzieht (schreibgeschützt)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
-msgid "With Initialize using Inlet Stream, build the first content with the inlet liquid up to the Liquid Level and its vapour above it (an all-liquid inlet gets a blanket of the vapour it would first give off, at the inlet pressure), instead of the inlet mixture filling the volume"
+msgid "With Initialize using Inlet Stream, build the first content with the inlet liquid up to the Liquid Level and its vapor above it (an all-liquid inlet gets a blanket of the vapor it would first give off, at the inlet pressure), instead of the inlet mixture filling the volume"
 msgstr "Mit Mit Eintrittsstrom initialisieren wird der erste Inhalt aus der Eintrittsflüssigkeit bis zum Flüssigkeitsstand und ihrem Dampf darüber aufgebaut (ein rein flüssiger Eintritt erhält eine Überlagerung aus dem Dampf, den er zuerst abgeben würde, beim Eintrittsdruck), statt das Volumen mit dem Eintrittsgemisch zu füllen"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb

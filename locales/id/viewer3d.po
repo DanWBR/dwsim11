@@ -49,11 +49,11 @@ msgid "Drawn by the user"
 msgstr "Digambar oleh pengguna"
 
 #: scripts/access_tools.gd
-msgid "Recognised in the imported model"
+msgid "Recognized in the imported model"
 msgstr "Dikenali di model yang diimpor"
 
 #: scripts/access_tools.gd
-msgid "Recognised in the point cloud"
+msgid "Recognized in the point cloud"
 msgstr "Dikenali di awan titik"
 
 #: scripts/access_tools.gd
@@ -657,7 +657,7 @@ msgid "Compare"
 msgstr "Bandingkan"
 
 #: scripts/cloud_check.gd
-msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
+msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then colored by it (Cloud color, Deviation). The simulation is not changed."
 msgstr "DWSIM mengukur jarak setiap titik point cloud ke referensi dan menyimpannya di samping cache point cloud; lalu point cloud diwarnai berdasarkan jarak itu (Warna point cloud, Deviasi). Simulasi tidak diubah."
 
 #: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
@@ -733,7 +733,7 @@ msgid "The places where the scanner stood, when the file of the cloud says them 
 msgstr "Tempat pemindai berdiri, jika berkas point cloud menyebutkannya (E57 dengan pose setiap pemindaian, PTX)."
 
 #: scripts/cloud_check.gd
-msgid "The distance the colours go over: blue on the reference, red at this distance from it. A point farther than this is grey."
+msgid "The distance the colors go over: blue on the reference, red at this distance from it. A point farther than this is gray."
 msgstr "Jarak yang dicakup warna: biru pada referensi, merah pada jarak ini darinya. Jika titik lebih jauh dari itu, titik berwarna abu-abu."
 
 #: scripts/cloud_check.gd
@@ -813,7 +813,7 @@ msgid "Fit within %.1f mm over %d points, %d %% of the turn seen"
 msgstr "Pencocokan dalam %.1f mm pada %d titik, %d %% keliling terlihat"
 
 #: scripts/cloud_tools.gd
-msgid "Length along the centre line [b]%s[/b]"
+msgid "Length along the center line [b]%s[/b]"
 msgstr "Panjang sepanjang garis tengah [b]%s[/b]"
 
 #: scripts/cloud_tools.gd
@@ -841,7 +841,7 @@ msgid "Diameter [b]%s[/b]"
 msgstr "Diameter [b]%s[/b]"
 
 #: scripts/cloud_tools.gd
-msgid "Centre east %s, north %s, elevation %s"
+msgid "Center east %s, north %s, elevation %s"
 msgstr "Pusat timur %s, utara %s, elevasi %s"
 
 #: scripts/cloud_tools.gd
@@ -1117,7 +1117,7 @@ msgid "The top of the scale must be above its bottom."
 msgstr "Batas atas skala harus berada di atas batas bawahnya."
 
 #: scripts/colour_mode.gd
-msgid "Colour by"
+msgid "Color by"
 msgstr "Warnai menurut"
 
 #: scripts/colour_mode.gd
@@ -1437,7 +1437,7 @@ msgid "Character D"
 msgstr "Karakter D"
 
 #: scripts/crew.gd
-msgid "Colours of the role"
+msgid "Colors of the role"
 msgstr "Warna peran"
 
 #: scripts/crew.gd
@@ -1457,7 +1457,7 @@ msgid "Navy"
 msgstr "Biru dongker"
 
 #: scripts/crew.gd
-msgid "Grey"
+msgid "Gray"
 msgstr "Abu-abu"
 
 #: scripts/crew.gd
@@ -1489,7 +1489,7 @@ msgid "Values on the plant"
 msgstr "Nilai di pabrik"
 
 #: scripts/dock.gd scripts/main.gd
-msgid "Colour the plant by a process variable"
+msgid "Color the plant by a process variable"
 msgstr "Warnai pabrik menurut variabel proses"
 
 #: scripts/dock.gd scripts/main.gd
@@ -3415,7 +3415,7 @@ msgid "Review"
 msgstr "Tinjau"
 
 #: scripts/plant_model.gd
-msgid "Shows the model's groups coloured by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
+msgid "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 msgstr "Menampilkan kelompok model yang diwarnai menurut jenisnya, dengan daftar peralatan dan alat untuk memilih, menggabungkan, memisahkan, dan membuat objek diagram alir."
 
 #: scripts/plant_model.gd
@@ -3471,7 +3471,7 @@ msgid "Cloud"
 msgstr "Awan"
 
 #: scripts/point_cloud.gd
-msgid "Cloud colour"
+msgid "Cloud color"
 msgstr "Warna awan"
 
 #: scripts/point_cloud.gd
@@ -3547,7 +3547,7 @@ msgid "Existing plant..."
 msgstr "Pabrik yang ada..."
 
 #: scripts/point_cloud.gd
-msgid "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point coloured by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
+msgid "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point colored by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
 msgstr "Membuka pemeriksaan pabrik yang ada terhadap hasil pindaiannya: volume awan titik yang disembunyikan (bagian yang telah dibongkar), peta deviasi (setiap titik diwarnai menurut jaraknya ke peralatan atau ke model pabrik), peralatan dan jalur baru yang berisi titik awan, dan tempat pemindai berdiri."
 
 #: scripts/point_cloud.gd
@@ -3555,7 +3555,7 @@ msgid "The point cloud that Remove and the show box act on."
 msgstr "Awan titik yang dikenai Hapus dan kotak tampilkan."
 
 #: scripts/point_cloud.gd
-msgid "What colours the points: the colour the scanner took, the intensity of the return (grey), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms grey, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark grey for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, grey beyond it)."
+msgid "What colors the points: the color the scanner took, the intensity of the return (gray), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms gray, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark gray for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, gray beyond it)."
 msgstr "Yang mewarnai titik: warna yang ditangkap pemindai, intensitas pantulan (abu-abu), ketinggian (biru di bawah, merah di atas), atau kelas yang diberikan Cari pabrik ke setiap titik (tanah cokelat, dinding dan platform abu-abu, pipa hijau, shell biru, bola ungu, badan oranye, fiting kuning; abu-abu gelap untuk yang diabaikan), atau peta deviasi yang dibuat di Pabrik yang ada (biru pada peralatan, merah pada batas jangkauan peta, abu-abu di luarnya)."
 
 #: scripts/point_cloud.gd
@@ -3583,7 +3583,7 @@ msgid "Replace"
 msgstr "Ganti"
 
 #: scripts/point_cloud.gd
-msgid "Colour"
+msgid "Color"
 msgstr "Warna"
 
 #: scripts/point_cloud.gd
@@ -4306,7 +4306,7 @@ msgid "Waiting for the reconciliation."
 msgstr "Menunggu rekonsiliasi."
 
 #: scripts/twin3d.gd
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "Dibatalkan."
 
 #: scripts/twin3d.gd

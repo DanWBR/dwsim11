@@ -1586,7 +1586,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 }
                 catch (OperationCanceledException)
                 {
-                    CloudStatus("cancelled", L10n.T("The extraction of {0} was cancelled.", name));
+                    CloudStatus("cancelled", L10n.T("The extraction of {0} was canceled.", name));
                 }
                 catch (Exception ex)
                 {
@@ -2005,7 +2005,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             else if (kind == "sphere")
             {
                 a = PointCloud.CloudMeasure.Numbers(fit["centre"]);
-                if (a == null) return Error(L10n.T("a fitted sphere has a centre"), type);
+                if (a == null) return Error(L10n.T("a fitted sphere has a center"), type);
                 x = 1000 * a[0];
                 y = 1000 * a[1];
                 top = 1000 * a[2] + d / 2;

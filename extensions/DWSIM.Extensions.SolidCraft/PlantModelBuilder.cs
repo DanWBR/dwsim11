@@ -503,7 +503,7 @@ namespace DWSIM.Extensions.SolidCraft
             if (Options == null || Options.Platforms) EquipmentTemplates.AddPlatforms(item, d);
             Describe(item, "Diameter (mm)", d, true);
             Describe(item, "Height T/T (mm)", h, true);
-            warnings.Add(tag + ": CAPE-OPEN column drawn from its feed (25 stages, vapour 1.5 times the feed).");
+            warnings.Add(tag + ": CAPE-OPEN column drawn from its feed (25 stages, vapor 1.5 times the feed).");
             return item;
         }
 

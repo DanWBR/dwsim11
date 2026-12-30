@@ -49,11 +49,11 @@ msgid "Drawn by the user"
 msgstr "由使用者繪製"
 
 #: scripts/access_tools.gd
-msgid "Recognised in the imported model"
+msgid "Recognized in the imported model"
 msgstr "在匯入的模型中辨識"
 
 #: scripts/access_tools.gd
-msgid "Recognised in the point cloud"
+msgid "Recognized in the point cloud"
 msgstr "在點雲中辨識"
 
 #: scripts/access_tools.gd
@@ -657,7 +657,7 @@ msgid "Compare"
 msgstr "比較"
 
 #: scripts/cloud_check.gd
-msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
+msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then colored by it (Cloud color, Deviation). The simulation is not changed."
 msgstr "DWSIM 測量點雲中每個點到參考的距離，並將其儲存在點雲快取旁；之後點雲按該距離著色（點雲顏色，偏差）。模擬不會改變。"
 
 #: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
@@ -733,7 +733,7 @@ msgid "The places where the scanner stood, when the file of the cloud says them 
 msgstr "掃描器所在的位置，當點雲檔案給出這些位置時可用（帶有每次掃描位姿的 E57、PTX）。"
 
 #: scripts/cloud_check.gd
-msgid "The distance the colours go over: blue on the reference, red at this distance from it. A point farther than this is grey."
+msgid "The distance the colors go over: blue on the reference, red at this distance from it. A point farther than this is gray."
 msgstr "顏色所覆蓋的距離：參考處為藍色，距參考此距離處為紅色。比此更遠的點為灰色。"
 
 #: scripts/cloud_check.gd
@@ -813,7 +813,7 @@ msgid "Fit within %.1f mm over %d points, %d %% of the turn seen"
 msgstr "擬合誤差在 %.1f mm 以內，基於 %d 個點，可見圓周的 %d %%"
 
 #: scripts/cloud_tools.gd
-msgid "Length along the centre line [b]%s[/b]"
+msgid "Length along the center line [b]%s[/b]"
 msgstr "沿中心線的長度 [b]%s[/b]"
 
 #: scripts/cloud_tools.gd
@@ -841,7 +841,7 @@ msgid "Diameter [b]%s[/b]"
 msgstr "直徑 [b]%s[/b]"
 
 #: scripts/cloud_tools.gd
-msgid "Centre east %s, north %s, elevation %s"
+msgid "Center east %s, north %s, elevation %s"
 msgstr "中心：東 %s，北 %s，標高 %s"
 
 #: scripts/cloud_tools.gd
@@ -1117,7 +1117,7 @@ msgid "The top of the scale must be above its bottom."
 msgstr "色標的上限必須高於下限。"
 
 #: scripts/colour_mode.gd
-msgid "Colour by"
+msgid "Color by"
 msgstr "著色依據"
 
 #: scripts/colour_mode.gd
@@ -1437,7 +1437,7 @@ msgid "Character D"
 msgstr "人物 D"
 
 #: scripts/crew.gd
-msgid "Colours of the role"
+msgid "Colors of the role"
 msgstr "角色的顏色"
 
 #: scripts/crew.gd
@@ -1457,7 +1457,7 @@ msgid "Navy"
 msgstr "海軍藍"
 
 #: scripts/crew.gd
-msgid "Grey"
+msgid "Gray"
 msgstr "灰色"
 
 #: scripts/crew.gd
@@ -1489,7 +1489,7 @@ msgid "Values on the plant"
 msgstr "工廠中的數值"
 
 #: scripts/dock.gd scripts/main.gd
-msgid "Colour the plant by a process variable"
+msgid "Color the plant by a process variable"
 msgstr "按工藝變數為裝置著色"
 
 #: scripts/dock.gd scripts/main.gd
@@ -3415,7 +3415,7 @@ msgid "Review"
 msgstr "檢查"
 
 #: scripts/plant_model.gd
-msgid "Shows the model's groups coloured by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
+msgid "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 msgstr "按組的類型著色顯示模型的組，並提供設備列表以及用於選擇、合併、拆分和建立流程圖物件的工具。"
 
 #: scripts/plant_model.gd
@@ -3471,7 +3471,7 @@ msgid "Cloud"
 msgstr "點雲"
 
 #: scripts/point_cloud.gd
-msgid "Cloud colour"
+msgid "Cloud color"
 msgstr "點雲顏色"
 
 #: scripts/point_cloud.gd
@@ -3547,7 +3547,7 @@ msgid "Existing plant..."
 msgstr "現有裝置..."
 
 #: scripts/point_cloud.gd
-msgid "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point coloured by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
+msgid "Opens the checks of an existing plant against its scan: volumes of the cloud to hide (what was demolished), the deviation map (each point colored by its distance to the equipment or to the plant model), the new equipment and lines that have points of the cloud inside them, and the places where the scanner stood."
 msgstr "開啟現有裝置與其掃描結果的核對：要隱藏的點雲體積（已拆除的部分），偏差圖（每個點按其到設備或裝置模型的距離著色），點雲點落在其內部的新設備和新線路，以及掃描器所在的位置。"
 
 #: scripts/point_cloud.gd
@@ -3555,7 +3555,7 @@ msgid "The point cloud that Remove and the show box act on."
 msgstr "「移除」和顯示框所作用的點雲。"
 
 #: scripts/point_cloud.gd
-msgid "What colours the points: the colour the scanner took, the intensity of the return (grey), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms grey, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark grey for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, grey beyond it)."
+msgid "What colors the points: the color the scanner took, the intensity of the return (gray), the height (blue at the bottom, red at the top), or the class Find plant gave each point (ground brown, walls and platforms gray, pipes green, shells blue, spheres violet, bodies orange, fittings yellow; dark gray for what it left), or the deviation map made under Existing plant (blue on the equipment, red at the range of the map, gray beyond it)."
 msgstr "點的著色依據：掃描器採集的顏色、回波強度（灰色）、高度（底部藍色，頂部紅色）、「查詢裝置」給每個點的分類（地面棕色，牆壁和平臺灰色，管道綠色，殼體藍色，球罐紫色，本體橙色，管件黃色；未歸類的為深灰色），或在「現有裝置」下生成的偏差圖（設備上為藍色，圖的量程處為紅色，超出為灰色）。"
 
 #: scripts/point_cloud.gd
@@ -3583,7 +3583,7 @@ msgid "Replace"
 msgstr "替換"
 
 #: scripts/point_cloud.gd
-msgid "Colour"
+msgid "Color"
 msgstr "顏色"
 
 #: scripts/point_cloud.gd
@@ -4306,7 +4306,7 @@ msgid "Waiting for the reconciliation."
 msgstr "正在等待資料校正。"
 
 #: scripts/twin3d.gd
-msgid "Cancelled."
+msgid "Canceled."
 msgstr "已取消。"
 
 #: scripts/twin3d.gd

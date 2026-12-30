@@ -129,7 +129,7 @@ namespace DWSIM.Extensions.SolidCraft
             catch (Exception ex) when (token.IsCancellationRequested || ex is OperationCanceledException)
             {
                 work.Stop();
-                lblReadStatus.Text = L10n.T("Reading cancelled.");
+                lblReadStatus.Text = L10n.T("Reading canceled.");
             }
             catch (Exception ex)
             {

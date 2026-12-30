@@ -479,7 +479,7 @@ namespace DWSIM.Extensions.ReactionFinder.Data
             new KineticTemplate
             {
                 Name = "Methyl acetate hydrolysis",
-                Description = "CH3COOCH3 + H2O -> CH3COOH + CH3OH (acid catalysed). Second-order. " +
+                Description = "CH3COOCH3 + H2O -> CH3COOH + CH3OH (acid catalyzed). Second-order. " +
                               "A=3.0e7 L/(mol.s), E=48.0 kJ/mol. " +
                               "Ref: Laidler, Chemical Kinetics, 3rd ed. (representative).",
                 Species = new[]

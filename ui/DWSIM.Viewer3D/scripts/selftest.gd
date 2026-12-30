@@ -1555,7 +1555,7 @@ func _run_review(tag: String) -> void:
 		var mi: MeshInstance3D = review.nodes[best]
 		var at: Vector2 = main.rig.camera.unproject_position((mi.global_transform * mi.get_aabb()).get_center())
 		var under: int = review.pick(at)
-		log.append("target %s island %d, the pick under its centre: island %d of group %s" % [gid, best, under, review.island_group.get(under, "-")])
+		log.append("target %s island %d, the pick under its center: island %d of group %s" % [gid, best, under, review.island_group.get(under, "-")])
 		await _click(at)
 		await _wait(0.5)
 		log.append("click selects: %s" % str(review.selected_groups))

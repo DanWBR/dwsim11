@@ -407,9 +407,9 @@ namespace DWSIM.Automation.DynamicRunner.Insight
 
             c.Heading("Phase split");
             double solid = s.Phases[7].Properties.molarfraction.GetValueOrDefault();
-            c.Line("On a molar basis, " + c.N(beta, "F4") + " of the stream is vapour and " + c.N(1 - beta - solid, "F4") + " is liquid" + (solid > 1e-8 ? ", with " + c.N(solid, "F4") + " as solid" : "") + ".");
+            c.Line("On a molar basis, " + c.N(beta, "F4") + " of the stream is vapor and " + c.N(1 - beta - solid, "F4") + " is liquid" + (solid > 1e-8 ? ", with " + c.N(solid, "F4") + " as solid" : "") + ".");
 
-            var t = Table(c, "Composition and K values", "Compound", "z (feed)", "x (liquid)", "y (vapour)", "K = y/x");
+            var t = Table(c, "Composition and K values", "Compound", "z (feed)", "x (liquid)", "y (vapor)", "K = y/x");
             for (int i = 0; i < names.Count; i++)
             {
                 double k = twoPhase && x[i] > 0 ? y[i] / x[i] : double.NaN;
@@ -423,10 +423,10 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                 double T = Temp(s);
                 if (!double.IsNaN(tb) || !double.IsNaN(td))
                 {
-                    c.Line("At this pressure, " + c.P(Pres(s)) + ", the mixture starts to boil at " + (double.IsNaN(tb) ? "a bubble point that could not be found" : c.T(tb) + " (its bubble point)") + " and finishes vaporising at " + (double.IsNaN(td) ? "a dew point that could not be found" : c.T(td) + " (its dew point)") + ". Between those two temperatures liquid and vapour exist side by side.");
-                    if (!double.IsNaN(tb) && T < tb - 1e-6) c.Line("The stream temperature, " + c.T(T) + ", is below the bubble point, so the stream is entirely liquid. If it were heated past the bubble point, the first bubble of vapour would appear, richer in the lighter compounds than the liquid it came from.");
-                    else if (!double.IsNaN(td) && T > td + 1e-6) c.Line("The stream temperature, " + c.T(T) + ", is above the dew point, so the stream is entirely vapour. If it were cooled below the dew point, the first drop of liquid would appear, richer in the heavier compounds than the vapour it came from.");
-                    else c.Line("The stream temperature, " + c.T(T) + ", falls between the bubble and dew points, so the stream splits into a liquid and a vapour in equilibrium with each other. How much of each there is, and which compounds go where, is what the flash calculation decides.");
+                    c.Line("At this pressure, " + c.P(Pres(s)) + ", the mixture starts to boil at " + (double.IsNaN(tb) ? "a bubble point that could not be found" : c.T(tb) + " (its bubble point)") + " and finishes vaporizing at " + (double.IsNaN(td) ? "a dew point that could not be found" : c.T(td) + " (its dew point)") + ". Between those two temperatures liquid and vapor exist side by side.");
+                    if (!double.IsNaN(tb) && T < tb - 1e-6) c.Line("The stream temperature, " + c.T(T) + ", is below the bubble point, so the stream is entirely liquid. If it were heated past the bubble point, the first bubble of vapor would appear, richer in the lighter compounds than the liquid it came from.");
+                    else if (!double.IsNaN(td) && T > td + 1e-6) c.Line("The stream temperature, " + c.T(T) + ", is above the dew point, so the stream is entirely vapor. If it were cooled below the dew point, the first drop of liquid would appear, richer in the heavier compounds than the vapor it came from.");
+                    else c.Line("The stream temperature, " + c.T(T) + ", falls between the bubble and dew points, so the stream splits into a liquid and a vapor in equilibrium with each other. How much of each there is, and which compounds go where, is what the flash calculation decides.");
                 }
             }
 
@@ -437,7 +437,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             }
 
             c.Heading("Rachford-Rice");
-            c.Line("Each compound distributes itself between the two phases according to its K value, K_i = y_i / x_i, the ratio of its mole fraction in the vapour to its mole fraction in the liquid. A compound with K above 1 prefers the vapour; one with K below 1 prefers the liquid. Writing the mole balance of every compound in terms of its K value and adding them all up gives a single equation in a single unknown, the vapour fraction beta. That equation is the Rachford-Rice equation:");
+            c.Line("Each compound distributes itself between the two phases according to its K value, K_i = y_i / x_i, the ratio of its mole fraction in the vapor to its mole fraction in the liquid. A compound with K above 1 prefers the vapor; one with K below 1 prefers the liquid. Writing the mole balance of every compound in terms of its K value and adding them all up gives a single equation in a single unknown, the vapor fraction beta. That equation is the Rachford-Rice equation:");
             c.Line("    f(beta) = sum_i z_i (K_i - 1) / (1 + beta (K_i - 1)) = 0,    x_i = z_i / (1 + beta (K_i - 1)),    y_i = K_i x_i");
             var K = new double[names.Count];
             for (int i = 0; i < K.Length; i++) K[i] = x[i] > 0 ? y[i] / x[i] : 1.0;
@@ -448,9 +448,9 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                 return sum;
             };
             c.Line("The property package solved it and found beta = " + c.N(beta, "F4") + ". Putting that value back into the function gives f(beta) = " + c.N(f(beta), "E3") + ", which is zero within the tolerance of the flash. For comparison, f(0) = " + c.N(f(0), "F4") + " and f(1) = " + c.N(f(1), "F4") + ".");
-            c.Line("The signs at the two ends tell the story. f(0) is positive when the mixture is above its bubble point (it wants to make some vapour) and f(1) is negative when it is below its dew point (it wants to keep some liquid), so the root has to lie between them, and it is found there. The K values themselves come from the property package at this temperature and pressure. For an ideal solution they reduce to K_i = Psat_i / P, the vapour pressure of each compound divided by the total pressure, which is a useful way to check the numbers in the table.");
+            c.Line("The signs at the two ends tell the story. f(0) is positive when the mixture is above its bubble point (it wants to make some vapor) and f(1) is negative when it is below its dew point (it wants to keep some liquid), so the root has to lie between them, and it is found there. The K values themselves come from the property package at this temperature and pressure. For an ideal solution they reduce to K_i = Psat_i / P, the vapor pressure of each compound divided by the total pressure, which is a useful way to check the numbers in the table.");
 
-            var ch = Chart(c, "Rachford-Rice function", "beta (vapour fraction)", "f(beta)");
+            var ch = Chart(c, "Rachford-Rice function", "beta (vapor fraction)", "f(beta)");
             int n = 101;
             var bx = Enumerable.Range(0, n).Select(i => (double)i / (n - 1)).ToArray();
             Series(ch, "f(beta)", bx, bx.Select(b => f(b)));
@@ -499,7 +499,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             double hout = EnergyFlow(vap) + EnergyFlow(liq) + (liq2 != null ? EnergyFlow(liq2) : 0);
             double q = v.DeltaQ.GetValueOrDefault();
             c.Line("The energy balance says that the enthalpy carried in by the feeds, plus any duty on the vessel, equals the enthalpy carried out by the products. In numbers, sum(m H)_in + Q = sum(m H)_out:  " + c.Qsi(hin) + " + " + c.Qsi(q) + " = " + c.Qsi(hout) + (Math.Abs(hin + q - hout) < 1e-3 * Math.Max(1, Math.Abs(hout)) ? ", which closes." : ", leaving a residual of " + c.Q(hin + q - hout) + "."));
-            if (Math.Abs(q) < 1e-9) c.Line("This vessel doesn't have a duty, so the flash is adiabatic. The outlet temperature was not typed anywhere: it is whatever temperature makes the products carry exactly the enthalpy the feeds brought in. That is a pressure-enthalpy (PH) flash, and it is why the outlet temperature can differ from the feed temperature when part of the feed vaporises or condenses on the way in.");
+            if (Math.Abs(q) < 1e-9) c.Line("This vessel doesn't have a duty, so the flash is adiabatic. The outlet temperature was not typed anywhere: it is whatever temperature makes the products carry exactly the enthalpy the feeds brought in. That is a pressure-enthalpy (PH) flash, and it is why the outlet temperature can differ from the feed temperature when part of the feed vaporizes or condenses on the way in.");
 
             double V = MolarFlow(vap), L = MolarFlow(liq) + (liq2 != null ? MolarFlow(liq2) : 0);
             double beta = V + L > 0 ? V / (V + L) : 0;
@@ -551,7 +551,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             c.Line("So the stream " + (qStream >= 0 ? "gains " : "loses ") + c.Q(Math.Abs(qStream)) + " between inlet and outlet. The " + (heater ? "heater itself draws " : "cooler itself rejects ") + c.Q(Math.Abs(q)) + " through its energy stream" + (Math.Abs(eff - 100) > 1e-9 ? "; the difference between the two numbers is the part of the duty that never reaches the stream, the efficiency loss" : "") + ".");
             c.Line("A note on the enthalpy values themselves: they are the property package's, with the reference state chosen so that H = 0 for the ideal gas formed from the elements at 25 C. Their absolute values (often negative) don't mean anything on their own; only differences between two states do, and a difference is all the balance uses.");
             c.Line("The pressure falls by the drop you set: P_out = P_in - dP = " + c.P(p1) + " - " + c.U(dp, c.Su.deltaP) + " = " + c.P(p2) + ".");
-            c.Line("The temperature goes from " + c.T(t1) + " to " + c.T(t2) + ", and the vapour fraction from " + c.N(VapFrac(sin), "F4") + " to " + c.N(VapFrac(sout), "F4") + ".");
+            c.Line("The temperature goes from " + c.T(t1) + " to " + c.T(t2) + ", and the vapor fraction from " + c.N(VapFrac(sin), "F4") + " to " + c.N(VapFrac(sout), "F4") + ".");
             if (Math.Abs(t2 - t1) < 1e-6 && Math.Abs(q) > 1e-9) c.Line("Notice that the temperature did not change even though heat was exchanged. The stream is boiling or condensing, and all of the heat went into changing phase (latent heat) rather than into moving the temperature.");
 
             HeatingCurve(c, sin, p1, p2, t1, t2, m, h1, "Heating curve of " + c.Tag(sin), "The chart below is the heating curve: the temperature of the stream as heat is added to it, from the inlet state to the outlet state. Where the line is flat the stream is changing phase and the heat goes into latent heat. Where it slopes, the slope is 1 / (m Cp): a stream with a large flow or a large heat capacity needs more heat for the same rise in temperature.");
@@ -578,8 +578,8 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             c.Line(caption);
             var ch = Chart(c, title, "Heat added (" + c.Su.heatflow + ")", "T (" + c.Su.temperature + ")");
             Series(ch, "T", qs, ts);
-            var ch2 = Chart(c, "Vapour fraction along the heating curve", "Heat added (" + c.Su.heatflow + ")", "Vapour fraction");
-            Series(ch2, "vapour fraction", qs, vfs);
+            var ch2 = Chart(c, "Vapor fraction along the heating curve", "Heat added (" + c.Su.heatflow + ")", "Vapor fraction");
+            Series(ch2, "vapor fraction", qs, vfs);
         }
 
         // ------------------------------------------------------------------ heat exchanger
@@ -795,7 +795,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             c.Line("A valve doesn't exchange heat, do work or involve a change of elevation, so the enthalpy of the stream is the same before and after it: H_out = H_in, " + c.H(h2) + " = " + c.H(h1) + ". The pressure drops, and everything else follows from that one fact.");
             c.Line("The outlet state is therefore found by a pressure-enthalpy flash at P_out = " + c.P(p2) + " and H = " + c.H(h1) + ", which gives T_out = " + c.T(t2) + ", a change of " + c.U(t2 - t1, c.Su.deltaT) + ".");
             double vf1 = VapFrac(sin), vf2 = VapFrac(sout);
-            if (vf2 > vf1 + 1e-6) c.Line("The vapour fraction rises from " + c.N(vf1, "F4") + " to " + c.N(vf2, "F4") + ". At the lower pressure part of the liquid boils off, and the latent heat it needs is taken from the stream itself, which is why the stream cools.");
+            if (vf2 > vf1 + 1e-6) c.Line("The vapor fraction rises from " + c.N(vf1, "F4") + " to " + c.N(vf2, "F4") + ". At the lower pressure part of the liquid boils off, and the latent heat it needs is taken from the stream itself, which is why the stream cools.");
             else if (Math.Abs(t2 - t1) > 1e-6) c.Line("The temperature changed even though the stream didn't change phase. This is the Joule-Thomson effect. For an ideal gas the enthalpy depends on temperature alone, so an expansion at constant enthalpy would leave the temperature untouched; a real gas " + (t2 < t1 ? "cools" : "warms") + " on expansion because its enthalpy also depends on pressure, through the forces between its molecules.");
             c.Line("The entropy rises across the valve, S_out - S_in = " + c.S(Entr(sout) - Entr(sin)) + ". An expansion through a valve is irreversible: the pressure thrown away could have driven a turbine and produced work, and the entropy generated is the measure of that lost opportunity.");
 
@@ -810,8 +810,8 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             {
                 var ch = Chart(c, "Isenthalpic path", "P (" + c.Su.pressure + ")", "T (" + c.Su.temperature + ")");
                 Series(ch, "T at H = H_in", ps, ts);
-                var ch2 = Chart(c, "Vapour fraction along the expansion", "P (" + c.Su.pressure + ")", "Vapour fraction");
-                Series(ch2, "vapour fraction", ps, vfs);
+                var ch2 = Chart(c, "Vapor fraction along the expansion", "P (" + c.Su.pressure + ")", "Vapor fraction");
+                Series(ch2, "vapor fraction", ps, vfs);
             }
         }
 
@@ -1047,8 +1047,8 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             if (feeds.Count == 0 || products.Count == 0) { c.Warn("The column needs at least one feed and one product connected."); return; }
 
             c.Heading("What fixes the result");
-            c.Line("The column is modelled as " + n + " equilibrium stages, numbered from the top" + (distillation ? ": stage 1 is the condenser (" + col.CondenserType.ToString().Replace('_', ' ').ToLowerInvariant() + ") and stage " + n + " is the reboiler" : "") + ". On each stage the vapour that leaves is taken to be in equilibrium with the liquid that leaves (y_i = K_i x_i, corrected by the stage efficiency where one is set), and each stage closes its own mass and energy balances. Written for every stage and every compound, these are the MESH equations (Material balances, Equilibrium relations, Summation of mole fractions, Heat balances), a large system that the " + col.SolvingMethodName + " method solves all at once.");
-            foreach (var f in feeds) c.Line("The feed " + c.Tag(f.Item1) + " enters on stage " + f.Item2 + " at " + c.T(Temp(f.Item1)) + ", with a vapour fraction of " + c.N(VapFrac(f.Item1), "F3") + " and a flow of " + c.Mol(MolarFlow(f.Item1)) + ".");
+            c.Line("The column is modeled as " + n + " equilibrium stages, numbered from the top" + (distillation ? ": stage 1 is the condenser (" + col.CondenserType.ToString().Replace('_', ' ').ToLowerInvariant() + ") and stage " + n + " is the reboiler" : "") + ". On each stage the vapor that leaves is taken to be in equilibrium with the liquid that leaves (y_i = K_i x_i, corrected by the stage efficiency where one is set), and each stage closes its own mass and energy balances. Written for every stage and every compound, these are the MESH equations (Material balances, Equilibrium relations, Summation of mole fractions, Heat balances), a large system that the " + col.SolvingMethodName + " method solves all at once.");
+            foreach (var f in feeds) c.Line("The feed " + c.Tag(f.Item1) + " enters on stage " + f.Item2 + " at " + c.T(Temp(f.Item1)) + ", with a vapor fraction of " + c.N(VapFrac(f.Item1), "F3") + " and a flow of " + c.Mol(MolarFlow(f.Item1)) + ".");
             foreach (var kv in col.Specs)
             {
                 var sp = kv.Value;
@@ -1084,7 +1084,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             double qc = Math.Abs(col.CondenserDuty), qb = Math.Abs(col.ReboilerDuty);
             double residual = hin + qb - hout - qc;
             c.Line("For the column as a whole, what the feeds bring in plus the reboiler duty equals what the products carry out plus the condenser duty. In numbers, sum(m H)_feeds + Q_reboiler = sum(m H)_products + Q_condenser:  " + c.Qsi(hin) + " + " + c.Qsi(qb) + " = " + c.Qsi(hout) + " + " + c.Qsi(qc) + (Math.Abs(residual) < 1e-2 * Math.Max(1, Math.Max(Math.Abs(hin), qb)) ? ", which closes." : ", leaving a residual of " + c.Q(residual) + "."));
-            if (distillation && qb > 0 && qc > 0) c.Line("The reboiler supplies " + c.Q(qb) + " and the condenser removes " + c.Q(qc) + ", nearly the same amount. That is the price of the separation. The reboiler boils up a vapour that carries the lighter compounds towards the top, and the condenser turns that same vapour back into liquid so that part of it can flow down again as reflux. The heat goes in at the bottom and comes out at the top, and the separation happens in between.");
+            if (distillation && qb > 0 && qc > 0) c.Line("The reboiler supplies " + c.Q(qb) + " and the condenser removes " + c.Q(qc) + ", nearly the same amount. That is the price of the separation. The reboiler boils up a vapor that carries the lighter compounds toward the top, and the condenser turns that same vapor back into liquid so that part of it can flow down again as reflux. The heat goes in at the bottom and comes out at the top, and the separation happens in between.");
 
             // reflux and the keys
             if (distillation && products.Count >= 2 && products.Any(pr => pr.Item2 == "bottoms"))
@@ -1093,8 +1093,8 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                 var bott = products.First(pr => pr.Item2 == "bottoms").Item1;
                 double D = MolarFlow(dist), L = Lf[0], V = Vf.Length > 1 ? Vf[1] : double.NaN;
                 c.Heading("Reflux");
-                c.Line("The reflux ratio is the liquid sent back down the column divided by the distillate taken out: R = L / D = " + c.Mol(L) + " / " + c.Mol(D) + " = " + c.N(D > 0 ? L / D : double.NaN, "F3") + ". The column reports " + c.N(col.RefluxRatio, "F3") + ". The vapour arriving at the condenser has to supply both the reflux and the distillate, so V = (R + 1) D = " + c.Mol(V) + ".");
-                c.Line("More reflux means more liquid flowing down over the stages, washing the heavier compounds back towards the bottom, so the same stages give a sharper split. The cost is energy: the vapour V grows with R, and every extra mole of vapour has to be boiled in the reboiler and condensed again at the top.");
+                c.Line("The reflux ratio is the liquid sent back down the column divided by the distillate taken out: R = L / D = " + c.Mol(L) + " / " + c.Mol(D) + " = " + c.N(D > 0 ? L / D : double.NaN, "F3") + ". The column reports " + c.N(col.RefluxRatio, "F3") + ". The vapor arriving at the condenser has to supply both the reflux and the distillate, so V = (R + 1) D = " + c.Mol(V) + ".");
+                c.Line("More reflux means more liquid flowing down over the stages, washing the heavier compounds back toward the bottom, so the same stages give a sharper split. The cost is energy: the vapor V grows with R, and every extra mole of vapor has to be boiled in the reboiler and condensed again at the top.");
 
                 // keys: the least volatile compound mostly recovered at the top, and the most volatile one mostly sent to the bottom
                 int feedStage = Math.Max(0, Math.Min(n - 1, (feeds[0].Item2 > 0 ? feeds[0].Item2 : n / 2) - 1));
@@ -1137,7 +1137,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                         {
                             double rmin = -1; for (int i = 0; i < nc; i++) rmin += a[i] * dist.Phases[0].Compounds[names[i]].MoleFraction.GetValueOrDefault() / (a[i] - theta);
                             double ratio = rmin > 0 ? col.RefluxRatio / rmin : double.NaN;
-                            c.Line("Underwood's method gives the other limit, the smallest reflux that could make the split if the column had infinitely many stages. With the volatilities of the feed stage and the feed quality q = " + c.N(q, "F3") + " (1 for a liquid at its bubble point, 0 for a saturated vapour), the Underwood root is theta = " + c.N(theta, "F4") + ", between alpha_HK = 1 and alpha_LK = " + c.N(a[lk], "F3") + ", and the minimum reflux comes out as R_min = sum_i alpha_i x_D,i / (alpha_i - theta) - 1 = " + c.N(rmin, "F3") + ". This column runs at R / R_min = " + c.N(ratio, "F2") + (ratio < 1.05 ? ", so close to the minimum that the stages around the feed are hardly doing anything: the profile is pinched there, and a small upset would lose the specification." : ratio > 3 ? ", well above the 1.2 to 1.5 that designs usually settle on. The reboiler is working harder than the separation needs; a lower reflux would save energy at the expense of a few more stages." : ", inside the range that designs usually settle on, between about 1.2 and 1.5 times the minimum."));
+                            c.Line("Underwood's method gives the other limit, the smallest reflux that could make the split if the column had infinitely many stages. With the volatilities of the feed stage and the feed quality q = " + c.N(q, "F3") + " (1 for a liquid at its bubble point, 0 for a saturated vapor), the Underwood root is theta = " + c.N(theta, "F4") + ", between alpha_HK = 1 and alpha_LK = " + c.N(a[lk], "F3") + ", and the minimum reflux comes out as R_min = sum_i alpha_i x_D,i / (alpha_i - theta) - 1 = " + c.N(rmin, "F3") + ". This column runs at R / R_min = " + c.N(ratio, "F2") + (ratio < 1.05 ? ", so close to the minimum that the stages around the feed are hardly doing anything: the profile is pinched there, and a small upset would lose the specification." : ratio > 3 ? ", well above the 1.2 to 1.5 that designs usually settle on. The reboiler is working harder than the separation needs; a lower reflux would save energy at the expense of a few more stages." : ", inside the range that designs usually settle on, between about 1.2 and 1.5 times the minimum."));
                         }
                         c.Line("To see these stages drawn one by one, open the McCabe-Thiele tool on the Utilities menu for the pair " + LK + " / " + HK + " at this reflux ratio.");
                     }
@@ -1150,7 +1150,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             Series(chT, "T", stages, Tf.Take(n).Select(v => c.C(v, c.Su.temperature)));
             var chF = Chart(c, "Internal flows", "Stage (1 = top)", "Molar flow (" + c.Su.molarflow + ")");
             Series(chF, "liquid leaving the stage", stages, Lf.Take(n).Select(v => c.C(v, c.Su.molarflow)));
-            Series(chF, "vapour leaving the stage", stages, Vf.Take(n).Select(v => c.C(v, c.Su.molarflow)));
+            Series(chF, "vapor leaving the stage", stages, Vf.Take(n).Select(v => c.C(v, c.Su.molarflow)));
             var chX = Chart(c, "Liquid composition profile", "Stage (1 = top)", "x (mole fraction)");
             for (int j = 0; j < nc; j++)
             {
@@ -1158,7 +1158,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                 Series(chX, names[j], stages, Enumerable.Range(0, n).Select(i => ((double[])col.xf[i])[jj]));
             }
             c.Heading("Profiles");
-            c.Line("The charts show what happens stage by stage. The temperature rises from the top to the bottom, because the top is rich in the lighter compounds, which boil at lower temperatures, and the bottom in the heavier ones. In the composition profile, a stretch of stages where the composition doesn't change is a warning sign: those stages are doing little, either because there are more stages than this reflux can use or because the profile is pinched near the feed. The liquid and vapour flows jump at the feed stage, by the amount of liquid and vapour the feed brings in.");
+            c.Line("The charts show what happens stage by stage. The temperature rises from the top to the bottom, because the top is rich in the lighter compounds, which boil at lower temperatures, and the bottom in the heavier ones. In the composition profile, a stretch of stages where the composition doesn't change is a warning sign: those stages are doing little, either because there are more stages than this reflux can use or because the profile is pinched near the feed. The liquid and vapor flows jump at the feed stage, by the amount of liquid and vapor the feed brings in.");
         }
 
         // ------------------------------------------------------------------ shortcut column
@@ -1177,7 +1177,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
 
             c.Heading("Specifications");
             c.Line("The light key is " + lk + ", with a mole fraction of " + c.N(col.m_lightkeymolarfrac, "F4") + " allowed in the bottoms, and the heavy key is " + hk + ", with " + c.N(col.m_heavykeymolarfrac, "F4") + " allowed in the distillate. The reflux ratio is " + c.N(R, "F3") + ", the condenser pressure " + c.P(col.m_condenserpressure) + " and the reboiler pressure " + c.P(col.m_boilerpressure) + ".");
-            c.Line("The shortcut method, known as FUG after Fenske, Underwood and Gilliland, sizes the column from the split of the two keys alone. It assumes that the relative volatility is the same on every stage and that the molar flows of liquid and vapour are constant within each section (constant molar overflow). Those assumptions make it fast and approximate: it is a design estimate, and the rigorous column is the check.");
+            c.Line("The shortcut method, known as FUG after Fenske, Underwood and Gilliland, sizes the column from the split of the two keys alone. It assumes that the relative volatility is the same on every stage and that the molar flows of liquid and vapor are constant within each section (constant molar overflow). Those assumptions make it fast and approximate: it is a design estimate, and the rigorous column is the check.");
 
             c.Heading("Fenske: minimum stages at total reflux");
             double sep = (xDl / xDh) * (xBh / xBl);
@@ -1196,7 +1196,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             c.Line("Kirkbride's equation then places the feed on stage " + c.N(col.ofs, "F1") + " from the top, using the ratio of the key compositions in the feed and in the two products to decide how many stages go above the feed and how many below.");
 
             c.Heading("Duties");
-            c.Line("The condenser removes " + c.Q(col.m_Qc) + " at " + c.T(col.m_Tc) + " and the reboiler supplies " + c.Q(col.m_Qb) + " at " + c.T(col.m_Tb) + ". In the rectifying section the vapour rising is V = (R + 1) D = " + c.Mol(col.V) + " and the liquid flowing down is L = R D = " + c.Mol(col.L) + ".");
+            c.Line("The condenser removes " + c.Q(col.m_Qc) + " at " + c.T(col.m_Tc) + " and the reboiler supplies " + c.Q(col.m_Qb) + " at " + c.T(col.m_Tb) + ". In the rectifying section the vapor rising is V = (R + 1) D = " + c.Mol(col.V) + " and the liquid flowing down is L = R D = " + c.Mol(col.L) + ".");
             c.Line("To see these stages drawn one by one, open the McCabe-Thiele tool on the Utilities menu for the two keys at this reflux ratio.");
         }
     }

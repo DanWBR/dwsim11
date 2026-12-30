@@ -179,7 +179,7 @@ namespace DWSIM.Extensions.SolidCraft
                         var c = p?["c"] as JArray;
                         double sx, sy;
                         if (p == null || c == null || c.Count < 3 || !Num(p["sx"], out sx) || !Num(p["sy"], out sy))
-                            return L10n.T("the proposal must have the centre and the size of its deck");
+                            return L10n.T("the proposal must have the center and the size of its deck");
                         double cx = (double)c[0], cy = (double)c[1], top = (double)c[2];
                         var d = new Deck
                         {

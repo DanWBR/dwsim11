@@ -174,7 +174,7 @@ Namespace PropertyPackages
                 Return (CoolProp.PropsSI(prop, "P", P, "Q", 1.0, SolventCompound) -
                         CoolProp.PropsSI(prop, "P", P, "Q", 0.0, SolventCompound)) / 1000
             Catch ex As Exception
-                WriteWarningMessage(L10n.T("CoolProp Warning: couldn't get the saturation line for {0} at P = {1} Pa. Taking the heat of vaporisation as zero.", SolventCompound, P))
+                WriteWarningMessage(L10n.T("CoolProp Warning: couldn't get the saturation line for {0} at P = {1} Pa. Taking the heat of vaporization as zero.", SolventCompound, P))
                 Return 0.0
             End Try
         End Function
@@ -280,7 +280,7 @@ Namespace PropertyPackages
             Catch ex As Exception
             End Try
 
-            WriteWarningMessage(L10n.T("CoolProp Warning: couldn't get the vapour pressure for {0} at T = {1} K. Taking the solution as entirely liquid.", fluid, T))
+            WriteWarningMessage(L10n.T("CoolProp Warning: couldn't get the vapor pressure for {0} at T = {1} K. Taking the solution as entirely liquid.", fluid, T))
 
             Return 0.0
 

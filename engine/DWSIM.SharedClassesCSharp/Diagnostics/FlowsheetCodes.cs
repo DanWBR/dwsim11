@@ -79,7 +79,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             { FeedNoFlow, "A boundary feed doesn't carry any flow." },
             { FeedNoComposition, "Every compound in a boundary feed is at zero." },
             { FeedCompositionNotNormalised, "The mole fractions of a boundary feed do not sum to 1." },
-            { VaporFractionOutOfRange, "A feed is specified by a vapour fraction outside 0 to 1." },
+            { VaporFractionOutOfRange, "A feed is specified by a vapor fraction outside 0 to 1." },
             { SpecMissing, "A unit operation lacks a specification its calculation mode needs." },
             { EfficiencyOutOfRange, "An efficiency is outside 0 to 100 %." },
             { SplitterRatiosNotNormalised, "The split ratios of a splitter do not sum to 1." },
@@ -101,7 +101,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             { TemperatureBelowFreezing, "A liquid stream is below the melting point of its main compound." },
             { ColumnRefluxBelowMinimum, "A shortcut column runs below its minimum reflux ratio." },
             { MixerPressureMismatch, "The inlets of a mixer arrive at different pressures." },
-            { PumpVaporInlet, "The stream feeding a pump carries vapour." },
+            { PumpVaporInlet, "The stream feeding a pump carries vapor." },
             { PropertyPackageChanged, "The results of an object were computed with a property package it doesn't use anymore." },
             { PropertyPackagesMixed, "The streams of one fluid around a unit use different property packages." },
             { SpacingTooClose, "Two pieces of equipment of the 3D plant, or a piece and a building, road or fence of the site, stand closer than the spacing table allows." }

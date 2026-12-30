@@ -336,7 +336,7 @@ namespace DWSIM.Automation.DynamicRunner.PackageComparison
             {
                 r.Ranking = scored.Select(c => c.Tag).ToList();
                 var best = scored[0];
-                r.Verdict.Add("Against " + best.PointsCompared + " measured point(s)" + (string.IsNullOrEmpty(input.DatasetLabel) ? "" : " (" + input.DatasetLabel + ")") + ", " + best.Tag + " (" + best.ModelName + ") fits best: mean deviation " + best.AadBubble.ToString("F2", Ci) + " " + unitB + " on the bubble " + (txy ? "temperature" : "pressure") + ", largest " + best.MaxBubble.ToString("F2", Ci) + " " + unitB + (double.IsNaN(best.AadY) ? "" : ", " + best.AadY.ToString("F4", Ci) + " on the vapour mole fraction") + ".");
+                r.Verdict.Add("Against " + best.PointsCompared + " measured point(s)" + (string.IsNullOrEmpty(input.DatasetLabel) ? "" : " (" + input.DatasetLabel + ")") + ", " + best.Tag + " (" + best.ModelName + ") fits best: mean deviation " + best.AadBubble.ToString("F2", Ci) + " " + unitB + " on the bubble " + (txy ? "temperature" : "pressure") + ", largest " + best.MaxBubble.ToString("F2", Ci) + " " + unitB + (double.IsNaN(best.AadY) ? "" : ", " + best.AadY.ToString("F4", Ci) + " on the vapor mole fraction") + ".");
                 if (scored.Count > 1)
                 {
                     var worst = scored[scored.Count - 1];

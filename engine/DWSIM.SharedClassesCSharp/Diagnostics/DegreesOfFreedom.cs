@@ -201,7 +201,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     case ObjectType.OT_Recycle: return Recycle(obj, tag);
                     default:
                         return new ObjectDegreesOfFreedom(tag, type.ToString(), "", false, null,
-                            L10n.T("The specifications of this type are not catalogued; check its editor."));
+                            L10n.T("The specifications of this type are not cataloged; check its editor."));
                 }
             }
             catch (Exception ex)
@@ -248,9 +248,9 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             var enthalpy = new SpecificationSlot(L10n.T("Mass enthalpy"), "Enthalpy", h, "kJ/kg", true, h.HasValue,
                 L10n.T("Relative to the property package reference state, so negative values are normal."));
             var entropy = new SpecificationSlot(L10n.T("Mass entropy"), "Entropy", s, "kJ/[kg.K]", true, s.HasValue, "");
-            var vapourFraction = new SpecificationSlot(L10n.T("Vapour fraction"), "VaporFraction", vf, "", true,
+            var vapourFraction = new SpecificationSlot(L10n.T("Vapor fraction"), "VaporFraction", vf, "", true,
                 vf.HasValue && vf.Value >= 0 && vf.Value <= 1,
-                L10n.T("Molar basis, 0 for a saturated liquid and 1 for a saturated vapour."));
+                L10n.T("Molar basis, 0 for a saturated liquid and 1 for a saturated vapor."));
 
             switch (spec)
             {
@@ -296,7 +296,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             catch (Exception) { }
 
             slots.Add(new SpecificationSlot("Composition", "Composition", total, "", true, total > 0,
-                L10n.T("Sum of the overall mole fractions; the fractions are normalised on the way in.")));
+                L10n.T("Sum of the overall mole fractions; the fractions are normalized on the way in.")));
 
             return new ObjectDegreesOfFreedom(tag, "MaterialStream", mode, true, slots,
                 L10n.T("A feed needs two intensive state variables, one flow and a composition."));
@@ -420,8 +420,8 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                         tOut.HasValue && tOut.Value > 0, ""));
                     break;
                 case "OutletVaporFraction":
-                    slots.Add(new SpecificationSlot(L10n.T("Outlet vapour fraction"), "OutletVaporFraction", vf, "", true,
-                        vf.HasValue && vf.Value >= 0 && vf.Value <= 1, L10n.T("0 condenses everything, 1 vaporises everything.")));
+                    slots.Add(new SpecificationSlot(L10n.T("Outlet vapor fraction"), "OutletVaporFraction", vf, "", true,
+                        vf.HasValue && vf.Value >= 0 && vf.Value <= 1, L10n.T("0 condenses everything, 1 vaporizes everything.")));
                     break;
                 case "TemperatureChange":
                     slots.Add(new SpecificationSlot(L10n.T("Temperature change"), "DeltaT", dT, "K", true,
@@ -622,10 +622,10 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                         efficiency.HasValue && efficiency.Value > 0, L10n.T("Heat exchanged as a fraction of the maximum possible.")));
                     break;
                 case "OutletVaporFraction1":
-                    slots.Add(new SpecificationSlot(L10n.T("Outlet vapour fraction, stream 1"), "OutletVaporFraction1", Num(obj, "OutletVaporFraction1"), "", true, true, ""));
+                    slots.Add(new SpecificationSlot(L10n.T("Outlet vapor fraction, stream 1"), "OutletVaporFraction1", Num(obj, "OutletVaporFraction1"), "", true, true, ""));
                     break;
                 case "OutletVaporFraction2":
-                    slots.Add(new SpecificationSlot(L10n.T("Outlet vapour fraction, stream 2"), "OutletVaporFraction2", Num(obj, "OutletVaporFraction2"), "", true, true, ""));
+                    slots.Add(new SpecificationSlot(L10n.T("Outlet vapor fraction, stream 2"), "OutletVaporFraction2", Num(obj, "OutletVaporFraction2"), "", true, true, ""));
                     break;
                 case "ShellandTube_Rating":
                 case "ShellandTube_CalcFoulingFactor":
@@ -746,7 +746,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             var gibbs = type == ObjectType.RCT_Gibbs;
 
             slots.Add(new SpecificationSlot(L10n.T("Reaction set"), "ReactionSetID", active, "", !gibbs, active > 0,
-                gibbs ? L10n.T("A Gibbs reactor can minimise over the elements alone, without any reactions listed.") :
+                gibbs ? L10n.T("A Gibbs reactor can minimize over the elements alone, without any reactions listed.") :
                         L10n.T("{0} active reaction(s) in the set.", active)));
 
             switch (mode)
@@ -776,7 +776,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             {
                 var volume = Num(obj, "Volume");
                 slots.Add(new SpecificationSlot(L10n.T("Reactor volume"), "Volume", volume, "m3", true, volume.HasValue && volume.Value > 0, ""));
-                slots.Add(Optional("Headspace", "Headspace", Num(obj, "Headspace"), "m3", L10n.T("Vapour space above the liquid.")));
+                slots.Add(Optional("Headspace", "Headspace", Num(obj, "Headspace"), "m3", L10n.T("Vapor space above the liquid.")));
             }
             else if (type == ObjectType.RCT_PFR)
             {
@@ -793,7 +793,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             var kind = type.ToString().Replace("RCT_", "");
             var note = kind == "Conversion" ? L10n.T("The conversion of each reaction is set on the reaction itself, in the reaction manager.")
                      : kind == "Equilibrium" ? L10n.T("The equilibrium constants come from the reactions; the reactor adds only the thermal mode.")
-                     : kind == "Gibbs" ? L10n.T("Minimises Gibbs energy at the outlet temperature and pressure.")
+                     : kind == "Gibbs" ? L10n.T("Minimizes Gibbs energy at the outlet temperature and pressure.")
                      : L10n.T("Kinetic reactor: the rate expressions on the reactions and the volume fix the conversion.");
 
             return new ObjectDegreesOfFreedom(tag, kind + " reactor", mode, true, slots, note);

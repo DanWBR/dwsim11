@@ -357,7 +357,7 @@ Namespace Reactors
                 If Qf <= 0.0 Then
                     Throw New Exception(String.Format(
                         "The reactions are set to take place in the {0} phase, and the stream doesn't have a {0} phase " &
-                        "at {1:N2} K and {2:N0} Pa (phase molar fractions: vapour {3:N4}, liquid {4:N4}, solid {5:N4}). " &
+                        "at {1:N2} K and {2:N0} Pa (phase molar fractions: vapor {3:N4}, liquid {4:N4}, solid {5:N4}). " &
                         "Check the reaction phase and the phase mapping of the property package.",
                         rxphase.ToString().Replace("_", " + "),
                         ims.Phases(0).Properties.temperature.GetValueOrDefault,

@@ -273,7 +273,7 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
             var y = Num(p, "y");
             if (around != null) plant.Field.AddArea(name, kind, around, radius);
             else if (x.HasValue && y.HasValue) plant.Field.AddAreaAt(name, kind, x.Value, y.Value, radius);
-            else throw new ArgumentException("give the object the area lies around (around), or its centre (x and y, m)");
+            else throw new ArgumentException("give the object the area lies around (around), or its center (x and y, m)");
             var ppe = List(p["ppe"]);
             if (ppe.Count > 0) plant.Field.AreaNeeds(name, CheckPpe(ppe));
             var a = FieldItemsOf(plant);
