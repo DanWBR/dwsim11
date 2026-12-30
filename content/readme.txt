@@ -50,6 +50,7 @@ Version 11.2.0
 - [FIX] Process Safety (Plus): two-phase jet fires sized by the hole burned the whole release in a gas-jet flame, so their surface emissive power was several times too high
 - [FIX] Process Safety (Plus): a point inside the solid flame of a jet or pool fire (DisperSim models) took no heat radiation
 - [FIX] Process Safety (Plus): the risk contours of a fire stopped at the first dip of its chance of death near the flame
+- [FIX] Biogas Holder, CHP Engine, Boiler and Flare (Plus): carbon dioxide and hydrogen sulfide named as in CoolProp ("CarbonDioxide", "HydrogenSulfide") were read as zero, so the H2S warning and the flare SO2 were missing
 
 Version 11.1.1
 
