@@ -1856,11 +1856,6 @@ msgstr "{0} item dan {1} jalur dalam hasil pembacaan yang tersimpan."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 #, csharp-format
-msgid "Mass flow ({0})"
-msgstr "Laju alir massa ({0})"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-#, csharp-format
 msgid "Drawing: {0}"
 msgstr "Gambar: {0}"
 
@@ -2423,10 +2418,6 @@ msgstr "Ke"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Kind of process"
 msgstr "Jenis proses"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Energy"
-msgstr "Energi"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Item or line"
@@ -4335,6 +4326,13 @@ msgstr "Ekspor Pabrik 3D (GLB, IFC, Halaman Web, OBJ)..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D tertutup secara tak terduga dengan Vulkan atau Direct3D, yang terjadi pada beberapa driver grafis. DWSIM 3D dibuka lagi dengan OpenGL, dan DWSIM akan menggunakan OpenGL untuk DWSIM 3D mulai sekarang. Anda dapat mengubahnya di pengaturan."
+
+#, csharp-format
+#~ msgid "Mass flow ({0})"
+#~ msgstr "Laju alir massa ({0})"
+
+#~ msgid "Energy"
+#~ msgstr "Energi"
 
 #~ msgid "Vapor fraction"
 #~ msgstr "Fraksi uap"

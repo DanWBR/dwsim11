@@ -63,7 +63,9 @@ Namespace Exergy
         ''' <summary>Names (IDs) of the unit operations in the zone; empty for the whole flowsheet.</summary>
         Public Property Zone As New List(Of String)
 
-        ''' <summary>Roles of output streams, by stream name (ID). Streams not listed are useful.</summary>
+        ''' <summary>Roles of output streams, by stream name (ID). Material streams not listed are
+        ''' useful; heat that leaves the flowsheet without going to another unit is waste unless it is
+        ''' listed as useful.</summary>
         Public Property StreamRoles As New Dictionary(Of String, StreamRole)
 
         ''' <summary>Temperatures of heat flows in K, by energy stream name (ID).</summary>
@@ -294,7 +296,8 @@ Namespace Exergy
         End Function
 
         ''' <summary>Calculates the exergy balance of the zone of the study, and of each of its units.</summary>
-        Public Shared Function Calculate(flowsheet As IFlowsheet, study As ExergyStudy) As ExergyBalanceResult
+        ''' <exception cref="OperationCanceledException">The calculation was canceled.</exception>
+        Public Shared Function Calculate(flowsheet As IFlowsheet, study As ExergyStudy, Optional cancel As Threading.CancellationToken = Nothing) As ExergyBalanceResult
 
             Dim result As New ExergyBalanceResult With {.Study = study}
             Dim env = study.Environment
@@ -308,6 +311,8 @@ Namespace Exergy
             Dim zone As New BlockExergyBalance With {.Name = "", .Tag = L10n.T("Zone")}
 
             For Each unit In units
+
+                cancel.ThrowIfCancellationRequested()
 
                 Dim block As New BlockExergyBalance With {.Name = unit.Name, .Tag = unit.GraphicObject.Tag, .ObjectType = unit.GraphicObject.ObjectType}
                 Dim entropyFlow = 0.0
@@ -339,6 +344,15 @@ Namespace Exergy
                         bs.Rate = ee.Rate
                         bs.EnergyKind = ee.Kind
                         bs.GoesToAnotherUnit = Not isInlet AndAlso OtherEnd(obj, unit.Name, isInlet) IsNot Nothing
+                        ' Heat that leaves the flowsheet (to cooling water or air) is lost unless the user
+                        ' says it is used.
+                        If Not isInlet Then
+                            If study.StreamRoles.ContainsKey(obj.Name) Then
+                                bs.Role = study.StreamRoles(obj.Name)
+                            ElseIf ee.Kind = EnergyStreamKind.Heat AndAlso Not bs.GoesToAnotherUnit Then
+                                bs.Role = StreamRole.Waste
+                            End If
+                        End If
                         If ee.Kind = EnergyStreamKind.Heat AndAlso ee.Temperature > 0.0 Then
                             Dim sq = ee.Duty / ee.Temperature
                             entropyFlow += If(isInlet, -sq, sq)
@@ -542,7 +556,7 @@ Namespace Exergy
         End Function
 
         ''' <summary>A unit operation: an object that isn't a stream and has a stream attached.</summary>
-        Private Shared Function IsUnit(obj As ISimulationObject) As Boolean
+        Public Shared Function IsUnit(obj As ISimulationObject) As Boolean
             If obj.GraphicObject Is Nothing Then Return False
             Dim t = obj.GraphicObject.ObjectType
             If t = ObjectType.MaterialStream OrElse t = ObjectType.EnergyStream Then Return False

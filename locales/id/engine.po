@@ -17227,7 +17227,7 @@ msgstr "Tekanan masuk"
 msgid "Outlet pressure"
 msgstr "Tekanan keluaran"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Pressure drop"
 msgstr "Penurunan tekanan"
 
@@ -21622,6 +21622,186 @@ msgstr ""
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the temperature of this heat flow couldn't be found, so its exergy is counted as zero. Enter the temperature of the heating or cooling medium."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Low conversion"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Recycle the feed that didn't convert."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Exothermic reaction"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Raise the temperature."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Endothermic reaction"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Reduce the temperature."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Temperature difference between the cold feed and the hot reaction medium"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Preheat the feed."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Concentration gradients"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Increase the number of reaction stages as much as possible."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Mixing of streams"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Mix as uniformly as possible."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Use an intermediate reboiler, and partition the driving force equally."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Improper separation sequence"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Optimize the distillation sequence."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Pressure drop and mechanical friction"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Optimize the hydraulics of the column."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Mass transfer between bubbles and liquid on the tray"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Thermal gradients"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Introduce the feed on the proper tray, or split the feed."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Temperature difference"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Use as low a driving force as possible."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Non-uniform gradient"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Use a uniform gradient."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Reduce the number of baffles."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Low heat transfer"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Optimize the flow velocity."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Refrigeration"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Minimize the use of sub-ambient systems, and replace them with cooling water."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Thermal difference"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Use a level as high as possible."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Use of external utilities"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Maximize the generation of process steam."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Replace the valve with a steam turbine, when the temperature is above the ambient one."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Hot inlet streams"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Lower the temperature of the inlet streams, or between the stages with an intercooler."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Low temperature of the steam"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Use an inter-heater (super-heater) between the stages."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Hydraulic friction"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Optimize the hydraulics of the system."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Mix at the same temperature."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Pressure difference"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Mix at the same pressure."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Composition difference"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
+msgid "Mix streams of compositions as close as possible."
 msgstr ""
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb

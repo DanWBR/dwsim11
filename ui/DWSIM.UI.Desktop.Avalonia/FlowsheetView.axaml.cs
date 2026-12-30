@@ -2409,6 +2409,11 @@ public partial class FlowsheetView : UserControl
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
             new OptimizerWindow(_flowsheet).Show();
         };
+        MenuExergy.Click += (_, _) =>
+        {
+            if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
+            new ExergyAnalysisWindow(_flowsheet).Show(HostWindow);
+        };
         MenuPropertyChart.Click += (_, _) =>
         {
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }

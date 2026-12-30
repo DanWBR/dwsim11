@@ -1859,11 +1859,6 @@ msgstr "{0} elementos y {1} líneas en la lectura guardada."
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 #, csharp-format
-msgid "Mass flow ({0})"
-msgstr "Flujo másico ({0})"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-#, csharp-format
 msgid "Drawing: {0}"
 msgstr "Plano: {0}"
 
@@ -2426,10 +2421,6 @@ msgstr "A"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Kind of process"
 msgstr "Tipo de proceso"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "Energy"
-msgstr "Energía"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Item or line"
@@ -4361,6 +4352,13 @@ msgstr "Exportar planta 3D (GLB, IFC, página web, OBJ)..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D se cerró inesperadamente con Vulkan o Direct3D, lo que ocurre con algunos controladores gráficos. Se abre de nuevo con OpenGL, y DWSIM usará OpenGL para DWSIM 3D a partir de ahora. Puede cambiar esto en la configuración."
+
+#, csharp-format
+#~ msgid "Mass flow ({0})"
+#~ msgstr "Flujo másico ({0})"
+
+#~ msgid "Energy"
+#~ msgstr "Energía"
 
 #~ msgid "Vapor fraction"
 #~ msgstr "Fracción de vapor"

@@ -112,6 +112,7 @@
       <MenuItem Header="Flowsheet _Analysis">
         <MenuItem Header="_Sensitivity Analysis..."  Name="MenuSensitivity" />
         <MenuItem Header="_Multivariate Optimizer..." Name="MenuOptimizer" />
+        <MenuItem Header="Exer_gy Analysis..." Name="MenuExergy" />
         <MenuItem Header="Mass and Energy _Balance Summary..." Name="MenuBalance" />
         <MenuItem Header="Flowsheet Chec_k..."   Name="MenuFlowsheetCheck" InputGesture="F8" />
         <MenuItem Header="E_xplain Result..."   Name="MenuExplainResult" />
