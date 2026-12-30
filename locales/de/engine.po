@@ -23182,7 +23182,7 @@ msgstr "Dampfanteil: {0}"
 msgid "Specification: Temperature and Vapor Fraction"
 msgstr "Spezifikation: Temperatur und Dampfanteil"
 
-#: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/CrossflowUF.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Filter.vb engine/DWSIM.UnitOperations/UnitOperations/FlowsheetUO.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/OrificePlate.vb engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/PythonScriptUO.vb engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb engine/DWSIM.UnitOperations/UnitOperations/ShortcutColumn.vb engine/DWSIM.UnitOperations/UnitOperations/Spreadsheet.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+#: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/CrossflowUF.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Filter.vb engine/DWSIM.UnitOperations/UnitOperations/FlowsheetUO.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/OrificePlate.vb engine/DWSIM.UnitOperations/UnitOperations/Pipe.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/PythonScriptUO.vb engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb engine/DWSIM.UnitOperations/UnitOperations/ShortcutColumn.vb engine/DWSIM.UnitOperations/UnitOperations/Spreadsheet.vb engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 #, csharp-format
 msgid "Property Package: {0}"
 msgstr "Stoffdatenpaket: {0}"
@@ -29677,6 +29677,121 @@ msgstr "Eingabeparameter"
 #: engine/DWSIM.UnitOperations/UnitOperations/Spreadsheet.vb
 msgid "Output Parameters"
 msgstr "Ausgabeparameter"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Give the sphere a diameter greater than zero."
+msgstr "Geben Sie der Kugel einen Durchmesser größer als null."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "The fill level must be between 0 and 100 % of the volume."
+msgstr "Der Füllstand muss zwischen 0 und 100 % des Volumens liegen."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Connect an inlet stream to the sphere: its composition is the composition of the content."
+msgstr "Verbinden Sie einen Zulaufstrom mit der Kugel: seine Zusammensetzung ist die Zusammensetzung des Inhalts."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "The inlet of the sphere doesn't have a composition."
+msgstr "Der Zulauf der Kugel hat keine Zusammensetzung."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "The storage temperature of the sphere isn't defined."
+msgstr "Die Lagertemperatur der Kugel ist nicht festgelegt."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+#, csharp-format
+msgid "The content of the sphere isn't a liquid under its own vapor at {0} K: check the composition and the storage temperature."
+msgstr "Der Inhalt der Kugel ist bei {0} K keine Flüssigkeit unter ihrem eigenen Dampf: Prüfen Sie die Zusammensetzung und die Lagertemperatur."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+#, csharp-format
+msgid "The vapor drawn from the sphere ({0} kg/s) is larger than what comes in ({1} kg/s)."
+msgstr "Der aus der Kugel abgezogene Dampf ({0} kg/s) ist größer als der Zulauf ({1} kg/s)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "The vapor drawn from the sphere takes more of a compound than comes in. Lower the vapor outlet flow."
+msgstr "Der aus der Kugel abgezogene Dampf entnimmt von einer Komponente mehr, als zuläuft. Verringern Sie den Dampfabzug."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+#, csharp-format
+msgid "{0}: the fill level ({1} %) is above the maximum fill level ({2} %)."
+msgstr "{0}: Der Füllstand ({1} %) liegt über dem maximalen Füllstand ({2} %)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+#, csharp-format
+msgid "{0}: the pressure of the content ({1} kPa) reaches the set pressure of the relief valve ({2} kPa)."
+msgstr "{0}: Der Druck des Inhalts ({1} kPa) erreicht den Ansprechdruck des Sicherheitsventils ({2} kPa)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+#, csharp-format
+msgid "{0}: the pressure at the bottom ({1} kPa) is above the design pressure ({2} kPa)."
+msgstr "{0}: Der Druck am Boden ({1} kPa) liegt über dem Auslegungsdruck ({2} kPa)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+#, csharp-format
+msgid "{0}: the storage temperature ({1} K) is above the design temperature ({2} K)."
+msgstr "{0}: Die Lagertemperatur ({1} K) liegt über der Auslegungstemperatur ({2} K)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Inside diameter of the sphere."
+msgstr "Innendurchmesser der Kugel."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Liquid as a percentage of the volume of the sphere."
+msgstr "Flüssigkeit als Prozentsatz des Kugelvolumens."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Temperature of the content. Setting it stops the sphere from taking the temperature of its inlet."
+msgstr "Temperatur des Inhalts. Wenn Sie sie festlegen, übernimmt die Kugel nicht mehr die Temperatur des Zulaufs."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Mass flow drawn through the vapor outlet at the top (zero for a closed equalization line)."
+msgstr "Massenstrom, der über den Dampfauslass oben abgezogen wird (null bei geschlossener Ausgleichsleitung)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Design pressure of the sphere (zero when it isn't given)."
+msgstr "Auslegungsdruck der Kugel (null, wenn er nicht angegeben ist)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Design temperature of the sphere (zero when it isn't given)."
+msgstr "Auslegungstemperatur der Kugel (null, wenn sie nicht angegeben ist)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Set pressure of the relief valve (zero when it isn't given)."
+msgstr "Ansprechdruck des Sicherheitsventils (null, wenn er nicht angegeben ist)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Highest fill level allowed, as a percentage of the volume (zero when it isn't given)."
+msgstr "Höchster zulässiger Füllstand als Prozentsatz des Volumens (null, wenn er nicht angegeben ist)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Number of support legs (zero lets the 3D model choose it from the diameter)."
+msgstr "Anzahl der Stützen (null lässt das 3D-Modell sie aus dem Durchmesser wählen)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Height of the bottom of the sphere above grade."
+msgstr "Höhe des Kugelbodens über Gelände."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Fire rating of the fireproofing on the legs, in minutes (zero when it isn't given)."
+msgstr "Feuerwiderstand des Brandschutzes an den Stützen in Minuten (null, wenn er nicht angegeben ist)."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Thickness of the insulation on the shell."
+msgstr "Dicke der Isolierung auf dem Mantel."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Pressurized storage sphere: a liquid stored under its own vapor, such as LPG"
+msgstr "Druckkugelbehälter: eine Flüssigkeit, die unter ihrem eigenen Dampf gelagert wird, etwa Flüssiggas"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+msgid "Storage Sphere"
+msgstr "Kugelbehälter"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/StorageSphere.vb
+#, csharp-format
+msgid "Storage Sphere: {0}"
+msgstr "Kugelbehälter: {0}"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Tank.vb
 msgid "Available Liquid Height"

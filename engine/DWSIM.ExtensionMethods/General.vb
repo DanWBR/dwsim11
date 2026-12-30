@@ -921,6 +921,8 @@ Public Module General
                 Return "Valves"
             Case GraphicObjects.ObjectType.Vessel
                 Return "Gas-Liquid Separators"
+            Case GraphicObjects.ObjectType.StorageSphere
+                Return "Storage Spheres"
             Case Else
                 Return "N/A"
         End Select

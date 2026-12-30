@@ -82,7 +82,7 @@ namespace DWSIM.Extensions.SolidCraft
             public Func<IGraphicObject, string> CodeOf = g => "";
         }
 
-        enum Symbol { None, PassThrough, Node, VesselV, VesselH, Tank, Column, Pump, Compressor, Expander, Heater, Cooler, Exchanger, AirCooler, Valve, Relief, Reactor, Cstr, Pfr, Filter, Separator, Generic }
+        enum Symbol { None, PassThrough, Node, VesselV, VesselH, Tank, Sphere, Column, Pump, Compressor, Expander, Heater, Cooler, Exchanger, AirCooler, Valve, Relief, Reactor, Cstr, Pfr, Filter, Separator, Generic }
 
         class Unit
         {
@@ -634,6 +634,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.TPVessel:
                     return go.Width > go.Height * 1.3 ? Symbol.VesselH : Symbol.VesselV;
                 case ObjectType.Tank: return Symbol.Tank;
+                case ObjectType.StorageSphere: return Symbol.Sphere;
                 case ObjectType.DistillationColumn:
                 case ObjectType.AbsorptionColumn:
                 case ObjectType.RefluxedAbsorber:
@@ -1186,6 +1187,19 @@ namespace DWSIM.Extensions.SolidCraft
                         d.Poly(false, -w / 2, h / 2 - roof, -w / 2, -h / 2, w / 2, -h / 2, w / 2, h / 2 - roof);
                         d.Poly(false, -w / 2, h / 2 - roof, 0, h / 2, w / 2, h / 2 - roof);
                         return new Pt(w / 2, h / 2);
+                    }
+                case Symbol.Sphere:
+                    {
+                        // a sphere on four legs
+                        var r = Math.Min(w, h) * 0.4;
+                        var cy = h / 2 - r;
+                        d.Circle(0, cy, r);
+                        foreach (var fx in new[] { -0.92, -0.35, 0.35, 0.92 })
+                        {
+                            var top = Math.Abs(fx) > 0.9 ? cy : cy - r * Math.Sqrt(1 - fx * fx);
+                            d.Line(fx * r, top, fx * r, -h / 2);
+                        }
+                        return new Pt(r, h / 2);
                     }
                 case Symbol.Pump:
                     {

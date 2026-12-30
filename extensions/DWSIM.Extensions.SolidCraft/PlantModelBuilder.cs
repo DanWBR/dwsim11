@@ -235,6 +235,17 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.Vessel:
                     return CreateVessel(obj, tag, warnings);
 
+                case ObjectType.StorageSphere:
+                    {
+                        var sphere = obj as DWSIM.UnitOperations.UnitOperations.StorageSphere;
+                        var d = Clamp((sphere?.SphereDiameter ?? 12) * 1000, 2000, 40000);
+                        var item = EquipmentTemplates.StorageSphere(d, Math.Max(500, (sphere?.BottomElevation ?? 2) * 1000), sphere?.LegCount ?? 0,
+                            (sphere?.HasStair ?? true) && (Options == null || Options.Platforms), sphere?.HasTopPlatform ?? true, sphere?.LegFireproofing ?? false);
+                        Describe(item, "Diameter (mm)", d, false);
+                        Describe(item, "Volume (m3)", Math.PI * Math.Pow(d / 1000, 3) / 6, false);
+                        return item;
+                    }
+
                 case ObjectType.Tank:
                     {
                         var v = (obj as Tank)?.Volume ?? 0;

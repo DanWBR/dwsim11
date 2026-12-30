@@ -2780,7 +2780,7 @@ msgstr "Laju alir lepasan puncak adalah beban pelepasan untuk kasus ini; suhu di
 msgid "The lowest content and wall temperatures are what the material of the vessel and of the downstream piping must tolerate (MDMT); the wall lags the gas because the metal has thermal mass."
 msgstr "Material bejana dan perpipaan hilir harus mampu menahan suhu isi dan dinding terendah (MDMT); dinding tertinggal dari gas karena logam memiliki massa termal."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Pressure"
 msgstr "Tekanan"
 
@@ -9679,7 +9679,7 @@ msgstr "Tegangan Permukaan"
 msgid "Liquid Viscosity"
 msgstr "Viskositas Cairan"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/Compounds/CompoundCurveBuilder.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/Compounds/CompoundCurveBuilder.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Liquid Density"
 msgstr "Densitas Cairan"
 
@@ -10486,7 +10486,7 @@ msgstr "Larutan induk"
 msgid "Vapor (evaporated solvent)"
 msgstr "Uap (pelarut yang teruapkan)"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Heat Duty"
 msgstr "Beban Panas"
 
@@ -14167,6 +14167,138 @@ msgstr "Volume Tangki"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SimpleUnitOpEditors.cs
 msgid "Fluid Residence Time"
 msgstr "Waktu Tinggal Fluida"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design and Relief"
+msgstr "Desain dan Pelepasan"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fire Protection"
+msgstr "Proteksi Kebakaran"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Supports and Access"
+msgstr "Penyangga dan Akses"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fill Level (%)"
+msgstr "Tingkat Pengisian (%)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Maximum Fill Level (%)"
+msgstr "Tingkat Pengisian Maksimum (%)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fireproofing Rating (min)"
+msgstr "Ketahanan Api Pelindung (menit)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Number of Legs (0 = automatic)"
+msgstr "Jumlah Kaki (0 = otomatis)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Store at the temperature of the inlet"
+msgstr "Simpan pada suhu aliran masuk"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fireproofing on the legs"
+msgstr "Pelindung tahan api pada kaki"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Water spray"
+msgstr "Semprotan air"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Insulated"
+msgstr "Berinsulasi"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Stair to the top"
+msgstr "Tangga sampai ke atas"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Platform on the top"
+msgstr "Platform di atas"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Sphere Diameter"
+msgstr "Diameter Bola"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Storage Temperature"
+msgstr "Suhu Penyimpanan"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Outlet Flow"
+msgstr "Laju Alir Keluaran Uap"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design Pressure"
+msgstr "Tekanan Desain"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design Temperature"
+msgstr "Suhu Desain"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Relief Set Pressure"
+msgstr "Tekanan Setel Katup Pelepas"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Insulation Thickness"
+msgstr "Tebal Insulasi"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Bottom Elevation"
+msgstr "Elevasi Dasar"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Bottom Pressure"
+msgstr "Tekanan di Dasar"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Content Temperature"
+msgstr "Suhu Isi"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Content Vapor Fraction"
+msgstr "Fraksi Uap Isi"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Sphere Volume"
+msgstr "Volume Bola"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Volume"
+msgstr "Volume Cairan"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Volume"
+msgstr "Volume Uap"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Mass"
+msgstr "Massa Cairan"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Mass"
+msgstr "Massa Uap"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Total Mass"
+msgstr "Massa Total"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Density"
+msgstr "Densitas Uap"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Height"
+msgstr "Tinggi Cairan"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Wetted Area"
+msgstr "Luas Terbasahi"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 #, csharp-format

@@ -2781,7 +2781,7 @@ msgstr "Der maximale Abblasestrom ist die Entlastungslast dieses Falls; die höc
 msgid "The lowest content and wall temperatures are what the material of the vessel and of the downstream piping must tolerate (MDMT); the wall lags the gas because the metal has thermal mass."
 msgstr "Die niedrigsten Temperaturen des Inhalts und der Wand sind diejenigen, die der Werkstoff des Behälters und der nachgeschalteten Rohrleitungen aushalten muss (MDMT); die Wand folgt dem Gas verzögert, weil das Metall eine thermische Masse hat."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Pressure"
 msgstr "Druck"
 
@@ -9688,7 +9688,7 @@ msgstr "Oberflächenspannung"
 msgid "Liquid Viscosity"
 msgstr "Flüssigkeitsviskosität"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/Compounds/CompoundCurveBuilder.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/Compounds/CompoundCurveBuilder.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Liquid Density"
 msgstr "Flüssigkeitsdichte"
 
@@ -10495,7 +10495,7 @@ msgstr "Mutterlauge"
 msgid "Vapor (evaporated solvent)"
 msgstr "Dampf (verdampftes Lösungsmittel)"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Heat Duty"
 msgstr "Wärmeleistung"
 
@@ -14176,6 +14176,138 @@ msgstr "Tankvolumen"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SimpleUnitOpEditors.cs
 msgid "Fluid Residence Time"
 msgstr "Verweilzeit des Fluids"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design and Relief"
+msgstr "Auslegung und Druckentlastung"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fire Protection"
+msgstr "Brandschutz"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Supports and Access"
+msgstr "Stützen und Zugang"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fill Level (%)"
+msgstr "Füllstand (%)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Maximum Fill Level (%)"
+msgstr "Maximaler Füllstand (%)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fireproofing Rating (min)"
+msgstr "Feuerwiderstand des Brandschutzes (min)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Number of Legs (0 = automatic)"
+msgstr "Anzahl der Stützen (0 = automatisch)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Store at the temperature of the inlet"
+msgstr "Bei der Temperatur des Zulaufs lagern"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fireproofing on the legs"
+msgstr "Brandschutz an den Stützen"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Water spray"
+msgstr "Wassersprühanlage"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Insulated"
+msgstr "Isoliert"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Stair to the top"
+msgstr "Treppe bis nach oben"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Platform on the top"
+msgstr "Bühne oben"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Sphere Diameter"
+msgstr "Kugeldurchmesser"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Storage Temperature"
+msgstr "Lagertemperatur"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Outlet Flow"
+msgstr "Dampfabzug"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design Pressure"
+msgstr "Auslegungsdruck"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design Temperature"
+msgstr "Auslegungstemperatur"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Relief Set Pressure"
+msgstr "Ansprechdruck des Sicherheitsventils"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Insulation Thickness"
+msgstr "Isolierdicke"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Bottom Elevation"
+msgstr "Höhe des Bodens"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Bottom Pressure"
+msgstr "Druck am Boden"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Content Temperature"
+msgstr "Temperatur des Inhalts"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Content Vapor Fraction"
+msgstr "Dampfanteil des Inhalts"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Sphere Volume"
+msgstr "Kugelvolumen"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Volume"
+msgstr "Flüssigkeitsvolumen"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Volume"
+msgstr "Dampfvolumen"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Mass"
+msgstr "Flüssigkeitsmasse"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Mass"
+msgstr "Dampfmasse"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Total Mass"
+msgstr "Gesamtmasse"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Density"
+msgstr "Dampfdichte"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Height"
+msgstr "Flüssigkeitshöhe"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Wetted Area"
+msgstr "Benetzte Fläche"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 #, csharp-format

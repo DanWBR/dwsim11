@@ -1039,6 +1039,10 @@ Imports DWSIM.Localization
 
                 Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_Polymerization, x, y, tag,,, CreateConnected))
 
+            Case "Storage Sphere"
+
+                Return Me.SimulationObjects(AddObjectToSurface(ObjectType.StorageSphere, x, y, tag,,, CreateConnected))
+
             Case "Heat Exchanger"
 
                 Return Me.SimulationObjects(AddObjectToSurface(ObjectType.HeatExchanger, x, y, tag,,, CreateConnected))
@@ -1331,6 +1335,10 @@ Imports DWSIM.Localization
             Case "Polymerization Reactor"
 
                 Return AddObject(ObjectType.RCT_Polymerization, 50, 50, objname)
+
+            Case "Storage Sphere"
+
+                Return AddObject(ObjectType.StorageSphere, 50, 50, objname)
 
             Case "Heat Exchanger"
 
@@ -1999,6 +2007,22 @@ Imports DWSIM.Localization
                 Dim myCORCSTR As Reactor_CSTR = New Reactor_CSTR(myRcstr.Name, "ReatorCSTR")
                 myCORCSTR.GraphicObject = myRcstr
                 SimulationObjects.Add(myRcstr.Name, myCORCSTR)
+
+            Case ObjectType.StorageSphere
+
+                Dim mySphere As New StorageSphereGraphic(mpx, mpy, 50, 60)
+                mySphere.LineWidth = 2
+                mySphere.Fill = True
+                mySphere.Tag = "TK-" + objindex
+                If tag <> "" Then mySphere.Tag = tag
+                gObj = mySphere
+                CheckTag(gObj)
+                gObj.Name = "SPH-" & Guid.NewGuid.ToString
+                If id <> "" Then gObj.Name = id
+                GraphicObjects.Add(gObj.Name, mySphere)
+                Dim myCOSPHERE As Global.DWSIM.UnitOperations.UnitOperations.StorageSphere = New Global.DWSIM.UnitOperations.UnitOperations.StorageSphere(mySphere.Name, "Storage Sphere")
+                myCOSPHERE.GraphicObject = mySphere
+                SimulationObjects.Add(mySphere.Name, myCOSPHERE)
 
             Case ObjectType.RCT_Polymerization
 

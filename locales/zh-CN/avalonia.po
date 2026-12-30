@@ -2780,7 +2780,7 @@ msgstr "峰值泄放流量是本案例的泄放负荷；最高干壁温度用于
 msgid "The lowest content and wall temperatures are what the material of the vessel and of the downstream piping must tolerate (MDMT); the wall lags the gas because the metal has thermal mass."
 msgstr "内容物和壁面的最低温度是容器及下游管道材料必须能够承受的温度（MDMT）；由于金属具有热质量，壁温滞后于气体温度。"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Pressure"
 msgstr "压力"
 
@@ -9679,7 +9679,7 @@ msgstr "表面张力"
 msgid "Liquid Viscosity"
 msgstr "液体粘度"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/Compounds/CompoundCurveBuilder.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/Compounds/CompoundCurveBuilder.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Liquid Density"
 msgstr "液体密度"
 
@@ -10486,7 +10486,7 @@ msgstr "母液"
 msgid "Vapor (evaporated solvent)"
 msgstr "蒸气（蒸发的溶剂）"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
 msgid "Heat Duty"
 msgstr "热负荷"
 
@@ -14167,6 +14167,138 @@ msgstr "储罐体积"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SimpleUnitOpEditors.cs
 msgid "Fluid Residence Time"
 msgstr "流体停留时间"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design and Relief"
+msgstr "设计与泄放"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fire Protection"
+msgstr "防火保护"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Supports and Access"
+msgstr "支撑与通道"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fill Level (%)"
+msgstr "充装率 (%)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Maximum Fill Level (%)"
+msgstr "最大充装率 (%)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fireproofing Rating (min)"
+msgstr "防火层耐火时间 (min)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Number of Legs (0 = automatic)"
+msgstr "支柱数量（0 = 自动）"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Store at the temperature of the inlet"
+msgstr "按进料温度储存"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Fireproofing on the legs"
+msgstr "支柱防火层"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Water spray"
+msgstr "水喷淋"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Insulated"
+msgstr "有保温"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Stair to the top"
+msgstr "通往顶部的梯子"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Platform on the top"
+msgstr "顶部平台"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Sphere Diameter"
+msgstr "球罐直径"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Storage Temperature"
+msgstr "储存温度"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Outlet Flow"
+msgstr "蒸气出口流量"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design Pressure"
+msgstr "设计压力"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Design Temperature"
+msgstr "设计温度"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Relief Set Pressure"
+msgstr "泄压阀整定压力"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Insulation Thickness"
+msgstr "保温层厚度"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Bottom Elevation"
+msgstr "底部标高"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Bottom Pressure"
+msgstr "底部压力"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Content Temperature"
+msgstr "罐内物料温度"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Content Vapor Fraction"
+msgstr "罐内物料汽化分率"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Sphere Volume"
+msgstr "球罐容积"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Volume"
+msgstr "液体体积"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Volume"
+msgstr "蒸气体积"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Mass"
+msgstr "液体质量"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Mass"
+msgstr "蒸气质量"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Total Mass"
+msgstr "总质量"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Vapor Density"
+msgstr "蒸气密度"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Liquid Height"
+msgstr "液位高度"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/StorageSphereEditor.cs
+msgid "Wetted Area"
+msgstr "润湿面积"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 #, csharp-format

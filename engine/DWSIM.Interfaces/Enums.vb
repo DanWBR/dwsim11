@@ -853,6 +853,8 @@ Namespace Enums.GraphicObjects
 
         GO_MarkdownText
 
+        StorageSphere
+
     End Enum
 
     Public Enum ShapeIcon

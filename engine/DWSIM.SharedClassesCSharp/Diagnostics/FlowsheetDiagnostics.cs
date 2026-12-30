@@ -197,7 +197,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             ObjectType.Pump, ObjectType.Compressor, ObjectType.Expander, ObjectType.CompressorExpander,
             ObjectType.Heater, ObjectType.Cooler, ObjectType.HeaterCooler, ObjectType.AirCooler2,
             ObjectType.Valve, ObjectType.Pipe, ObjectType.OrificePlate,
-            ObjectType.Tank, ObjectType.Vessel, ObjectType.TPVessel,
+            ObjectType.Tank, ObjectType.Vessel, ObjectType.TPVessel, ObjectType.StorageSphere,
             ObjectType.ComponentSeparator, ObjectType.SolidSeparator, ObjectType.Filter,
             ObjectType.RCT_Conversion, ObjectType.RCT_Equilibrium, ObjectType.RCT_Gibbs, ObjectType.RCT_GibbsReaktoro,
             ObjectType.RCT_CSTR, ObjectType.RCT_PFR, ObjectType.RCT_Polymerization,

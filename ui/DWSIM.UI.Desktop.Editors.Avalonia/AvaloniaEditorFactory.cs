@@ -209,6 +209,8 @@ namespace DWSIM.UI.Desktop.Editors
                     return PythonControllerEditor.Build(python);
                 case DWSIM.UnitOperations.SpecialOps.MPCController mpc:
                     return MPCControllerEditor.Build(mpc);
+                case DWSIM.UnitOperations.UnitOperations.StorageSphere sphere:
+                    return StorageSphereEditor.Build(sphere);
                 case DWSIM.UnitOperations.UnitOperations.Vessel vessel:
                     return VesselEditor.Build(vessel);
                 case DWSIM.UnitOperations.UnitOperations.ComponentSeparator csep:

@@ -183,6 +183,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case Symbol.VesselV: return "Vertical vessel";
                 case Symbol.VesselH: return "Horizontal vessel";
                 case Symbol.Tank: return "Storage tank";
+                case Symbol.Sphere: return "Storage sphere";
                 case Symbol.Column: return "Column";
                 case Symbol.Pump: return "Centrifugal pump";
                 case Symbol.Compressor: return "Compressor";

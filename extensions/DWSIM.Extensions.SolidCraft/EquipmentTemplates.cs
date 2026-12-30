@@ -213,6 +213,89 @@ namespace DWSIM.Extensions.SolidCraft
             return item;
         }
 
+        /// <summary>
+        /// A pressurized storage sphere of inside diameter <paramref name="d"/> (mm) whose bottom stands
+        /// <paramref name="bottom"/> mm above grade: legs from the equator to grade on concrete pads, with X bracing
+        /// between them, and, when asked, a caged ladder outside the equator up to a walkway that reaches the platform
+        /// on the top. <paramref name="legs"/> = 0 picks a leg every 3.5 m or so of the equator (for the drawing only,
+        /// four to sixteen). Fireproofed legs are drawn in the colour of the fireproofing.
+        /// </summary>
+        public static EquipmentItem StorageSphere(double d, double bottom, int legs, bool ladder, bool platform, bool fireproofed)
+        {
+            var item = new EquipmentItem();
+            var r = d / 2;
+            var zc = bottom + r;
+            var n = legs > 0 ? legs : Math.Max(4, Math.Min(16, 2 * (int)Math.Ceiling(Math.PI * d / 7000.0)));
+            var legD = Math.Max(300, 0.035 * d);
+            var legColor = fireproofed ? Concrete : Skirt;
+            var feet = new List<Vec3>();
+            for (var k = 0; k < n; k++)
+            {
+                var a = 2 * Math.PI * (k + 0.5) / n;
+                var at = new Vec3(r * Math.Cos(a), r * Math.Sin(a), 0);
+                feet.Add(at);
+                item.Parts.Add(Primitive.Box("leg pad " + (k + 1), new Vec3(at.X, at.Y, 150), legD * 2.4, legD * 2.4, 300, Concrete));
+                item.Parts.Add(Primitive.Cylinder("leg " + (k + 1), new Vec3(at.X, at.Y, 300), "Z", legD, zc - 300, legColor, !fireproofed));
+            }
+            // X bracing between the legs, in the lower part of their height
+            var braceLow = 600.0;
+            var braceHigh = Math.Max(braceLow + 1000, bottom + 0.3 * r);
+            for (var k = 0; k < n; k++)
+            {
+                var a = feet[k];
+                var b = feet[(k + 1) % n];
+                item.Parts.Add(Strut("brace", new Vec3(a.X, a.Y, braceLow), new Vec3(b.X, b.Y, braceHigh), 90, Skirt));
+                item.Parts.Add(Strut("brace", new Vec3(b.X, b.Y, braceLow), new Vec3(a.X, a.Y, braceHigh), 90, Skirt));
+            }
+            item.Parts.Add(Primitive.Sphere("shell", new Vec3(0, 0, zc), d, Tank));
+            var top = zc + r;
+            if (platform || ladder)
+            {
+                var deck = Math.Max(2500, 0.25 * d);
+                item.Parts.Add(new Primitive { Kind = PrimitiveKind.Cylinder, Name = "top platform", Point = new Vec3(0, 0, top), Axis = "Z", Diameter = deck, Height = 50, Color = Grating, NoClash = true });
+                item.Parts.Add(Primitive.Torus("top handrail", new Vec3(0, 0, top + 1100), deck / 2 - 30, 25, SafetyYellow));
+                item.Parts.Add(Primitive.Torus("top knee rail", new Vec3(0, 0, top + 550), deck / 2 - 30, 20, SafetyYellow));
+                if (ladder)
+                {
+                    // the ladder stands outside the equator on the front (-Y) side and climbs to the height of the top,
+                    // where a walkway runs over the shell to the platform
+                    var y = -(r + 900);
+                    foreach (var x in new[] { -225.0, 225.0 })
+                        item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "ladder rail " + (x < 0 ? "A" : "B"), Point = new Vec3(x, y, (top + 1100) / 2), SizeX = 60, SizeY = 60, SizeZ = top + 1100, Color = SafetyYellow, NoClash = true });
+                    for (var z = 300.0; z < top + 1000; z += 300)
+                        item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "ladder rung", Point = new Vec3(0, y, z), SizeX = 450, SizeY = 25, SizeZ = 25, Color = SafetyYellow, NoClash = true });
+                    PlantAccess.AddCageParts(item, new Vec3(0, y, 0), new Vec3(0, -1, 0), PlantAccess.CageFromMm, top + 1100);
+                    var walk = -y - deck / 2 + 100;
+                    item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "walkway", Point = new Vec3(0, y + walk / 2, top), SizeX = 900, SizeY = walk, SizeZ = 50, Color = Grating, NoClash = true });
+                    foreach (var x in new[] { -450.0, 450.0 })
+                        item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "walkway handrail", Point = new Vec3(x, y + walk / 2, top + 1100), SizeX = 50, SizeY = walk, SizeZ = 50, Color = SafetyYellow, NoClash = true });
+                }
+            }
+            item.Envelope = new Envelope
+            {
+                Kind = EnvelopeKind.VerticalCylinder,
+                HalfX = r,
+                HalfY = r,
+                ZBottom = zc - r,
+                ZTop = zc + r,
+                HeadedTop = true,
+                HeadDepth = r
+            };
+            item.FootprintX = Math.Max(item.FootprintX, r + legD);
+            item.FootprintY = Math.Max(item.FootprintY, r + (ladder ? 1400 : legD));
+            return item;
+        }
+
+        /// <summary>A round bar from one point to another (mm), for bracing.</summary>
+        static Primitive Strut(string name, Vec3 from, Vec3 to, double d, string color)
+        {
+            var dir = to - from;
+            var c = Primitive.Cylinder(name, from, "Z", d, dir.Length, color, true);
+            c.AxisVector = dir.Normalized();
+            c.NoClash = true;
+            return c;
+        }
+
         /// <summary>A shell-and-tube exchanger on saddles: channel head on the -X end.</summary>
         public static EquipmentItem ShellAndTube(double d, double length)
         {

@@ -711,6 +711,7 @@ public partial class FlowsheetView : UserControl
         "Heat Exchanger"       => ObjectType.HeatExchanger,
         "Flash Vessel"         => ObjectType.Vessel,
         "Gas-Liquid Separator" => ObjectType.Vessel,
+        "Storage Sphere"       => ObjectType.StorageSphere,
         "Filter"               => ObjectType.Filter,
         "Pipe Segment"         => ObjectType.Pipe,
         "Short-cut Column"     => ObjectType.ShortcutColumn,
@@ -902,6 +903,7 @@ public partial class FlowsheetView : UserControl
             case "Reactor_CSTR": return ObjectType.RCT_CSTR;
             case "Reactor_PFR": return ObjectType.RCT_PFR;
             case "Reactor_Polymerization": return ObjectType.RCT_Polymerization;
+            case "StorageSphere": return ObjectType.StorageSphere;
             case "Reactor_ReaktoroGibbs": return ObjectType.RCT_GibbsReaktoro;
             case "SolidsSeparator": return ObjectType.SolidSeparator;
             case "Flowsheet": return ObjectType.FlowsheetUO;

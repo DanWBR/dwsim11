@@ -215,6 +215,13 @@ Namespace GraphicObjects.Shapes
 
             MyBase.Draw(g)
 
+            DrawBody(canvas)
+
+        End Sub
+
+        ''' <summary>Draws the body of the vessel for the current draw mode (a derived shape draws its own).</summary>
+        Protected Overridable Sub DrawBody(canvas As SKCanvas)
+
             Select Case DrawMode
 
                 Case 0
