@@ -3953,9 +3953,36 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// </summary>
         public static event Action<IFlowsheet, string, double, double> HazardAdded;
 
+        /// <summary>
+        /// Raised on the UI thread when the user puts an item of the hazard message on a surface of the plant in the window, or
+        /// drags it over the surfaces (a release point of a process safety study): the flowsheet, the kind the legend offered
+        /// or the item's id, the point (m in the plant's frame, X east, Y north, Z up) and the outward normal of the surface.
+        /// </summary>
+        public static event Action<IFlowsheet, string, double, double, double, double, double, double> HazardPlaced;
+
+        /// <summary>A hazard.add or hazard.move with a point in x, y, z and a normal: raises <see cref="HazardPlaced"/>; null when the message has neither.</summary>
+        JObject PlaceHazard(JObject m, string key, string type)
+        {
+            var at = m["at"] as JArray;
+            var n = m["normal"] as JArray;
+            if (at == null || n == null || at.Count < 3 || n.Count < 3) return null;
+            double x, y, z, nx, ny, nz;
+            if (!Finite(at[0], out x) || !Finite(at[1], out y) || !Finite(at[2], out z) || !Finite(n[0], out nx) || !Finite(n[1], out ny) || !Finite(n[2], out nz))
+                return Error(L10n.T("a hazard.add needs a kind and a place"), type);
+            var handlers = HazardPlaced;
+            if (handlers == null) return Error(L10n.T("nothing in DWSIM adds '{0}'", key), type);
+            handlers(fs, key, x / 1000.0, y / 1000.0, z / 1000.0, nx, ny, nz);
+            return new JObject();
+        }
+
         JObject AddHazard(JObject m)
         {
             var kind = (string)m["kind"];
+            if (!string.IsNullOrEmpty(kind) && m["normal"] != null)
+            {
+                var placed = PlaceHazard(m, kind, SceneProtocol.HazardAdd);
+                if (placed != null) return placed.Count == 0 ? null : placed;
+            }
             var at = m["at"] as JArray;
             double x, y;
             if (string.IsNullOrEmpty(kind) || at == null || at.Count < 2 || !Finite(at[0], out x) || !Finite(at[1], out y))
@@ -3969,6 +3996,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         JObject MoveHazard(JObject m)
         {
             var id = (string)m["id"];
+            if (!string.IsNullOrEmpty(id) && m["normal"] != null)
+            {
+                var placed = PlaceHazard(m, id, SceneProtocol.HazardMove);
+                if (placed != null) return placed.Count == 0 ? null : placed;
+            }
             var at = m["at"] as JArray;
             double x, y;
             if (string.IsNullOrEmpty(id) || at == null || at.Count < 2 || !Finite(at[0], out x) || !Finite(at[1], out y))

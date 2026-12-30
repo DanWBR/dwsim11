@@ -59,10 +59,18 @@ func _roots() -> Array:
 ## The point of the plant under a place of the screen, Godot frame, or null. It takes the nearest triangle of a
 ## visible, opaque mesh; with the section box on, a point outside the box doesn't count; without a hit, the ground.
 func surface_point(screen: Vector2):
+	var hit := surface_hit(screen)
+	return hit.get("position", null) if not hit.is_empty() else null
+
+
+## The point of the plant under a place of the screen and the normal of the surface there, turned toward the camera
+## (Godot frame): {"position", "normal", "ground"}, or empty without a hit (the ground counts, with its normal up).
+func surface_hit(screen: Vector2) -> Dictionary:
 	var cam: Camera3D = main.rig.camera
 	var from := cam.project_ray_origin(screen)
 	var dir := cam.project_ray_normal(screen)
 	var best = null
+	var best_n := Vector3.UP
 	var best_d := INF
 	var section = main.section if "section" in main else null
 	for r in _roots():
@@ -91,11 +99,14 @@ func surface_point(screen: Vector2):
 			if d < best_d:
 				best_d = d
 				best = wp
+				var nv: Vector3 = (mi.global_transform.basis * (hit.get("normal", Vector3.UP) as Vector3)).normalized()
+				best_n = -nv if nv.dot(dir) > 0.0 else nv
 	if best == null:
 		var g = Plane(Vector3.UP, 0.0).intersects_ray(from, dir)
 		if g != null:
-			best = g
-	return best
+			return {"position": g, "normal": Vector3.UP, "ground": true}
+		return {}
+	return {"position": best, "normal": best_n, "ground": false}
 
 
 func _triangles(mesh: Mesh) -> TriangleMesh:

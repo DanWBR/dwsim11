@@ -83,6 +83,8 @@ var legend_panel: Control
 ## meanwhile, and the last "hazard.add" the window sent (for the self-test).
 var adding := ""
 var add_hint := ""
+## The kinds of the legend go on the surfaces of the plant (release points), not on the ground.
+var add_surface := false
 var last_add := {}
 var _add_status: Label
 
@@ -105,6 +107,7 @@ func clear() -> void:
 	for c in get_children():
 		c.queue_free()
 	legend_panel = null
+	add_surface = false
 	_period = 0.0
 	_surfaces.clear()
 	_view_nodes.clear()
@@ -1216,7 +1219,8 @@ func _text_item(it: Dictionary) -> void:
 func _legend(lg: Dictionary) -> void:
 	var entries: Array = lg.get("items", [])
 	var lviews: Array = lg.get("views", [])
-	if entries.is_empty() and lviews.is_empty():
+	var adds = lg.get("add", {})
+	if entries.is_empty() and lviews.is_empty() and not (adds is Dictionary and not (adds.get("kinds", []) as Array).is_empty()):
 		return
 	var layer := CanvasLayer.new()
 	layer.layer = 4
@@ -1326,6 +1330,7 @@ func _legend_tail(lg: Dictionary, box: VBoxContainer, layer: CanvasLayer, panel:
 		row.add_theme_constant_override("v_separation", 4)
 		box.add_child(row)
 		add_hint = str(add.get("hint", ""))
+		add_surface = bool(add.get("surface", false))
 		for k in add["kinds"]:
 			if not (k is Dictionary):
 				continue
@@ -1400,6 +1405,19 @@ func _handle_add(event: InputEvent) -> bool:
 			stop_adding()
 			return true
 		if mb.button_index == MOUSE_BUTTON_LEFT and not mb.double_click:
+			if add_surface:
+				# the point of the item's surface under the pointer and the normal there, in DWSIM's frame (x east, y north, z up)
+				var hit: Dictionary = main.measure.surface_hit(mb.position) if main.measure != null else {}
+				if hit.is_empty():
+					return true
+				var hp: Vector3 = hit["position"]
+				var hn: Vector3 = hit["normal"]
+				last_add = {"type": "hazard.add", "kind": adding, "at": [snappedf(hp.x * 1000.0, 1.0), snappedf(-hp.z * 1000.0, 1.0), snappedf(hp.y * 1000.0, 1.0)],
+					"normal": [snappedf(hn.x, 0.001), snappedf(-hn.z, 0.001), snappedf(hn.y, 0.001)]}
+				if main.link != null:
+					main.link.send(last_add)
+				stop_adding()
+				return true
 			var g = _ground(mb.position)
 			if g == null:
 				return true
@@ -1862,8 +1880,9 @@ func _update_play_bar() -> void:
 
 ## The detectors the user can drag: id -> {"node": the node of its parts, "base": its foot on the ground (Godot frame)}.
 var _detectors := {}
-## The detector being dragged, "" when none.
+## The detector being dragged, "" when none, and the surface under the pointer while a release point is dragged.
 var _drag_id := ""
+var _drag_hit := {}
 
 
 ## A fixed detector of a fire and gas study ("detector", type "gas", "toxic", "path" or "flame"): a point detector
@@ -1880,11 +1899,20 @@ func _detector(it: Dictionary) -> void:
 	var body := _steel(c, 0.2)
 	var post := _steel(Color(0.45, 0.47, 0.5), 0.6)
 	var type := str(it.get("type", "gas"))
-	if type != "point":
+	if type != "point" and type != "leak":
 		_cylinder(foot, at, 0.035, post, 8)
 	match type:
 		"point":
 			_part_sphere(at, 0.14, body)
+		"leak":
+			# a release point on the surface of an item, with an arrow along the direction its jet leaves in
+			_part_sphere(at, 0.22, body)
+			var dv: Array = it.get("dir", [0, 0, 1])
+			var dj := SceneBuilder.g(Vector3(float(dv[0]), float(dv[1]), float(dv[2]))).normalized()
+			if dj.length() < 0.5:
+				dj = Vector3.UP
+			_cylinder(at, at + dj * 1.6, 0.05, _glow(c, 0.9), 8)
+			_part_cone(at + dj * 1.6, dj, 0.55, 0.2, _glow(c, 0.9))
 		"path":
 			var end := SceneBuilder.vec(it.get("end", it.get("at", [0, 0, 0])))
 			_cylinder(Vector3(end.x, 0.0, end.z), end, 0.035, post, 8)
@@ -1922,7 +1950,9 @@ func _detector(it: Dictionary) -> void:
 		p.reparent(holder)
 	var id := str(it.get("id", ""))
 	if bool(it.get("movable", false)) and id != "":
-		_detectors[id] = {"node": holder, "base": foot}
+		# "surface": the item moves over the surfaces of the plant (a release point), not along the ground
+		var on_surface := bool(it.get("surface", false))
+		_detectors[id] = {"node": holder, "base": at if on_surface else foot, "surface": on_surface}
 
 
 func _part_box(at: Vector3, size: Vector3, mat: Material) -> void:
@@ -2018,17 +2048,37 @@ func _handle_detector(event: InputEvent) -> bool:
 			_drag_id = id
 			_drag_anchor = g
 			_drag_offset = Vector3.ZERO
+			_drag_hit = {}
 			_press_screen = mb.position
 			return true
 		if not mb.pressed and _drag_id != "":
 			var id := _drag_id
 			_drag_id = ""
+			if bool(_detectors[id].get("surface", false)):
+				# a release point: its new place on the surface and the normal there, in DWSIM's frame (x east, y north, z up)
+				if not _drag_hit.is_empty() and _drag_offset.length() >= 0.05:
+					var hp: Vector3 = _drag_hit["position"]
+					var hn: Vector3 = _drag_hit["normal"]
+					last_move = {"type": "hazard.move", "id": id, "at": [snappedf(hp.x * 1000.0, 1.0), snappedf(-hp.z * 1000.0, 1.0), snappedf(hp.y * 1000.0, 1.0)],
+						"normal": [snappedf(hn.x, 0.001), snappedf(-hn.z, 0.001), snappedf(hn.y, 0.001)]}
+					if main.link != null:
+						main.link.send(last_move)
+				return true
 			if _drag_offset.length() >= 0.25:
 				var b: Vector3 = _detectors[id]["base"] + _drag_offset
 				last_move = {"type": "hazard.move", "id": id, "at": [snappedf(b.x * 1000.0, 1.0), snappedf(-b.z * 1000.0, 1.0), 0.0]}
 				if main.link != null:
 					main.link.send(last_move)
 			return true
+	if event is InputEventMouseMotion and _drag_id != "" and bool(_detectors[_drag_id].get("surface", false)):
+		var hit: Dictionary = main.measure.surface_hit((event as InputEventMouseMotion).position) if main.measure != null else {}
+		if not hit.is_empty():
+			_drag_hit = hit
+			_drag_offset = (hit["position"] as Vector3) - (_detectors[_drag_id]["base"] as Vector3)
+			var node: Node3D = _detectors[_drag_id]["node"]
+			if is_instance_valid(node):
+				node.position = _drag_offset
+		return true
 	if event is InputEventMouseMotion and _drag_id != "":
 		var g = _ground((event as InputEventMouseMotion).position)
 		if g != null:

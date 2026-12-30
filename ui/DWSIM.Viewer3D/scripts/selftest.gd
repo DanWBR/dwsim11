@@ -55,6 +55,8 @@ func _ready() -> void:
 		_run_colourby()
 	elif item_id == "firegas":
 		_run_firegas()
+	elif item_id == "leakpoints":
+		_run_leakpoints()
 	elif item_id == "spacing":
 		_run_spacing()
 	elif item_id == "maintenance":
@@ -5387,6 +5389,70 @@ func _run_firegas() -> void:
 			res["added"] = hz.last_add
 			res["adding_after"] = hz.adding
 	_save_json("selftest_firegas.json", res)
+	get_tree().quit()
+
+
+## The leak points of a process safety study ("--selftest-item=leakpoints", with a scene whose hazard message has the
+## release points as markers on the surfaces): the first point of the legend put with a click on an item's surface,
+## which sends the point in x, y, z and the normal there, and a marker dragged over the surfaces.
+func _run_leakpoints() -> void:
+	main.set_edit_mode(true)
+	OS.low_processor_usage_mode = false
+	var hz = main.hazard
+	for i in 300:
+		if not hz._detectors.is_empty() and main.plant_model != null and not main.plant_model.loading:
+			break
+		await _wait(0.1)
+	var res := {}
+	res["markers"] = hz._detectors.size()
+	res["surface_markers"] = hz._detectors.values().filter(func(d): return bool(d.get("surface", false))).size()
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(2.0)
+	await _grab("leaks_1_plant")
+	# the item under the middle of the window: the click on it puts the first point of the legend there
+	var spot: Vector2 = get_viewport().get_visible_rect().size / 2.0
+	var hit: Dictionary = main.measure.surface_hit(spot)
+	res["hit_ground"] = bool(hit.get("ground", true)) if not hit.is_empty() else true
+	if hz.legend_panel != null:
+		var row = hz.legend_panel.find_child("hazard_add", true, false)
+		res["add_kinds"] = row.get_child_count() if row != null else 0
+		res["add_surface"] = hz.add_surface
+		if row != null and row.get_child_count() > 0:
+			(row.get_child(0) as Button).button_pressed = true
+			await get_tree().process_frame
+			res["adding"] = hz.adding
+			_mouse_move(spot, 0)
+			_mouse_button(spot, true)
+			await get_tree().process_frame
+			_mouse_button(spot, false)
+			await get_tree().process_frame
+			res["added"] = hz.last_add
+	# a marker dragged over the surfaces: the press on it, the moves, and the release on another place
+	if not hz._detectors.is_empty():
+		var id: String = hz._detectors.keys()[0]
+		var node: Node3D = hz._detectors[id]["node"]
+		var box := AABB()
+		var first := true
+		for mi in node.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+			box = b if first else box.merge(b)
+			first = false
+		main.rig.glide_to(box.get_center(), 30.0, 0.3)
+		await _wait(1.5)
+		var at: Vector2 = main.rig.camera.unproject_position((hz._detectors[id]["base"] as Vector3))
+		res["picked"] = hz._detector_at(at)
+		_mouse_move(at, 0)
+		_mouse_button(at, true)
+		await get_tree().process_frame
+		res["dragging"] = hz._drag_id
+		for k in range(1, 9):
+			_mouse_move(at + Vector2(12.0 * k, -6.0 * k))
+			await get_tree().process_frame
+		await _grab("leaks_2_dragging")
+		_mouse_button(at + Vector2(96, -48), false)
+		await get_tree().process_frame
+		res["sent"] = hz.last_move
+	_save_json("selftest_leakpoints.json", res)
 	get_tree().quit()
 
 
