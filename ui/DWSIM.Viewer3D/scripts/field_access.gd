@@ -81,6 +81,14 @@ func set_access(a) -> void:
 			"width": float(s.get("width", 800)) / 1000.0, "run": flat.length(), "dir": flat.normalized()})
 
 
+## Whether an item's template drew its own ladder (DWSIM reads it as "<id>/ladder").
+func has_own_ladder(item_id: String) -> bool:
+	for l in ladders:
+		if str(l["id"]) == item_id + "/ladder":
+			return true
+	return false
+
+
 ## DWSIM's mm (x east, y north, z up) to the window's metres.
 static func _v(a) -> Vector3:
 	return Vector3(float(a[0]) / 1000.0, float(a[2]) / 1000.0, -float(a[1]) / 1000.0)
