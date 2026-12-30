@@ -63,6 +63,7 @@ namespace DWSIM.Validation.Tests
         [Test] public void X05_Hinderink_WaterCondensation() => Exergy.X05_Hinderink_WaterCondensation.Run();
         [Test] public void X06_Hinderink_CombustionGas() => Exergy.X06_Hinderink_CombustionGas.Run();
         [Test] public void X07_Kotas_StandardChemicalExergy() => Exergy.X07_Kotas_StandardChemicalExergy.Run();
+        [Test] public void X08_Kotas_TurbineBalance() => Exergy.X08_Kotas_TurbineBalance.Run();
 
         // Flowsheets
         [Test] public void F01_RefrigerationCycle() => Flowsheets.F01_RefrigerationCycle.Run();

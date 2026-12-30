@@ -21600,6 +21600,30 @@ msgstr "反应 '{0}'：平衡常数表达式为空。"
 msgid "GetReactionParameters not implemented."
 msgstr "GetReactionParameters 未实现。"
 
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
+msgid "Zone"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
+#, csharp-format
+msgid "{0}: a stream around the unit couldn't be evaluated, so its exergy balance is incomplete."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
+#, csharp-format
+msgid "{0}: the irreversibility from the exergy balance ({1:N3} kW) differs from the one from the entropy balance ({2:N3} kW). Check that the unit's energy streams are complete; a heat loss to the environment also makes the two differ."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
+#, csharp-format
+msgid "{0}: the temperature of this heat flow isn't set, so the analysis takes the mean temperature of the process stream of the unit, and the heat transfer loss of the unit isn't counted. Enter the temperature of the heating or cooling medium."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
+#, csharp-format
+msgid "{0}: the temperature of this heat flow couldn't be found, so its exergy is counted as zero. Enter the temperature of the heating or cooling medium."
+msgstr ""
+
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "Stream {0} has not been calculated, so its exergy can't be calculated either. Solve the flowsheet first."
