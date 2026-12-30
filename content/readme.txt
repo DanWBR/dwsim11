@@ -39,6 +39,11 @@ VERSION HISTORY / CHANGELOG
 
 The full changelog including souce code changes can be viewed at https://github.com/DanWBR/dwsim11/commits/windows
 
+Version 11.2.0
+
+- [NEW] Storage Sphere: pressurized storage such as LPG, with the content at saturation from the diameter, the fill level and the storage temperature
+- [NEW] User Guide: section on the Storage Sphere
+
 Version 11.1.1
 
 - [NEW] Reactive Distillation Column (Plus): distillation and equilibrium, kinetic or catalytic reactions on the stages of one column, calculated together
