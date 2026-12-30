@@ -151,8 +151,8 @@ func _foundations_and_ladders() -> void:
 		var h := maxf(0.25, b.position.y - main._bounds().position.y + 0.2)
 		_box(Vector3(b.size.x + 0.5, h, b.size.z + 0.5), Vector3(b.get_center().x, main._bounds().position.y + h / 2.0 - 0.05, b.get_center().z), _concrete)
 		var round_item := absf(b.size.x - b.size.z) < 0.35 * maxf(b.size.x, b.size.z)
-		# an item with platforms, or whose template drew a ladder, has its own ladder that people climb
-		var climbs: bool = main.field_mode != null and (main.field_mode.access.shells.has(id) or main.field_mode.access.has_own_ladder(str(id)))
+		# an item with platforms, or whose template drew a ladder or a stairway, has its own way up that people climb
+		var climbs: bool = bool(d.get("climb", false)) or (main.field_mode != null and (main.field_mode.access.shells.has(id) or main.field_mode.access.has_own_ladder(str(id))))
 		if b.size.y > 6.0 and round_item and not climbs and not bool(d.get("access", false)):
 			_ladder(b)
 

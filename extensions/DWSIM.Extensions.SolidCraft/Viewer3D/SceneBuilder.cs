@@ -83,6 +83,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     ["ports"] = Ports(item, fs),
                     ["size"] = Size(item)
                 });
+                // the item's template drew its own way up (a ladder or a stairway): the window doesn't add one
+                if (item.Parts.Any(p => (p.Name ?? "").StartsWith("ladder rail") || (p.Name ?? "").StartsWith("stair ")))
+                    ((JObject)items.Last)["climb"] = true;
             }
 
             if (fs != null)

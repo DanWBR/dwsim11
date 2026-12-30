@@ -17,6 +17,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DWSIM.Extensions.SolidCraft
 {
@@ -255,21 +256,7 @@ namespace DWSIM.Extensions.SolidCraft
                 item.Parts.Add(new Primitive { Kind = PrimitiveKind.Cylinder, Name = "top platform", Point = new Vec3(0, 0, top), Axis = "Z", Diameter = deck, Height = 50, Color = Grating, NoClash = true });
                 item.Parts.Add(Primitive.Torus("top handrail", new Vec3(0, 0, top + 1100), deck / 2 - 30, 25, SafetyYellow));
                 item.Parts.Add(Primitive.Torus("top knee rail", new Vec3(0, 0, top + 550), deck / 2 - 30, 20, SafetyYellow));
-                if (ladder)
-                {
-                    // the ladder stands outside the equator on the front (-Y) side and climbs to the height of the top,
-                    // where a walkway runs over the shell to the platform
-                    var y = -(r + 900);
-                    foreach (var x in new[] { -225.0, 225.0 })
-                        item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "ladder rail " + (x < 0 ? "A" : "B"), Point = new Vec3(x, y, (top + 1100) / 2), SizeX = 60, SizeY = 60, SizeZ = top + 1100, Color = SafetyYellow, NoClash = true });
-                    for (var z = 300.0; z < top + 1000; z += 300)
-                        item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "ladder rung", Point = new Vec3(0, y, z), SizeX = 450, SizeY = 25, SizeZ = 25, Color = SafetyYellow, NoClash = true });
-                    PlantAccess.AddCageParts(item, new Vec3(0, y, 0), new Vec3(0, -1, 0), PlantAccess.CageFromMm, top + 1100);
-                    var walk = -y - deck / 2 + 100;
-                    item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "walkway", Point = new Vec3(0, y + walk / 2, top), SizeX = 900, SizeY = walk, SizeZ = 50, Color = Grating, NoClash = true });
-                    foreach (var x in new[] { -450.0, 450.0 })
-                        item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "walkway handrail", Point = new Vec3(x, y + walk / 2, top + 1100), SizeX = 50, SizeY = walk, SizeZ = 50, Color = SafetyYellow, NoClash = true });
-                }
+                if (ladder) AddSpiralStair(item, r, zc, top, deck, legD);
             }
             item.Envelope = new Envelope
             {
@@ -281,9 +268,70 @@ namespace DWSIM.Extensions.SolidCraft
                 HeadedTop = true,
                 HeadDepth = r
             };
-            item.FootprintX = Math.Max(item.FootprintX, r + legD);
-            item.FootprintY = Math.Max(item.FootprintY, r + (ladder ? 1400 : legD));
+            var reach = ladder ? StairInner(r, legD, zc, 0) + PlantAccess.StairWidthMm : r + legD;
+            item.FootprintX = Math.Max(item.FootprintX, reach);
+            item.FootprintY = Math.Max(item.FootprintY, reach);
             return item;
+        }
+
+        /// <summary>
+        /// The inner edge of a sphere's stairway at a height, mm from the axis: outside the legs and their pads up to the
+        /// equator, and 300 mm off the shell above it.
+        /// </summary>
+        static double StairInner(double r, double legD, double zc, double z) =>
+            z <= zc ? r + Math.Max(legD / 2 + 300, 1.2 * legD + 100) : Math.Sqrt(Math.Max(0, r * r - (z - zc) * (z - zc))) + 300;
+
+        /// <summary>
+        /// The stairway that winds round a sphere from grade to its top platform, centred on the front (-Y) side:
+        /// treads, stringers, handrails on both sides and posts.
+        /// </summary>
+        static void AddSpiralStair(EquipmentItem item, double r, double zc, double top, double deck, double legD)
+        {
+            const double width = PlantAccess.StairWidthMm, rise = PlantAccess.RiseMm, going = 250;
+            var zs = new List<double>();
+            var turn = new List<double>();
+            var inner = new List<double>();
+            double z = 0, t = 0;
+            while (true)
+            {
+                var ri = StairInner(r, legD, zc, z);
+                zs.Add(z);
+                turn.Add(t);
+                inner.Add(ri);
+                if (z >= top - 1 || (z > zc && ri <= deck / 2)) break;
+                var next = Math.Min(top, z + rise);
+                t += going / (StairInner(r, legD, zc, (z + next) / 2) + width / 2);
+                z = next;
+            }
+            // the last step lands on the platform
+            var last = zs.Count - 1;
+            zs[last] = top;
+            var start = -Math.PI / 2 - t / 2;
+            Vec3 At(int i, double radius, double dz)
+            {
+                var a = start + turn[i];
+                return new Vec3(radius * Math.Cos(a), radius * Math.Sin(a), zs[i] + dz);
+            }
+            for (var i = 1; i <= last; i++)
+            {
+                var a = start + turn[i];
+                var along = new Vec3(-Math.Sin(a), Math.Cos(a), 0);
+                foreach (var o in new[] { -70.0, 70.0 })
+                    item.Parts.Add(Strut("stair tread", At(i, inner[i], 0) + along * o, At(i, inner[i] + width, 0) + along * o, 70, Grating));
+                if (i % 4 == 0 || i == last)
+                    foreach (var w in new[] { 0.0, width })
+                        item.Parts.Add(Strut("stair post", At(i, inner[i] + w, -150), At(i, inner[i] + w, PlantAccess.RailMm), 50, SafetyYellow));
+            }
+            var marks = Enumerable.Range(0, last + 1).Where(i => i % 2 == 0 || i == last).ToList();
+            for (var k = 1; k < marks.Count; k++)
+            {
+                int a = marks[k - 1], b = marks[k];
+                foreach (var w in new[] { 0.0, width })
+                {
+                    item.Parts.Add(Strut("stair stringer", At(a, inner[a] + w, -150), At(b, inner[b] + w, -150), 120, SafetyYellow));
+                    item.Parts.Add(Strut("stair handrail", At(a, inner[a] + w, PlantAccess.RailMm), At(b, inner[b] + w, PlantAccess.RailMm), 50, SafetyYellow));
+                }
+            }
         }
 
         /// <summary>A round bar from one point to another (mm), for bracing.</summary>
