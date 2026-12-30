@@ -382,7 +382,7 @@ msgstr "總衡算"
 msgid "The flowsheet does not have feed or product streams."
 msgstr "流程圖中沒有進料或產品物流。"
 
-#: engine/DWSIM.Reports/Sections/BalanceSection.cs
+#: engine/DWSIM.Reports/Sections/BalanceSection.cs engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Stream"
 msgstr "物流"
 
@@ -838,6 +838,165 @@ msgstr "設備彙總"
 #: engine/DWSIM.Reports/Sections/EquipmentSection.cs
 msgid "The unit operations by kind, with the objects in columns and their properties in rows."
 msgstr "按類型列出的單元操作，物件按列排列，其屬性按行排列。"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy of the streams"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy balance of the unit operations"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Chart of the exergy losses"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Warnings of the analysis"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "The flowsheet does not have an exergy analysis."
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+#, csharp-format
+msgid "The exergy analysis could not be calculated: {0}"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+#, csharp-format
+msgid "Reference environment: T0 = {0} K, P0 = {1} kPa. Standard chemical exergy of the elements: {2}."
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "The analysis covers the whole flowsheet."
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+#, csharp-format
+msgid "The analysis covers a zone of {0} unit operations."
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy of the Material Streams"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Mass flow (kg/s)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Thermal (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Mechanical (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Chemical (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Total (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy of the Energy Streams"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Carries"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Energy (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Temperature (K)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Work"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Heat"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy Balance of the Unit Operations"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Unit operation"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Input (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Useful output (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "External loss (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Irreversibility (kW)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Efficiency defect"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Simple efficiency"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Rational efficiency"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Zone"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "The efficiency defect is the fraction of the exergy input of the zone that the unit destroys. The rational efficiency compares the desired exergy effect of the unit with the exergy it uses; units without a desired effect, such as mixers and reactors, leave it blank."
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy losses by unit operation"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Internal (irreversibility)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "External (waste streams)"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Warnings"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy Analysis"
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "The exergy of the streams and the exergy balance, losses and efficiencies of the unit operations."
+msgstr ""
 
 #: engine/DWSIM.Reports/Sections/FlowsheetDiagramSection.cs
 msgid "Turn 90 degrees to the left"

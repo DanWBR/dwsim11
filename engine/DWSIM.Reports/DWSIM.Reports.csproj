@@ -24,6 +24,7 @@
     <ProjectReference Include="..\DWSIM.Localization\DWSIM.Localization.csproj" />
     <ProjectReference Include="..\DWSIM.SharedClasses\DWSIM.SharedClasses.vbproj" />
     <ProjectReference Include="..\DWSIM.SharedClassesCSharp\DWSIM.SharedClassesCSharp.csproj" />
+    <ProjectReference Include="..\DWSIM.Thermodynamics\DWSIM.Thermodynamics.vbproj" />
   </ItemGroup>
 
 </Project>

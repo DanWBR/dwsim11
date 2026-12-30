@@ -21,7 +21,9 @@ namespace DWSIM.Validation.Tests.Exergy
     /// The exhaust is marked as waste, so its exergy is the external loss of the turbine, and the
     /// efficiency with external losses of eq. 40 of Ghannadzadeh et al. (2012) equals Kotas's psi.
     /// Kotas uses a perfect gas with cp = 1.00 kJ/(kg K), so the turbine results are allowed 2 to 3 %
-    /// as in case x03. The heat exergy is a formula check, allowed 0.1 %.
+    /// as in case x03. The heat exergy is a formula check, allowed 0.1 %. The last two rows check
+    /// that the study is saved with the flowsheet and that the report section builds its three tables
+    /// (material streams, energy streams and unit operations).
     /// </remarks>
     internal static class X08_Kotas_TurbineBalance
     {
@@ -61,6 +63,14 @@ namespace DWSIM.Validation.Tests.Exergy
 
             System.Console.WriteLine($"  outlet {exhaust.TemperatureK:0.0} K");
 
+            // The study travels with the flowsheet, and the report section is built from it.
+            study.Save(fs.Inner);
+            var loaded = ExergyStudy.Load(fs.Inner);
+            var section = new DWSIM.Reports.Sections.ExergySection();
+            var document = new DWSIM.Reports.ReportDocument();
+            section.Build(new DWSIM.Reports.ReportContext { Flowsheet = fs.Inner }, section.CreateDefaultEntry(fs.Inner), document);
+            int tables = System.Linq.Enumerable.Count(document.Blocks, blk => blk is DWSIM.Reports.Table);
+
             new ResultTable("Kotas Example 4.1 (air turbine exhausting to the atmosphere) and Example 2.1 (heat)")
                 .Row("W_x", 2.145, work.EnergyFlowKW, 0.02, "kW")
                 .Row("I_A, exergy balance", 1.0871, a.Irreversibility, 0.03, "kW")
@@ -71,6 +81,8 @@ namespace DWSIM.Validation.Tests.Exergy
                 .Row("Rational psi, exhaust useful (4.4)", 0.6637, aUseful.RationalEfficiency, 0.02, "-")
                 .Row("Heat at 590 K (Ex. 2.1)", 254.2, ExergyBalanceCalculator.HeatExergy(500.0, 590.0, 290.0), 0.001, "MW")
                 .Row("Heat at 550 K (Ex. 2.1)", 236.4, ExergyBalanceCalculator.HeatExergy(500.0, 550.0, 290.0), 0.001, "MW")
+                .Row("Waste roles after saving and loading", 1.0, loaded?.StreamRoles.Count ?? 0, 0.0, "-")
+                .Row("Tables in the report section", 3.0, tables, 0.0, "-")
                 .PrintAndThrowIfFailed();
         }
     }

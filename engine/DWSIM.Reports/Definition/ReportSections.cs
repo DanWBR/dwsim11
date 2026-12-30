@@ -82,6 +82,7 @@ namespace DWSIM.Reports
             new Sections.BalanceSection(),
             new Sections.ProfilesSection(),
             new Sections.UtilitiesSection(),
+            new Sections.ExergySection(),
             new Sections.SensitivitySection(),
             new Sections.OptimizationSection(),
             new Sections.DynamicsSection(),

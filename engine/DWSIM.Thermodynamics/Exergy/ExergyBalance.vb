@@ -75,6 +75,28 @@ Namespace Exergy
         ''' <summary>The desired effect of units whose rule the user set, by unit name (ID).</summary>
         Public Property DesiredEffects As New Dictionary(Of String, DesiredEffectRule)
 
+        ''' <summary>The key under which the study is kept in the flowsheet's extra properties.</summary>
+        Public Const StorageKey As String = "ExergyAnalysis.Study"
+
+        ''' <summary>The study kept in the flowsheet, or Nothing when it doesn't have one.</summary>
+        Public Shared Function Load(flowsheet As IFlowsheet) As ExergyStudy
+            Try
+                Dim extra = DirectCast(flowsheet.ExtraProperties, IDictionary(Of String, Object))
+                Dim value As Object = Nothing
+                If extra.TryGetValue(StorageKey, value) AndAlso TypeOf value Is String Then
+                    Return Newtonsoft.Json.JsonConvert.DeserializeObject(Of ExergyStudy)(DirectCast(value, String))
+                End If
+            Catch
+            End Try
+            Return Nothing
+        End Function
+
+        ''' <summary>Keeps the study in the flowsheet, so that it is saved with the simulation file.</summary>
+        Public Sub Save(flowsheet As IFlowsheet)
+            Dim extra = DirectCast(flowsheet.ExtraProperties, IDictionary(Of String, Object))
+            extra(StorageKey) = Newtonsoft.Json.JsonConvert.SerializeObject(Me)
+        End Sub
+
     End Class
 
     ''' <summary>The exergy of one energy stream.</summary>
