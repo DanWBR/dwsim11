@@ -72,6 +72,9 @@ Namespace Exergy
         ''' <summary>The kind of energy streams whose kind the user set, by name (ID).</summary>
         Public Property EnergyStreamKinds As New Dictionary(Of String, EnergyStreamKind)
 
+        ''' <summary>The desired effect of units whose rule the user set, by unit name (ID).</summary>
+        Public Property DesiredEffects As New Dictionary(Of String, DesiredEffectRule)
+
     End Class
 
     ''' <summary>The exergy of one energy stream.</summary>
@@ -105,6 +108,21 @@ Namespace Exergy
 
         ''' <summary>Exergy flow, in kW.</summary>
         Public Property Rate As Double
+
+        ''' <summary>Thermal part of the physical exergy flow of a material stream, in kW.</summary>
+        Public Property ThermalRate As Double
+
+        ''' <summary>Mechanical part of the physical exergy flow of a material stream, in kW.</summary>
+        Public Property MechanicalRate As Double
+
+        ''' <summary>Kind of an energy stream.</summary>
+        Public Property EnergyKind As EnergyStreamKind
+
+        ''' <summary>True when an energy stream that leaves the unit goes to another unit.</summary>
+        Public Property GoesToAnotherUnit As Boolean
+
+        ''' <summary>Index of the unit's connector the stream is attached to.</summary>
+        Public Property PortIndex As Integer
 
     End Class
 
@@ -159,7 +177,46 @@ Namespace Exergy
         ''' <summary>False when a stream around the unit could not be evaluated.</summary>
         Public Property Complete As Boolean = True
 
+        ''' <summary>The desired exergetic effect ΔB_desired, in kW; Nothing when the unit doesn't
+        ''' have one that can be expressed in exergy (mixers, reactors, dissipative coolers).</summary>
+        Public Property DesiredEffect As Double?
+
+        ''' <summary>
+        ''' Rational efficiency ψ = ΔB_desired / ΔB_used, with ΔB_used = ΔB_desired + I + B_waste
+        ''' (eq. 41 and 42 of Ghannadzadeh et al., 2012; eq. 3.38 of Kotas, 1995 reprint); NaN when the
+        ''' unit doesn't have a desired effect.
+        ''' </summary>
+        Public ReadOnly Property RationalEfficiency As Double
+            Get
+                If Not DesiredEffect.HasValue Then Return Double.NaN
+                Dim used = DesiredEffect.Value + Irreversibility + ExternalLoss
+                If used <= 0.0 Then Return Double.NaN
+                Return DesiredEffect.Value / used
+            End Get
+        End Property
+
+        ''' <summary>Efficiency defect δ = I / B_in of the zone (eq. 3.41 of Kotas): the fraction of the
+        ''' zone's exergy input that this unit destroys.</summary>
+        Public Property EfficiencyDefect As Double = Double.NaN
+
+        ''' <summary>Relative irreversibility I / ΣI of the zone (eq. 3.43 of Kotas).</summary>
+        Public Property RelativeIrreversibility As Double = Double.NaN
+
     End Class
+
+    ''' <summary>How the desired exergetic effect of a unit is defined.</summary>
+    Public Enum DesiredEffectRule
+        ''' <summary>From the kind of unit, after Kotas (1995 reprint), chapter 4.</summary>
+        Automatic = 0
+        ''' <summary>The unit doesn't have a desired effect.</summary>
+        None = 1
+        ''' <summary>The exergy that the material streams gain across the unit.</summary>
+        MaterialExergyGain = 2
+        ''' <summary>The work that the unit delivers.</summary>
+        WorkDelivered = 3
+        ''' <summary>The exergy of the heat that the unit delivers to other units.</summary>
+        HeatDelivered = 4
+    End Enum
 
     ''' <summary>The result of an exergy analysis of a flowsheet.</summary>
     Public Class ExergyBalanceResult
@@ -238,7 +295,7 @@ Namespace Exergy
 
                     Dim obj = flowsheet.SimulationObjects(link.Item1)
                     Dim isInlet = link.Item2
-                    Dim bs As New BoundaryStream With {.Name = obj.Name, .StreamTag = obj.GraphicObject.Tag, .IsInlet = isInlet}
+                    Dim bs As New BoundaryStream With {.Name = obj.Name, .StreamTag = obj.GraphicObject.Tag, .IsInlet = isInlet, .PortIndex = link.Item3}
 
                     If TypeOf obj Is MaterialStream Then
                         Dim ms = DirectCast(obj, MaterialStream)
@@ -248,6 +305,8 @@ Namespace Exergy
                             entropyKnown = False
                         Else
                             bs.Rate = se.TotalRate
+                            bs.ThermalRate = se.ThermalRate
+                            bs.MechanicalRate = se.MechanicalRate
                             Dim sflow = ms.GetMassFlow() * ms.GetMassEntropy()
                             entropyFlow += If(isInlet, -sflow, sflow)
                         End If
@@ -256,6 +315,8 @@ Namespace Exergy
                         bs.IsEnergy = True
                         Dim ee = EnergyExergy(flowsheet, obj, study, result)
                         bs.Rate = ee.Rate
+                        bs.EnergyKind = ee.Kind
+                        bs.GoesToAnotherUnit = Not isInlet AndAlso OtherEnd(obj, unit.Name, isInlet) IsNot Nothing
                         If ee.Kind = EnergyStreamKind.Heat AndAlso ee.Temperature > 0.0 Then
                             Dim sq = ee.Duty / ee.Temperature
                             entropyFlow += If(isInlet, -sq, sq)
@@ -278,6 +339,10 @@ Namespace Exergy
 
                 If entropyKnown Then block.IrreversibilityFromEntropy = env.Temperature * entropyFlow
 
+                Dim rule = DesiredEffectRule.Automatic
+                If study.DesiredEffects.ContainsKey(unit.Name) Then rule = study.DesiredEffects(unit.Name)
+                block.DesiredEffect = DesiredEffectOf(block, rule)
+
                 If Not block.Complete Then
                     result.Warnings.Add(L10n.T("{0}: a stream around the unit couldn't be evaluated, so its exergy balance is incomplete.", block.Tag))
                 ElseIf block.IrreversibilityFromEntropy.HasValue Then
@@ -293,6 +358,12 @@ Namespace Exergy
 
             zone.Complete = result.Units.All(Function(u) u.Complete)
             result.Zone = zone
+
+            Dim totalI = result.Units.Sum(Function(u) u.Irreversibility)
+            For Each u In result.Units
+                If zone.InputRate > 0.0 Then u.EfficiencyDefect = u.Irreversibility / zone.InputRate
+                If totalI > 0.0 Then u.RelativeIrreversibility = u.Irreversibility / totalI
+            Next
 
             Return result
 
@@ -385,6 +456,69 @@ Namespace Exergy
             Return Double.NaN
         End Function
 
+        ''' <summary>
+        ''' The desired exergetic effect of a unit, after the definitions of Kotas (1995 reprint),
+        ''' chapter 4: the work of a turbine (eq. 4.4), the exergy gain of the fluid in a compressor or
+        ''' pump (eq. 4.44), the rise of the thermal component in a valve below T0 (eq. 4.39), the gain
+        ''' of the heated stream in a heat exchanger (eq. 4.75) and the exergy of the products less that
+        ''' of the feed in a separation (eq. 4.99a). Mixers, reactors and coolers that reject heat to
+        ''' the environment don't have one (p. 121, 132-138, 154-157).
+        ''' </summary>
+        Private Shared Function DesiredEffectOf(block As BlockExergyBalance, rule As DesiredEffectRule) As Double?
+
+            Dim matIn = block.Streams.Where(Function(s) Not s.IsEnergy AndAlso s.IsInlet).ToList()
+            Dim matOut = block.Streams.Where(Function(s) Not s.IsEnergy AndAlso Not s.IsInlet AndAlso s.Role = StreamRole.Useful).ToList()
+            Dim materialGain = matOut.Sum(Function(s) s.Rate) - matIn.Sum(Function(s) s.Rate)
+            Dim workOut = block.Streams.Where(Function(s) s.IsEnergy AndAlso Not s.IsInlet AndAlso s.EnergyKind = EnergyStreamKind.Work).Sum(Function(s) s.Rate)
+            Dim heatOut = block.Streams.Where(Function(s) s.IsEnergy AndAlso Not s.IsInlet AndAlso s.EnergyKind = EnergyStreamKind.Heat AndAlso s.GoesToAnotherUnit).Sum(Function(s) s.Rate)
+            Dim hasEnergyIn = block.Streams.Any(Function(s) s.IsEnergy AndAlso s.IsInlet)
+
+            Select Case rule
+                Case DesiredEffectRule.None
+                    Return Nothing
+                Case DesiredEffectRule.MaterialExergyGain
+                    Return materialGain
+                Case DesiredEffectRule.WorkDelivered
+                    Return workOut
+                Case DesiredEffectRule.HeatDelivered
+                    Return heatOut
+            End Select
+
+            Select Case block.ObjectType
+                Case ObjectType.Expander, ObjectType.WindTurbine, ObjectType.HydroelectricTurbine
+                    Return If(workOut > 0.0, workOut, CType(Nothing, Double?))
+                Case ObjectType.Compressor, ObjectType.Pump
+                    Return materialGain
+                Case ObjectType.CompressorExpander
+                    If workOut > 0.0 Then Return workOut
+                    Return materialGain
+                Case ObjectType.Valve
+                    Dim thermalRise = matOut.Sum(Function(s) s.ThermalRate) - matIn.Sum(Function(s) s.ThermalRate)
+                    Return Math.Max(0.0, thermalRise)
+                Case ObjectType.Heater, ObjectType.Cooler, ObjectType.HeaterCooler, ObjectType.AirCooler2
+                    If materialGain > 0.0 AndAlso hasEnergyIn Then Return materialGain
+                    If heatOut > 0.0 Then Return heatOut
+                    If materialGain > 0.0 Then Return materialGain
+                    Return Nothing
+                Case ObjectType.HeatExchanger
+                    Dim best As Double? = Nothing
+                    For Each o In matOut
+                        Dim i = matIn.FirstOrDefault(Function(s) s.PortIndex = o.PortIndex)
+                        If i Is Nothing Then Continue For
+                        Dim gain = o.Rate - i.Rate
+                        If gain > 0.0 AndAlso (Not best.HasValue OrElse gain > best.Value) Then best = gain
+                    Next
+                    Return best
+                Case ObjectType.DistillationColumn, ObjectType.AbsorptionColumn, ObjectType.RefluxedAbsorber,
+                     ObjectType.ReboiledAbsorber, ObjectType.ShortcutColumn, ObjectType.ComponentSeparator,
+                     ObjectType.Vessel, ObjectType.TPVessel, ObjectType.SolidSeparator, ObjectType.Filter
+                    Return If(materialGain > 0.0, materialGain, CType(Nothing, Double?))
+            End Select
+
+            Return Nothing
+
+        End Function
+
         ''' <summary>A unit operation: an object that isn't a stream and has a stream attached.</summary>
         Private Shared Function IsUnit(obj As ISimulationObject) As Boolean
             If obj.GraphicObject Is Nothing Then Return False
@@ -394,19 +528,21 @@ Namespace Exergy
         End Function
 
         ''' <summary>The streams attached to a unit: (name of the stream, True when it enters the unit).</summary>
-        Private Shared Iterator Function Links(unit As ISimulationObject) As IEnumerable(Of Tuple(Of String, Boolean))
+        Private Shared Iterator Function Links(unit As ISimulationObject) As IEnumerable(Of Tuple(Of String, Boolean, Integer))
             Dim go = unit.GraphicObject
             If go.InputConnectors IsNot Nothing Then
-                For Each c In go.InputConnectors
+                For i = 0 To go.InputConnectors.Count - 1
+                    Dim c = go.InputConnectors(i)
                     If c.IsAttached AndAlso c.AttachedConnector IsNot Nothing AndAlso c.AttachedConnector.AttachedFrom IsNot Nothing Then
-                        Yield Tuple.Create(c.AttachedConnector.AttachedFrom.Name, True)
+                        Yield Tuple.Create(c.AttachedConnector.AttachedFrom.Name, True, i)
                     End If
                 Next
             End If
             If go.OutputConnectors IsNot Nothing Then
-                For Each c In go.OutputConnectors
+                For i = 0 To go.OutputConnectors.Count - 1
+                    Dim c = go.OutputConnectors(i)
                     If c.IsAttached AndAlso c.AttachedConnector IsNot Nothing AndAlso c.AttachedConnector.AttachedTo IsNot Nothing Then
-                        Yield Tuple.Create(c.AttachedConnector.AttachedTo.Name, False)
+                        Yield Tuple.Create(c.AttachedConnector.AttachedTo.Name, False, i)
                     End If
                 Next
             End If
@@ -414,9 +550,9 @@ Namespace Exergy
             If ec IsNot Nothing AndAlso ec.IsAttached AndAlso ec.AttachedConnector IsNot Nothing Then
                 Dim ac = ec.AttachedConnector
                 If ac.AttachedFrom IsNot Nothing AndAlso ac.AttachedFrom.Name = go.Name Then
-                    If ac.AttachedTo IsNot Nothing Then Yield Tuple.Create(ac.AttachedTo.Name, False)
+                    If ac.AttachedTo IsNot Nothing Then Yield Tuple.Create(ac.AttachedTo.Name, False, -1)
                 ElseIf ac.AttachedFrom IsNot Nothing Then
-                    Yield Tuple.Create(ac.AttachedFrom.Name, True)
+                    Yield Tuple.Create(ac.AttachedFrom.Name, True, -1)
                 End If
             End If
         End Function
