@@ -18,7 +18,10 @@ var kinds: Array = []
 var _anim: Array = []
 var _bounds := PackedVector3Array()
 var _flame_shader: Shader
+var _shimmer_shader: Shader
 var _t0 := 0.0
+## The seconds since the effect was drawn, summed frame by frame (so that a recording at a fixed frame rate follows it).
+var _clock := 0.0
 ## The item of the message the user can drag (a flare stack): its id, its base (Godot frame) and its parts.
 var _movable_id := ""
 var _movable_base := Vector3.ZERO
@@ -49,6 +52,27 @@ void fragment() {
 	float edge = clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
 	ALBEDO = mix(hot, cool, UV.y) * flick;
 	ALPHA = clamp(0.2 + 0.8 * edge * edge, 0.0, 1.0) * 0.55 * fade;
+}
+"""
+	# the heat shimmer over a flame: the picture behind it wavers, more near the flame, upright toward the camera
+	_shimmer_shader = Shader.new()
+	_shimmer_shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap;
+uniform float strength = 0.006;
+void vertex() {
+	vec3 side = normalize(vec3(INV_VIEW_MATRIX[0].x, 0.0, INV_VIEW_MATRIX[0].z));
+	vec3 up = vec3(0.0, 1.0, 0.0);
+	vec3 centre = MODEL_MATRIX[3].xyz;
+	vec3 world = centre + side * VERTEX.x * length(MODEL_MATRIX[0].xyz) + up * VERTEX.y * length(MODEL_MATRIX[1].xyz);
+	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(world, 1.0);
+}
+void fragment() {
+	float edge = smoothstep(0.0, 0.25, UV.x) * smoothstep(1.0, 0.75, UV.x) * smoothstep(0.0, 0.15, 1.0 - UV.y) * smoothstep(1.0, 0.6, 1.0 - UV.y);
+	vec2 off = vec2(sin(UV.y * 31.0 - TIME * 7.0 + UV.x * 9.0), cos(UV.y * 23.0 - TIME * 5.3 + UV.x * 4.0)) * strength * edge;
+	ALBEDO = textureLod(screen, SCREEN_UV + off, 0.0).rgb;
+	ALPHA = edge;
 }
 """
 
@@ -89,11 +113,13 @@ func show_effect(m: Dictionary) -> void:
 		return
 	title = str(m.get("title", ""))
 	_t0 = Time.get_ticks_msec() / 1000.0
+	_clock = 0.0
 	var k := 0
 	for it in items:
 		if not (it is Dictionary):
 			continue
 		k += 1
+		var first := get_child_count()
 		match str(it.get("kind", "")):
 			"flame":
 				_flame(it, k)
@@ -133,6 +159,14 @@ func show_effect(m: Dictionary) -> void:
 				_text_item(it)
 			"detector":
 				_detector(it)
+		# an item with a delay shows that many seconds after the effect starts (the sequence of an escalation), and the
+		# whole sequence starts again after the message's cycle
+		var delay := float(it.get("delay", 0.0))
+		if delay > 0.0:
+			var nodes: Array = []
+			for i in range(first, get_child_count()):
+				nodes.append(get_child(i))
+			_anim.append({"node": self, "kind": "delay", "nodes": nodes, "delay": delay, "cycle": float(m.get("cycle", 0.0))})
 		kinds.append(str(it.get("kind", "")))
 	var lg = m.get("legend")
 	if lg is Dictionary:
@@ -241,6 +275,7 @@ func _flame(it: Dictionary, _k: int) -> void:
 			[1.0, Color(0.25, 0.25, 0.27, 0.0)]], false)
 		add_child(_flame_layer(b - axis * 0.1, drift * 0.8, length * 0.9, 7.0, 1.0, maxf(1.6 * r1, 1.5), clampi(int(r1 * 20.0), 50, 160), smoke,
 			_curve([[0.0, 0.6], [1.0, 2.5]]), false, 15.0))
+	_shimmer(b, 2.4 * (r2 if jet else r1) + 1.0, 0.7 * length + 2.0)
 	var light := OmniLight3D.new()
 	light.position = a + axis * 0.4
 	light.light_color = Color(1.0, 0.55, 0.2)
@@ -251,6 +286,21 @@ func _flame(it: Dictionary, _k: int) -> void:
 	_keep(a)
 	_keep(b)
 	kinds.append("flame")
+
+
+## A quad of heat shimmer standing over a point, as wide and as high as given, m (always upright, facing the camera).
+func _shimmer(base: Vector3, width: float, height: float) -> void:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.0, 1.0)
+	var mat := ShaderMaterial.new()
+	mat.shader = _shimmer_shader
+	quad.material = mat
+	var mi := MeshInstance3D.new()
+	mi.mesh = quad
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.scale = Vector3(width, height, 1.0)
+	mi.position = base + Vector3(0, height * 0.45, 0)
+	add_child(mi)
 
 
 func _pool(it: Dictionary) -> void:
@@ -373,7 +423,17 @@ func _cloud(it: Dictionary) -> void:
 		track.albedo_color = Color(c.r, c.g, c.b, 0.1)
 		_tube(centres, widths, heights, track)
 	else:
+		# a continuous cloud grows from the leak: its tube hangs from a pivot at the source, which scales up
+		var pivot := Node3D.new()
+		pivot.position = centres[0]
+		add_child(pivot)
+		var before := get_child_count()
 		_tube(centres, widths, heights, mat)
+		var tube := get_child(before)
+		remove_child(tube)
+		pivot.add_child(tube)
+		tube.position = -centres[0]
+		_anim.append({"node": pivot, "kind": "spread", "grow": 7.0, "hold": 4.0})
 	for i in centres.size():
 		_keep(centres[i] + Vector3(widths[i], heights[i], widths[i]))
 		_keep(centres[i] - Vector3(widths[i], 0, widths[i]))
@@ -483,16 +543,20 @@ func _building(it: Dictionary) -> void:
 	_keep(Vector3(at.x - r, 0.0, at.z - r))
 
 
+## The jet of a leak: a vapour jet whose speed and density of particles follow the release rate ("rate", kg/s), and for a
+## two-phase or liquid release ("phase" other than "Gas") the droplets that fall out of it.
 func _spray(it: Dictionary) -> void:
 	var at := SceneBuilder.vec(it.get("at", [0, 0, 0]))
 	var d := SceneBuilder.dir(it.get("dir", [1, 0, 0]))
+	var rate := maxf(0.0, float(it.get("rate", 1.0)))
+	var speed := clampf(10.0 + 9.0 * log(1.0 + rate) / log(10.0), 8.0, 40.0)
 	var p := GPUParticles3D.new()
 	p.position = at
 	var pm := ParticleProcessMaterial.new()
 	pm.direction = d
 	pm.spread = 6.0
-	pm.initial_velocity_min = 10.0
-	pm.initial_velocity_max = 16.0
+	pm.initial_velocity_min = 0.7 * speed
+	pm.initial_velocity_max = speed
 	pm.gravity = Vector3(0, -1.0, 0)
 	pm.scale_min = 0.4
 	pm.scale_max = 1.6
@@ -513,10 +577,38 @@ func _spray(it: Dictionary) -> void:
 	qm.albedo_texture = PlantLife._radial(Color(1, 1, 1, 0.9))
 	quad.material = qm
 	p.draw_pass_1 = quad
-	p.amount = 80
+	p.amount = clampi(int(60.0 + 40.0 * rate), 60, 400)
 	p.lifetime = 0.8
 	p.preprocess = 1.0
 	add_child(p)
+	var phase := str(it.get("phase", "Gas"))
+	if phase != "Gas" and phase != "":
+		var drops := GPUParticles3D.new()
+		drops.position = at
+		var dm := ParticleProcessMaterial.new()
+		dm.direction = d
+		dm.spread = 10.0
+		dm.initial_velocity_min = 0.35 * speed
+		dm.initial_velocity_max = 0.6 * speed
+		dm.gravity = Vector3(0, -9.8, 0)
+		dm.scale_min = 0.15
+		dm.scale_max = 0.45
+		var dramp := Gradient.new()
+		dramp.set_color(0, Color(0.85, 0.92, 1.0, 0.9))
+		dramp.set_color(dramp.get_point_count() - 1, Color(0.85, 0.92, 1.0, 0.2))
+		var dgt := GradientTexture1D.new()
+		dgt.gradient = dramp
+		dm.color_ramp = dgt
+		drops.process_material = dm
+		var dq := QuadMesh.new()
+		dq.size = Vector2(0.25, 0.25)
+		var dmat := qm.duplicate() as StandardMaterial3D
+		dq.material = dmat
+		drops.draw_pass_1 = dq
+		drops.amount = clampi(int(40.0 + 30.0 * rate), 40, 300)
+		drops.lifetime = 1.6
+		drops.preprocess = 1.6
+		add_child(drops)
 
 
 # --- blast, rings and outlines ------------------------------------------------------------------
@@ -1334,15 +1426,30 @@ static func _along(d: Vector3) -> Basis:
 # --- animation ---------------------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
+	_clock += _delta
 	if _anim.is_empty():
 		return
 	var animate: bool = main.animate if main != null else true
-	var t := Time.get_ticks_msec() / 1000.0 - _t0
+	var t := _clock
 	for a in _anim:
 		var node: Node3D = a["node"]
 		if not is_instance_valid(node):
 			continue
 		match a["kind"]:
+			"delay":
+				var cyc := float(a["cycle"])
+				var tt := fmod(t, cyc) if cyc > 0.0 else t
+				var shown := (tt >= float(a["delay"])) if animate else true
+				for n in a["nodes"]:
+					if is_instance_valid(n):
+						n.visible = shown
+			"spread":
+				# the cloud grows from the leak to its extent in "grow" seconds, holds, and starts again
+				var grow := float(a["grow"])
+				var k := fmod(t, grow + float(a["hold"])) / grow if animate else 1.0
+				var e := clampf(k, 0.0, 1.0)
+				e = 1.0 - pow(1.0 - e, 2.0)
+				node.scale = Vector3.ONE * maxf(0.03, e)
 			"flicker":
 				var s := 1.0 + (0.05 * sin(t * 9.0) * sin(t * 4.1) if animate else 0.0)
 				node.basis = (a["base"] as Basis).scaled(Vector3(s, 1.0 / s, s))
