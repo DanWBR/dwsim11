@@ -45,6 +45,7 @@ Version 11.2.0
 - [NEW] Process Safety (Plus): equipment escalation tab in the PrHA, with the escalation thresholds of Cozzani et al. (2006) and the radiation of a fire in DWSIM 3D as contours and isosurfaces
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA
+- [FIX] Process Safety (Plus): two-phase jet fires sized by the hole burned the whole release in a gas-jet flame, so their surface emissive power was several times too high
 
 Version 11.1.1
 
