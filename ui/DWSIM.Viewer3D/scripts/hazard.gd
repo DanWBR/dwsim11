@@ -106,6 +106,11 @@ func clear() -> void:
 		c.queue_free()
 	legend_panel = null
 	_period = 0.0
+	_surfaces.clear()
+	_view_nodes.clear()
+	_legend_views.clear()
+	_view_buttons.clear()
+	surface_view = 0
 	if play_bar != null:
 		play_bar.visible = false
 	_anim.clear()
@@ -178,6 +183,30 @@ func show_effect(m: Dictionary) -> void:
 				_text_item(it)
 			"detector":
 				_detector(it)
+		# an item of one view (a label of the wall temperature) goes under the node of that view, which the switch of the
+		# legend shows or hides
+		if it.has("view"):
+			var key := int(it["view"])
+			if not _view_nodes.has(key):
+				var h := Node3D.new()
+				h.name = "view_%d" % key
+				h.visible = key == 0
+				add_child(h)
+				_view_nodes[key] = h
+			var holder: Node3D = _view_nodes[key]
+			var made: Array = []
+			for i in range(first, get_child_count()):
+				if get_child(i) != holder:
+					made.append(get_child(i))
+			for c in made:
+				c.reparent(holder)
+			first = get_child_count()
+			# the delay below applies to the nodes it moved
+			var delay_v := float(it.get("delay", 0.0))
+			if delay_v > 0.0 and not made.is_empty():
+				_anim.append({"node": self, "kind": "delay", "nodes": made, "delay": delay_v, "cycle": float(m.get("cycle", 0.0))})
+			kinds.append(str(it.get("kind", "")))
+			continue
 		# an item with a delay shows that many seconds after the effect starts (the sequence of an escalation), and the
 		# whole sequence starts again after the message's cycle
 		var delay := float(it.get("delay", 0.0))
@@ -190,6 +219,9 @@ func show_effect(m: Dictionary) -> void:
 	var lg = m.get("legend")
 	if lg is Dictionary:
 		_legend(lg)
+	# the view of the surfaces the message starts with (0 the heat flux, 1 the wall temperature)
+	if int(m.get("surface_view", 0)) != 0:
+		set_surface_view(int(m.get("surface_view", 0)))
 	_period = _animation_length(float(m.get("cycle", 0.0)))
 	if _period > 0.0:
 		_show_play_bar()
@@ -425,17 +457,18 @@ func _mesh(it: Dictionary) -> void:
 var _surface_shader: Shader
 
 
-func _surface_material(levels: Array, colors: Array) -> ShaderMaterial:
+func _surface_material(levels: Array, colors: Array, which := 0) -> ShaderMaterial:
 	if _surface_shader == null:
 		_surface_shader = Shader.new()
 		_surface_shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
 uniform int count = 0;
+uniform int which = 0;
 uniform float levels[8];
 uniform vec3 colors[8];
 void fragment() {
-	float v = UV.x;
+	float v = which == 0 ? UV.x : UV.y;
 	int band = -1;
 	for (int i = 0; i < 8; i++) {
 		if (i < count && v >= levels[i]) { band = i; }
@@ -449,6 +482,12 @@ void fragment() {
 """
 	var mat := ShaderMaterial.new()
 	mat.shader = _surface_shader
+	_set_bands(mat, levels, colors, which)
+	return mat
+
+
+## Sets the bands a surface's material draws: the levels, their colours and which value of the vertices (0 or 1).
+func _set_bands(mat: ShaderMaterial, levels: Array, colors: Array, which: int) -> void:
 	var lv := PackedFloat32Array()
 	var cv := PackedVector3Array()
 	for i in mini(8, levels.size()):
@@ -461,16 +500,32 @@ void fragment() {
 	mat.set_shader_parameter("count", mini(8, levels.size()))
 	mat.set_shader_parameter("levels", lv)
 	mat.set_shader_parameter("colors", cv)
-	return mat
+	mat.set_shader_parameter("which", which)
+
+
+## The surfaces of the effect that have views (the heat flux and the wall temperature): their materials and views, and
+## the view they show.
+var _surfaces: Array = []
+var surface_view := 0
+## The nodes of the items that belong to one view (their labels), by view.
+var _view_nodes := {}
+## The legend's parts of each view (title, entries, note), by view, and the buttons of its switch.
+var _legend_views := {}
+var _view_buttons: Array = []
 
 
 ## A surface of the plant coloured by a value at each vertex (the heat flux of a fire on the shells it heats), in bands,
-## a few centimetres out from the surface along its normals so that it covers the object.
+## a few centimetres out from the surface along its normals so that it covers the object. "views" gives up to two
+## values per vertex, each with its levels and colours ("values", "levels" and "colors" alone make one view).
 func _surface(it: Dictionary) -> void:
 	var v: Array = it.get("vertices", [])
 	var nrm: Array = it.get("normals", [])
 	var t: Array = it.get("triangles", [])
-	var vals: Array = it.get("values", [])
+	var views: Array = it.get("views", [])
+	if views.is_empty():
+		views = [{"values": it.get("values", []), "levels": it.get("levels", []), "colors": it.get("colors", [])}]
+	var vals: Array = views[0].get("values", [])
+	var vals2: Array = views[1].get("values", []) if views.size() > 1 else []
 	var n := int(v.size() / 3)
 	if n < 3 or t.size() < 3 or vals.size() < n:
 		return
@@ -484,7 +539,7 @@ func _surface(it: Dictionary) -> void:
 			d = SceneBuilder.g(Vector3(float(nrm[3 * i]), float(nrm[3 * i + 1]), float(nrm[3 * i + 2]))).normalized()
 		verts.append(p + d * 0.04)
 		normals.append(d)
-		uvs.append(Vector2(float(vals[i]), 0.0))
+		uvs.append(Vector2(float(vals[i]), float(vals2[i]) if vals2.size() >= n else 0.0))
 		if i % 16 == 0:
 			_keep(p)
 	var idx := PackedInt32Array()
@@ -500,9 +555,34 @@ func _surface(it: Dictionary) -> void:
 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var mi := MeshInstance3D.new()
 	mi.mesh = am
-	mi.material_override = _surface_material(it.get("levels", []), it.get("colors", []))
+	var mat := _surface_material(views[0].get("levels", []), views[0].get("colors", []), 0)
+	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+	_surfaces.append({"node": mi, "mat": mat, "views": views})
+
+
+## Shows one view of the surfaces (0 the heat flux, 1 the wall temperature): their bands, the labels of that view and its
+## part of the legend.
+func set_surface_view(k: int) -> void:
+	surface_view = k
+	for sf in _surfaces:
+		var views: Array = sf["views"]
+		var node: MeshInstance3D = sf["node"]
+		if not is_instance_valid(node):
+			continue
+		node.visible = k < views.size()
+		if k < views.size():
+			_set_bands(sf["mat"], views[k].get("levels", []), views[k].get("colors", []), k)
+	for key in _view_nodes.keys():
+		if is_instance_valid(_view_nodes[key]):
+			(_view_nodes[key] as Node3D).visible = int(key) == k
+	for key in _legend_views.keys():
+		if is_instance_valid(_legend_views[key]):
+			(_legend_views[key] as Control).visible = int(key) == k
+	for i in _view_buttons.size():
+		if is_instance_valid(_view_buttons[i]):
+			(_view_buttons[i] as Button).set_pressed_no_signal(i == k)
 
 
 func _cloud(it: Dictionary) -> void:
@@ -1135,7 +1215,8 @@ func _text_item(it: Dictionary) -> void:
 ## The legend of the colours, at the left side of the window: a title and a swatch with a line for each entry.
 func _legend(lg: Dictionary) -> void:
 	var entries: Array = lg.get("items", [])
-	if entries.is_empty():
+	var lviews: Array = lg.get("views", [])
+	if entries.is_empty() and lviews.is_empty():
 		return
 	var layer := CanvasLayer.new()
 	layer.layer = 4
@@ -1153,11 +1234,47 @@ func _legend(lg: Dictionary) -> void:
 	style.content_margin_top = 8
 	style.content_margin_bottom = 8
 	panel.add_theme_stylebox_override("panel", style)
+	# the buttons of the legend (the switch of the views) take the light look of the panels
+	panel.theme = UiTheme.theme()
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 3)
 	panel.add_child(box)
+	# the views (the heat flux and the wall temperature): a switch at the top, and the title, entries and note of each
+	if not lviews.is_empty():
+		if lviews.size() > 1:
+			var switch := HBoxContainer.new()
+			switch.name = "hazard_views"
+			switch.add_theme_constant_override("separation", 4)
+			var group := ButtonGroup.new()
+			for k in lviews.size():
+				var b := Button.new()
+				b.text = str((lviews[k] as Dictionary).get("name", ""))
+				b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+				b.toggle_mode = true
+				b.button_group = group
+				b.button_pressed = k == 0
+				b.focus_mode = Control.FOCUS_NONE
+				b.pressed.connect(func(): set_surface_view(k))
+				switch.add_child(b)
+				_view_buttons.append(b)
+			box.add_child(switch)
+		for k in lviews.size():
+			var part := VBoxContainer.new()
+			part.add_theme_constant_override("separation", 3)
+			part.visible = k == 0
+			box.add_child(part)
+			_legend_views[k] = part
+			_legend_entries(part, str((lviews[k] as Dictionary).get("title", "")), (lviews[k] as Dictionary).get("items", []), str((lviews[k] as Dictionary).get("note", "")))
+	else:
+		_legend_entries(box, str(lg.get("title", "")), entries, "")
+	_legend_tail(lg, box, layer, panel)
+
+
+## The title, the colour entries and a note of a legend, in a box.
+func _legend_entries(box: VBoxContainer, title_text: String, entries: Array, note: String) -> void:
 	var head := Label.new()
-	head.text = str(lg.get("title", ""))
+	head.text = title_text
+	head.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	head.add_theme_color_override("font_color", Color(0.1, 0.1, 0.12))
 	head.add_theme_font_size_override("font_size", 15)
 	if head.text != "":
@@ -1174,10 +1291,24 @@ func _legend(lg: Dictionary) -> void:
 		row.add_child(sw)
 		var l := Label.new()
 		l.text = str(e.get("text", ""))
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		l.add_theme_color_override("font_color", Color(0.12, 0.12, 0.14))
 		l.add_theme_font_size_override("font_size", 13)
 		row.add_child(l)
 		box.add_child(row)
+	if note != "":
+		var nl := Label.new()
+		nl.text = note
+		nl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nl.custom_minimum_size = Vector2(260, 0)
+		nl.add_theme_color_override("font_color", Color(0.3, 0.32, 0.35))
+		nl.add_theme_font_size_override("font_size", 12)
+		box.add_child(nl)
+
+
+## The rest of a legend: the kinds the user can add, and the panel in its place.
+func _legend_tail(lg: Dictionary, box: VBoxContainer, layer: CanvasLayer, panel: PanelContainer) -> void:
 	# the kinds the user can add with a click on the ground (the detectors of a fire and gas study): the texts come from DWSIM
 	var add = lg.get("add", {})
 	if add is Dictionary and add.get("kinds", []) is Array and not (add.get("kinds", []) as Array).is_empty():

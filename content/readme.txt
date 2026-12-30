@@ -42,7 +42,7 @@ The full changelog including souce code changes can be viewed at https://github.
 Version 11.2.0
 
 - [NEW] Storage Sphere: pressurized storage such as LPG, with the content at saturation from the diameter, the fill level and the storage temperature
-- [NEW] Process Safety (Plus): equipment escalation tab in the PrHA, with the escalation thresholds of Cozzani et al. (2006), the radiation of a fire in DWSIM 3D as contours and isosurfaces, and the heat flux of the fire on the surfaces of the items it heats
+- [NEW] Process Safety (Plus): equipment escalation tab in the PrHA, with the escalation thresholds of Cozzani et al. (2006), the radiation of a fire in DWSIM 3D as contours and isosurfaces, the heat flux of the fire on the surfaces of the items it heats, and their steady wall temperature for jet and pool fires
 - [NEW] DWSIM 3D: animated effects, with the leak jet following the release rate, droplets from two-phase releases, the cloud growing from the leak, heat shimmer over the flames, the escalation sequence, and a playback bar to play, pause, restart and move through the animation
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA
