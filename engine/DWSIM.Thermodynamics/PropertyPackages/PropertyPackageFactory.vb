@@ -95,7 +95,7 @@ Namespace PropertyPackages
                         pp.InitCO()
                         pp.Initialize()
                     Else
-                        Throw New CapeBadArgumentException(L10n.T("Property Package not found."))
+                        Throw New CapeBadArgumentException(L10n.T("Property Package not found."), 1)
                     End If
             End Select
             If Not pp Is Nothing Then pp.ComponentName = PackageName

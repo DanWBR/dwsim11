@@ -664,7 +664,7 @@ Namespace PropertyPackages
                     Case ForcedPhase.None
                         Return False
                     Case ForcedPhase.GlobalDef
-                        If CurrentMaterialStream.Flowsheet.FlowsheetOptions.ForceStreamPhase = ForcedPhase.None Then
+                        If CurrentMaterialStream.Flowsheet Is Nothing OrElse CurrentMaterialStream.Flowsheet.FlowsheetOptions.ForceStreamPhase = ForcedPhase.None Then
                             Return False
                         Else
                             Return True

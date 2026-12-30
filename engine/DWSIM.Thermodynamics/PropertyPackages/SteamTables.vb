@@ -106,7 +106,7 @@ Namespace PropertyPackages
                         Case ForcedPhase.None
                             Return New Auxiliary.FlashAlgorithms.SteamTables
                         Case ForcedPhase.GlobalDef
-                            If CurrentMaterialStream.Flowsheet.FlowsheetOptions.ForceStreamPhase = ForcedPhase.None Then
+                            If CurrentMaterialStream.Flowsheet Is Nothing OrElse CurrentMaterialStream.Flowsheet.FlowsheetOptions.ForceStreamPhase = ForcedPhase.None Then
                                 Return New Auxiliary.FlashAlgorithms.SteamTables
                             Else
                                 Return New Auxiliary.FlashAlgorithms.ForcedPhaseFlash() With {.ForcePhase = CurrentMaterialStream.Flowsheet.FlowsheetOptions.ForceStreamPhase}
