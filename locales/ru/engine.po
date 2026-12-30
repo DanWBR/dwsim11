@@ -21674,6 +21674,16 @@ msgstr "Реакция '{0}': выражение константы равнов
 msgid "GetReactionParameters not implemented."
 msgstr "GetReactionParameters не реализован."
 
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "Stream {0} has not been calculated, so its exergy can't be calculated either. Solve the flowsheet first."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "Stream {0} doesn't have a property package, so its exergy can't be calculated."
+msgstr ""
+
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/BaseFlashAlgorithm.vb
 msgid "Flash specification set not supported."
 msgstr "Набор спецификаций флэш-расчета не поддерживается."

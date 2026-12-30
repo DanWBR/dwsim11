@@ -21600,6 +21600,16 @@ msgstr "反應 '{0}'：平衡常數表示式為空。"
 msgid "GetReactionParameters not implemented."
 msgstr "GetReactionParameters 未實現。"
 
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "Stream {0} has not been calculated, so its exergy can't be calculated either. Solve the flowsheet first."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "Stream {0} doesn't have a property package, so its exergy can't be calculated."
+msgstr ""
+
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/BaseFlashAlgorithm.vb
 msgid "Flash specification set not supported."
 msgstr "不支援該閃蒸規定組合。"

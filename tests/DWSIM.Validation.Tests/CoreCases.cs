@@ -85,6 +85,11 @@ namespace DWSIM.Validation.Tests
             // Compounds
             { "c01", Compounds.C01_PseudoComponent_HeavyCut.Run },
             { "c02", Compounds.C02_CompoundFromJson.Run },
+            // Exergy analysis
+            { "x01", Exergy.X01_Kotas_AmmoniaCondenser.Run },
+            { "x02", Exergy.X02_Kotas_COAirMixture.Run },
+            { "x03", Exergy.X03_Kotas_AirTurbine.Run },
+            { "x04", Exergy.X04_Kotas_R12Condenser.Run },
             // Property package configuration
             { "p01", PropertyPackageConfig.P01_PR_KijEffect.Run },
             { "p02", PropertyPackageConfig.P02_NRTL_BinaryEffect.Run },

@@ -21636,6 +21636,16 @@ msgstr "Reação '{0}': a expressão da constante de equilíbrio está vazia."
 msgid "GetReactionParameters not implemented."
 msgstr "GetReactionParameters não implementado."
 
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "Stream {0} has not been calculated, so its exergy can't be calculated either. Solve the flowsheet first."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
+#, csharp-format
+msgid "Stream {0} doesn't have a property package, so its exergy can't be calculated."
+msgstr ""
+
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/BaseFlashAlgorithm.vb
 msgid "Flash specification set not supported."
 msgstr "Conjunto de especificações de flash não suportado."

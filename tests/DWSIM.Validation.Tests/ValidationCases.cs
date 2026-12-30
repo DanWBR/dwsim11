@@ -55,6 +55,12 @@ namespace DWSIM.Validation.Tests
         [Test] public void C01_PseudoComponent_HeavyCut() => Compounds.C01_PseudoComponent_HeavyCut.Run();
         [Test] public void C02_CompoundFromJson() => Compounds.C02_CompoundFromJson.Run();
 
+        // Exergy
+        [Test] public void X01_Kotas_AmmoniaCondenser() => Exergy.X01_Kotas_AmmoniaCondenser.Run();
+        [Test] public void X02_Kotas_COAirMixture() => Exergy.X02_Kotas_COAirMixture.Run();
+        [Test] public void X03_Kotas_AirTurbine() => Exergy.X03_Kotas_AirTurbine.Run();
+        [Test] public void X04_Kotas_R12Condenser() => Exergy.X04_Kotas_R12Condenser.Run();
+
         // Flowsheets
         [Test] public void F01_RefrigerationCycle() => Flowsheets.F01_RefrigerationCycle.Run();
         [Test] public void F02_EthanolPlant() => Flowsheets.F02_EthanolPlant.Run();
