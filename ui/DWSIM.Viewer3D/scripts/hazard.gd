@@ -86,11 +86,28 @@ var add_hint := ""
 var last_add := {}
 var _add_status: Label
 
+## The playback of an animated effect, as a video player has it: the bar at the bottom of the window, whether it plays,
+## the speed, whether it starts again at the end, and the length of one run of the animation, s (0 without one).
+var play_bar: PanelContainer
+var playing := true
+var speed := 1.0
+var loop := true
+var _period := 0.0
+var _play_button: Button
+var _time_slider: HSlider
+var _time_label: Label
+var _loop_check: CheckBox
+var _setting_slider := false
+const SPEEDS := [0.25, 0.5, 1.0, 2.0, 4.0]
+
 
 func clear() -> void:
 	for c in get_children():
 		c.queue_free()
 	legend_panel = null
+	_period = 0.0
+	if play_bar != null:
+		play_bar.visible = false
 	_anim.clear()
 	kinds.clear()
 	_bounds.clear()
@@ -173,6 +190,9 @@ func show_effect(m: Dictionary) -> void:
 	var lg = m.get("legend")
 	if lg is Dictionary:
 		_legend(lg)
+	_period = _animation_length(float(m.get("cycle", 0.0)))
+	if _period > 0.0:
+		_show_play_bar()
 	if title != "":
 		# the title over the tallest part of the effect
 		var at := SceneBuilder.vec(m.get("at", [0, 0, 0]))
@@ -1526,7 +1546,12 @@ static func _along(d: Vector3) -> Basis:
 # --- animation ---------------------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
-	_clock += _delta
+	if playing:
+		_clock += _delta * speed
+		if not loop and _period > 0.0 and _clock >= _period:
+			_clock = _period
+			_set_playing(false)
+	_update_play_bar()
 	if _anim.is_empty():
 		return
 	var animate: bool = main.animate if main != null else true
@@ -1581,6 +1606,126 @@ func _process(_delta: float) -> void:
 				var r := float(a["r"]) * clampf(k, 0.02, 1.0)
 				node.scale = Vector3(r, 2.0 * r * 0.35, r)
 				(a["mat"] as StandardMaterial3D).albedo_color.a = 0.35 * (1.0 - k)
+
+# --- the playback ------------------------------------------------------------------------------
+
+## The length of one run of the effect's animation, s: the cycle of the message (the sequence of an escalation), or the
+## longest period of its animations (a fireball's life and pause, a cloud's growth and hold, a puff, a blast).
+func _animation_length(cycle: float) -> float:
+	var length := cycle
+	for a in _anim:
+		match str(a["kind"]):
+			"delay":
+				length = maxf(length, float(a["cycle"]) if float(a["cycle"]) > 0.0 else float(a["delay"]) + 4.0)
+			"spread":
+				length = maxf(length, float(a["grow"]) + float(a["hold"]))
+			"fireball":
+				length = maxf(length, float(a["t"]) + 2.0)
+			"puff":
+				length = maxf(length, 8.0)
+			"blast":
+				length = maxf(length, 2.5)
+	return length
+
+
+## The bar of the playback at the bottom of the window: start again, play or pause, the time line to drag, the time,
+## the speed and whether the animation starts again at its end.
+func _show_play_bar() -> void:
+	if play_bar == null:
+		play_bar = PanelContainer.new()
+		play_bar.name = "hazard_playback"
+		play_bar.add_theme_stylebox_override("panel", main._panel_style())
+		main._glass(play_bar, 0.0)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		play_bar.add_child(row)
+		var restart := Button.new()
+		restart.text = "Restart"
+		restart.icon = UiTheme.icon("arrow-back-up")
+		restart.add_theme_constant_override("icon_max_width", UiTheme.BUTTON_ICON)
+		restart.focus_mode = Control.FOCUS_NONE
+		restart.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		restart.pressed.connect(func(): seek(0.0))
+		row.add_child(restart)
+		_play_button = Button.new()
+		_play_button.focus_mode = Control.FOCUS_NONE
+		_play_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_play_button.pressed.connect(func(): _set_playing(not playing))
+		_play_button.add_theme_constant_override("icon_max_width", UiTheme.BUTTON_ICON)
+		row.add_child(_play_button)
+		_time_slider = HSlider.new()
+		_time_slider.name = "hazard_time"
+		_time_slider.custom_minimum_size = Vector2(360, 0)
+		_time_slider.step = 0.05
+		_time_slider.focus_mode = Control.FOCUS_NONE
+		_time_slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_time_slider.value_changed.connect(func(v): if not _setting_slider: seek(v))
+		row.add_child(_time_slider)
+		_time_label = Label.new()
+		_time_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_time_label.add_theme_color_override("font_color", Color(0.11, 0.15, 0.2))
+		_time_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(_time_label)
+		var pace := OptionButton.new()
+		pace.focus_mode = Control.FOCUS_NONE
+		pace.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		pace.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		for v in SPEEDS:
+			pace.add_item(("%sx" % str(v)).replace(".0x", "x"))
+		pace.select(SPEEDS.find(1.0))
+		pace.item_selected.connect(func(i): speed = SPEEDS[i]; _particles_speed())
+		row.add_child(pace)
+		_loop_check = CheckBox.new()
+		_loop_check.text = "Loop"
+		_loop_check.button_pressed = loop
+		_loop_check.focus_mode = Control.FOCUS_NONE
+		_loop_check.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_loop_check.toggled.connect(func(on): loop = on)
+		row.add_child(_loop_check)
+		main.hud.add_child(play_bar)
+	_time_slider.max_value = _period
+	# the time keeps one width while it runs: that of the longest it can read
+	var font := _time_label.get_theme_font("font")
+	var widest := "%.1f s / %.1f s" % [_period, _period]
+	_time_label.custom_minimum_size.x = ceilf(font.get_string_size(widest.replace("1", "8"), HORIZONTAL_ALIGNMENT_LEFT, -1, _time_label.get_theme_font_size("font_size")).x) + 2.0
+	play_bar.visible = true
+	_set_playing(true)
+
+
+## Plays or pauses the animation; at the end of a run that doesn't loop, play starts it again.
+func _set_playing(on: bool) -> void:
+	if on and not loop and _period > 0.0 and _clock >= _period - 0.01:
+		_clock = 0.0
+	playing = on
+	if _play_button != null:
+		_play_button.text = tr("Pause") if playing else tr("Play")
+		_play_button.icon = UiTheme.icon("player-stop" if playing else "player-play")
+	_particles_speed()
+
+
+## Moves the animation to a time, s.
+func seek(t: float) -> void:
+	_clock = clampf(t, 0.0, _period if _period > 0.0 else t)
+	_update_play_bar()
+
+
+## The particles of the flames, the sprays and the smoke follow the playback: they stop while it is paused.
+func _particles_speed() -> void:
+	for n in find_children("*", "GPUParticles3D", true, false):
+		(n as GPUParticles3D).speed_scale = speed if playing else 0.0
+	for n in find_children("*", "CPUParticles3D", true, false):
+		(n as CPUParticles3D).speed_scale = speed if playing else 0.0
+
+
+func _update_play_bar() -> void:
+	if play_bar == null or not play_bar.visible or _period <= 0.0:
+		return
+	var t := fmod(_clock, _period) if loop else minf(_clock, _period)
+	_setting_slider = true
+	_time_slider.value = t
+	_setting_slider = false
+	_time_label.text = "%.1f s / %.1f s" % [t, _period]
+
 
 # --- the detectors of a fire and gas study ---------------------------------------------------------
 

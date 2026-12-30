@@ -1213,11 +1213,11 @@ msgstr "Buscar comandos, equipamentos e tags"
 msgid "The 3D window could not read that picture."
 msgstr "A janela 3D não conseguiu ler essa imagem."
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Pause"
 msgstr "Pausar"
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Play"
 msgstr "Reproduzir"
 
@@ -2602,6 +2602,14 @@ msgstr "Terceira pessoa"
 #: scripts/follow_cam.gd
 msgid "The person went back inside, and nobody else is out on the plant."
 msgstr "A pessoa voltou para dentro, e não há mais ninguém na planta."
+
+#: scripts/hazard.gd
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: scripts/hazard.gd
+msgid "Loop"
+msgstr "Repetir"
 
 #: scripts/layout_editor.gd
 msgid "Turn -90"

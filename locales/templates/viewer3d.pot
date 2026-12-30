@@ -1211,11 +1211,11 @@ msgstr ""
 msgid "The 3D window could not read that picture."
 msgstr ""
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Pause"
 msgstr ""
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Play"
 msgstr ""
 
@@ -2599,6 +2599,14 @@ msgstr ""
 
 #: scripts/follow_cam.gd
 msgid "The person went back inside, and nobody else is out on the plant."
+msgstr ""
+
+#: scripts/hazard.gd
+msgid "Restart"
+msgstr ""
+
+#: scripts/hazard.gd
+msgid "Loop"
 msgstr ""
 
 #: scripts/layout_editor.gd

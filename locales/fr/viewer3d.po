@@ -1212,11 +1212,11 @@ msgstr "Rechercher des commandes, des équipements et des repères"
 msgid "The 3D window could not read that picture."
 msgstr "La fenêtre 3D n'a pas pu lire cette image."
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Pause"
 msgstr "Pause"
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Play"
 msgstr "Lecture"
 
@@ -2601,6 +2601,14 @@ msgstr "Troisième personne"
 #: scripts/follow_cam.gd
 msgid "The person went back inside, and nobody else is out on the plant."
 msgstr "La personne est rentrée, et il n'y a plus personne sur l'installation."
+
+#: scripts/hazard.gd
+msgid "Restart"
+msgstr "Recommencer"
+
+#: scripts/hazard.gd
+msgid "Loop"
+msgstr "En boucle"
 
 #: scripts/layout_editor.gd
 msgid "Turn -90"

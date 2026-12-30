@@ -1212,11 +1212,11 @@ msgstr "搜尋命令、設備和位號"
 msgid "The 3D window could not read that picture."
 msgstr "3D 視窗無法讀取該圖片。"
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Pause"
 msgstr "暫停"
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Play"
 msgstr "播放"
 
@@ -2601,6 +2601,14 @@ msgstr "第三人稱"
 #: scripts/follow_cam.gd
 msgid "The person went back inside, and nobody else is out on the plant."
 msgstr "該人員已回到室內，工廠裡也沒有其他人在外面。"
+
+#: scripts/hazard.gd
+msgid "Restart"
+msgstr "重新開始"
+
+#: scripts/hazard.gd
+msgid "Loop"
+msgstr "循環"
 
 #: scripts/layout_editor.gd
 msgid "Turn -90"

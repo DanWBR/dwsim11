@@ -1212,11 +1212,11 @@ msgstr "Cari perintah, peralatan, dan tag"
 msgid "The 3D window could not read that picture."
 msgstr "Jendela 3D tidak dapat membaca gambar itu."
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Pause"
 msgstr "Jeda"
 
-#: scripts/construction.gd
+#: scripts/construction.gd scripts/hazard.gd
 msgid "Play"
 msgstr "Putar"
 
@@ -2601,6 +2601,14 @@ msgstr "Orang ketiga"
 #: scripts/follow_cam.gd
 msgid "The person went back inside, and nobody else is out on the plant."
 msgstr "Orang itu kembali ke dalam, dan tidak ada orang lain di pabrik."
+
+#: scripts/hazard.gd
+msgid "Restart"
+msgstr "Mulai ulang"
+
+#: scripts/hazard.gd
+msgid "Loop"
+msgstr "Ulangi"
 
 #: scripts/layout_editor.gd
 msgid "Turn -90"
