@@ -902,8 +902,9 @@ func _outline(pts: PackedVector3Array, c: Color, text: String, closed: bool = tr
 
 
 func _label(text: String, at: Vector3, c: Color, size: int) -> void:
-	# the text on a light panel with a border in the colour of what it names
-	var label := _LabelBox.make(text, c, size, 0.0009, true)
+	# the text on a light panel with a border in the color of what it names; a long text (the title of
+	# a study's picture) wraps at about 50 characters, so it doesn't run across the whole window
+	var label := _LabelBox.make(text, c, size, 0.0009, true, 28.0 * size)
 	label.set_meta("declutter_rank", 1)
 	label.position = at
 	add_child(label)

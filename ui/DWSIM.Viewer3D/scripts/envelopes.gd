@@ -193,7 +193,8 @@ func _rod(p0: Vector3, p1: Vector3, c: Color, parent: Node3D) -> void:
 
 
 func _label(text: String, at: Vector3, c: Color, rank: int, parent: Node3D) -> void:
-	var label := _LabelBox.make(text, c, 24, 0.0009, true)
+	# a long text (a laydown area with many items) wraps instead of running across the window
+	var label := _LabelBox.make(text, c, 24, 0.0009, true, 28.0 * 24)
 	label.set_meta("declutter_rank", rank)
 	label.position = at
 	parent.add_child(label)
