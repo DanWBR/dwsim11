@@ -45,11 +45,14 @@ Version 11.2.0
 - [NEW] Process Safety (Plus): equipment escalation tab in the PrHA, with the escalation thresholds of Cozzani et al. (2006), the radiation of a fire in DWSIM 3D as contours and isosurfaces, the heat flux of the fire on the surfaces of the items it heats, and their steady wall temperature for jet and pool fires
 - [NEW] Process Safety (Plus): leak points placed on the items in DWSIM 3D, with the jet along the surface, which the effects, the escalation, the risk, the building siting, the fire water coverage and the DisperSim runs start from
 - [NEW] DWSIM 3D: animated effects, with the leak jet following the release rate, droplets from two-phase releases, the cloud growing from the leak, heat shimmer over the flames, the escalation sequence, and a playback bar to play, pause, restart and move through the animation
+- [NEW] Process Safety (Plus): search box, Excel-like column filters, a Columns menu to show and hide columns, and Clear filters over the tables of the PrHA, HAZOP, LOPA and MOC windows; the hidden columns are saved in the simulation file
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA
 - [FIX] Process Safety (Plus): two-phase jet fires sized by the hole burned the whole release in a gas-jet flame, so their surface emissive power was several times too high
 - [FIX] Process Safety (Plus): a point inside the solid flame of a jet or pool fire (DisperSim models) took no heat radiation
 - [FIX] Process Safety (Plus): the risk contours of a fire stopped at the first dip of its chance of death near the flame
+- [FIX] Process Safety (Plus): the rows of the PrHA Equipment escalation and Leak points tabs were 20 px high, and their buttons didn't have icons
+- [FIX] DWSIM 3D: a long title of a study picture ran across the whole window; it wraps now
 - [FIX] Biogas Holder, CHP Engine, Boiler and Flare (Plus): carbon dioxide and hydrogen sulfide named as in CoolProp ("CarbonDioxide", "HydrogenSulfide") were read as zero, so the H2S warning and the flare SO2 were missing
 
 Version 11.1.1
