@@ -131,6 +131,8 @@ func show_effect(m: Dictionary) -> void:
 				_cloud(it)
 			"mesh":
 				_mesh(it)
+			"surface":
+				_surface(it)
 			"contour":
 				_outline(_ground_points(it.get("points", [])), _color(it, "#e8590c"), str(it.get("text", "")))
 			"route":
@@ -334,7 +336,18 @@ func _fireball(it: Dictionary, k: int) -> void:
 	mesh.height = 2.0 * r
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
-	mi.material_override = _flame_material(float(k) * 2.3)
+	# "see_through": a faint ball, so that the plant under a large fireball and its heated surfaces show
+	var faint := bool(it.get("see_through", false))
+	if faint:
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		m.albedo_color = Color(1.0, 0.55, 0.15, 0.12)
+		mi.material_override = m
+	else:
+		mi.material_override = _flame_material(float(k) * 2.3)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.position = at
 	add_child(mi)
@@ -342,11 +355,13 @@ func _fireball(it: Dictionary, k: int) -> void:
 	var light := OmniLight3D.new()
 	light.position = at
 	light.light_color = Color(1.0, 0.6, 0.25)
-	light.light_energy = 16.0
+	light.light_energy = 4.0 if faint else 16.0
 	light.omni_range = r * 6.0
 	add_child(light)
-	_keep(at + Vector3(r, r, r))
-	_keep(at - Vector3(r, at.y, r))
+	# "frame": false leaves the ball out of the view that frames the effect (the plant fills the view)
+	if bool(it.get("frame", true)):
+		_keep(at + Vector3(r, r, r))
+		_keep(at - Vector3(r, at.y, r))
 
 
 # --- clouds ------------------------------------------------------------------------------------
@@ -382,6 +397,91 @@ func _mesh(it: Dictionary) -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = am
 	mi.material_override = mat
+	add_child(mi)
+
+
+## The bands of a value over a surface: each fragment takes the colour of the highest level its value reaches, and a
+## fragment below the first level isn't drawn, so the object under it shows.
+var _surface_shader: Shader
+
+
+func _surface_material(levels: Array, colors: Array) -> ShaderMaterial:
+	if _surface_shader == null:
+		_surface_shader = Shader.new()
+		_surface_shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+uniform int count = 0;
+uniform float levels[8];
+uniform vec3 colors[8];
+void fragment() {
+	float v = UV.x;
+	int band = -1;
+	for (int i = 0; i < 8; i++) {
+		if (i < count && v >= levels[i]) { band = i; }
+	}
+	if (band < 0) { discard; }
+	ALBEDO = colors[band];
+	// part of the colour glows, so that a band reads as in the legend on the side in shadow too
+	EMISSION = colors[band] * 0.45;
+	ROUGHNESS = 0.85;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = _surface_shader
+	var lv := PackedFloat32Array()
+	var cv := PackedVector3Array()
+	for i in mini(8, levels.size()):
+		lv.append(float(levels[i]))
+		var c := Color.from_string(str(colors[mini(i, colors.size() - 1)]), Color.ORANGE) if colors.size() > 0 else Color.ORANGE
+		cv.append(Vector3(c.r, c.g, c.b))
+	while lv.size() < 8:
+		lv.append(1e30)
+		cv.append(Vector3.ZERO)
+	mat.set_shader_parameter("count", mini(8, levels.size()))
+	mat.set_shader_parameter("levels", lv)
+	mat.set_shader_parameter("colors", cv)
+	return mat
+
+
+## A surface of the plant coloured by a value at each vertex (the heat flux of a fire on the shells it heats), in bands,
+## a few centimetres out from the surface along its normals so that it covers the object.
+func _surface(it: Dictionary) -> void:
+	var v: Array = it.get("vertices", [])
+	var nrm: Array = it.get("normals", [])
+	var t: Array = it.get("triangles", [])
+	var vals: Array = it.get("values", [])
+	var n := int(v.size() / 3)
+	if n < 3 or t.size() < 3 or vals.size() < n:
+		return
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	for i in n:
+		var p := SceneBuilder.g(Vector3(float(v[3 * i]), float(v[3 * i + 1]), float(v[3 * i + 2])) * MM)
+		var d := Vector3.UP
+		if nrm.size() >= 3 * n:
+			d = SceneBuilder.g(Vector3(float(nrm[3 * i]), float(nrm[3 * i + 1]), float(nrm[3 * i + 2]))).normalized()
+		verts.append(p + d * 0.04)
+		normals.append(d)
+		uvs.append(Vector2(float(vals[i]), 0.0))
+		if i % 16 == 0:
+			_keep(p)
+	var idx := PackedInt32Array()
+	for i in t:
+		idx.append(int(i))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var am := ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mi := MeshInstance3D.new()
+	mi.mesh = am
+	mi.material_override = _surface_material(it.get("levels", []), it.get("colors", []))
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 
 
