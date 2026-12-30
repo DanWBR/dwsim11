@@ -11242,9 +11242,12 @@ Final3:
             If Phase = PropertyPackages.Phase.Vapor Then phaseID = 2
             If Phase = PropertyPackages.Phase.Mixture Then phaseID = 0
 
+            'Ideal entropy of mixing, -R sum(x ln x) per mole, divided by the molar mass of the mixture
+            'to give it per mass like the other terms.
             For Each subst In Me.CurrentMaterialStream.Phases(phaseID).Compounds.Values
-                If subst.MoleFraction.GetValueOrDefault <> 0 Then val += -8.314 * subst.MoleFraction.GetValueOrDefault * Math.Log(subst.MoleFraction.GetValueOrDefault) / subst.ConstantProperties.Molar_Weight
+                If subst.MoleFraction.GetValueOrDefault <> 0 Then val += -8.314 * subst.MoleFraction.GetValueOrDefault * Math.Log(subst.MoleFraction.GetValueOrDefault)
             Next
+            val /= Me.AUX_MMM(Phase)
 
             Dim tmp = Me.AUX_INT_CPDT_Tm(T1, T2, Phase) + val - 8.314 * Math.Log(P2 / 101325) / Me.AUX_MMM(Phase)
 
@@ -11258,10 +11261,12 @@ Final3:
             Dim i As Integer = 0
 
             val = 0.0
-            For Each subst In Me.CurrentMaterialStream.Phases(0).Compounds.Values
-                If Vz(i) <> 0.0 Then val += -8.314 * Vz(i) * Math.Log(Vz(i)) / subst.ConstantProperties.Molar_Weight
-                i = i + 1
+            'Ideal entropy of mixing, -R sum(x ln x) per mole, divided by the molar mass of the mixture
+            'to give it per mass like the other terms.
+            For i = 0 To Vz.Length - 1
+                If Vz(i) <> 0.0 Then val += -8.314 * Vz(i) * Math.Log(Vz(i))
             Next
+            val /= Me.AUX_MMM(Vz)
             Dim tmp1 = 8.314 * Math.Log(P2 / 101325) / Me.AUX_MMM(Vz)
             Dim tmp2 = Me.AUX_INT_CPDT_Tm(T1, T2, Me.AUX_CONVERT_MOL_TO_MASS(Vz))
             Return tmp2 + val - tmp1
