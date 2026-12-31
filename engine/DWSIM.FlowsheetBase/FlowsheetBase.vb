@@ -6408,11 +6408,18 @@ Label_00CC:
             If xel.Element("Type").Value.Contains("MaterialStream") Then
                 obj = pp.ReturnInstance(xel.Element("Type").Value)
             Else
-                obj = UnitOperations.Resolver.ReturnInstance(xel.Element("Type").Value)
+                ' a block of an extension (a pipe network, a bioreactor) comes from the extension registered in the
+                ' flowsheet, as when a file is loaded
+                Dim registered = SharedClasses.Utility.FindExternalUnitOperation(ExternalUnitOperations.Values, If(xel.Element("ComponentDescription") IsNot Nothing, xel.Element("ComponentDescription").Value, ""))
+                If registered IsNot Nothing Then
+                    obj = TryCast(registered.ReturnInstance(xel.Element("Type").Value), SharedClasses.UnitOperations.BaseClass)
+                Else
+                    obj = UnitOperations.Resolver.ReturnInstance(xel.Element("Type").Value)
+                End If
             End If
             Dim gobj As GraphicObject = (From go As GraphicObject In
                                 FlowsheetSurface.DrawingObjects Where go.Name = id).SingleOrDefault
-            If gobj Is Nothing Then Continue For
+            If gobj Is Nothing OrElse obj Is Nothing Then Continue For
             obj.GraphicObject = gobj
             gobj.Owner = obj
             obj.SetFlowsheet(Me)

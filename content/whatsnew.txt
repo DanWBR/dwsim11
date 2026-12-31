@@ -11,6 +11,7 @@
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA
 - [NEW] User Guide: sections on the fire fighting in 3D of the PrHA and of the fire scenarios of the network
+- [FIX] Pasting a copied Pipe Network or another block of a Plus extension failed in both interfaces
 - [FIX] Process Safety (Plus): two-phase jet fires sized by the hole burned the whole release in a gas-jet flame, so their surface emissive power was several times too high
 - [FIX] Process Safety (Plus): a point inside the solid flame of a jet or pool fire (DisperSim models) took no heat radiation
 - [FIX] Process Safety (Plus): the risk contours of a fire stopped at the first dip of its chance of death near the flame
