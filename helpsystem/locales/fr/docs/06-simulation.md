@@ -664,6 +664,8 @@ Les résultats d’une simulation vont dans un rapport que vous construisez dans
 
 - **Analyse de sensibilité (*Sensitivity Analysis*) et optimisation:** les résultats de la dernière exécution de chaque étude, sous forme de tableaux et de graphiques. Le fichier de simulation conserve ces résultats, de sorte que le rapport les affiche une fois le fichier rouvert.
 
+- **Exergy Analysis:** the exergy of the streams and the exergy balance, losses and efficiencies of the unit operations, from the exergy study that the flowsheet keeps.
+
 - **Simulation dynamique:** les variables suivies pendant l’exécution et les événements des programmes.
 
 - **Diagnostics:** ce que la vérification du schéma de procédé (*Flowsheet Check*) trouve dans le schéma de procédé.
@@ -751,6 +753,51 @@ Une fois toutes les variables définies et le cas configuré, l’optimisation p
 *Figure 31: <span id="fig:figura-MO-3" data-label="fig:figura-MO-3"></span>Utilitaire d’optimisation multivariable (3).*
 
 
+
+#### Exergy Analysis
+
+The Exergy Analysis tool (Flowsheet Analysis menu, in both editions) calculates the exergy of every material and energy stream and the exergy balance of each unit operation and of a zone of unit operations. Exergy is the maximum work that a stream could deliver if reversible processes brought it into equilibrium with the environment, so the balance shows where the process destroys work potential and which units are worth improving. The method follows Ghannadzadeh et al. (2012) and the definitions of Kotas (1995).
+
+The exergy of a material stream is the sum of a physical part and a chemical part. The physical part has a thermal component, from the state of the stream (T, P) to (T0, P), and a mechanical component, from (T0, P) to (T0, P0), both at the composition of the stream:
+
+
+
+\[
+b^{ph}=h(T,P)-T_{0}s(T,P)-\left[h(T_{0},P_{0})-T_{0}s(T_{0},P_{0})\right]
+\]
+
+
+The chemical part is calculated at T0 and P0 from the standard chemical exergy $b_{i}^{0}$ of each compound as an ideal gas and its fugacity $f_{i}$ in the stream, which the property package returns:
+
+
+
+\[
+b^{ch}=\sum_{i}z_{i}\left[b_{i}^{0}+RT_{0}\ln\frac{f_{i}}{P^{\circ}}\right]
+\]
+
+
+The standard chemical exergy of a compound comes from its Gibbs energy of formation and the standard chemical exergy of its elements, $b_{i}^{0}=\Delta G_{f,i}^{0}+\sum_{j}n_{ij}b_{j}^{0}$ . Three element tables are available: Rivero and Garfias (2006), the default, Szargut (1989) and Kotas (1995). When T0 differs from 25 °C, the standard values are corrected with eq. A.14 of Kotas, which is exact only for an ideal gas. If a compound doesn’t have a formula or a Gibbs energy of formation, as petroleum pseudocomponents don’t, its chemical exergy is left out and the stream shows a warning.
+
+The exergy of a work stream equals its energy. A heat flow Q at temperature T carries $Q(1-T_{0}/T)$ . The temperature is the one that the user enters for the energy stream. When it isn’t entered, a heat flow between two units takes the thermodynamic mean temperature of the unit that gives the heat, and a heat flow from outside takes the mean temperature of the process stream it heats, which leaves the heat transfer loss out of the balance.
+
+For each unit operation and for the zone, the exergy input splits into useful output, external loss and internal loss (irreversibility):
+
+
+
+\[
+B_{in}=B_{out}^{useful}+B_{out}^{waste}+I
+\]
+
+
+The streams that the user marks as waste (flue gas, purges, vents) carry the external loss, and heat that a unit rejects without sending it to another unit starts as waste. The tool also calculates the irreversibility from the entropy balance (the Gouy-Stodola relation) and warns when the two values disagree.
+
+The results include the simple efficiency $B_{out}/B_{in}$ , the efficiency with the external losses, the efficiency defect of each unit (its irreversibility over the exergy input of the zone) and the rational efficiency, the ratio of the desired exergetic effect to the exergy used. The desired effect follows Kotas: the work of a turbine, the exergy gained by the fluid in a compressor, pump or heater, the gain of the heated stream in a heat exchanger, the rise of the thermal component in a valve below T0 and the gain of the products in a separation. Mixers, reactors and coolers that reject heat to the environment don’t have a desired effect, and the user can change the rule of each unit.
+
+A chart ranks the units by their internal and external losses. For the selected unit, the window lists the usual sources of irreversibility and the ways to reduce them, from Table 3 of Ghannadzadeh et al. (2012). The settings are saved with the simulation file, and the Exergy Analysis section of the report shows the same results.
+
+The calculation is validated against published examples: Examples 2.1, 2.7, 2.8, 4.1, 4.2, A.1 and A.2 and Tables A.3 and A.4 of Kotas, and the combustion gas of Hinderink et al. (1996). The deviations are below 1.1 %.
+
+**References:** A. Ghannadzadeh et al., General methodology for exergy balance in ProSimPlus process simulator, Energy 44 (2012) 38-59, doi:10.1016/j.energy.2012.02.017. T. J. Kotas, The Exergy Method of Thermal Plant Analysis, Krieger, 1995 (reprint of the 1985 Butterworths edition). R. Rivero and M. Garfias, Standard chemical exergy of elements updated, Energy 31 (2006) 3310-3326, doi:10.1016/j.energy.2006.03.020. A. P. Hinderink et al., Exergy analysis with a flowsheeting simulator. I. Theory; calculating exergies of material streams, Chemical Engineering Science 51 (1996) 4693-4700.
 
 #### Synthèse des bilans matière et énergie
 
