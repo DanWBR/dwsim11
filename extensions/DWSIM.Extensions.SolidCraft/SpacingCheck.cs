@@ -321,6 +321,8 @@ namespace DWSIM.Extensions.SolidCraft
                     return "aircooler";
                 case ObjectType.Tank:
                     return "tank";
+                case ObjectType.StorageSphere:
+                    return "pressure";
                 default:
                     return null;
             }
@@ -361,7 +363,15 @@ namespace DWSIM.Extensions.SolidCraft
             public string Id, Tag, Class;
             public List<double[]> Outline;
             public bool Site;
+            /// <summary>The diameter of a storage sphere, m; 0 for anything else.</summary>
+            public double SphereDiameter;
         }
+
+        /// <summary>
+        /// The minimum horizontal shell-to-shell distance between two pressurized LPG spheres, m: 5 ft (1.524 m) or half
+        /// of the diameter of the larger one, whichever is greater (API Standard 2510, 8th ed., 2001, 5.1.2.2 a).
+        /// </summary>
+        public static double SphereToSphere(double diameterA, double diameterB) => Math.Max(1.524, 0.5 * Math.Max(diameterA, diameterB));
 
         /// <summary>The items of the model and the objects of the site that have a class, with their outlines.</summary>
         public static List<Thing> Things(PlantModel model, IFlowsheet fs, SpacingTable table)
@@ -375,9 +385,12 @@ namespace DWSIM.Extensions.SolidCraft
                     if (item.Name == null || !table.ItemClasses.TryGetValue(item.Name, out cls)) cls = ClassOf(item, fs);
                     if (string.IsNullOrEmpty(cls) || kv.Value.Count == 0) continue;
                     var b = ClashCheck.Bounds(kv.Value);
+                    double sphere = 0;
+                    if (fs != null && item.Name != null && fs.SimulationObjects.TryGetValue(item.Name, out var so) && so is DWSIM.UnitOperations.UnitOperations.StorageSphere ss)
+                        sphere = ss.SphereDiameter;
                     list.Add(new Thing
                     {
-                        Id = item.Name, Tag = item.Tag ?? item.Name, Class = cls,
+                        Id = item.Name, Tag = item.Tag ?? item.Name, Class = cls, SphereDiameter = sphere,
                         Outline = new List<double[]> { new[] { b.Item1.X, b.Item1.Y }, new[] { b.Item2.X, b.Item1.Y }, new[] { b.Item2.X, b.Item2.Y }, new[] { b.Item1.X, b.Item2.Y } }
                     });
                 }
@@ -406,6 +419,9 @@ namespace DWSIM.Extensions.SolidCraft
                     var b = things[j];
                     if (a.Site && b.Site) continue;
                     var need = table.Required(a.Class, b.Class);
+                    // two spheres take the rule of API 2510 unless the user set the distance of the pair
+                    if (a.SphereDiameter > 0 && b.SphereDiameter > 0 && !table.Changed(a.Class, b.Class))
+                        need = Math.Round(SphereToSphere(a.SphereDiameter, b.SphereDiameter), 3);
                     if (!(need > 0)) continue;
                     double[] pa, pb;
                     var dist = Distance(a.Outline, b.Outline, out pa, out pb) / 1000;

@@ -69,6 +69,33 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         [Test]
+        public void TwoLpgSpheresTakeTheRuleOfApi2510()
+        {
+            // API Standard 2510, 8th ed. (2001), 5.1.2.2 a: 5 ft or half of the diameter of the larger sphere, whichever is greater
+            Assert.That(SpacingCheck.SphereToSphere(18.25, 12), Is.EqualTo(9.125).Within(1e-9));
+            Assert.That(SpacingCheck.SphereToSphere(2, 2.5), Is.EqualTo(1.524).Within(1e-9), "5 ft for small spheres");
+
+            var fs = Flowsheet.Create("spheres").WithCompound("Propane").WithPropertyPackage(PropertyPackages.PengRobinson);
+            foreach (var tag in new[] { "TK-1", "TK-2" })
+            {
+                var o = (DWSIM.UnitOperations.UnitOperations.StorageSphere)fs.Inner.AddObject(DWSIM.Interfaces.Enums.GraphicObjects.ObjectType.StorageSphere, 100, 100, tag);
+                o.SphereDiameter = 18.25;
+            }
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("TK-1", 0, 0);
+            plant.Place("TK-2", 25, 0);
+            var v = plant.Spacing.Check().FirstOrDefault(x => x.ClassA == "pressure" && x.ClassB == "pressure");
+            Assert.That(v, Is.Not.Null, "25 m between centers leaves less than 9.125 m between the shells");
+            Assert.That(v.Required, Is.EqualTo(9.125).Within(1e-3));
+
+            plant.Place("TK-2", 30, 0);
+            Assert.That(plant.Spacing.Check().Any(x => x.ClassA == "pressure" && x.ClassB == "pressure"), Is.False, "30 m between centers");
+
+            plant.Spacing.Distance("pressure", "pressure", 15);
+            Assert.That(plant.Spacing.Check().Any(x => x.ClassA == "pressure" && x.ClassB == "pressure"), Is.True, "the company asks 15 m");
+        }
+
+        [Test]
         public void TheTableGoesToCsvAndBack()
         {
             var t = new SpacingTable();
