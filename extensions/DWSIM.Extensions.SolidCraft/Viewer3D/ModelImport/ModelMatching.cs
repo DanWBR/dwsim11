@@ -126,7 +126,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 case ObjectType.Vessel:
                 case ObjectType.TPVessel:
                 case ObjectType.SolidSeparator: return "vessel";
-                case ObjectType.Tank: return "tank";
+                case ObjectType.Tank:
+                case ObjectType.StorageSphere: return "tank";
                 case ObjectType.HeatExchanger:
                 case ObjectType.Cooler:
                 case ObjectType.HeaterCooler: return "exchanger";

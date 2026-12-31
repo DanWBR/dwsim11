@@ -476,7 +476,7 @@ msgstr "Centang terlebih dahulu besaran yang diambil objek dari lapangan."
 msgid "Closes the comparison."
 msgstr "Menutup perbandingan."
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/plant_model.gd scripts/room.gd
 msgid "Apply"
 msgstr "Terapkan"
 
@@ -3123,6 +3123,10 @@ msgid "Stands for [b]%s[/b]"
 msgstr "Mewakili [b]%s[/b]"
 
 #: scripts/model_review.gd
+msgid "DWSIM draws it, and the model leaves it out."
+msgstr "DWSIM menggambarnya, dan model tidak menyertakannya."
+
+#: scripts/model_review.gd
 msgid "Proposed: %s, %d %% sure (%s)"
 msgstr "Diusulkan: %s, yakin %d %% (%s)"
 
@@ -3255,8 +3259,16 @@ msgid "civil"
 msgstr "sipil"
 
 #: scripts/model_review.gd
+msgid "drawn by DWSIM"
+msgstr "digambar oleh DWSIM"
+
+#: scripts/model_review.gd
 msgid "Plant model review"
 msgstr "Tinjauan model pabrik"
+
+#: scripts/model_review.gd
+msgid "DWSIM draws the object of the selected groups itself, with its own size and look, and the model leaves those groups out."
+msgstr "DWSIM menggambar sendiri objek dari grup yang dipilih, dengan ukuran dan tampilannya sendiri, dan model tidak menyertakan grup tersebut."
 
 #: scripts/model_review.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Horizontal"
@@ -3383,6 +3395,10 @@ msgid "Open the 3D window from DWSIM to import a plant model."
 msgstr "Buka jendela 3D dari DWSIM untuk mengimpor model pabrik."
 
 #: scripts/plant_model.gd
+msgid "Lift"
+msgstr "Angkat"
+
+#: scripts/plant_model.gd
 msgid "Shows the imported plant model. The equipment it stands for shows as the model; without it, as DWSIM draws it."
 msgstr "Menampilkan model pabrik yang diimpor. Peralatan yang diwakilinya tampil sebagai model; tanpa model, peralatan tampil seperti yang digambar DWSIM."
 
@@ -3417,6 +3433,22 @@ msgstr "Tinjau"
 #: scripts/plant_model.gd
 msgid "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 msgstr "Menampilkan kelompok model yang diwarnai menurut jenisnya, dengan daftar peralatan dan alat untuk memilih, menggabungkan, memisahkan, dan membuat objek diagram alir."
+
+#: scripts/plant_model.gd
+msgid "How much the model stands above the ground DWSIM found for it when it was imported (negative lowers it)."
+msgstr "Seberapa tinggi model berdiri di atas tanah yang ditemukan DWSIM untuknya saat diimpor (nilai negatif menurunkannya)."
+
+#: scripts/plant_model.gd
+msgid "Raises or lowers the model by the lift typed here (Ctrl+Z takes it back)."
+msgstr "Menaikkan atau menurunkan model sebesar pengangkatan yang diketik di sini (Ctrl+Z membatalkannya)."
+
+#: scripts/plant_model.gd
+msgid "On supports"
+msgstr "Di atas penyangga"
+
+#: scripts/plant_model.gd
+msgid "Puts on the ground the level where most of the model's columns, posts and legs end (Ctrl+Z takes it back)."
+msgstr "Menempatkan di tanah ketinggian tempat sebagian besar kolom, tiang, dan kaki model berakhir (Ctrl+Z membatalkannya)."
 
 #: scripts/plant_model.gd
 msgid "Import a 3D model of the plant"

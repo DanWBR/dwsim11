@@ -193,6 +193,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.PointCloud
                 if (boxes.Count > 0)
                 {
                     var same = new Placement3D { Up = UpAxis.Z, Rotation = model.Model.Place.Rotation, Offset = (double[])(model.Model.Place.Offset ?? new double[3]).Clone() };
+                    // the cloud goes up and down with the model
+                    same.Offset[2] += model.Model.Place.Lift;
                     double[] min, max;
                     Box(same, index, out min, out max);
                     const double margin = 2;

@@ -83,7 +83,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         /// of a million triangles makes a few hundred meshes, which the window draws and culls far
         /// faster than one per object.
         /// </summary>
-        public static void WriteTiles(ImportedModel model, string path, double tile = 0)
+        /// <remarks>
+        /// <paramref name="materials"/>, when given, holds the material of each triangle of each part
+        /// (in place of the part's own); <paramref name="skip"/> holds the triangles left out, as
+        /// (part &lt;&lt; 32) | triangle.
+        /// </remarks>
+        public static void WriteTiles(ImportedModel model, string path, double tile = 0, int[][] materials = null, HashSet<long> skip = null)
         {
             double[] min, max;
             if (!model.Bounds(out min, out max)) { min = new double[3]; max = new double[3]; }
@@ -94,12 +99,15 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
             {
                 var part = model.Parts[pi];
                 var v = part.Positions;
+                var own = materials != null && pi < materials.Length ? materials[pi] : null;
                 for (var t = 0; t < part.TriangleCount; t++)
                 {
+                    if (skip != null && skip.Contains(((long)pi << 32) | (uint)t)) continue;
                     int a = part.Indices[3 * t] * 3, b = part.Indices[3 * t + 1] * 3, c = part.Indices[3 * t + 2] * 3;
                     var cx = (v[a] + v[b] + v[c]) / 3.0;
                     var cy = (v[a + 1] + v[b + 1] + v[c + 1]) / 3.0;
-                    var key = ((int)Math.Floor((cx - min[0]) / tile)) + "_" + ((int)Math.Floor((cy - min[1]) / tile)) + "_" + part.Material;
+                    var mat = own != null && t < own.Length ? own[t] : part.Material;
+                    var key = ((int)Math.Floor((cx - min[0]) / tile)) + "_" + ((int)Math.Floor((cy - min[1]) / tile)) + "_" + mat;
                     List<int[]> list;
                     if (!groups.TryGetValue(key, out list)) { groups[key] = list = new List<int[]>(); order.Add(key); }
                     list.Add(new[] { pi, t });

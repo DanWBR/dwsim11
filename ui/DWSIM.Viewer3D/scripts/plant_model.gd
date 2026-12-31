@@ -2,7 +2,9 @@
 ## plant DWSIM builds. The scene names the model's view file in DWSIM's cache, cut in tiles of one
 ## mesh per material; the window reads it at run time in a thread, so a plant of a million
 ## triangles does not stop the window while it loads. The panel rows import a model, take it
-## away and show or hide the model and the equipment.
+## away, raise or lower it, and show or hide the model and the equipment. A model that came in one
+## plain material has its pieces painted by what they are ("dwsim:kind" materials, ModelPaint.cs),
+## and the window draws them with its own materials.
 extends Node3D
 
 signal loaded
@@ -24,7 +26,21 @@ var _match_button: Button
 var _review_button: Button
 var _model_box: CheckBox
 var _equipment_box: CheckBox
+var _lift: SpinBox
+var _lift_apply: Button
+var _lift_auto: Button
 var _dialog: FileDialog
+var _paints := {}
+
+## The materials of the kinds a plain model is painted in: color (as DWSIM draws them) and bare metal.
+const PAINT := {
+	"sphere": ["#eef0f2", false],
+	"vessel": ["#c9ced4", false],
+	"equipment": ["#b9c0c8", false],
+	"steel": ["#9aa0a6", true],
+	"pipe": ["#888888", true],
+	"concrete": ["#a3a39d", false],
+}
 
 const FILTERS := ["*.dwf, *.dwfx, *.ifc, *.step, *.stp, *.igs, *.iges, *.glb, *.gltf, *.fbx, *.obj, *.stl, *.ply, *.3dm, *.fcstd ; Plant models",
 	"*.dwf, *.dwfx ; 3D DWF (Navisworks, AutoCAD)", "*.ifc ; IFC", "*.step, *.stp ; STEP (through SolidCraft)", "*.igs, *.iges ; IGES (through SolidCraft)",
@@ -45,6 +61,8 @@ func set_info(i) -> void:
 	var g = info.get("glb")
 	var want: String = str(g) if g != null else ""
 	_wanted = want
+	if _lift != null:
+		_lift.set_value_no_signal(float(info.get("lift", 0.0)))
 	_refresh_rows()
 	if want == glb and not loading:
 		return
@@ -95,6 +113,9 @@ func _done(path: String, node: Node) -> void:
 		status = tr("The 3D window could not read the plant model's view file.")
 	else:
 		_root = node as Node3D
+		# what the model has below the ground (foundations, pits) doesn't move the ground down
+		_root.set_meta("below_grade", true)
+		_paint(_root)
 		add_child(node)
 	visible = show_model
 	_refresh_rows()
@@ -155,6 +176,40 @@ func add_rows(g: GridContainer, owner_main: Node) -> void:
 	_review_button.tooltip_text = "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 	_review_button.pressed.connect(func(): main.model_review.toggle())
 	row.add_child(_review_button)
+	_label(g, "Lift")
+	var lrow := HBoxContainer.new()
+	lrow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	g.add_child(lrow)
+	_lift = SpinBox.new()
+	_lift.min_value = -1000.0
+	_lift.max_value = 1000.0
+	_lift.step = 0.01
+	_lift.suffix = " m"
+	_lift.select_all_on_focus = true
+	_lift.custom_minimum_size = Vector2(96, 0)
+	_lift.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lift.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_lift.tooltip_text = "How much the model stands above the ground DWSIM found for it when it was imported (negative lowers it)."
+	_lift.set_value_no_signal(float(info.get("lift", 0.0)))
+	lrow.add_child(_lift)
+	_lift_apply = Button.new()
+	_lift_apply.text = "Apply"
+	_lift_apply.focus_mode = Control.FOCUS_NONE
+	_lift_apply.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_lift_apply.tooltip_text = "Raises or lowers the model by the lift typed here (Ctrl+Z takes it back)."
+	_lift_apply.pressed.connect(func():
+		if main.link != null:
+			main.link.send({"type": "model.lift", "lift": snappedf(_lift.value, 0.001)}))
+	lrow.add_child(_lift_apply)
+	_lift_auto = Button.new()
+	_lift_auto.text = "On supports"
+	_lift_auto.focus_mode = Control.FOCUS_NONE
+	_lift_auto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_lift_auto.tooltip_text = "Puts on the ground the level where most of the model's columns, posts and legs end (Ctrl+Z takes it back)."
+	_lift_auto.pressed.connect(func():
+		if main.link != null:
+			main.link.send({"type": "model.lift", "auto": true}))
+	lrow.add_child(_lift_auto)
 	_label(g, "Show")
 	var srow := HBoxContainer.new()
 	srow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -182,6 +237,37 @@ func _refresh_rows() -> void:
 	_match_button.disabled = not any
 	_review_button.disabled = not any
 	_model_box.disabled = not any
+	if _lift != null:
+		_lift.editable = any
+		_lift_apply.disabled = not any
+		_lift_auto.disabled = not any
+
+
+## Puts the window's own materials on the pieces of a plain model that the import painted by kind.
+func _paint(node: Node) -> void:
+	for mi in node.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null:
+			continue
+		for s in m.mesh.get_surface_count():
+			var src := m.mesh.surface_get_material(s)
+			if src == null or not src.resource_name.begins_with("dwsim:"):
+				continue
+			var mat := _kind_material(src.resource_name.substr(6))
+			if mat != null:
+				m.set_surface_override_material(s, mat)
+
+
+func _kind_material(kind: String) -> Material:
+	if _paints.has(kind):
+		return _paints[kind]
+	var mat: Material = null
+	if kind == "concrete" and main != null and main.surroundings != null and main.surroundings.has_method("_textured"):
+		mat = main.surroundings._textured("concrete", 3.0)
+	elif PAINT.has(kind) and main != null and main.builder != null:
+		mat = main.builder.material(PAINT[kind][0], PAINT[kind][1])
+	_paints[kind] = mat
+	return mat
 
 
 func _check(text: String, on: bool, tip: String, toggled: Callable) -> CheckBox:

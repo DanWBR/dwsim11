@@ -2822,13 +2822,44 @@ msgstr "DWSIM n'a pas pu modifier l'accessoire: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
-msgid "The plant model {0} changed; reading it again..."
-msgstr "Le modèle de l'installation {0} a changé; nouvelle lecture..."
+msgid "Preparing {0}..."
+msgstr "Préparation de {0}..."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the lift needs a number of meters"
+msgstr "l'élévation a besoin d'un nombre de mètres"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the model file is not found, so it cannot be moved"
+msgstr "le fichier du modèle est introuvable, donc il ne peut pas être déplacé"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "DWSIM did not find the columns and legs of the model, so type the lift"
+msgstr "DWSIM n'a pas trouvé les poteaux et les pieds du modèle, saisissez donc l'élévation"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "Moving the plant model..."
+msgstr "Déplacement du modèle de l'usine..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
-msgid "Preparing {0}..."
-msgstr "Préparation de {0}..."
+msgid "The plant model stands {0} m above the ground DWSIM found for it."
+msgstr "Le modèle de l'usine se trouve {0} m au-dessus du sol que DWSIM a trouvé pour lui."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "DWSIM could not move the plant model: {0}"
+msgstr "DWSIM n'a pas pu déplacer le modèle de l'usine : {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "the plant model could not be moved: {0}"
+msgstr "le modèle de l'usine n'a pas pu être déplacé : {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The plant model {0} changed; reading it again..."
+msgstr "Le modèle de l'installation {0} a changé; nouvelle lecture..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
@@ -3593,6 +3624,13 @@ msgstr[1] "Le plan a détaché {0} nouveaux îlots du modèle."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
+msgid "DWSIM draws {0} equipment of the model itself."
+msgid_plural "DWSIM draws {0} equipment of the model itself."
+msgstr[0] "DWSIM dessine lui-même {0} équipement du modèle."
+msgstr[1] "DWSIM dessine lui-même {0} équipements du modèle."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
 msgid "{0}: {1} triangles in {2} part."
 msgid_plural "{0}: {1} triangles in {2} parts."
 msgstr[0] "{0}: {1} triangles en {2} partie."
@@ -3771,6 +3809,10 @@ msgstr "{0} équipements, {1} groupes de tuyauterie; {2} proposés pour des obje
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelAnalysis.cs
 msgid "the group does not have a proposal"
 msgstr "le groupe n'a pas de proposition"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelAnalysis.cs
+msgid "choose the flowsheet object of the group first, so that DWSIM has something to draw"
+msgstr "choisissez d'abord l'objet du schéma du groupe, pour que DWSIM ait quelque chose à dessiner"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelAnalysis.cs
 #, csharp-format

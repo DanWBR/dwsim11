@@ -389,6 +389,31 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
             return Edit(SceneProtocol.ModelCreate, m);
         }
 
+        /// <summary>DWSIM draws the objects of a group itself (true), and the view of the model leaves the group out; or the model draws them again.</summary>
+        public JObject DrawnByDwsim(string group, bool byDwsim = true)
+        {
+            return Edit(SceneProtocol.ModelDraw, new JObject { ["group"] = group, ["dwsim"] = byDwsim });
+        }
+
+        /// <summary>Raises the model by some meters over the ground the first import found (negative lowers it); returns its info.</summary>
+        public JObject Lift(double meters, int timeoutSeconds = 900)
+        {
+            return LiftWith(new JObject { ["lift"] = meters }, timeoutSeconds);
+        }
+
+        /// <summary>Puts at the ground the level where most of the model's columns and legs end; returns its info.</summary>
+        public JObject LiftToSupports(int timeoutSeconds = 900)
+        {
+            return LiftWith(new JObject { ["auto"] = true }, timeoutSeconds);
+        }
+
+        JObject LiftWith(JObject m, int timeoutSeconds)
+        {
+            // DWSIM sends the groups again once the model stands in its new place
+            Run(SceneProtocol.ModelLift, m, SceneProtocol.ModelGroups, timeoutSeconds, x => true);
+            return Info();
+        }
+
         /// <summary>The flowsheet stops using its model (the file and its cache stay).</summary>
         public Plant3DModel Remove()
         {

@@ -477,7 +477,7 @@ msgstr "Marque primeiro as grandezas que o objeto recebe do campo."
 msgid "Closes the comparison."
 msgstr "Fecha a comparação."
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/plant_model.gd scripts/room.gd
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -3124,6 +3124,10 @@ msgid "Stands for [b]%s[/b]"
 msgstr "Representa [b]%s[/b]"
 
 #: scripts/model_review.gd
+msgid "DWSIM draws it, and the model leaves it out."
+msgstr "O DWSIM o desenha, e o modelo o deixa de fora."
+
+#: scripts/model_review.gd
 msgid "Proposed: %s, %d %% sure (%s)"
 msgstr "Proposto: %s, %d %% de certeza (%s)"
 
@@ -3256,8 +3260,16 @@ msgid "civil"
 msgstr "civil"
 
 #: scripts/model_review.gd
+msgid "drawn by DWSIM"
+msgstr "desenhado pelo DWSIM"
+
+#: scripts/model_review.gd
 msgid "Plant model review"
 msgstr "Revisão do modelo da planta"
+
+#: scripts/model_review.gd
+msgid "DWSIM draws the object of the selected groups itself, with its own size and look, and the model leaves those groups out."
+msgstr "O DWSIM desenha por conta própria o objeto dos grupos selecionados, com o tamanho e a aparência dele, e o modelo deixa esses grupos de fora."
 
 #: scripts/model_review.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Horizontal"
@@ -3384,6 +3396,10 @@ msgid "Open the 3D window from DWSIM to import a plant model."
 msgstr "Abra a janela 3D pelo DWSIM para importar um modelo da planta."
 
 #: scripts/plant_model.gd
+msgid "Lift"
+msgstr "Elevação"
+
+#: scripts/plant_model.gd
 msgid "Shows the imported plant model. The equipment it stands for shows as the model; without it, as DWSIM draws it."
 msgstr "Mostra o modelo da planta importado. O equipamento que ele representa aparece como o modelo; sem o modelo, aparece como o DWSIM o desenha."
 
@@ -3418,6 +3434,22 @@ msgstr "Revisar"
 #: scripts/plant_model.gd
 msgid "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 msgstr "Mostra os grupos do modelo coloridos pelo que são, com a lista de equipamentos e as ferramentas para escolher, unir, separar e criar objetos do fluxograma."
+
+#: scripts/plant_model.gd
+msgid "How much the model stands above the ground DWSIM found for it when it was imported (negative lowers it)."
+msgstr "Quanto o modelo fica acima do chão que o DWSIM encontrou para ele na importação (um valor negativo o abaixa)."
+
+#: scripts/plant_model.gd
+msgid "Raises or lowers the model by the lift typed here (Ctrl+Z takes it back)."
+msgstr "Eleva ou abaixa o modelo pela elevação digitada aqui (Ctrl+Z desfaz)."
+
+#: scripts/plant_model.gd
+msgid "On supports"
+msgstr "Sobre os suportes"
+
+#: scripts/plant_model.gd
+msgid "Puts on the ground the level where most of the model's columns, posts and legs end (Ctrl+Z takes it back)."
+msgstr "Coloca no chão o nível onde termina a maioria das colunas, postes e pés do modelo (Ctrl+Z desfaz)."
 
 #: scripts/plant_model.gd
 msgid "Import a 3D model of the plant"

@@ -241,11 +241,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         {
             var m = ModelImport.ModelStore.Load(fs);
             if (m == null || m.Groups.Count == 0) return;
-            try { if (!System.IO.File.Exists(ModelImport.ModelImporter.ViewPathOf(m.Model))) return; }
+            try { if (!System.IO.File.Exists(ModelImport.ModelImporter.ViewPathOf(m.Model, ModelImport.ModelImporter.DrawnByDwsim(m)))) return; }
             catch (Exception) { return; }
             var byObject = new Dictionary<string, ModelImport.ModelGroup>();
             foreach (var g in m.Groups)
-                if (g.Min != null && g.Max != null)
+                // the objects that DWSIM draws itself show as DWSIM draws them
+                if (g.Min != null && g.Max != null && !g.DrawnByDwsim)
                     foreach (var o in g.Objects()) byObject[o] = g;
             foreach (var it in items.OfType<JObject>())
             {
@@ -275,7 +276,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             var m = ModelImport.ModelStore.Load(fs);
             if (m == null) return null;
             string view = null;
-            try { view = ModelImport.ModelImporter.ViewPathOf(m.Model); } catch (Exception) { }
+            try { view = ModelImport.ModelImporter.ViewPathOf(m.Model, ModelImport.ModelImporter.DrawnByDwsim(m)); } catch (Exception) { }
             string file = null;
             try { file = ModelImport.ModelImporter.Locate(m.Model, fs.FilePath); } catch (Exception) { }
             return new JObject
@@ -285,6 +286,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 ["glb"] = view != null && System.IO.File.Exists(view) ? view.Replace(System.IO.Path.DirectorySeparatorChar, '/') : null,
                 ["found"] = file != null,
                 ["islands"] = IslandsPath(m.Model),
+                ["lift"] = Math.Round(m.Model.Place?.Lift ?? 0, 3),
+                ["drawn"] = m.Groups.Count(g => g.DrawnByDwsim),
                 ["equipment"] = m.Groups.Count(g => g.Role == "equipment"),
                 ["proposed"] = m.Groups.Count(g => g.Suggested != null),
                 ["chosen"] = m.Groups.Count(g => g.Object != null),

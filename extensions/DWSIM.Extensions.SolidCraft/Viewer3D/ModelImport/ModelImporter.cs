@@ -60,7 +60,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
     public static class ModelImporter
     {
         /// <summary>The version of what the cache holds; a cache of another version is made again.</summary>
-        public const int CacheVersion = 6;
+        public const int CacheVersion = 7;
 
         public static readonly string[] Extensions = { ".glb", ".gltf", ".obj", ".stl", ".ply", ".fbx", ".dwf", ".dwfx", ".ifc", ".step", ".stp", ".igs", ".iges", ".3dm", ".fcstd" };
 
@@ -198,7 +198,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         /// guessed one), splits it into islands and writes the cache. When the cache of the same file,
         /// placement and tolerance exists, it is read back and the model file is not read again. A
         /// first import (without a reference) also centres the model on the plant: the middle of its
-        /// plan at the origin and its lowest point at the ground.
+        /// plan at the origin and, at the ground, the level where most of its columns and legs end
+        /// (<see cref="ModelGeometry.SupportLevel"/>), or its lowest point when it doesn't have any.
         /// </summary>
         public static ModelImportResult Import(string path, ModelReference reference = null, string flowsheetPath = null)
         {
@@ -223,7 +224,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 double[] min, max;
                 if (model.Bounds(out min, out max))
                 {
-                    var off = new[] { -Math.Round((min[0] + max[0]) / 2, 3), -Math.Round((min[1] + max[1]) / 2, 3), -Math.Round(min[2], 3) };
+                    var ground = ModelGeometry.SupportLevel(ModelGeometry.Islands(model, reference.WeldTolerance)) ?? min[2];
+                    var off = new[] { -Math.Round((min[0] + max[0]) / 2, 3), -Math.Round((min[1] + max[1]) / 2, 3), -Math.Round(ground, 3) };
                     foreach (var part in model.Parts)
                         for (var i = 0; i + 2 < part.Positions.Length; i += 3)
                         {
@@ -251,7 +253,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
             ModelSurface.FindVessels(model, islands);
             Directory.CreateDirectory(result.CacheFolder);
             GlbWriter.WriteIslands(model, islands, result.GlbPath);
-            GlbWriter.WriteTiles(model, result.ViewPath);
+            GlbWriter.WriteTiles(model, result.ViewPath, 0, ModelPaint.Materials(model, islands));
             WriteIndex(result.IndexPath, reference, model, islands);
             result.Model = model;
             result.Islands = islands;
@@ -296,6 +298,83 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         /// <summary>The view file of a reference's cache, which the window draws; it may not exist yet.</summary>
         public static string ViewPathOf(ModelReference r) => Path.Combine(CacheFolder(r), "view.glb");
 
+        /// <summary>
+        /// The view file of a reference without the islands of the groups that DWSIM draws itself
+        /// (<see cref="ModelGroup.DrawnByDwsim"/>): the plain view when there aren't any, else one
+        /// next to it named by the islands it leaves out.
+        /// </summary>
+        public static string ViewPathOf(ModelReference r, ICollection<int> without)
+        {
+            if (without == null || without.Count == 0) return ViewPathOf(r);
+            var key = string.Join(",", without.Distinct().OrderBy(i => i));
+            string h;
+            using (var sha = SHA256.Create())
+                h = string.Concat(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(key)).Take(6).Select(b => b.ToString("x2")));
+            return Path.Combine(CacheFolder(r), "view-" + h + ".glb");
+        }
+
+        /// <summary>
+        /// The islands that the view leaves out because DWSIM draws their equipment itself: those of
+        /// the groups it draws, and those of the equipment groups without an object that stand inside
+        /// the box of one of them (its legs or its platforms, which the model may keep apart).
+        /// </summary>
+        public static List<int> DrawnByDwsim(PlantModelImport stored)
+        {
+            if (stored?.Groups == null) return new List<int>();
+            var drawn = stored.Groups.Where(g => g.DrawnByDwsim && g.Islands != null).ToList();
+            if (drawn.Count == 0) return new List<int>();
+            var result = new HashSet<int>(drawn.SelectMany(g => g.Islands));
+            const double margin = 0.5;
+            foreach (var g in stored.Groups)
+            {
+                if (g.DrawnByDwsim || g.Object != null || g.Role != "equipment" || g.Islands == null || g.Min == null || g.Max == null) continue;
+                foreach (var d in drawn)
+                {
+                    if (d.Min == null || d.Max == null) continue;
+                    var inside = true;
+                    for (var k = 0; k < 3 && inside; k++)
+                        inside = g.Min[k] >= d.Min[k] - margin && g.Max[k] <= d.Max[k] + margin;
+                    if (!inside) continue;
+                    foreach (var i in g.Islands) result.Add(i);
+                    break;
+                }
+            }
+            return result.OrderBy(i => i).ToList();
+        }
+
+        /// <summary>
+        /// Writes the view of a reference without some islands, when it isn't in the cache yet: the
+        /// model file is read again and split as the cache was, and the shapes come from the cache.
+        /// Returns the path of the view.
+        /// </summary>
+        public static string WriteView(string path, ModelReference r, ICollection<int> without)
+        {
+            var target = ViewPathOf(r, without);
+            if (File.Exists(target)) return target;
+            var model = ReadPlaced(path, r);
+            int surfaces;
+            var islands = IslandsOf(model, r, true, out surfaces);
+            var index = Cached(r);
+            if (index != null && index.Islands.Count == islands.Count)
+                for (var i = 0; i < islands.Count; i++) islands[i].Shape = index.Islands[i].Shape;
+            else
+            {
+                var shapes = IslandShapes.Classify(model, islands);
+                for (var i = 0; i < islands.Count; i++) islands[i].Shape = shapes[i];
+            }
+            var skip = new HashSet<long>();
+            if (without != null)
+                foreach (var i in without)
+                    if (i >= 0 && i < islands.Count)
+                        foreach (var t in islands[i].Triangles) skip.Add(((long)islands[i].Part << 32) | (uint)t);
+            Directory.CreateDirectory(CacheFolder(r));
+            var temp = target + ".part";
+            GlbWriter.WriteTiles(model, temp, 0, ModelPaint.Materials(model, islands), skip);
+            if (File.Exists(target)) File.Delete(target);
+            File.Move(temp, target);
+            return target;
+        }
+
         /// <summary>The file with one node per island ("island_N"), which the window's review draws.</summary>
         public static string IslandsPathOf(ModelReference r) => Path.Combine(CacheFolder(r), "model.glb");
 
@@ -306,6 +385,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
             var key = string.Format(CultureInfo.InvariantCulture, "{0}|{1:R}|{2}|{3:R}|{4:R},{5:R},{6:R}|{7:R}|{8}",
                 r.Sha256, p.Scale, p.Up, p.Rotation, p.Offset[0], p.Offset[1], p.Offset[2], r.WeldTolerance, CacheVersion);
             if (r.Cuts != null && r.Cuts.Count > 0) key += "|" + JsonConvert.SerializeObject(r.Cuts);
+            if (p.Lift != 0) key += string.Format(CultureInfo.InvariantCulture, "|lift={0:R}", p.Lift);
             string h;
             using (var sha = SHA256.Create())
                 h = string.Concat(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(key)).Take(8).Select(b => b.ToString("x2")));
@@ -555,6 +635,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         }
         /// <summary>equipment, piping, structure, scenery or hidden.</summary>
         [JsonProperty("role")] public string Role = "scenery";
+        /// <summary>
+        /// True when DWSIM draws the group's objects itself, with their own size and look: the view
+        /// of the model leaves the group's islands out.
+        /// </summary>
+        [JsonProperty("dwsim", DefaultValueHandling = DefaultValueHandling.Ignore)] public bool DrawnByDwsim;
     }
 
     /// <summary>The plant model of a flowsheet: the file and the groups found in it.</summary>

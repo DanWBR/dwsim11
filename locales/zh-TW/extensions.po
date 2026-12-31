@@ -2819,13 +2819,44 @@ msgstr "DWSIM 無法更改道具：{0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
-msgid "The plant model {0} changed; reading it again..."
-msgstr "裝置模型 {0} 已更改；正在重新讀取..."
+msgid "Preparing {0}..."
+msgstr "正在準備 {0}..."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the lift needs a number of meters"
+msgstr "抬高值需要以公尺為單位的數字"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the model file is not found, so it cannot be moved"
+msgstr "找不到模型檔案，因此無法移動它"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "DWSIM did not find the columns and legs of the model, so type the lift"
+msgstr "DWSIM 沒有找到模型的立柱和支腳，因此請輸入抬高值"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "Moving the plant model..."
+msgstr "正在移動工廠模型..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
-msgid "Preparing {0}..."
-msgstr "正在準備 {0}..."
+msgid "The plant model stands {0} m above the ground DWSIM found for it."
+msgstr "工廠模型位於 DWSIM 為其找到的地面以上 {0} m 處。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "DWSIM could not move the plant model: {0}"
+msgstr "DWSIM 無法移動工廠模型：{0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "the plant model could not be moved: {0}"
+msgstr "無法移動工廠模型：{0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The plant model {0} changed; reading it again..."
+msgstr "裝置模型 {0} 已更改；正在重新讀取..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
@@ -3589,6 +3620,12 @@ msgstr[0] "該平面從模型上切出了 {0} 個新孤島。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
+msgid "DWSIM draws {0} equipment of the model itself."
+msgid_plural "DWSIM draws {0} equipment of the model itself."
+msgstr[0] "DWSIM 自行繪製模型中的 {0} 台設備。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
 msgid "{0}: {1} triangles in {2} part."
 msgid_plural "{0}: {1} triangles in {2} parts."
 msgstr[0] "{0}：{1} 個三角形，分為 {2} 個部分。"
@@ -3756,6 +3793,10 @@ msgstr "{0} 個設備，{1} 個管道組；{2} 個被建議為流程圖物件。
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelAnalysis.cs
 msgid "the group does not have a proposal"
 msgstr "該組沒有建議"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelAnalysis.cs
+msgid "choose the flowsheet object of the group first, so that DWSIM has something to draw"
+msgstr "請先選擇該群組對應的流程圖物件，這樣 DWSIM 才有東西可畫"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/ModelAnalysis.cs
 #, csharp-format

@@ -942,7 +942,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         static readonly HashSet<string> ModelEdits = new HashSet<string>
         {
             SceneProtocol.ModelGroups, SceneProtocol.ModelAssign, SceneProtocol.ModelRole,
-            SceneProtocol.ModelMerge, SceneProtocol.ModelSplit, SceneProtocol.ModelCreate
+            SceneProtocol.ModelMerge, SceneProtocol.ModelSplit, SceneProtocol.ModelCreate, SceneProtocol.ModelDraw
         };
 
         /// <summary>Set by a test: the model edits run on the calling thread, so the test sees their end.</summary>
@@ -997,6 +997,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                         case SceneProtocol.ModelSplit:
                             problem = ModelImport.ModelAnalysis.Split(groups, segments, id, (m["islands"] as JArray ?? new JArray()).Select(t => (int)t).ToList());
                             break;
+                        case SceneProtocol.ModelDraw:
+                            problem = ModelImport.ModelAnalysis.SetDrawn(groups, id, (bool?)m["dwsim"] == true);
+                            break;
                         case SceneProtocol.ModelCreate:
                             {
                                 var seg = segments.FirstOrDefault(x => x.Id == id);
@@ -1046,6 +1049,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     {
                         stored.Groups = groups;
                         var again = ModelImport.ModelAnalysis.Analyze(stored, index, units, out segments);
+                        stored.Groups = again;
+                        // the view without the groups that DWSIM draws, before the window asks for it
+                        PrepareView(stored, flowsheetPathOf());
                         OnUi(() =>
                         {
                             lock (gate)
@@ -1280,6 +1286,124 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// Puts the objects the plant model's groups stand for where their groups are (the 3D layout):
         /// the middle of the group's plan and its bottom. Their turn stays.
         /// </summary>
+        string flowsheetPathOf()
+        {
+            string p = null;
+            try { OnUi(() => p = fs.FilePath); } catch (Exception) { }
+            return p;
+        }
+
+        /// <summary>
+        /// Writes the view of the model without the groups that DWSIM draws itself, when the cache
+        /// doesn't have it yet (it reads the model file again).
+        /// </summary>
+        void PrepareView(ModelImport.PlantModelImport stored, string flowsheetPath)
+        {
+            var without = ModelImport.ModelImporter.DrawnByDwsim(stored);
+            if (without.Count == 0 || File.Exists(ModelImport.ModelImporter.ViewPathOf(stored.Model, without))) return;
+            var file = ModelImport.ModelImporter.Locate(stored.Model, flowsheetPath);
+            if (file == null) return;
+            ModelStatus("importing", L10n.T("Preparing {0}...", Path.GetFileName(file)));
+            ModelImport.ModelImporter.WriteView(file, stored.Model, without);
+            ModelStatus("done", L10n.N("DWSIM draws {0} equipment of the model itself.", "DWSIM draws {0} equipment of the model itself.", stored.Groups.Count(g => g.DrawnByDwsim), stored.Groups.Count(g => g.DrawnByDwsim)));
+        }
+
+        /// <summary>
+        /// Raises or lowers the plant model (one step of the window's undo): the model is read again
+        /// in its new place, off the interface thread, its cuts move with it and the groups are found
+        /// again keeping the user's.
+        /// </summary>
+        JObject StartLift(JObject m)
+        {
+            var type = SceneProtocol.ModelLift;
+            var auto = (bool?)m["auto"] == true;
+            double lift = 0;
+            if (!auto)
+            {
+                var t = m["lift"];
+                if (t == null || (t.Type != JTokenType.Float && t.Type != JTokenType.Integer)) return Error(L10n.T("the lift needs a number of meters"), type);
+                lift = (double)t;
+                if (double.IsNaN(lift) || Math.Abs(lift) > 1000) return Error(L10n.T("the lift needs a number of meters"), type);
+            }
+            if (Interlocked.CompareExchange(ref importing, 1, 0) != 0) return Error(L10n.T("the plant model is busy"), type);
+            ModelImport.PlantModelImport stored = null;
+            string flowsheetPath = null;
+            try
+            {
+                OnUi(() =>
+                {
+                    stored = ModelImport.ModelStore.Load(fs);
+                    flowsheetPath = fs.FilePath;
+                });
+            }
+            catch (Exception) { }
+            var index = stored == null ? null : ModelImport.ModelImporter.Cached(stored.Model);
+            var file = stored == null ? null : ModelImport.ModelImporter.Locate(stored.Model, flowsheetPath);
+            string problem = null;
+            if (stored == null) problem = L10n.T("the flowsheet does not have a plant model");
+            else if (index == null) problem = L10n.T("the plant model is not ready yet");
+            else if (file == null) problem = L10n.T("the model file is not found, so it cannot be moved");
+            var before = stored?.Model?.Place?.Lift ?? 0;
+            if (problem == null && auto)
+            {
+                var level = ModelImport.ModelGeometry.SupportLevel(index.Islands);
+                if (level == null) problem = L10n.T("DWSIM did not find the columns and legs of the model, so type the lift");
+                else lift = Math.Round(before - level.Value, 3);
+            }
+            if (problem != null)
+            {
+                Interlocked.Exchange(ref importing, 0);
+                return Error(problem, type);
+            }
+            Action work = () =>
+            {
+                try
+                {
+                    ModelStatus("importing", L10n.T("Moving the plant model..."));
+                    var reference = Newtonsoft.Json.JsonConvert.DeserializeObject<ModelImport.ModelReference>(Newtonsoft.Json.JsonConvert.SerializeObject(stored.Model));
+                    if (reference.Place == null) reference.Place = new ModelImport.Placement3D();
+                    var delta = lift - reference.Place.Lift;
+                    reference.Place.Lift = lift;
+                    // the cuts were made where the model stood
+                    foreach (var c in reference.Cuts ?? new List<ModelImport.SurfaceCut>())
+                    {
+                        if (c.Point != null && c.Point.Length == 3) c.Point[2] += delta;
+                        if (c.Min != null && c.Min.Length == 3) c.Min[2] += delta;
+                        if (c.Max != null && c.Max.Length == 3) c.Max[2] += delta;
+                    }
+                    var r = ModelImport.ModelImporter.Import(file, reference, flowsheetPath);
+                    if (r.Reference.Sha256 != stored.Model.Sha256) throw new InvalidOperationException(L10n.T("the model file changed; import it again"));
+                    stored.Model = r.Reference;
+                    var units = FlowsheetUnits();
+                    List<ModelImport.SegmentGroup> segments;
+                    var groups = ModelImport.ModelAnalysis.Analyze(stored, ModelImport.ModelImporter.Cached(r.Reference) ?? r, units, out segments);
+                    stored.Groups = groups;
+                    PrepareView(stored, flowsheetPath);
+                    OnUi(() =>
+                    {
+                        lock (gate)
+                        {
+                            Remember();
+                            ModelImport.ModelStore.Save(fs, stored);
+                            PlaceFromModel(stored);
+                        }
+                    });
+                    wake.Set();
+                    ModelStatus("done", L10n.T("The plant model stands {0} m above the ground DWSIM found for it.", lift.ToString("0.###", System.Globalization.CultureInfo.CurrentCulture)));
+                    Send(ModelImport.ModelAnalysis.Payload(segments, groups, units));
+                }
+                catch (Exception ex)
+                {
+                    ModelStatus("failed", L10n.T("DWSIM could not move the plant model: {0}", ex.InnerException?.Message ?? ex.Message));
+                    Send(Error(L10n.T("the plant model could not be moved: {0}", ex.InnerException?.Message ?? ex.Message), type));
+                }
+                finally { Interlocked.Exchange(ref importing, 0); }
+            };
+            if (ModelEditsInline) work();
+            else Task.Run(work);
+            return null;
+        }
+
         void PlaceFromModel(ModelImport.PlantModelImport stored)
         {
             var places = ModelImport.ModelAnalysis.Placements(stored?.Groups);
@@ -1386,6 +1510,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                     {
                         ModelStatus("importing", L10n.T("Preparing {0}...", Path.GetFileName(file)));
                         var r = ModelImport.ModelImporter.Import(file, stored.Model, flowsheetPath);
+                        PrepareView(stored, flowsheetPath);
                         Refresh();
                         ModelStatus("done", Summary(r));
                     }
@@ -2558,11 +2683,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 Send(answer);
                 return answer;
             }
-            if (type == SceneProtocol.ModelImport || type == SceneProtocol.ModelSuggest || type == SceneProtocol.ModelCut || ModelEdits.Contains(type))
+            if (type == SceneProtocol.ModelImport || type == SceneProtocol.ModelSuggest || type == SceneProtocol.ModelCut || type == SceneProtocol.ModelLift || ModelEdits.Contains(type))
             {
                 // reading a plant model takes seconds: it runs apart, and the window hears of it
                 answer = (type == SceneProtocol.ModelImport ? StartImport(message) : type == SceneProtocol.ModelSuggest ? StartSuggest()
-                    : type == SceneProtocol.ModelCut ? StartCut(message) : StartModelEdit(type, message))
+                    : type == SceneProtocol.ModelCut ? StartCut(message) : type == SceneProtocol.ModelLift ? StartLift(message) : StartModelEdit(type, message))
                     ?? SceneProtocol.Message(SceneProtocol.Ack);
                 if (message["ref"] != null) answer["ref"] = message["ref"].DeepClone();
                 if (answer["for"] == null) answer["for"] = type;

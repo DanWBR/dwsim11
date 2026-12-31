@@ -57,6 +57,7 @@ var _list: ItemList
 var _detail: RichTextLabel
 var _assign: OptionButton
 var _role: OptionButton
+var _dwsim_box: CheckBox
 var _hint: Label
 var _links: ItemList
 var _press := Vector2.ZERO
@@ -474,6 +475,14 @@ func build_panel(style: StyleBox) -> PanelContainer:
 	r1.add_child(_button("Accept", "The group stands for the object the matching proposes.", func(): _each("model.assign", {"accept": true})))
 	r1.add_child(_button("Clear", "The group stops standing for a flowsheet object.", func(): _each("model.assign", {"object": null})))
 	r1.add_child(_button("Create in flowsheet", "Adds a flowsheet object of the group's kind, where the group stands, and the group stands for it.", func(): _each("model.create", {})))
+	var r7 := HBoxContainer.new()
+	v.add_child(r7)
+	_dwsim_box = _check("drawn by DWSIM", false, func(on):
+		if _updating:
+			return
+		_each("model.draw", {"dwsim": on}))
+	_dwsim_box.tooltip_text = "DWSIM draws the object of the selected groups itself, with its own size and look, and the model leaves those groups out."
+	r7.add_child(_dwsim_box)
 	var r2 := HBoxContainer.new()
 	v.add_child(r2)
 	_assign = OptionButton.new()
@@ -662,6 +671,7 @@ func _connect(forward: bool) -> void:
 
 
 func _show_detail() -> void:
+	_sync_dwsim_box()
 	if selected_groups.is_empty():
 		var n_chosen := order.filter(func(id): return groups[id].get("object") != null).size()
 		var n_prop := order.filter(func(id): return groups[id].get("object") == null and groups[id].get("suggested") != null).size()
@@ -677,6 +687,8 @@ func _show_detail() -> void:
 		% [float(g.get("length", 0)), float(g.get("diameter", 0)), n_isl]
 	if g.get("object") != null:
 		t += "\n" + tr("Stands for [b]%s[/b]") % _objects_text(g, "object", "also")
+	if bool(g.get("dwsim", false)):
+		t += "\n" + tr("DWSIM draws it, and the model leaves it out.")
 	if g.get("suggested") != null or g.get("suggestedAlso") != null:
 		t += "\n" + tr("Proposed: %s, %d %% sure (%s)") % [_objects_text(g, "suggested", "suggestedAlso"), int(round(float(g.get("score", 0)) * 100.0)), str(g.get("why", ""))]
 	if selected_groups.size() > 1:
@@ -684,6 +696,15 @@ func _show_detail() -> void:
 	if not selected_islands.is_empty():
 		t += "\n" + (tr("%d island picked to split off") if selected_islands.size() == 1 else tr("%d islands picked to split off")) % selected_islands.size()
 	_detail.text = t
+
+
+## The "drawn by DWSIM" box shows the first selected group, and only a group with an object can have it.
+func _sync_dwsim_box() -> void:
+	if _dwsim_box == null:
+		return
+	var g: Dictionary = groups.get(selected_groups[0], {}) if not selected_groups.is_empty() else {}
+	_dwsim_box.set_pressed_no_signal(bool(g.get("dwsim", false)))
+	_dwsim_box.disabled = g.is_empty() or g.get("object") == null
 
 
 # --- the cut by a plane ------------------------------------------------------------------------

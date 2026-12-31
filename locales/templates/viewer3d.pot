@@ -475,7 +475,7 @@ msgstr ""
 msgid "Closes the comparison."
 msgstr ""
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/plant_model.gd scripts/room.gd
 msgid "Apply"
 msgstr ""
 
@@ -3122,6 +3122,10 @@ msgid "Stands for [b]%s[/b]"
 msgstr ""
 
 #: scripts/model_review.gd
+msgid "DWSIM draws it, and the model leaves it out."
+msgstr ""
+
+#: scripts/model_review.gd
 msgid "Proposed: %s, %d %% sure (%s)"
 msgstr ""
 
@@ -3254,7 +3258,15 @@ msgid "civil"
 msgstr ""
 
 #: scripts/model_review.gd
+msgid "drawn by DWSIM"
+msgstr ""
+
+#: scripts/model_review.gd
 msgid "Plant model review"
+msgstr ""
+
+#: scripts/model_review.gd
+msgid "DWSIM draws the object of the selected groups itself, with its own size and look, and the model leaves those groups out."
 msgstr ""
 
 #: scripts/model_review.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
@@ -3382,6 +3394,10 @@ msgid "Open the 3D window from DWSIM to import a plant model."
 msgstr ""
 
 #: scripts/plant_model.gd
+msgid "Lift"
+msgstr ""
+
+#: scripts/plant_model.gd
 msgid "Shows the imported plant model. The equipment it stands for shows as the model; without it, as DWSIM draws it."
 msgstr ""
 
@@ -3415,6 +3431,22 @@ msgstr ""
 
 #: scripts/plant_model.gd
 msgid "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
+msgstr ""
+
+#: scripts/plant_model.gd
+msgid "How much the model stands above the ground DWSIM found for it when it was imported (negative lowers it)."
+msgstr ""
+
+#: scripts/plant_model.gd
+msgid "Raises or lowers the model by the lift typed here (Ctrl+Z takes it back)."
+msgstr ""
+
+#: scripts/plant_model.gd
+msgid "On supports"
+msgstr ""
+
+#: scripts/plant_model.gd
+msgid "Puts on the ground the level where most of the model's columns, posts and legs end (Ctrl+Z takes it back)."
 msgstr ""
 
 #: scripts/plant_model.gd

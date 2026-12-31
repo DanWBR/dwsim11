@@ -527,6 +527,17 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// <summary>The flowsheet stops using its 3D model of the plant (the file and the cache stay).</summary>
         public const string ModelRemove = "model.remove";
 
+        /// <summary>{group, dwsim}: DWSIM draws the group's objects itself (true), and the view of the model leaves the group out; or the model draws them again (false).</summary>
+        public const string ModelDraw = "model.draw";
+
+        /// <summary>
+        /// {lift} (meters): raises the model by that much over the ground the first import found
+        /// (negative lowers it); {auto: true} puts at the ground the level where most of its columns
+        /// and legs end. DWSIM reads the model again in its new place and sends the scene and the
+        /// groups again.
+        /// </summary>
+        public const string ModelLift = "model.lift";
+
         /// <summary>{ids}: removes objects from the simulation.</summary>
         public const string Delete = "delete";
 

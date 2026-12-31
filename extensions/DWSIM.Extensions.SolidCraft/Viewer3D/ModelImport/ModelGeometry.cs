@@ -55,6 +55,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         public double Rotation;
         /// <summary>The move, metres in the plant frame, applied last.</summary>
         public double[] Offset = { 0, 0, 0 };
+        /// <summary>
+        /// How much the user raised the model (meters, negative to lower it), on top of the
+        /// <see cref="Offset"/> the first import found: a model whose ground isn't where DWSIM put it.
+        /// </summary>
+        public double Lift;
     }
 
     public static class ModelGeometry
@@ -130,6 +135,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
             var a = place.Rotation * Math.PI / 180.0;
             double c = Math.Cos(a), sn = Math.Sin(a);
             var off = place.Offset ?? new double[3];
+            var up = off[2] + place.Lift;
             foreach (var p in model.Parts)
             {
                 var v = p.Positions;
@@ -139,11 +145,57 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                     if (place.Up == UpAxis.Y) { var t = y; y = -z; z = t; }
                     var xr = c * x - sn * y;
                     var yr = sn * x + c * y;
-                    v[i] = (float)(xr + off[0]); v[i + 1] = (float)(yr + off[1]); v[i + 2] = (float)(z + off[2]);
+                    v[i] = (float)(xr + off[0]); v[i + 1] = (float)(yr + off[1]); v[i + 2] = (float)(z + up);
                 }
             }
             model.Up = UpAxis.Z;
             model.Units = ModelUnits.Meters;
+        }
+
+        /// <summary>
+        /// The level where the upright pieces of a model end on the ground (meters): its columns,
+        /// posts and legs. A piece counts when it is at least 1 m tall and three times taller than it
+        /// is wide, and it weighs as much as it is tall, so that the short posts of a handrail on a
+        /// platform weigh less than the legs below it. The bottoms that end within 0.2 m of each other
+        /// make one level, and the ground is the lowest level that weighs at least half as much as the
+        /// heaviest one (higher levels are the floors of structures), at the bottom that splits its
+        /// weight in halves (a base plate a little lower doesn't count). Null when fewer than three pieces
+        /// end at that level, as in a model that doesn't have any supports.
+        /// </summary>
+        public static double? SupportLevel(IEnumerable<Island> islands)
+        {
+            var pieces = new List<double[]>();
+            foreach (var i in islands ?? Enumerable.Empty<Island>())
+            {
+                if (i?.Min == null || i.Max == null || i.Min.Length < 3 || i.Max.Length < 3) continue;
+                var h = i.Max[2] - i.Min[2];
+                var w = Math.Max(i.Max[0] - i.Min[0], i.Max[1] - i.Min[1]);
+                if (h >= 1.0 && h >= 3.0 * w) pieces.Add(new[] { i.Min[2], h });
+            }
+            if (pieces.Count < 3) return null;
+            pieces.Sort((x, y) => x[0].CompareTo(y[0]));
+            var n = pieces.Count;
+            var weight = new double[n];
+            var last = new int[n];
+            for (int k = 0, j = 0; k < n; k++)
+            {
+                if (j < k) j = k;
+                while (j + 1 < n && pieces[j + 1][0] - pieces[k][0] <= 0.2) j++;
+                for (var q = k; q <= j; q++) weight[k] += pieces[q][1];
+                last[k] = j;
+            }
+            var heaviest = weight.Max();
+            for (var k = 0; k < n; k++)
+            {
+                if (weight[k] < 0.5 * heaviest || last[k] - k + 1 < 3) continue;
+                var sum = 0.0;
+                for (var q = k; q <= last[k]; q++)
+                {
+                    sum += pieces[q][1];
+                    if (sum >= weight[k] / 2) return Math.Round(pieces[q][0], 3);
+                }
+            }
+            return null;
         }
 
         /// <summary>

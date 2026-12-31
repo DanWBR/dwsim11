@@ -476,7 +476,7 @@ msgstr "请先勾选该对象从现场取值的量。"
 msgid "Closes the comparison."
 msgstr "关闭比较。"
 
-#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/room.gd
+#: scripts/cloud_bridge.gd scripts/cloud_tools.gd scripts/plant_model.gd scripts/room.gd
 msgid "Apply"
 msgstr "应用"
 
@@ -3123,6 +3123,10 @@ msgid "Stands for [b]%s[/b]"
 msgstr "代表 [b]%s[/b]"
 
 #: scripts/model_review.gd
+msgid "DWSIM draws it, and the model leaves it out."
+msgstr "由 DWSIM 绘制，模型中不显示它。"
+
+#: scripts/model_review.gd
 msgid "Proposed: %s, %d %% sure (%s)"
 msgstr "建议：%s，把握度 %d %%（%s）"
 
@@ -3255,8 +3259,16 @@ msgid "civil"
 msgstr "土建"
 
 #: scripts/model_review.gd
+msgid "drawn by DWSIM"
+msgstr "由 DWSIM 绘制"
+
+#: scripts/model_review.gd
 msgid "Plant model review"
 msgstr "装置模型检查"
+
+#: scripts/model_review.gd
+msgid "DWSIM draws the object of the selected groups itself, with its own size and look, and the model leaves those groups out."
+msgstr "DWSIM 以对象自身的尺寸和外观自行绘制所选组的对象，模型中不显示这些组。"
 
 #: scripts/model_review.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Horizontal"
@@ -3383,6 +3395,10 @@ msgid "Open the 3D window from DWSIM to import a plant model."
 msgstr "请从 DWSIM 打开 3D 窗口以导入装置模型。"
 
 #: scripts/plant_model.gd
+msgid "Lift"
+msgstr "抬高"
+
+#: scripts/plant_model.gd
 msgid "Shows the imported plant model. The equipment it stands for shows as the model; without it, as DWSIM draws it."
 msgstr "显示导入的装置模型。它所代表的设备显示为该模型；没有模型时，按 DWSIM 的绘制方式显示。"
 
@@ -3417,6 +3433,22 @@ msgstr "检查"
 #: scripts/plant_model.gd
 msgid "Shows the model's groups colored by what they are, with the equipment list and the tools to choose, join, split and create flowsheet objects."
 msgstr "按组的类型着色显示模型的组，并提供设备列表以及用于选择、合并、拆分和创建流程图对象的工具。"
+
+#: scripts/plant_model.gd
+msgid "How much the model stands above the ground DWSIM found for it when it was imported (negative lowers it)."
+msgstr "模型高出 DWSIM 导入时为其找到的地面多少（负值表示降低）。"
+
+#: scripts/plant_model.gd
+msgid "Raises or lowers the model by the lift typed here (Ctrl+Z takes it back)."
+msgstr "按此处输入的抬高值升高或降低模型（Ctrl+Z 可撤销）。"
+
+#: scripts/plant_model.gd
+msgid "On supports"
+msgstr "放在支撑上"
+
+#: scripts/plant_model.gd
+msgid "Puts on the ground the level where most of the model's columns, posts and legs end (Ctrl+Z takes it back)."
+msgstr "把模型中大多数立柱、支柱和支腿的底端所在高度放到地面上（Ctrl+Z 可撤销）。"
 
 #: scripts/plant_model.gd
 msgid "Import a 3D model of the plant"

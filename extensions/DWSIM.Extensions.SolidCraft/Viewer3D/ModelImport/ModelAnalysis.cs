@@ -92,6 +92,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 if (accepted.TryGetValue(g.Id, out chosen)) m.Object = chosen;
                 List<string> more;
                 if (also.TryGetValue(g.Id, out more)) m.Also = more;
+                // DWSIM keeps drawing the objects of a group that it drew, while the group keeps them
+                if (m.Object != null)
+                {
+                    var old = before.FirstOrDefault(b => b.Id == g.Id && (b.User || b.Name == g.Name)) ?? (g.User ? null : before.FirstOrDefault(b => !b.User && b.Name != null && b.Name == g.Name));
+                    m.DrawnByDwsim = old?.DrawnByDwsim == true;
+                }
                 Suggestion s;
                 if (proposals.TryGetValue(g.Id, out s))
                 {
@@ -197,6 +203,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 if (s.User) o["user"] = true;
                 if (g?.Object != null) o["object"] = g.Object;
                 if (g?.Also != null && g.Also.Count > 0) o["also"] = new JArray(g.Also);
+                if (g?.DrawnByDwsim == true) o["dwsim"] = true;
                 if (g?.Suggested != null || g?.SuggestedAlso != null)
                 {
                     if (g.Suggested != null) o["suggested"] = g.Suggested;
@@ -293,6 +300,19 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
             return problem;
         }
 
+        /// <summary>
+        /// DWSIM draws the objects of the group itself, with their own size and look, and the view of
+        /// the model leaves the group out; or the model draws them again.
+        /// </summary>
+        public static string SetDrawn(List<ModelGroup> groups, string id, bool byDwsim)
+        {
+            var g = groups.FirstOrDefault(x => x.Id == id);
+            if (g == null) return L10n.T("there is no group '{0}'", id);
+            if (byDwsim && g.Object == null) return L10n.T("choose the flowsheet object of the group first, so that DWSIM has something to draw");
+            g.DrawnByDwsim = byDwsim;
+            return null;
+        }
+
         public static string SetRole(List<ModelGroup> groups, List<SegmentGroup> segments, string id, string role)
         {
             if (!Roles.Contains(role)) return L10n.T("unknown role '{0}'", role);
@@ -349,6 +369,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
             {
                 if (g.Min == null || g.Max == null || g.Min.Length < 3 || g.Max.Length < 3) continue;
                 var place = new[] { Math.Round((g.Min[0] + g.Max[0]) / 2 * 1000), Math.Round((g.Min[1] + g.Max[1]) / 2 * 1000), Math.Round(g.Min[2] * 1000) };
+                // what DWSIM draws itself stands on the ground when the group's feet are near it
+                if (g.DrawnByDwsim && Math.Abs(place[2]) < 500) place[2] = 0;
                 foreach (var o in g.Objects()) result[o] = place;
             }
             return result;
