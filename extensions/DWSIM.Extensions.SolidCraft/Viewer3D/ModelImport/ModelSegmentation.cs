@@ -40,6 +40,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         /// <summary>The class of the largest island.</summary>
         public ShapeClass Body;
         public double[] Min, Max;
+        /// <summary>
+        /// The box round the main body alone (the shell and its courses), without the stairs, platforms
+        /// and nozzles of the group; null when the group doesn't have a round body.
+        /// </summary>
+        public double[] BodyMin, BodyMax;
         /// <summary>The main body: height (vertical) or length (horizontal), diameter, metres; and whether it stands up.</summary>
         public double Length, Diameter;
         public bool Vertical;
@@ -341,6 +346,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 if (body == null || BodyRank(x) > BodyRank(body) || BodyRank(x) == BodyRank(body) && x.Area > body.Area) body = x;
             }
             g.Min = min; g.Max = max;
+            g.BodyMin = g.BodyMax = null;
             g.Body = body?.Shape?.Class ?? ShapeClass.Unknown;
             if (body?.Shape != null && body.Shape.Radius > 0 && IsBody(body.Shape))
             {
@@ -349,6 +355,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 g.Diameter = 2 * body.Shape.Radius;
                 g.Vertical = Math.Abs(body.Shape.Axis[2]) > 0.85;
                 g.Length = courses.Sum(x => x.Shape.Length);
+                var bmin = new[] { double.MaxValue, double.MaxValue, double.MaxValue };
+                var bmax = new[] { double.MinValue, double.MinValue, double.MinValue };
+                foreach (var x in courses)
+                    for (var k = 0; k < 3; k++) { bmin[k] = Math.Min(bmin[k], x.Min[k]); bmax[k] = Math.Max(bmax[k], x.Max[k]); }
+                g.BodyMin = bmin; g.BodyMax = bmax;
             }
             else
             {

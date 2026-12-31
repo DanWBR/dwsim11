@@ -101,10 +101,12 @@ namespace DWSIM.FluentAPI.Tests
         /// The drum D-102 (3 m across, 6 m long, its axis 4.5 m up), on four legs of 0.2 m that go
         /// from 0.8 m to 3.2 m, each on a block of concrete from the floor to 0.8 m.
         /// </summary>
-        static ImportedModel DrumOnLegs()
+        static ImportedModel DrumOnLegs(bool platform = false)
         {
             var m = new ImportedModel { Format = "test", Up = UpAxis.Z, Units = ModelUnits.Meters };
             m.Parts.Add(Drum("D-102", 0, 6, 4.5, 1.5));
+            // a platform on top of the drum that reaches 4.5 m out to one side, as a sphere's stair does
+            if (platform) m.Parts.Add(Box("platform", new[] { 2.0, -6.0, 5.9 }, new[] { 4.0, 0.5, 6.0 }));
             var k = 0;
             foreach (var x in new[] { 1.0, 5.0 })
                 foreach (var y in new[] { -0.8, 0.8 })
@@ -137,7 +139,7 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         /// <summary>The flowsheet with the separator D-102 and the link with the drum imported.</summary>
-        FlowsheetLink Imported(out Flowsheet fs, out List<JObject> sent)
+        FlowsheetLink Imported(out Flowsheet fs, out List<JObject> sent, bool platform = false)
         {
             fs = Flowsheet.Create("plant model ground").WithCompound("Water").WithPropertyPackage(PropertyPackages.SteamTables);
             var feed = fs.AddMaterialStream("1").At(300.Kelvin(), 101325.0.Pascal()).WithMassFlow(1.KgPerSecond());
@@ -146,7 +148,7 @@ namespace DWSIM.FluentAPI.Tests
             fs.AddSeparator("D-102").ConnectFeed(feed, 0).ConnectProduct(s2, 0).ConnectProduct(s3, 1);
             fs.AutoLayout();
             var glb = Path.Combine(_dir, "drum.glb");
-            GlbWriter.WriteParts(DrumOnLegs(), glb);
+            GlbWriter.WriteParts(DrumOnLegs(platform), glb);
             var link = new FlowsheetLink(fs.Inner);
             var got = new List<JObject>();
             link.MessageSent += x => { lock (got) got.Add(x); };
@@ -258,6 +260,43 @@ namespace DWSIM.FluentAPI.Tests
 
             var bad = link.Handle(new JObject { ["type"] = SceneProtocol.ModelLift, ["lift"] = "high" });
             Assert.That((string)bad["type"], Is.EqualTo(SceneProtocol.Error));
+        }
+
+        [Test]
+        public void AnEquipmentDrawnByDwsimStandsAtTheMiddleOfItsBody()
+        {
+            Flowsheet fs;
+            List<JObject> sent;
+            var link = Imported(out fs, out sent, true);
+            var separator = fs.Inner.GetFlowsheetSimulationObject("D-102").Name;
+            var payload = Edit(link, sent, SceneProtocol.ModelGroups, new JObject());
+            var drum = payload["groups"].OfType<JObject>().First(g => (string)g["suggested"] == separator || (string)g["object"] == separator);
+            var gid = (string)drum["id"];
+            if ((string)drum["object"] != separator) Edit(link, sent, SceneProtocol.ModelAssign, new JObject { ["group"] = gid, ["accept"] = true });
+            var group = ModelStore.Load(fs.Inner).Groups.Single(g => g.Id == gid);
+            // the import moves the model to the middle of the plant, so the checks compare the boxes
+            Assert.That(group.Max[1] - group.Min[1], Is.EqualTo(7.5).Within(0.01), "the platform is in the drum's group, so its box reaches 4.5 m out to one side");
+            Assert.That(group.BodyMin, Is.Not.Null, "the drum is a round body");
+            Assert.That(group.BodyMax[1] - group.BodyMin[1], Is.EqualTo(3.0).Within(0.01), "the body's box is the drum alone");
+            double bodyX = (group.BodyMin[0] + group.BodyMax[0]) / 2 * 1000, bodyY = (group.BodyMin[1] + group.BodyMax[1]) / 2 * 1000;
+            double boxY = (group.Min[1] + group.Max[1]) / 2 * 1000;
+            Assert.That(bodyY - boxY, Is.EqualTo(2250).Within(10), "the platform moves the middle of the box 2.25 m off the drum");
+
+            // the model draws the drum: the object stands at the middle of the group's box
+            Assert.That(PlantLayout.Load(fs.Inner)[separator].Y, Is.EqualTo(boxY).Within(1));
+
+            // DWSIM draws it: the object stands at the middle of the drum
+            Edit(link, sent, SceneProtocol.ModelDraw, new JObject { ["group"] = gid, ["dwsim"] = true });
+            var at = PlantLayout.Load(fs.Inner)[separator];
+            Assert.That(at.X, Is.EqualTo(bodyX).Within(1));
+            Assert.That(at.Y, Is.EqualTo(bodyY).Within(1), "the platform doesn't move the drum DWSIM draws");
+            link.Sync();
+            var item = link.Scene["items"].OfType<JObject>().Single(i => (string)i["id"] == separator);
+            Assert.That((double)item["o"][1], Is.EqualTo(bodyY).Within(1));
+
+            // and back to the model: the middle of the box again
+            Edit(link, sent, SceneProtocol.ModelDraw, new JObject { ["group"] = gid, ["dwsim"] = false });
+            Assert.That(PlantLayout.Load(fs.Inner)[separator].Y, Is.EqualTo(boxY).Within(1));
         }
 
         [Test]

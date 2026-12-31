@@ -86,7 +86,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 var m = new ModelGroup
                 {
                     Id = g.Id, Name = g.Name, Tag = g.Tag, Class = g.Category, Role = g.Role, Islands = g.Islands.ToList(), User = g.User,
-                    Min = g.Min?.Select(x => Math.Round(x, 3)).ToArray(), Max = g.Max?.Select(x => Math.Round(x, 3)).ToArray()
+                    Min = g.Min?.Select(x => Math.Round(x, 3)).ToArray(), Max = g.Max?.Select(x => Math.Round(x, 3)).ToArray(),
+                    BodyMin = g.BodyMin?.Select(x => Math.Round(x, 3)).ToArray(), BodyMax = g.BodyMax?.Select(x => Math.Round(x, 3)).ToArray()
                 };
                 string chosen;
                 if (accepted.TryGetValue(g.Id, out chosen)) m.Object = chosen;
@@ -249,7 +250,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         {
             var existing = groups.FirstOrDefault(g => g.Id == s.Id);
             if (existing != null && existing.User) { existing.Role = role; return existing; }
-            var copy = new ModelGroup { Id = NewId(groups), Name = s.Name, Tag = s.Tag, Class = s.Category, Role = role, Islands = s.Islands.ToList(), User = true, Min = s.Min, Max = s.Max };
+            var copy = new ModelGroup { Id = NewId(groups), Name = s.Name, Tag = s.Tag, Class = s.Category, Role = role, Islands = s.Islands.ToList(), User = true, Min = s.Min, Max = s.Max, BodyMin = s.BodyMin, BodyMax = s.BodyMax };
             if (existing != null)
             {
                 copy.Object = role == "equipment" ? existing.Object : null;
@@ -360,7 +361,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         /// <summary>
         /// The objects the groups stand for, each with the place of its group in the plant: the middle
         /// of the plan and the bottom of the box (mm, Z up), where the 3D view and the SolidCraft model
-        /// put the object.
+        /// put the object. An object that DWSIM draws itself stands at the middle of the group's main
+        /// body, because the box of the group also holds its stairs and platforms (a sphere's spiral
+        /// stair moves the middle of the box some metres off the sphere).
         /// </summary>
         public static Dictionary<string, double[]> Placements(IEnumerable<ModelGroup> groups)
         {
@@ -368,7 +371,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
             foreach (var g in groups ?? Enumerable.Empty<ModelGroup>())
             {
                 if (g.Min == null || g.Max == null || g.Min.Length < 3 || g.Max.Length < 3) continue;
-                var place = new[] { Math.Round((g.Min[0] + g.Max[0]) / 2 * 1000), Math.Round((g.Min[1] + g.Max[1]) / 2 * 1000), Math.Round(g.Min[2] * 1000) };
+                double cx = (g.Min[0] + g.Max[0]) / 2, cy = (g.Min[1] + g.Max[1]) / 2;
+                if (g.DrawnByDwsim && g.BodyMin != null && g.BodyMax != null && g.BodyMin.Length >= 2 && g.BodyMax.Length >= 2)
+                {
+                    cx = (g.BodyMin[0] + g.BodyMax[0]) / 2;
+                    cy = (g.BodyMin[1] + g.BodyMax[1]) / 2;
+                }
+                var place = new[] { Math.Round(cx * 1000), Math.Round(cy * 1000), Math.Round(g.Min[2] * 1000) };
                 // what DWSIM draws itself stands on the ground when the group's feet are near it
                 if (g.DrawnByDwsim && Math.Abs(place[2]) < 500) place[2] = 0;
                 foreach (var o in g.Objects()) result[o] = place;

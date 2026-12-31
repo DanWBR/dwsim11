@@ -51,6 +51,7 @@ Version 11.2.0
 - [NEW] Pipe Network (Plus): manufacturer curve of flow against pressure for a fire outlet, and the pressure loss of a monitor body in series before the nozzle
 - [NEW] DWSIM 3D: an imported plant model stands on the level where most of its columns and legs end, with a Lift field to raise or lower it and On supports to find that level again; a model in one plain material shows its vessels, steel, pipes and concrete in DWSIM's materials
 - [NEW] DWSIM 3D: drawn by DWSIM in the review of the plant model, so that DWSIM draws a group's object with its own size and look, and the model leaves out that group and the legs and platforms inside its box
+- [FIX] DWSIM 3D: an object that DWSIM draws in place of a group of the plant model stands at the middle of the group's body, so the stair and the platform of a sphere don't move it off the sphere
 - [NEW] DWSIM 3D: the spacing check counts a Storage Sphere as pressure storage, and two spheres take the larger of 5 ft and half the larger diameter (API 2510, 8th ed., 5.1.2.2 a)
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA

@@ -626,6 +626,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
         /// <summary>The box round the group in the plant (metres, Z up), where its objects are placed.</summary>
         [JsonProperty("min", NullValueHandling = NullValueHandling.Ignore)] public double[] Min;
         [JsonProperty("max", NullValueHandling = NullValueHandling.Ignore)] public double[] Max;
+        /// <summary>
+        /// The box round the group's main body alone (the shell and its courses, metres, Z up), without
+        /// its stairs, platforms and nozzles; null when the group doesn't have a round body. An object
+        /// that DWSIM draws itself stands at its middle.
+        /// </summary>
+        [JsonProperty("bodyMin", NullValueHandling = NullValueHandling.Ignore)] public double[] BodyMin;
+        [JsonProperty("bodyMax", NullValueHandling = NullValueHandling.Ignore)] public double[] BodyMax;
 
         /// <summary>Every flowsheet object the group stands for.</summary>
         public IEnumerable<string> Objects()
