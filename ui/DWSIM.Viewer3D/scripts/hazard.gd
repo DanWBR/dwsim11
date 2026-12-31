@@ -460,11 +460,24 @@ func _mesh(it: Dictionary) -> void:
 	var am := ArrayMesh.new()
 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-	mat.albedo_color = Color(c.r, c.g, c.b, float(it.get("alpha", 0.35)))
+	var alpha := float(it.get("alpha", 0.35))
+	if bool(it.get("shaded", false)):
+		# a solid body (the fireproofing over a support): lit like the plant, opaque unless alpha says otherwise
+		var st := SurfaceTool.new()
+		st.create_from_arrays(arrays, Mesh.PRIMITIVE_TRIANGLES)
+		st.generate_normals()
+		am = st.commit()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+		mat.roughness = 0.9
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		if alpha < 1.0:
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	else:
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	mat.albedo_color = Color(c.r, c.g, c.b, alpha)
 	var mi := MeshInstance3D.new()
 	mi.mesh = am
 	mi.material_override = mat
