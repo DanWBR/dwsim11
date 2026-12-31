@@ -5,8 +5,11 @@
 - [NEW] Process Safety (Plus): leak points placed on the items in DWSIM 3D, with the jet along the surface, which the effects, the escalation, the risk, the building siting, the fire water coverage and the DisperSim runs start from
 - [NEW] DWSIM 3D: animated effects, with the leak jet following the release rate, droplets from two-phase releases, the cloud growing from the leak, heat shimmer over the flames, the escalation sequence, and a playback bar to play, pause, restart and move through the animation
 - [NEW] Process Safety (Plus): search box, Excel-like column filters, a Columns menu to show and hide columns, and Clear filters over the tables of the PrHA, HAZOP, LOPA and MOC windows; the hidden columns are saved in the simulation file
+- [NEW] Process Safety (Plus): fire fighting of a PrHA fire in DWSIM 3D: the network solves the fire's outlets open, water jets follow from the nozzle pressure (Trettel and Ezekoye, 2015), foam jets from Hou et al. (2021), hoses run round the obstacles, monitors aim at the items they cool and fixed sprays work over their items, animated and with sound
+- [NEW] Pipe Network (Plus): Show the Selected in 3D for fire scenarios, and the Foam Jet and manufacturer range table fields of a fire outlet
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA
+- [NEW] User Guide: sections on the fire fighting in 3D of the PrHA and of the fire scenarios of the network
 - [FIX] Process Safety (Plus): two-phase jet fires sized by the hole burned the whole release in a gas-jet flame, so their surface emissive power was several times too high
 - [FIX] Process Safety (Plus): a point inside the solid flame of a jet or pool fire (DisperSim models) took no heat radiation
 - [FIX] Process Safety (Plus): the risk contours of a fire stopped at the first dip of its chance of death near the flame

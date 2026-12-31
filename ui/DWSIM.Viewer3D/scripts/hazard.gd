@@ -18,6 +18,13 @@ var kinds: Array = []
 var _anim: Array = []
 var _bounds := PackedVector3Array()
 var _flame_shader: Shader
+## The water of a jet: stripes that run along the path, and the part of the path the jet has reached so far.
+var _jet_shader: Shader
+## The looping sounds of the effect (a fire, the jets, the sprays), which follow the playback and the user's volume.
+var _loops: Array = []
+## The cycle of the message being drawn, s, which the jets that run out start again with.
+var _msg_cycle := 0.0
+static var _snd := {}
 var _shimmer_shader: Shader
 var _t0 := 0.0
 ## The seconds since the effect was drawn, summed frame by frame (so that a recording at a fixed frame rate follows it).
@@ -119,6 +126,7 @@ func clear() -> void:
 	_anim.clear()
 	kinds.clear()
 	_bounds.clear()
+	_loops.clear()
 	title = ""
 	_movable_id = ""
 	_movable_parts.clear()
@@ -137,6 +145,7 @@ func show_effect(m: Dictionary) -> void:
 	if items.is_empty():
 		return
 	title = str(m.get("title", ""))
+	_msg_cycle = float(m.get("cycle", 0.0))
 	_t0 = Time.get_ticks_msec() / 1000.0
 	_clock = 0.0
 	var k := 0
@@ -186,6 +195,10 @@ func show_effect(m: Dictionary) -> void:
 				_text_item(it)
 			"detector":
 				_detector(it)
+			"waterjet":
+				_waterjet(it)
+			"watercone":
+				_watercone(it)
 		# an item of one view (a label of the wall temperature) goes under the node of that view, which the switch of the
 		# legend shows or hides
 		if it.has("view"):
@@ -340,6 +353,8 @@ func _flame(it: Dictionary, _k: int) -> void:
 	light.omni_range = length * 2.2
 	add_child(light)
 	_anim.append({"node": light, "kind": "glow", "energy": light.light_energy})
+	# the roar of the fire, a jet fire higher and louder
+	_loop_sound("jetfire" if jet else "fire", a, 3.0 if jet else 1.0, clampf(length * 0.6, 8.0, 30.0))
 	_keep(a)
 	_keep(b)
 	kinds.append("flame")
@@ -407,6 +422,7 @@ func _fireball(it: Dictionary, k: int) -> void:
 	mi.position = at
 	add_child(mi)
 	_anim.append({"node": mi, "kind": "fireball", "at": at, "t": maxf(1.0, float(it.get("t", 5)))})
+	_loop_sound("fire", at, 4.0, 40.0, mi)
 	var light := OmniLight3D.new()
 	light.position = at
 	light.light_color = Color(1.0, 0.6, 0.25)
@@ -851,11 +867,11 @@ func _ring(it: Dictionary) -> void:
 	for i in n:
 		var a := TAU * float(i) / float(n)
 		pts.append(Vector3(at.x + r * cos(a), 0.08, at.z + r * sin(a)))
-	_outline(pts, _color(it, "#c92a2a"), str(it.get("text", "")))
+	_outline(pts, _color(it, "#c92a2a"), str(it.get("text", "")), true, bool(it.get("frame", true)))
 
 
 ## A closed outline on the ground: a flat ribbon (wide enough to see from afar), with its label at the far end.
-func _outline(pts: PackedVector3Array, c: Color, text: String, closed: bool = true) -> void:
+func _outline(pts: PackedVector3Array, c: Color, text: String, closed: bool = true, frame := true) -> void:
 	if pts.size() < (3 if closed else 2):
 		return
 	var box := AABB(pts[0], Vector3.ZERO)
@@ -890,8 +906,10 @@ func _outline(pts: PackedVector3Array, c: Color, text: String, closed: bool = tr
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
-	for p in pts:
-		_keep(p)
+	# a ring of a reach can be wider than the scene it belongs to: with "frame" false it doesn't widen the view
+	if frame:
+		for p in pts:
+			_keep(p)
 	if text != "":
 		# the label at the point of the outline farthest down the +x side of the box
 		var far := pts[0]
@@ -1205,6 +1223,316 @@ func _polyline(it: Dictionary) -> void:
 				at = p
 		_label(text, at + Vector3(0, 1.0, 0), c, int(it.get("size", 26)))
 
+
+## A jet of water or foam from a nozzle: a tube along its path (a glassy coherent jet up to the point "break", then a
+## widening spray), the water racing along it, drops that drift off the spray, the mist at the nozzle and where the
+## jet lands, the splash, and the sounds of the jet and the landing. A jet that falls short is red and ends on the
+## ground. The jet runs out from the nozzle along its path once its delay has passed.
+func _waterjet(it: Dictionary) -> void:
+	var pts := PackedVector3Array()
+	for p in it.get("points", []):
+		pts.append(SceneBuilder.vec(p))
+	if pts.size() < 2:
+		return
+	var brk := int(it.get("break", -1))
+	if brk < 0 or brk >= pts.size():
+		brk = pts.size() - 1
+	var foam := bool(it.get("foam", false))
+	var monitor := bool(it.get("monitor", false))
+	var lpm := maxf(float(it.get("lpm", 400.0)), 1.0)
+	var c := _color(it, "#1c7ed6")
+	# a real jet of a few centimetres is lost at the scale of a plant: the tube is drawn at least 25 cm thick
+	var r0 := maxf(float(it.get("w", 30)) * MM * 0.5, 0.25)
+	# the length along the path, for the streaks and for how far the jet has run
+	var along := PackedFloat32Array()
+	along.append(0.0)
+	for i in range(1, pts.size()):
+		along.append(along[i - 1] + pts[i].distance_to(pts[i - 1]))
+	var total := maxf(along[pts.size() - 1], 0.01)
+	var tangents := PackedVector3Array()
+	for i in pts.size():
+		var tng: Vector3
+		if i == 0:
+			tng = pts[1] - pts[0]
+		elif i == pts.size() - 1:
+			tng = pts[i] - pts[i - 1]
+		else:
+			tng = pts[i + 1] - pts[i - 1]
+		tangents.append(tng.normalized())
+	var radii := PackedFloat32Array()
+	for i in pts.size():
+		# after the breakup the drops spread: the tube widens to four times its width at the end
+		var r := r0
+		if i > brk:
+			var f := (along[i] - along[brk]) / maxf(total - along[brk], 0.01)
+			r = r0 * (1.0 + 3.0 * f)
+		radii.append(r)
+	var sides := 12
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings: Array = []
+	for i in pts.size():
+		var side := tangents[i].cross(Vector3.UP)
+		if side.length() < 1e-4:
+			side = Vector3.RIGHT
+		side = side.normalized()
+		var up := side.cross(tangents[i]).normalized()
+		var ring := []
+		for k in sides:
+			var a := TAU * float(k) / float(sides)
+			ring.append(pts[i] + (side * cos(a) + up * sin(a)) * radii[i])
+		rings.append(ring)
+	for i in range(pts.size() - 1):
+		var v0 := along[i] / total
+		var v1 := along[i + 1] / total
+		for k in sides:
+			var k1 := (k + 1) % sides
+			var u0 := float(k) / float(sides)
+			var u1 := float(k + 1) / float(sides)
+			var a0: Vector3 = rings[i][k]
+			var a1: Vector3 = rings[i][k1]
+			var b0: Vector3 = rings[i + 1][k]
+			var b1: Vector3 = rings[i + 1][k1]
+			st.set_uv(Vector2(u0, v0))
+			st.add_vertex(a0)
+			st.set_uv(Vector2(u0, v1))
+			st.add_vertex(b0)
+			st.set_uv(Vector2(u1, v1))
+			st.add_vertex(b1)
+			st.set_uv(Vector2(u0, v0))
+			st.add_vertex(a0)
+			st.set_uv(Vector2(u1, v1))
+			st.add_vertex(b1)
+			st.set_uv(Vector2(u1, v0))
+			st.add_vertex(a1)
+	st.generate_normals()
+	if _jet_shader == null:
+		_jet_shader = Shader.new()
+		_jet_shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+uniform vec4 tint : source_color = vec4(0.3, 0.6, 1.0, 1.0);
+uniform float reveal = 1.0;
+uniform float spread_from = 1.0;
+uniform float length_m = 30.0;
+uniform float speed = 12.0;
+uniform float foam = 0.0;
+varying float spray;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+	vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+void vertex() {
+	spray = smoothstep(spread_from, 1.0, UV.y);
+	// the coherent jet ripples a little, the spray boils
+	float w = sin(UV.y * length_m * 1.7 - TIME * speed) * 0.015 + (noise(vec2(UV.x * 6.0, UV.y * length_m * 0.8 - TIME * speed * 0.3)) - 0.5) * 0.45 * spray;
+	VERTEX += NORMAL * w;
+}
+void fragment() {
+	if (UV.y > reveal) { discard; }
+	// the head of the jet that is running out is torn and bright
+	float head = smoothstep(reveal - 0.04, reveal, UV.y) * step(reveal, 0.999);
+	vec2 q = vec2(UV.x * 8.0, UV.y * length_m * 0.6 - TIME * speed * 0.35);
+	float streak = noise(q) * 0.6 + noise(q * 2.7 + vec2(3.1, 0.0)) * 0.4;
+	float edge = clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
+	float fres = pow(1.0 - edge, 2.0);
+	vec3 water = mix(tint.rgb, vec3(0.93, 0.97, 1.0), 0.25 + 0.55 * spray + 0.25 * streak);
+	water = mix(water, vec3(1.0), foam * (0.6 + 0.3 * streak));
+	ALBEDO = water + fres * 0.35 + head * 0.4;
+	float holes = mix(1.0, smoothstep(0.25, 0.75, streak), spray * 0.85);
+	ALPHA = clamp((0.62 + 0.3 * fres) * mix(1.0, 0.5, spray) * holes, 0.0, 1.0);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = _jet_shader
+	mat.set_shader_parameter("tint", c)
+	mat.set_shader_parameter("spread_from", along[brk] / total)
+	mat.set_shader_parameter("length_m", total)
+	mat.set_shader_parameter("speed", clampf(total / 3.0, 6.0, 24.0))
+	mat.set_shader_parameter("foam", 1.0 if foam else 0.0)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	for p in pts:
+		_keep(p)
+	var tail: Array = []
+	var drop_col := Color(1, 1, 1) if foam else Color(0.88, 0.94, 1.0)
+	# the drops that drift off the spray, along the part of the path after the breakup
+	if brk < pts.size() - 1:
+		var n_pts := 96
+		var pos_img := Image.create_empty(n_pts, 1, false, Image.FORMAT_RGBF)
+		var dir_img := Image.create_empty(n_pts, 1, false, Image.FORMAT_RGBF)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(total * 100.0)
+		for k in n_pts:
+			var s := lerpf(along[brk], total, rng.randf())
+			var j := brk
+			while j < pts.size() - 2 and along[j + 1] < s:
+				j += 1
+			var f := (s - along[j]) / maxf(along[j + 1] - along[j], 0.001)
+			var p := pts[j].lerp(pts[j + 1], f)
+			var rr := lerpf(radii[j], radii[j + 1], f)
+			var off := Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)).normalized() * rr * rng.randf()
+			var p2 := p + off
+			pos_img.set_pixel(k, 0, Color(p2.x, p2.y, p2.z))
+			var dv := tangents[j].lerp(tangents[j + 1], f).normalized()
+			dir_img.set_pixel(k, 0, Color(dv.x, dv.y, dv.z))
+		var drift := GPUParticles3D.new()
+		var dm := ParticleProcessMaterial.new()
+		dm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_DIRECTED_POINTS
+		dm.emission_point_texture = ImageTexture.create_from_image(pos_img)
+		dm.emission_normal_texture = ImageTexture.create_from_image(dir_img)
+		dm.emission_point_count = n_pts
+		dm.direction = Vector3(1, 0, 0)
+		dm.spread = 25.0
+		dm.initial_velocity_min = 1.0
+		dm.initial_velocity_max = 4.0
+		dm.gravity = Vector3(0, -6.0, 0)
+		dm.damping_min = 0.5
+		dm.damping_max = 1.5
+		dm.scale_min = 0.6
+		dm.scale_max = 1.8
+		dm.scale_curve = _curve([[0.0, 0.5], [0.4, 1.0], [1.0, 1.4]])
+		dm.color_ramp = _ramp([[0.0, Color(drop_col, 0.0)], [0.15, Color(drop_col, 0.55)], [1.0, Color(drop_col, 0.0)]], false)
+		drift.process_material = dm
+		drift.draw_pass_1 = _particle_quad(false, 0.7 if not foam else 1.0)
+		drift.amount = clampi(int(80.0 + lpm / 8.0), 80, 500)
+		drift.lifetime = 1.1
+		drift.local_coords = false
+		drift.visibility_aabb = AABB(pts[0] - Vector3.ONE * (total + 10.0), Vector3.ONE * 2.0 * (total + 10.0))
+		drift.emitting = false
+		add_child(drift)
+		tail.append(drift)
+	# the mist at the nozzle
+	var mist := GPUParticles3D.new()
+	mist.position = pts[0]
+	var mm := ParticleProcessMaterial.new()
+	mm.direction = tangents[0]
+	mm.spread = 20.0
+	mm.initial_velocity_min = 0.5
+	mm.initial_velocity_max = 2.0
+	mm.gravity = Vector3(0, -0.5, 0)
+	mm.scale_min = 0.5
+	mm.scale_max = 1.2
+	mm.color_ramp = _ramp([[0.0, Color(drop_col, 0.35)], [1.0, Color(drop_col, 0.0)]], false)
+	mist.process_material = mm
+	mist.draw_pass_1 = _particle_quad(false, 0.6)
+	mist.amount = 24
+	mist.lifetime = 0.8
+	mist.emitting = false
+	add_child(mist)
+	tail.append(mist)
+	# the splash where the jet lands: drops thrown back and up, and a cloud of mist that rolls away
+	var end := pts[pts.size() - 1]
+	var dirv := tangents[pts.size() - 1]
+	var splash := GPUParticles3D.new()
+	splash.position = end
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = (-dirv + Vector3.UP * 1.2).normalized()
+	pm.spread = 70.0
+	pm.initial_velocity_min = 2.0
+	pm.initial_velocity_max = 6.0
+	pm.gravity = Vector3(0, -9.8, 0)
+	pm.scale_min = 0.3
+	pm.scale_max = 1.0
+	pm.color_ramp = _ramp([[0.0, Color(drop_col, 0.95)], [1.0, Color(drop_col, 0.0)]], false)
+	splash.process_material = pm
+	splash.draw_pass_1 = _particle_quad(false, 0.9 if foam else 0.4)
+	splash.amount = clampi(int(60.0 + lpm / 10.0), 60, 400)
+	splash.lifetime = 1.0
+	splash.emitting = false
+	add_child(splash)
+	tail.append(splash)
+	var cloud := GPUParticles3D.new()
+	cloud.position = end
+	var cm := ParticleProcessMaterial.new()
+	cm.direction = Vector3.UP
+	cm.spread = 80.0
+	cm.initial_velocity_min = 0.3
+	cm.initial_velocity_max = 1.2
+	cm.gravity = Vector3(0, 0.15, 0)
+	cm.damping_min = 0.3
+	cm.damping_max = 0.6
+	cm.scale_min = 1.5
+	cm.scale_max = 3.5
+	cm.scale_curve = _curve([[0.0, 0.4], [1.0, 1.6]])
+	cm.color_ramp = _ramp([[0.0, Color(drop_col, 0.0)], [0.2, Color(drop_col, 0.3)], [1.0, Color(drop_col, 0.0)]], false)
+	cloud.process_material = cm
+	cloud.draw_pass_1 = _particle_quad(false, 1.6)
+	cloud.amount = clampi(int(16.0 + lpm / 60.0), 16, 60)
+	cloud.lifetime = 2.5
+	cloud.emitting = false
+	add_child(cloud)
+	tail.append(cloud)
+	var delay := float(it.get("delay", 0.0))
+	_anim.append({"node": mi, "kind": "reveal", "mat": mat, "delay": delay, "dur": clampf(total / 25.0, 0.6, 3.0),
+		"tail": tail, "cycle": _msg_cycle})
+	# the sounds: the jet at the nozzle and the water landing, louder with the flow
+	var loud := clampf(linear_to_db(lpm / 1000.0), -12.0, 6.0)
+	_loop_sound("monitor" if monitor else "water", pts[0], loud, 6.0 if monitor else 4.0, mi)
+	_loop_sound("splash", end, loud - 3.0, 5.0, mi)
+	var text := str(it.get("text", ""))
+	if text != "":
+		var top := pts[0]
+		for p in pts:
+			if p.y > top.y:
+				top = p
+		_label(text, top + Vector3(0, 1.5, 0), c, int(it.get("size", 30)))
+
+
+## The water of a spray nozzle or a sprinkler (drops in a cone, a see-through cone and the mist below it), or the foam
+## a chamber pours into a tank (slow white blobs), from a point along a direction, with its sound.
+func _watercone(it: Dictionary) -> void:
+	var at := SceneBuilder.vec(it.get("at", [0, 0, 0]))
+	var d := SceneBuilder.dir(it.get("dir", [0, 0, -1]))
+	var foam := bool(it.get("foam", false))
+	var length := maxf(float(it.get("length", 2000)) * MM, 0.5)
+	var half := deg_to_rad(clampf(float(it.get("angle", 50)) * 0.5, 2.0, 80.0))
+	var col := Color(1, 1, 1) if foam else Color(0.85, 0.93, 1.0)
+	var p := GPUParticles3D.new()
+	p.position = at
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = d
+	pm.spread = rad_to_deg(half)
+	var v := 1.5 if foam else sqrt(2.0 * 9.8 * length) + 3.0
+	pm.initial_velocity_min = 0.6 * v
+	pm.initial_velocity_max = v
+	pm.gravity = Vector3(0, -3.0 if foam else -9.8, 0)
+	pm.scale_min = 0.3
+	pm.scale_max = 1.6 if foam else 0.9
+	pm.color_ramp = _ramp([[0.0, Color(col, 0.9)], [1.0, Color(col, 0.1)]], false)
+	p.process_material = pm
+	p.draw_pass_1 = _particle_quad(false, 0.6 if foam else 0.25)
+	p.amount = 80 if foam else 160
+	p.lifetime = clampf(length / maxf(v, 0.5), 0.4, 2.0)
+	p.preprocess = 1.0
+	add_child(p)
+	# the cone of the spray (or the pour of the foam), see-through, so that it shows from afar
+	_part_cone(at, d.normalized(), length, maxf(length * tan(half), 0.2), _glow(col, 0.22))
+	if not foam:
+		var mist := GPUParticles3D.new()
+		mist.position = at + d.normalized() * length
+		var mm := ParticleProcessMaterial.new()
+		mm.direction = Vector3.UP
+		mm.spread = 90.0
+		mm.initial_velocity_min = 0.2
+		mm.initial_velocity_max = 0.8
+		mm.gravity = Vector3(0, 0.1, 0)
+		mm.scale_min = 1.0
+		mm.scale_max = 2.2
+		mm.color_ramp = _ramp([[0.0, Color(col, 0.0)], [0.3, Color(col, 0.25)], [1.0, Color(col, 0.0)]], false)
+		mist.process_material = mm
+		mist.draw_pass_1 = _particle_quad(false, 1.2)
+		mist.amount = 14
+		mist.lifetime = 2.0
+		mist.preprocess = 1.0
+		add_child(mist)
+	if bool(it.get("sound", false)):
+		_loop_sound("foam" if foam else "spray", at, -4.0, 3.0, p)
+	_keep(at)
 
 ## A label in space, in its colour.
 func _text_item(it: Dictionary) -> void:
@@ -1696,6 +2024,7 @@ static func _along(d: Vector3) -> Basis:
 # --- animation ---------------------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
+	_update_sounds()
 	if playing:
 		_clock += _delta * speed
 		if not loop and _period > 0.0 and _clock >= _period:
@@ -1718,6 +2047,15 @@ func _process(_delta: float) -> void:
 				for n in a["nodes"]:
 					if is_instance_valid(n):
 						n.visible = shown
+			"reveal":
+				# a jet runs out from its nozzle along its path in "dur" seconds once its delay has passed
+				var cyc_r := float(a["cycle"])
+				var tr := fmod(t, cyc_r) if cyc_r > 0.0 else t
+				var kr := clampf((tr - float(a["delay"])) / float(a["dur"]), 0.0, 1.0) if animate else 1.0
+				(a["mat"] as ShaderMaterial).set_shader_parameter("reveal", kr)
+				for sp in a["tail"]:
+					if is_instance_valid(sp):
+						(sp as GPUParticles3D).emitting = kr >= 1.0
 			"spread":
 				# the cloud grows from the leak to its extent in "grow" seconds, holds, and starts again
 				var grow := float(a["grow"])
@@ -1769,6 +2107,8 @@ func _animation_length(cycle: float) -> float:
 				length = maxf(length, float(a["cycle"]) if float(a["cycle"]) > 0.0 else float(a["delay"]) + 4.0)
 			"spread":
 				length = maxf(length, float(a["grow"]) + float(a["hold"]))
+			"reveal":
+				length = maxf(length, float(a["delay"]) + float(a["dur"]) + 4.0)
 			"fireball":
 				length = maxf(length, float(a["t"]) + 2.0)
 			"puff":
@@ -2090,3 +2430,195 @@ func _handle_detector(event: InputEvent) -> bool:
 				node.position = _drag_offset
 		return true
 	return false
+
+
+# --- the sounds of fires and water (no recordings) -----------------------------------------------
+
+## The volume the user set for the plant's sounds (0 with the sound off).
+func _gain() -> float:
+	var env = main.surroundings if main != null else null
+	if env == null:
+		return 1.0
+	return float(env.volume) if bool(env.sound_on) else 0.0
+
+
+## A looping sound at a place of the effect, heard louder near it: it plays while the node it belongs to shows (a jet
+## after its delay) and the playback runs, at the user's volume.
+func _loop_sound(kind: String, at: Vector3, db: float, unit: float, node: Node3D = null) -> void:
+	var p := AudioStreamPlayer3D.new()
+	p.stream = _sound(kind)
+	p.unit_size = unit
+	p.max_distance = unit * 25.0
+	p.position = at
+	p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+	add_child(p)
+	_loops.append({"p": p, "db": db, "node": node})
+
+
+## Starts, stops and sets the volume of the looping sounds, once a frame.
+func _update_sounds() -> void:
+	if _loops.is_empty():
+		return
+	var g := _gain()
+	for e in _loops:
+		var p: AudioStreamPlayer3D = e["p"]
+		if not is_instance_valid(p):
+			continue
+		var n = e["node"]
+		var shown: bool = n == null or (is_instance_valid(n) and (n as Node3D).is_visible_in_tree())
+		var want := shown and playing and g > 0.01
+		if want and not p.playing:
+			p.play(randf() * 1.5)
+		elif not want and p.playing:
+			p.stop()
+		p.volume_db = float(e["db"]) + linear_to_db(maxf(g, 0.001))
+
+
+## The sound of a kind, made once.
+static func _sound(kind: String) -> AudioStreamWAV:
+	if not _snd.has(kind):
+		match kind:
+			"fire":
+				_snd[kind] = _fire_sound(false)
+			"jetfire":
+				_snd[kind] = _fire_sound(true)
+			"water":
+				_snd[kind] = _water_sound(false)
+			"monitor":
+				_snd[kind] = _water_sound(true)
+			"splash":
+				_snd[kind] = _splash_sound()
+			"spray":
+				_snd[kind] = _spray_sound(false)
+			"foam":
+				_snd[kind] = _spray_sound(true)
+	return _snd[kind]
+
+
+## Samples that join at the ends without a click: the last part fades into the first.
+static func _seamless(s: PackedFloat32Array, fade: int) -> PackedFloat32Array:
+	var n := s.size() - fade
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		out[i] = s[i]
+	for i in fade:
+		var k := float(i) / float(fade)
+		out[i] = s[n + i] * (1.0 - k) + s[i] * k
+	var peak := 0.0
+	for v in out:
+		peak = maxf(peak, absf(v))
+	if peak > 0.0:
+		for i in n:
+			out[i] = out[i] / peak * 0.85
+	return out
+
+
+## A fire: the low roar of the flame breathing, with the cracks and pops of a burning pool; a jet fire roars higher and
+## steadier, like a torch. Three seconds that loop.
+static func _fire_sound(jet: bool) -> AudioStreamWAV:
+	var rate := 22050
+	var fade := 2205
+	var n := rate * 3 + fade
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 71 if jet else 70
+	var low := 0.0
+	var mid := 0.0
+	var crack := 0.0
+	var hp := 0.0
+	for i in n:
+		var t := float(i) / rate
+		var w := rng.randf_range(-1.0, 1.0)
+		low = 0.985 * low + 0.015 * w
+		mid = 0.8 * mid + 0.2 * w
+		var breath := 0.75 + 0.25 * sin(TAU * 0.7 * t) * sin(TAU * 0.31 * t + 1.0)
+		var v: float
+		if jet:
+			v = (2.2 * low + 0.55 * mid) * (0.9 + 0.1 * sin(TAU * 6.0 * t))
+		else:
+			if rng.randf() < 0.0009:
+				crack = rng.randf_range(0.4, 1.0)
+			crack *= 0.93
+			hp = w - mid
+			v = 2.6 * low * breath + 0.25 * mid * breath + crack * hp
+		s[i] = v
+	return PlantLife._wav(_seamless(s, fade), rate)
+
+
+## A water jet: the hiss of the stream leaving the nozzle and the rush of the spray; a monitor is heavier, with more of
+## the low rush. Two seconds that loop.
+static func _water_sound(monitor: bool) -> AudioStreamWAV:
+	var rate := 22050
+	var fade := 2205
+	var n := rate * 2 + fade
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 81 if monitor else 80
+	var lp1 := 0.0
+	var lp2 := 0.0
+	var low := 0.0
+	for i in n:
+		var t := float(i) / rate
+		var w := rng.randf_range(-1.0, 1.0)
+		lp1 = 0.55 * lp1 + 0.45 * w
+		lp2 = 0.92 * lp2 + 0.08 * w
+		low = 0.98 * low + 0.02 * w
+		var hiss := lp1 - lp2
+		var flutter := 0.88 + 0.12 * sin(TAU * 3.0 * t + sin(TAU * 0.5 * t))
+		s[i] = (hiss * (0.8 if monitor else 1.0) + lp2 * (0.9 if monitor else 0.45) + low * (2.2 if monitor else 0.6)) * flutter
+	return PlantLife._wav(_seamless(s, fade), rate)
+
+
+## The water landing: the patter of drops on steel and the ground, over a soft rush. Two seconds that loop.
+static func _splash_sound() -> AudioStreamWAV:
+	var rate := 22050
+	var fade := 2205
+	var n := rate * 2 + fade
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 82
+	var lp := 0.0
+	var drops: Array = []
+	for i in n:
+		var t := float(i) / rate
+		if rng.randf() < 0.012:
+			drops.append([t, rng.randf_range(1400.0, 4200.0), rng.randf_range(0.2, 0.7)])
+		var v := 0.0
+		var keep: Array = []
+		for d in drops:
+			var age: float = t - float(d[0])
+			if age < 0.03:
+				v += float(d[2]) * sin(TAU * float(d[1]) * age) * exp(-age * 160.0)
+				keep.append(d)
+		drops = keep
+		lp = 0.7 * lp + 0.3 * rng.randf_range(-1.0, 1.0)
+		s[i] = v + 0.35 * lp
+	return PlantLife._wav(_seamless(s, fade), rate)
+
+
+## A water spray (a deluge or sprinkler head): a soft fine hiss; foam pouring into a tank is lower and gurgles.
+## Two seconds that loop.
+static func _spray_sound(foam: bool) -> AudioStreamWAV:
+	var rate := 22050
+	var fade := 2205
+	var n := rate * 2 + fade
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 84 if foam else 83
+	var lp1 := 0.0
+	var lp2 := 0.0
+	for i in n:
+		var t := float(i) / rate
+		var w := rng.randf_range(-1.0, 1.0)
+		lp1 = 0.3 * lp1 + 0.7 * w
+		lp2 = 0.96 * lp2 + 0.04 * w
+		if foam:
+			s[i] = 2.0 * lp2 * (0.7 + 0.3 * sin(TAU * 2.3 * t + 3.0 * sin(TAU * 0.4 * t)))
+		else:
+			s[i] = (lp1 - lp2) * 0.9 + 0.3 * lp2
+	return PlantLife._wav(_seamless(s, fade), rate)
