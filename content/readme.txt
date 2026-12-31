@@ -48,6 +48,7 @@ Version 11.2.0
 - [NEW] Process Safety (Plus): search box, Excel-like column filters, a Columns menu to show and hide columns, and Clear filters over the tables of the PrHA, HAZOP, LOPA and MOC windows, and column widths the user can drag; the hidden columns and the widths are saved in the simulation file
 - [NEW] Process Safety (Plus): fire fighting of a PrHA fire in DWSIM 3D: the network solves the fire's outlets open, water jets follow from the nozzle pressure (Trettel and Ezekoye, 2015), foam jets from Hou et al. (2021), hoses run round the obstacles, monitors aim at the items they cool and fixed sprays work over their items, animated and with sound
 - [NEW] Pipe Network (Plus): Show the Selected in 3D for fire scenarios, and the Foam Jet and manufacturer range table fields of a fire outlet
+- [NEW] Pipe Network (Plus): manufacturer curve of flow against pressure for a fire outlet, and the pressure loss of a monitor body in series before the nozzle
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA
 - [NEW] User Guide: sections on the fire fighting in 3D of the PrHA and of the fire scenarios of the network
