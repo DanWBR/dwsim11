@@ -21602,257 +21602,257 @@ msgstr "GetReactionParameters belum diimplementasikan."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 msgid "Zone"
-msgstr ""
+msgstr "Zona"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: a stream around the unit couldn't be evaluated, so its exergy balance is incomplete."
-msgstr ""
+msgstr "{0}: sebuah aliran di sekitar unit tidak dapat dievaluasi, sehingga neraca eksergi unit tidak lengkap."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the irreversibility from the exergy balance ({1:N3} kW) differs from the one from the entropy balance ({2:N3} kW). Check that the unit's energy streams are complete; a heat loss to the environment also makes the two differ."
-msgstr ""
+msgstr "{0}: ireversibilitas dari neraca eksergi ({1:N3} kW) berbeda dari ireversibilitas dari neraca entropi ({2:N3} kW). Periksa apakah aliran energi unit sudah lengkap; kehilangan panas ke lingkungan juga membuat keduanya berbeda."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the temperature of this heat flow isn't set, so the analysis takes the mean temperature of the process stream of the unit, and the heat transfer loss of the unit isn't counted. Enter the temperature of the heating or cooling medium."
-msgstr ""
+msgstr "{0}: suhu aliran panas ini tidak ditetapkan, sehingga analisis memakai suhu rata-rata aliran proses unit, dan kehilangan perpindahan panas unit tidak dihitung. Masukkan suhu media pemanas atau pendingin."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the temperature of this heat flow couldn't be found, so its exergy is counted as zero. Enter the temperature of the heating or cooling medium."
-msgstr ""
+msgstr "{0}: suhu aliran panas ini tidak dapat ditemukan, sehingga ekserginya dihitung nol. Masukkan suhu media pemanas atau pendingin."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low conversion"
-msgstr ""
+msgstr "Konversi rendah"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Recycle the feed that didn't convert."
-msgstr ""
+msgstr "Daur ulang umpan yang tidak terkonversi."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Exothermic reaction"
-msgstr ""
+msgstr "Reaksi eksotermik"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Raise the temperature."
-msgstr ""
+msgstr "Naikkan suhu."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Endothermic reaction"
-msgstr ""
+msgstr "Reaksi endotermik"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Reduce the temperature."
-msgstr ""
+msgstr "Turunkan suhu."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Temperature difference between the cold feed and the hot reaction medium"
-msgstr ""
+msgstr "Perbedaan suhu antara umpan dingin dan media reaksi panas"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Preheat the feed."
-msgstr ""
+msgstr "Panaskan umpan terlebih dahulu."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Concentration gradients"
-msgstr ""
+msgstr "Gradien konsentrasi"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Increase the number of reaction stages as much as possible."
-msgstr ""
+msgstr "Tambah jumlah tahap reaksi sebanyak mungkin."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mixing of streams"
-msgstr ""
+msgstr "Pencampuran aliran"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix as uniformly as possible."
-msgstr ""
+msgstr "Campur serata mungkin."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use an intermediate reboiler, and partition the driving force equally."
-msgstr ""
+msgstr "Gunakan reboiler antara, dan bagi gaya dorong secara merata."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Improper separation sequence"
-msgstr ""
+msgstr "Urutan pemisahan yang tidak tepat"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the distillation sequence."
-msgstr ""
+msgstr "Optimalkan urutan distilasi."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Pressure drop and mechanical friction"
-msgstr ""
+msgstr "Penurunan tekanan dan gesekan mekanis"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the hydraulics of the column."
-msgstr ""
+msgstr "Optimalkan hidraulika kolom."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mass transfer between bubbles and liquid on the tray"
-msgstr ""
+msgstr "Perpindahan massa antara gelembung dan cairan pada tray"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Thermal gradients"
-msgstr ""
+msgstr "Gradien termal"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Introduce the feed on the proper tray, or split the feed."
-msgstr ""
+msgstr "Masukkan umpan pada tray yang tepat, atau bagi umpan."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Temperature difference"
-msgstr ""
+msgstr "Perbedaan suhu"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use as low a driving force as possible."
-msgstr ""
+msgstr "Gunakan gaya dorong serendah mungkin."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Non-uniform gradient"
-msgstr ""
+msgstr "Gradien tidak seragam"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use a uniform gradient."
-msgstr ""
+msgstr "Gunakan gradien yang seragam."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Reduce the number of baffles."
-msgstr ""
+msgstr "Kurangi jumlah baffle."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low heat transfer"
-msgstr ""
+msgstr "Perpindahan panas rendah"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the flow velocity."
-msgstr ""
+msgstr "Optimalkan kecepatan aliran."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Refrigeration"
-msgstr ""
+msgstr "Refrigerasi"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Minimize the use of sub-ambient systems, and replace them with cooling water."
-msgstr ""
+msgstr "Minimalkan penggunaan sistem di bawah suhu lingkungan, dan ganti dengan air pendingin."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Thermal difference"
-msgstr ""
+msgstr "Perbedaan termal"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use a level as high as possible."
-msgstr ""
+msgstr "Gunakan tingkat setinggi mungkin."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use of external utilities"
-msgstr ""
+msgstr "Penggunaan utilitas eksternal"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Maximize the generation of process steam."
-msgstr ""
+msgstr "Maksimalkan pembangkitan uap proses."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Replace the valve with a steam turbine, when the temperature is above the ambient one."
-msgstr ""
+msgstr "Ganti katup dengan turbin uap, bila suhu di atas suhu lingkungan."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Hot inlet streams"
-msgstr ""
+msgstr "Aliran masuk panas"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Lower the temperature of the inlet streams, or between the stages with an intercooler."
-msgstr ""
+msgstr "Turunkan suhu aliran masuk, atau di antara tahap dengan intercooler."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low temperature of the steam"
-msgstr ""
+msgstr "Suhu uap rendah"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use an inter-heater (super-heater) between the stages."
-msgstr ""
+msgstr "Gunakan pemanas antara (superheater) di antara tahap."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Hydraulic friction"
-msgstr ""
+msgstr "Gesekan hidraulik"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the hydraulics of the system."
-msgstr ""
+msgstr "Optimalkan hidraulika sistem."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix at the same temperature."
-msgstr ""
+msgstr "Campur pada suhu yang sama."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Pressure difference"
-msgstr ""
+msgstr "Perbedaan tekanan"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix at the same pressure."
-msgstr ""
+msgstr "Campur pada tekanan yang sama."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Composition difference"
-msgstr ""
+msgstr "Perbedaan komposisi"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix streams of compositions as close as possible."
-msgstr ""
+msgstr "Campur aliran dengan komposisi sedekat mungkin."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "Stream {0} has not been calculated, so its exergy can't be calculated either. Solve the flowsheet first."
-msgstr ""
+msgstr "Aliran {0} belum dihitung, sehingga ekserginya juga tidak dapat dihitung. Selesaikan diagram alir terlebih dahulu."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "Stream {0} doesn't have a property package, so its exergy can't be calculated."
-msgstr ""
+msgstr "Aliran {0} tidak memiliki paket properti, sehingga ekserginya tidak dapat dihitung."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because DWSIM doesn't calculate the chemical exergy of ions."
-msgstr ""
+msgstr "{0}: eksergi kimia {1} tidak disertakan, karena DWSIM tidak menghitung eksergi kimia ion."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the compound doesn't have a formula that DWSIM can read."
-msgstr ""
+msgstr "{0}: eksergi kimia {1} tidak disertakan, karena senyawa tidak memiliki rumus yang dapat dibaca DWSIM."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the compound doesn't have a Gibbs energy of formation."
-msgstr ""
+msgstr "{0}: eksergi kimia {1} tidak disertakan, karena senyawa tidak memiliki energi Gibbs pembentukan."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the element table doesn't list {2}."
-msgstr ""
+msgstr "{0}: eksergi kimia {1} tidak disertakan, karena tabel unsur tidak mencantumkan {2}."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the stream has a solid phase at T0 and P0, and its chemical exergy is left out."
-msgstr ""
+msgstr "{0}: aliran memiliki fase padat pada T0 dan P0, dan eksergi kimianya tidak disertakan."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the standard chemical exergy of {1} stays at 298.15 K, because the element table doesn't give the enthalpy of devaluation of {2}."
-msgstr ""
+msgstr "{0}: eksergi kimia standar {1} tetap pada 298,15 K, karena tabel unsur tidak memberikan entalpi devaluasi {2}."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the property package didn't return its fugacity at T0 and P0."
-msgstr ""
+msgstr "{0}: eksergi kimia {1} tidak disertakan, karena paket properti tidak mengembalikan fugasitasnya pada T0 dan P0."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: T0 differs from 298.15 K, so the standard chemical exergies were corrected with eq. A.14 of Kotas, which is exact only for an ideal gas."
-msgstr ""
+msgstr "{0}: T0 berbeda dari 298,15 K, sehingga eksergi kimia standar dikoreksi dengan pers. A.14 dari Kotas, yang hanya tepat untuk gas ideal."
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/BaseFlashAlgorithm.vb
 msgid "Flash specification set not supported."
@@ -30241,47 +30241,47 @@ msgstr "Tinggi dasar bejana di atas permukaan tanah; hanya luas basah di bawah 7
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Fire on the outside of the wall by equation (A.1) of API 521 Annex A, q = sigma (alpha eps_f T_f^4 - eps_s T_s^4) + h (T_g - T_s), on the wetted and the dry wall; the wall conducts the heat to the content. It takes the place of the Fire Case (API 521)"
-msgstr ""
+msgstr "Api di sisi luar dinding menurut persamaan (A.1) Lampiran A API 521, q = sigma (alpha eps_f T_f^4 - eps_s T_s^4) + h (T_g - T_s), pada dinding basah dan dinding kering; dinding menghantarkan panas ke isi. Menggantikan Fire Case (API 521)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Emissivity of the flame, eps_f in equation (A.1) of API 521 (0.75 for the surface average of an open pool fire, Table A.3)"
-msgstr ""
+msgstr "Emisivitas nyala, eps_f dalam persamaan (A.1) API 521 (0,75 untuk rata-rata permukaan kebakaran kolam terbuka, Tabel A.3)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Convective heat transfer coefficient between the fire gases and the wall, h in equation (A.1) of API 521, W/m2.K"
-msgstr ""
+msgstr "Koefisien perpindahan panas konveksi antara gas api dan dinding, h dalam persamaan (A.1) API 521, W/m2.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Temperature of the combustion gases flowing over the wall, T_g in equation (A.1) of API 521"
-msgstr ""
+msgstr "Suhu gas pembakaran yang mengalir di atas dinding, T_g dalam persamaan (A.1) API 521"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Temperature of the fire, T_f in equation (A.1) of API 521"
-msgstr ""
+msgstr "Suhu api, T_f dalam persamaan (A.1) API 521"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Emissivity and absorptivity of the outer surface, eps_s and alpha in equation (A.1) of API 521 (0.75 in Tables A.3 and A.5)"
-msgstr ""
+msgstr "Emisivitas dan absorptivitas permukaan luar, eps_s dan alpha dalam persamaan (A.1) API 521 (0,75 dalam Tabel A.3 dan A.5)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Fraction of the wall area inside the fire, 0 to 1; the rest of the wall exchanges heat with the ambient"
-msgstr ""
+msgstr "Fraksi luas dinding di dalam api, 0 sampai 1; sisa dinding bertukar panas dengan lingkungan"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Thickness of the passive fire protection on the outside of the wall, m (0 = bare wall)"
-msgstr ""
+msgstr "Tebal proteksi kebakaran pasif di sisi luar dinding, m (0 = dinding tanpa pelindung)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Thermal conductivity of the passive fire protection, W/m.K"
-msgstr ""
+msgstr "Konduktivitas termal proteksi kebakaran pasif, W/m.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Unit mass of the passive fire protection, kg/m3"
-msgstr ""
+msgstr "Massa jenis proteksi kebakaran pasif, kg/m3"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Specific heat of the passive fire protection, J/kg.K"
-msgstr ""
+msgstr "Panas jenis proteksi kebakaran pasif, J/kg.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Wall area in contact with liquid (read-only)"

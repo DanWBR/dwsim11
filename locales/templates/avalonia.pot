@@ -2191,7 +2191,7 @@ msgstr ""
 msgid "Stages to column"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Results"
 msgstr ""
 
@@ -2410,7 +2410,7 @@ msgstr ""
 msgid "Data available"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Warnings"
 msgstr ""
 
@@ -3421,12 +3421,16 @@ msgid "Press Calculate to see the losses."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
-#, csharp-format
-msgid "Unit operations ({0})"
+msgid "Defect: the share of the zone's exergy input that the unit destroys. Simple: exergy out over exergy in. Rational: desired effect over the exergy used, blank for units without a desired effect."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
-msgid "Defect: the share of the zone's exergy input that the unit destroys. Simple: exergy out over exergy in. Rational: desired effect over the exergy used, blank for units without a desired effect."
+msgid "Zone"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+#, csharp-format
+msgid "Unit operations ({0})"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
@@ -3434,8 +3438,24 @@ msgid "Ways to reduce the losses"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Unit operations"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Losses chart"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Material streams"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Material streams (exergy in {0})"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Energy streams"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
@@ -3505,6 +3525,10 @@ msgid "Efficiency with the external losses"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "The calculation didn't give any warning."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Internal (irreversibility)"
 msgstr ""
 
@@ -3553,15 +3577,7 @@ msgid "Reference environment"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
-msgid "Zone"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Waste streams"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
-msgid "Energy streams"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs

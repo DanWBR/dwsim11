@@ -21602,257 +21602,257 @@ msgstr "GetReactionParameters 未实现。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 msgid "Zone"
-msgstr ""
+msgstr "区域"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: a stream around the unit couldn't be evaluated, so its exergy balance is incomplete."
-msgstr ""
+msgstr "{0}：该单元周围有一个物流无法评估，因此其㶲平衡不完整。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the irreversibility from the exergy balance ({1:N3} kW) differs from the one from the entropy balance ({2:N3} kW). Check that the unit's energy streams are complete; a heat loss to the environment also makes the two differ."
-msgstr ""
+msgstr "{0}：由㶲平衡得到的不可逆损失（{1:N3} kW）与由熵平衡得到的（{2:N3} kW）不同。请检查该单元的能流是否完整；向环境的热损失也会使两者不同。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the temperature of this heat flow isn't set, so the analysis takes the mean temperature of the process stream of the unit, and the heat transfer loss of the unit isn't counted. Enter the temperature of the heating or cooling medium."
-msgstr ""
+msgstr "{0}：此热流的温度未设定，因此分析采用该单元工艺物流的平均温度，且不计入该单元的传热损失。请输入加热或冷却介质的温度。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the temperature of this heat flow couldn't be found, so its exergy is counted as zero. Enter the temperature of the heating or cooling medium."
-msgstr ""
+msgstr "{0}：找不到此热流的温度，因此其㶲按零计。请输入加热或冷却介质的温度。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low conversion"
-msgstr ""
+msgstr "转化率低"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Recycle the feed that didn't convert."
-msgstr ""
+msgstr "将未转化的进料循环。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Exothermic reaction"
-msgstr ""
+msgstr "放热反应"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Raise the temperature."
-msgstr ""
+msgstr "提高温度。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Endothermic reaction"
-msgstr ""
+msgstr "吸热反应"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Reduce the temperature."
-msgstr ""
+msgstr "降低温度。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Temperature difference between the cold feed and the hot reaction medium"
-msgstr ""
+msgstr "冷进料与热反应介质之间的温差"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Preheat the feed."
-msgstr ""
+msgstr "预热进料。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Concentration gradients"
-msgstr ""
+msgstr "浓度梯度"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Increase the number of reaction stages as much as possible."
-msgstr ""
+msgstr "尽可能增加反应级数。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mixing of streams"
-msgstr ""
+msgstr "物流混合"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix as uniformly as possible."
-msgstr ""
+msgstr "尽可能均匀地混合。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use an intermediate reboiler, and partition the driving force equally."
-msgstr ""
+msgstr "使用中间再沸器，并平均分配推动力。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Improper separation sequence"
-msgstr ""
+msgstr "分离顺序不当"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the distillation sequence."
-msgstr ""
+msgstr "优化精馏顺序。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Pressure drop and mechanical friction"
-msgstr ""
+msgstr "压降和机械摩擦"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the hydraulics of the column."
-msgstr ""
+msgstr "优化塔的水力学。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mass transfer between bubbles and liquid on the tray"
-msgstr ""
+msgstr "塔板上气泡与液体之间的传质"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Thermal gradients"
-msgstr ""
+msgstr "温度梯度"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Introduce the feed on the proper tray, or split the feed."
-msgstr ""
+msgstr "在合适的塔板进料，或将进料分流。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Temperature difference"
-msgstr ""
+msgstr "温差"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use as low a driving force as possible."
-msgstr ""
+msgstr "使用尽可能小的推动力。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Non-uniform gradient"
-msgstr ""
+msgstr "梯度不均匀"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use a uniform gradient."
-msgstr ""
+msgstr "使用均匀的梯度。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Reduce the number of baffles."
-msgstr ""
+msgstr "减少折流板数量。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low heat transfer"
-msgstr ""
+msgstr "传热不良"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the flow velocity."
-msgstr ""
+msgstr "优化流速。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Refrigeration"
-msgstr ""
+msgstr "制冷"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Minimize the use of sub-ambient systems, and replace them with cooling water."
-msgstr ""
+msgstr "尽量少用低于环境温度的系统，并用冷却水代替。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Thermal difference"
-msgstr ""
+msgstr "热差"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use a level as high as possible."
-msgstr ""
+msgstr "尽可能使用高的等级。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use of external utilities"
-msgstr ""
+msgstr "使用外部公用工程"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Maximize the generation of process steam."
-msgstr ""
+msgstr "尽量多产生工艺蒸汽。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Replace the valve with a steam turbine, when the temperature is above the ambient one."
-msgstr ""
+msgstr "当温度高于环境温度时，用蒸汽透平代替阀门。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Hot inlet streams"
-msgstr ""
+msgstr "热的入口物流"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Lower the temperature of the inlet streams, or between the stages with an intercooler."
-msgstr ""
+msgstr "降低入口物流的温度，或在级间用中间冷却器降温。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low temperature of the steam"
-msgstr ""
+msgstr "蒸汽温度低"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use an inter-heater (super-heater) between the stages."
-msgstr ""
+msgstr "在级间使用中间加热器（过热器）。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Hydraulic friction"
-msgstr ""
+msgstr "水力摩擦"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the hydraulics of the system."
-msgstr ""
+msgstr "优化系统的水力学。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix at the same temperature."
-msgstr ""
+msgstr "在相同温度下混合。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Pressure difference"
-msgstr ""
+msgstr "压力差"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix at the same pressure."
-msgstr ""
+msgstr "在相同压力下混合。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Composition difference"
-msgstr ""
+msgstr "组成差异"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix streams of compositions as close as possible."
-msgstr ""
+msgstr "混合组成尽可能接近的物流。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "Stream {0} has not been calculated, so its exergy can't be calculated either. Solve the flowsheet first."
-msgstr ""
+msgstr "物流 {0} 尚未计算，因此也无法计算其㶲。请先求解流程图。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "Stream {0} doesn't have a property package, so its exergy can't be calculated."
-msgstr ""
+msgstr "物流 {0} 没有物性包，因此无法计算其㶲。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because DWSIM doesn't calculate the chemical exergy of ions."
-msgstr ""
+msgstr "{0}：{1} 的化学㶲未计入，因为 DWSIM 不计算离子的化学㶲。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the compound doesn't have a formula that DWSIM can read."
-msgstr ""
+msgstr "{0}：{1} 的化学㶲未计入，因为该组分没有 DWSIM 能读取的化学式。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the compound doesn't have a Gibbs energy of formation."
-msgstr ""
+msgstr "{0}：{1} 的化学㶲未计入，因为该组分没有生成吉布斯能。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the element table doesn't list {2}."
-msgstr ""
+msgstr "{0}：{1} 的化学㶲未计入，因为元素表中没有 {2}。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the stream has a solid phase at T0 and P0, and its chemical exergy is left out."
-msgstr ""
+msgstr "{0}：该物流在 T0 和 P0 下有固相，其化学㶲未计入。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the standard chemical exergy of {1} stays at 298.15 K, because the element table doesn't give the enthalpy of devaluation of {2}."
-msgstr ""
+msgstr "{0}：{1} 的标准化学㶲保持在 298.15 K，因为元素表没有给出 {2} 的贬值焓。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the property package didn't return its fugacity at T0 and P0."
-msgstr ""
+msgstr "{0}：{1} 的化学㶲未计入，因为物性包没有返回其在 T0 和 P0 下的逸度。"
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: T0 differs from 298.15 K, so the standard chemical exergies were corrected with eq. A.14 of Kotas, which is exact only for an ideal gas."
-msgstr ""
+msgstr "{0}：T0 不等于 298.15 K，因此标准化学㶲已用 Kotas 的式 A.14 校正，该式仅对理想气体准确。"
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/BaseFlashAlgorithm.vb
 msgid "Flash specification set not supported."
@@ -30241,47 +30241,47 @@ msgstr "容器底部距地面的高度；只有距地面7.6 m以内的润湿面�
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Fire on the outside of the wall by equation (A.1) of API 521 Annex A, q = sigma (alpha eps_f T_f^4 - eps_s T_s^4) + h (T_g - T_s), on the wetted and the dry wall; the wall conducts the heat to the content. It takes the place of the Fire Case (API 521)"
-msgstr ""
+msgstr "按 API 521 附录 A 方程 (A.1) 计算壁面外侧的火灾，q = sigma (alpha eps_f T_f^4 - eps_s T_s^4) + h (T_g - T_s)，作用于润湿壁和干壁；壁面将热量传导给内容物。它取代 Fire Case (API 521)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Emissivity of the flame, eps_f in equation (A.1) of API 521 (0.75 for the surface average of an open pool fire, Table A.3)"
-msgstr ""
+msgstr "火焰发射率，API 521 方程 (A.1) 中的 eps_f（开放池火表面平均值为 0.75，表 A.3）"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Convective heat transfer coefficient between the fire gases and the wall, h in equation (A.1) of API 521, W/m2.K"
-msgstr ""
+msgstr "火焰气体与壁面之间的对流传热系数，API 521 方程 (A.1) 中的 h，W/m2.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Temperature of the combustion gases flowing over the wall, T_g in equation (A.1) of API 521"
-msgstr ""
+msgstr "流经壁面的燃烧气体温度，API 521 方程 (A.1) 中的 T_g"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Temperature of the fire, T_f in equation (A.1) of API 521"
-msgstr ""
+msgstr "火焰温度，API 521 方程 (A.1) 中的 T_f"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Emissivity and absorptivity of the outer surface, eps_s and alpha in equation (A.1) of API 521 (0.75 in Tables A.3 and A.5)"
-msgstr ""
+msgstr "外表面的发射率和吸收率，API 521 方程 (A.1) 中的 eps_s 和 alpha（表 A.3 和 A.5 中为 0.75）"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Fraction of the wall area inside the fire, 0 to 1; the rest of the wall exchanges heat with the ambient"
-msgstr ""
+msgstr "壁面处于火中的面积分数，0 至 1；其余壁面与环境换热"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Thickness of the passive fire protection on the outside of the wall, m (0 = bare wall)"
-msgstr ""
+msgstr "壁面外侧被动防火层的厚度，m（0 = 裸壁）"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Thermal conductivity of the passive fire protection, W/m.K"
-msgstr ""
+msgstr "被动防火层的导热系数，W/m.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Unit mass of the passive fire protection, kg/m3"
-msgstr ""
+msgstr "被动防火层的密度，kg/m3"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Specific heat of the passive fire protection, J/kg.K"
-msgstr ""
+msgstr "被动防火层的比热容，J/kg.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Wall area in contact with liquid (read-only)"

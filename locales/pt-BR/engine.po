@@ -21638,257 +21638,257 @@ msgstr "GetReactionParameters não implementado."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 msgid "Zone"
-msgstr ""
+msgstr "Zona"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: a stream around the unit couldn't be evaluated, so its exergy balance is incomplete."
-msgstr ""
+msgstr "{0}: uma corrente em torno da unidade não pôde ser avaliada, então o seu balanço de exergia está incompleto."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the irreversibility from the exergy balance ({1:N3} kW) differs from the one from the entropy balance ({2:N3} kW). Check that the unit's energy streams are complete; a heat loss to the environment also makes the two differ."
-msgstr ""
+msgstr "{0}: a irreversibilidade do balanço de exergia ({1:N3} kW) é diferente da do balanço de entropia ({2:N3} kW). Verifique se as correntes de energia da unidade estão completas; uma perda de calor para o ambiente também faz as duas serem diferentes."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the temperature of this heat flow isn't set, so the analysis takes the mean temperature of the process stream of the unit, and the heat transfer loss of the unit isn't counted. Enter the temperature of the heating or cooling medium."
-msgstr ""
+msgstr "{0}: a temperatura deste fluxo de calor não foi informada, então a análise usa a temperatura média da corrente de processo da unidade, e a perda na transferência de calor da unidade não é contada. Informe a temperatura do meio de aquecimento ou resfriamento."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyBalance.vb
 #, csharp-format
 msgid "{0}: the temperature of this heat flow couldn't be found, so its exergy is counted as zero. Enter the temperature of the heating or cooling medium."
-msgstr ""
+msgstr "{0}: a temperatura deste fluxo de calor não foi encontrada, então a sua exergia é contada como zero. Informe a temperatura do meio de aquecimento ou resfriamento."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low conversion"
-msgstr ""
+msgstr "Conversão baixa"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Recycle the feed that didn't convert."
-msgstr ""
+msgstr "Envie para reciclo a alimentação que não converteu."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Exothermic reaction"
-msgstr ""
+msgstr "Reação exotérmica"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Raise the temperature."
-msgstr ""
+msgstr "Aumente a temperatura."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Endothermic reaction"
-msgstr ""
+msgstr "Reação endotérmica"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Reduce the temperature."
-msgstr ""
+msgstr "Reduza a temperatura."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Temperature difference between the cold feed and the hot reaction medium"
-msgstr ""
+msgstr "Diferença de temperatura entre a alimentação fria e o meio reacional quente"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Preheat the feed."
-msgstr ""
+msgstr "Preaqueça a alimentação."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Concentration gradients"
-msgstr ""
+msgstr "Gradientes de concentração"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Increase the number of reaction stages as much as possible."
-msgstr ""
+msgstr "Aumente o número de estágios de reação o quanto for possível."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mixing of streams"
-msgstr ""
+msgstr "Mistura de correntes"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix as uniformly as possible."
-msgstr ""
+msgstr "Misture da forma mais uniforme possível."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use an intermediate reboiler, and partition the driving force equally."
-msgstr ""
+msgstr "Use um refervedor intermediário, e divida a força motriz em partes iguais."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Improper separation sequence"
-msgstr ""
+msgstr "Sequência de separação inadequada"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the distillation sequence."
-msgstr ""
+msgstr "Otimize a sequência de destilação."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Pressure drop and mechanical friction"
-msgstr ""
+msgstr "Queda de pressão e atrito mecânico"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the hydraulics of the column."
-msgstr ""
+msgstr "Otimize a hidráulica da coluna."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mass transfer between bubbles and liquid on the tray"
-msgstr ""
+msgstr "Transferência de massa entre as bolhas e o líquido no prato"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Thermal gradients"
-msgstr ""
+msgstr "Gradientes térmicos"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Introduce the feed on the proper tray, or split the feed."
-msgstr ""
+msgstr "Introduza a alimentação no prato adequado, ou divida a alimentação."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Temperature difference"
-msgstr ""
+msgstr "Diferença de temperatura"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use as low a driving force as possible."
-msgstr ""
+msgstr "Use uma força motriz a mais baixa possível."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Non-uniform gradient"
-msgstr ""
+msgstr "Gradiente não uniforme"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use a uniform gradient."
-msgstr ""
+msgstr "Use um gradiente uniforme."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Reduce the number of baffles."
-msgstr ""
+msgstr "Reduza o número de chicanas."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low heat transfer"
-msgstr ""
+msgstr "Transferência de calor baixa"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the flow velocity."
-msgstr ""
+msgstr "Otimize a velocidade de escoamento."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Refrigeration"
-msgstr ""
+msgstr "Refrigeração"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Minimize the use of sub-ambient systems, and replace them with cooling water."
-msgstr ""
+msgstr "Minimize o uso de sistemas abaixo da temperatura ambiente, e substitua-os por água de resfriamento."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Thermal difference"
-msgstr ""
+msgstr "Diferença térmica"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use a level as high as possible."
-msgstr ""
+msgstr "Use um nível o mais alto possível."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use of external utilities"
-msgstr ""
+msgstr "Uso de utilidades externas"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Maximize the generation of process steam."
-msgstr ""
+msgstr "Maximize a geração de vapor de processo."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Replace the valve with a steam turbine, when the temperature is above the ambient one."
-msgstr ""
+msgstr "Substitua a válvula por uma turbina a vapor, quando a temperatura estiver acima da ambiente."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Hot inlet streams"
-msgstr ""
+msgstr "Correntes de entrada quentes"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Lower the temperature of the inlet streams, or between the stages with an intercooler."
-msgstr ""
+msgstr "Reduza a temperatura das correntes de entrada, ou entre os estágios com um resfriador intermediário."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Low temperature of the steam"
-msgstr ""
+msgstr "Temperatura baixa do vapor"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Use an inter-heater (super-heater) between the stages."
-msgstr ""
+msgstr "Use um aquecedor intermediário (superaquecedor) entre os estágios."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Hydraulic friction"
-msgstr ""
+msgstr "Atrito hidráulico"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Optimize the hydraulics of the system."
-msgstr ""
+msgstr "Otimize a hidráulica do sistema."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix at the same temperature."
-msgstr ""
+msgstr "Misture na mesma temperatura."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Pressure difference"
-msgstr ""
+msgstr "Diferença de pressão"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix at the same pressure."
-msgstr ""
+msgstr "Misture na mesma pressão."
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Composition difference"
-msgstr ""
+msgstr "Diferença de composição"
 
 #: engine/DWSIM.Thermodynamics/Exergy/ExergyImprovementHints.vb
 msgid "Mix streams of compositions as close as possible."
-msgstr ""
+msgstr "Misture correntes de composições o mais próximas possível."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "Stream {0} has not been calculated, so its exergy can't be calculated either. Solve the flowsheet first."
-msgstr ""
+msgstr "A corrente {0} não foi calculada, então a sua exergia também não pode ser calculada. Resolva o fluxograma primeiro."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "Stream {0} doesn't have a property package, so its exergy can't be calculated."
-msgstr ""
+msgstr "A corrente {0} não tem um pacote de propriedades, então a sua exergia não pode ser calculada."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because DWSIM doesn't calculate the chemical exergy of ions."
-msgstr ""
+msgstr "{0}: a exergia química de {1} fica de fora, porque o DWSIM não calcula a exergia química de íons."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the compound doesn't have a formula that DWSIM can read."
-msgstr ""
+msgstr "{0}: a exergia química de {1} fica de fora, porque o componente não tem uma fórmula que o DWSIM consiga ler."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the compound doesn't have a Gibbs energy of formation."
-msgstr ""
+msgstr "{0}: a exergia química de {1} fica de fora, porque o componente não tem uma energia de Gibbs de formação."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the element table doesn't list {2}."
-msgstr ""
+msgstr "{0}: a exergia química de {1} fica de fora, porque a tabela de elementos não lista {2}."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the stream has a solid phase at T0 and P0, and its chemical exergy is left out."
-msgstr ""
+msgstr "{0}: a corrente tem uma fase sólida em T0 e P0, e a sua exergia química fica de fora."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the standard chemical exergy of {1} stays at 298.15 K, because the element table doesn't give the enthalpy of devaluation of {2}."
-msgstr ""
+msgstr "{0}: a exergia química padrão de {1} fica em 298,15 K, porque a tabela de elementos não dá a entalpia de desvalorização de {2}."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: the chemical exergy of {1} is left out, because the property package didn't return its fugacity at T0 and P0."
-msgstr ""
+msgstr "{0}: a exergia química de {1} fica de fora, porque o pacote de propriedades não retornou a sua fugacidade em T0 e P0."
 
 #: engine/DWSIM.Thermodynamics/Exergy/StreamExergyCalculator.vb
 #, csharp-format
 msgid "{0}: T0 differs from 298.15 K, so the standard chemical exergies were corrected with eq. A.14 of Kotas, which is exact only for an ideal gas."
-msgstr ""
+msgstr "{0}: T0 é diferente de 298,15 K, então as exergias químicas padrão foram corrigidas com a eq. A.14 de Kotas, que é exata apenas para um gás ideal."
 
 #: engine/DWSIM.Thermodynamics/FlashAlgorithms/BaseFlashAlgorithm.vb
 msgid "Flash specification set not supported."
@@ -30277,47 +30277,47 @@ msgstr "Altura do fundo do vaso acima do solo; apenas a área molhada até 7,6 m
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Fire on the outside of the wall by equation (A.1) of API 521 Annex A, q = sigma (alpha eps_f T_f^4 - eps_s T_s^4) + h (T_g - T_s), on the wetted and the dry wall; the wall conducts the heat to the content. It takes the place of the Fire Case (API 521)"
-msgstr ""
+msgstr "Fogo no lado externo da parede pela equação (A.1) do Anexo A da API 521, q = sigma (alpha eps_f T_f^4 - eps_s T_s^4) + h (T_g - T_s), na parede molhada e na parede seca; a parede conduz o calor para o conteúdo. Substitui o Fire Case (API 521)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Emissivity of the flame, eps_f in equation (A.1) of API 521 (0.75 for the surface average of an open pool fire, Table A.3)"
-msgstr ""
+msgstr "Emissividade da chama, eps_f na equação (A.1) da API 521 (0,75 para a média da superfície de um incêndio em poça aberto, Tabela A.3)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Convective heat transfer coefficient between the fire gases and the wall, h in equation (A.1) of API 521, W/m2.K"
-msgstr ""
+msgstr "Coeficiente de transferência de calor por convecção entre os gases do fogo e a parede, h na equação (A.1) da API 521, W/m2.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Temperature of the combustion gases flowing over the wall, T_g in equation (A.1) of API 521"
-msgstr ""
+msgstr "Temperatura dos gases de combustão que passam sobre a parede, T_g na equação (A.1) da API 521"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Temperature of the fire, T_f in equation (A.1) of API 521"
-msgstr ""
+msgstr "Temperatura do fogo, T_f na equação (A.1) da API 521"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Emissivity and absorptivity of the outer surface, eps_s and alpha in equation (A.1) of API 521 (0.75 in Tables A.3 and A.5)"
-msgstr ""
+msgstr "Emissividade e absortividade da superfície externa, eps_s e alpha na equação (A.1) da API 521 (0,75 nas Tabelas A.3 e A.5)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Fraction of the wall area inside the fire, 0 to 1; the rest of the wall exchanges heat with the ambient"
-msgstr ""
+msgstr "Fração da área da parede dentro do fogo, de 0 a 1; o restante da parede troca calor com o ambiente"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Thickness of the passive fire protection on the outside of the wall, m (0 = bare wall)"
-msgstr ""
+msgstr "Espessura da proteção passiva contra incêndio no lado externo da parede, m (0 = parede nua)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Thermal conductivity of the passive fire protection, W/m.K"
-msgstr ""
+msgstr "Condutividade térmica da proteção passiva contra incêndio, W/m.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Unit mass of the passive fire protection, kg/m3"
-msgstr ""
+msgstr "Massa específica da proteção passiva contra incêndio, kg/m3"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Specific heat of the passive fire protection, J/kg.K"
-msgstr ""
+msgstr "Calor específico da proteção passiva contra incêndio, J/kg.K"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Wall area in contact with liquid (read-only)"

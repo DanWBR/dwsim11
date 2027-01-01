@@ -42,8 +42,9 @@ public sealed class ExergyAnalysisWindow : Window
     private readonly HashSet<string> _waste = new();
 
     private Button _run = null!, _cancel = null!;
-    private readonly TextBlock _status = new() { FontSize = UiScale.Font(11), Opacity = 0.85, TextWrapping = TextWrapping.Wrap };
-    private readonly ProgressBar _progress = new() { IsIndeterminate = true, Height = 6, IsVisible = false };
+    private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+    private readonly ProgressBar _progress = new() { IsIndeterminate = true, Width = 160, Height = 8, IsVisible = false, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
+    private readonly StackPanel _warnings = new() { Spacing = 6 };
     private readonly StackPanel _summary = new() { Spacing = 2 };
     private readonly StackPanel _hints = new() { Spacing = 2 };
     private readonly XYPlot _plot = new() { MinHeight = 260, Margin = new Thickness(4) };
@@ -137,7 +138,7 @@ public sealed class ExergyAnalysisWindow : Window
 
     private Control BuildContent()
     {
-        var left = new ScrollViewer { Content = BuildSettingsPanel(), Padding = new Thickness(10, 8, 10, 8), AllowAutoHide = false };
+        var left = new ScrollViewer { Content = BuildSettingsPanel(), Padding = new Thickness(10, 8, 20, 8), AllowAutoHide = false, HorizontalScrollBarVisibility = global::Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
 
         _run = new Button { Content = "Calculate", MinWidth = 110, IsDefault = true };
         _run.Classes.Add("dialog");
@@ -145,7 +146,7 @@ public sealed class ExergyAnalysisWindow : Window
         _cancel = new Button { Content = "Stop", MinWidth = 90, IsEnabled = false };
         _cancel.Classes.Add("dialog");
         _cancel.Click += (_, _) => _cts?.Cancel();
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(12, 6, 12, 8), Children = { _run, _cancel } };
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(12, 6, 12, 8), HorizontalAlignment = HorizontalAlignment.Right, Children = { _run, _cancel } };
 
         var leftDock = new DockPanel();
         DockPanel.SetDock(buttons, global::Avalonia.Controls.Dock.Bottom);
@@ -183,21 +184,22 @@ public sealed class ExergyAnalysisWindow : Window
         _plot.XAxisTitle = hf;
         _plot.EmptyText = L10n.T("Press Calculate to see the losses.");
 
-        TextBlock Heading(string text) => new() { Text = text, FontWeight = FontWeight.SemiBold, FontSize = UiScale.Font(13), Margin = new Thickness(0, 8, 0, 0) };
-        var right = new StackPanel { Spacing = 6, Margin = new Thickness(10, 8, 12, 8) };
-        right.Children.Add(Heading(L10n.T("Results")));
-        right.Children.Add(_summary);
-        right.Children.Add(Heading(L10n.T("Unit operations ({0})", hf)));
-        right.Children.Add(new TextBlock { Text = L10n.T("Defect: the share of the zone's exergy input that the unit destroys. Simple: exergy out over exergy in. Rational: desired effect over the exergy used, blank for units without a desired effect."), FontSize = UiScale.Font(11), Opacity = 0.8, TextWrapping = TextWrapping.Wrap });
-        right.Children.Add(_unitsGrid);
-        right.Children.Add(_plot);
-        right.Children.Add(Heading(L10n.T("Ways to reduce the losses")));
-        right.Children.Add(_hints);
-        right.Children.Add(Heading(L10n.T("Material streams (exergy in {0})", hf)));
-        right.Children.Add(_materialGrid);
-        right.Children.Add(Heading(L10n.T("Energy streams ({0})", hf)));
-        right.Children.Add(_energyGrid);
-        var rightScroll = new ScrollViewer { Content = right, AllowAutoHide = false };
+        // the results in tabs: each part in a titled box, the explanations with the info mark
+        var unitsBox = new StackPanel { Spacing = 6 };
+        unitsBox.Children.Add(Note("i", "#2563EB", L10n.T("Defect: the share of the zone's exergy input that the unit destroys. Simple: exergy out over exergy in. Rational: desired effect over the exergy used, blank for units without a desired effect.")));
+        unitsBox.Children.Add(_unitsGrid);
+        var unitsPage = new StackPanel { Margin = new Thickness(4) };
+        unitsPage.Children.Add(Box(L10n.T("Zone"), _summary));
+        unitsPage.Children.Add(Box(L10n.T("Unit operations ({0})", hf), unitsBox));
+        unitsPage.Children.Add(Box(L10n.T("Ways to reduce the losses"), _hints));
+        foreach (var g in new[] { _materialGrid, _energyGrid }) { g.MaxHeight = double.PositiveInfinity; g.MinHeight = 0; }
+        var tabs = new TabControl { Margin = new Thickness(4, 4, 8, 0) };
+        tabs.Items.Add(new TabItem { Header = L10n.T("Unit operations"), Content = new ScrollViewer { Content = unitsPage, AllowAutoHide = false } });
+        tabs.Items.Add(new TabItem { Header = L10n.T("Losses chart"), Content = Box(L10n.T("Exergy losses by unit operation"), _plot) });
+        tabs.Items.Add(new TabItem { Header = L10n.T("Material streams"), Content = Box(L10n.T("Material streams (exergy in {0})", hf), _materialGrid) });
+        tabs.Items.Add(new TabItem { Header = L10n.T("Energy streams"), Content = Box(L10n.T("Energy streams ({0})", hf), _energyGrid) });
+        tabs.Items.Add(new TabItem { Header = L10n.T("Warnings"), Content = Box(L10n.T("Warnings"), new ScrollViewer { Content = _warnings, AllowAutoHide = false }) });
+        var rightScroll = tabs;
 
         var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("440,6,*") };
         grid.ColumnDefinitions[0].MinWidth = 320;
@@ -210,17 +212,60 @@ public sealed class ExergyAnalysisWindow : Window
         grid.Children.Add(splitter);
         grid.Children.Add(rightScroll);
 
-        var bottom = new StackPanel { Margin = new Thickness(12, 0, 12, 8), Spacing = 4 };
-        bottom.Children.Add(_progress);
+        // the status line, at least 24 px tall, with the info mark and the bar of a running calculation on the right
+        var bottom = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), MinHeight = 24, Margin = new Thickness(12, 4, 12, 6) };
+        var mark = Mark("i", "#2563EB");
+        mark.Margin = new Thickness(0, 0, 8, 0);
+        bottom.Children.Add(mark);
+        Grid.SetColumn(_status, 1);
         bottom.Children.Add(_status);
+        Grid.SetColumn(_progress, 2);
+        bottom.Children.Add(_progress);
+        var line = new Border { Height = 1, Background = new SolidColorBrush(Color.FromArgb(70, 128, 128, 128)) };
+        DockPanel.SetDock(line, global::Avalonia.Controls.Dock.Bottom);
 
         var root = new DockPanel();
         DockPanel.SetDock(bottom, global::Avalonia.Controls.Dock.Bottom);
         root.Children.Add(bottom);
+        root.Children.Add(line);
         root.Children.Add(grid);
         // the tags of the flowsheet's objects are the user's names, which the translator leaves alone
         UiTranslator.SetUserNames(root, t => _tags.Contains(t));
         return root;
+    }
+
+    /// <summary>A titled box, in the style of the group boxes of the other DWSIM windows.</summary>
+    private static Border Box(string title, Control content)
+    {
+        var dock = new DockPanel();
+        var header = new TextBlock { Text = title, FontWeight = FontWeight.SemiBold, Margin = new Thickness(2, 0, 0, 6) };
+        DockPanel.SetDock(header, global::Avalonia.Controls.Dock.Top);
+        dock.Children.Add(header);
+        dock.Children.Add(content);
+        return new Border
+        {
+            Child = dock, Padding = new Thickness(8), BorderThickness = new Thickness(1), BorderBrush = new SolidColorBrush(Color.FromArgb(110, 128, 128, 128)),
+            CornerRadius = new CornerRadius(3), Margin = new Thickness(4, 4, 4, 6)
+        };
+    }
+
+    /// <summary>A small circle with a mark: blue "i" for a note, amber "!" for a warning.</summary>
+    private static Border Mark(string mark, string color) => new()
+    {
+        Width = 16, Height = 16, CornerRadius = new CornerRadius(8), Background = new SolidColorBrush(Color.Parse(color)),
+        VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 1, 8, 0),
+        Child = new TextBlock { Text = mark, FontSize = 10, FontWeight = FontWeight.Bold, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
+    };
+
+    /// <summary>A text with its mark on the left.</summary>
+    private static Control Note(string mark, string color, string text)
+    {
+        var g = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*") };
+        g.Children.Add(Mark(mark, color));
+        var tb = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Opacity = 0.85 };
+        Grid.SetColumn(tb, 1);
+        g.Children.Add(tb);
+        return g;
     }
 
     private double Show(string units, double si) => cv.ConvertFromSI(units, si);
@@ -365,8 +410,11 @@ public sealed class ExergyAnalysisWindow : Window
         p.CreateAndAddTwoLabelsRow(L10n.T("Internal loss, irreversibility ({0})", hf), F(hf, z.Irreversibility));
         p.CreateAndAddTwoLabelsRow(L10n.T("Simple efficiency"), Fraction(z.SimpleEfficiency));
         p.CreateAndAddTwoLabelsRow(L10n.T("Efficiency with the external losses"), Fraction(z.EfficiencyWithExternalLosses));
-        foreach (var w in r.Warnings.Distinct()) p.CreateAndAddDescriptionRow(w);
         _summary.Children.Add(p);
+
+        _warnings.Children.Clear();
+        foreach (var w in r.Warnings.Distinct()) _warnings.Children.Add(Note("!", "#D97706", w));
+        if (_warnings.Children.Count == 0) _warnings.Children.Add(Note("i", "#2563EB", L10n.T("The calculation didn't give any warning.")));
 
         var units = r.Units.OrderByDescending(u => u.Irreversibility).ToList();
         _unitsGrid.ItemsSource = units.Select(b => new UnitRow

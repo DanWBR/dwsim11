@@ -2256,7 +2256,7 @@ msgstr "КПД в колонну"
 msgid "Stages to column"
 msgstr "Ступени в колонну"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Results"
 msgstr "Результаты"
 
@@ -2476,7 +2476,7 @@ msgstr "Пояснить и просмотреть это свойство"
 msgid "Data available"
 msgstr "Доступные данные"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Warnings"
 msgstr "Предупреждения"
 
@@ -3416,257 +3416,273 @@ msgstr "Построение..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Unit operation"
-msgstr ""
+msgstr "Аппарат"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Input"
-msgstr ""
+msgstr "Вход"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Useful output"
-msgstr ""
+msgstr "Полезный выход"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "External loss"
-msgstr ""
+msgstr "Внешние потери"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Irreversibility"
-msgstr ""
+msgstr "Необратимость"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Defect"
-msgstr ""
+msgstr "Дефект"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Simple"
-msgstr ""
+msgstr "Простой"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Rational"
-msgstr ""
+msgstr "Рациональный"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Mass flow ({0})"
-msgstr ""
+msgstr "Массовый расход ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Thermal"
-msgstr ""
+msgstr "Термическая"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Mechanical"
-msgstr ""
+msgstr "Механическая"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Chemical"
-msgstr ""
+msgstr "Химическая"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Carries"
-msgstr ""
+msgstr "Переносит"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Energy"
-msgstr ""
+msgstr "Энергия"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Temperature from"
-msgstr ""
+msgstr "Температура взята из"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Exergy"
-msgstr ""
+msgstr "Эксергия"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Exergy losses by unit operation"
-msgstr ""
+msgstr "Потери эксергии по аппаратам"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Press Calculate to see the losses."
-msgstr ""
+msgstr "Нажмите Рассчитать, чтобы увидеть потери."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Defect: the share of the zone's exergy input that the unit destroys. Simple: exergy out over exergy in. Rational: desired effect over the exergy used, blank for units without a desired effect."
+msgstr "Дефект: доля входной эксергии зоны, которую уничтожает аппарат. Простой: выходная эксергия, деленная на входную. Рациональный: желаемый эффект, деленный на использованную эксергию; пусто для аппаратов без желаемого эффекта."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Zone"
+msgstr "Зона"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Unit operations ({0})"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
-msgid "Defect: the share of the zone's exergy input that the unit destroys. Simple: exergy out over exergy in. Rational: desired effect over the exergy used, blank for units without a desired effect."
-msgstr ""
+msgstr "Аппараты ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Ways to reduce the losses"
-msgstr ""
+msgstr "Способы снизить потери"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Unit operations"
+msgstr "Операции"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Losses chart"
+msgstr "График потерь"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Material streams"
+msgstr "Материальные потоки"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Material streams (exergy in {0})"
-msgstr ""
+msgstr "Материальные потоки (эксергия в {0})"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "Energy streams"
+msgstr "Энергетические потоки"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Energy streams ({0})"
-msgstr ""
+msgstr "Энергетические потоки ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Temperature, T0 ({0})"
-msgstr ""
+msgstr "Температура, T0 ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Pressure, P0 ({0})"
-msgstr ""
+msgstr "Давление, P0 ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "{0}: carries"
-msgstr ""
+msgstr "{0}: переносит"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "{0}: temperature ({1})"
-msgstr ""
+msgstr "{0}: температура ({1})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Calculating the exergy of the streams..."
-msgstr ""
+msgstr "Расчет эксергии потоков..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Done. The settings are kept in the flowsheet; save the simulation file to keep them."
-msgstr ""
+msgstr "Готово. Настройки сохранены в схеме; сохраните файл моделирования, чтобы не потерять их."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "The exergy analysis failed: {0}"
-msgstr ""
+msgstr "Эксергетический анализ завершился ошибкой: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Exergy input ({0})"
-msgstr ""
+msgstr "Входная эксергия ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Useful exergy output ({0})"
-msgstr ""
+msgstr "Полезная выходная эксергия ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "External loss, waste streams ({0})"
-msgstr ""
+msgstr "Внешние потери, отходящие потоки ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "Internal loss, irreversibility ({0})"
-msgstr ""
+msgstr "Внутренние потери, необратимость ({0})"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Simple efficiency"
-msgstr ""
+msgstr "Простой КПД"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Efficiency with the external losses"
-msgstr ""
+msgstr "КПД с учетом внешних потерь"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
+msgid "The calculation didn't give any warning."
+msgstr "Расчет не выдал предупреждений."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Internal (irreversibility)"
-msgstr ""
+msgstr "Внутренние (необратимость)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "External (waste streams)"
-msgstr ""
+msgstr "Внешние (отходящие потоки)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Work"
-msgstr ""
+msgstr "Работа"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Entered"
-msgstr ""
+msgstr "Введена"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Unit that gives the heat"
-msgstr ""
+msgstr "Аппарат, отдающий теплоту"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Process stream it heats"
-msgstr ""
+msgstr "Технологический поток, который он нагревает"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Select a unit operation in the table to see the usual sources of its losses."
-msgstr ""
+msgstr "Выберите аппарат в таблице, чтобы увидеть обычные источники его потерь."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "{0}: Table 3 of Ghannadzadeh et al. (2012) doesn't cover this kind of unit operation."
-msgstr ""
+msgstr "{0}: таблица 3 Ghannadzadeh и др. (2012) не охватывает этот тип аппарата."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 #, csharp-format
 msgid "{0}: usual sources of irreversibility and ways to reduce them, from Table 3 of Ghannadzadeh et al. (2012)."
-msgstr ""
+msgstr "{0}: обычные источники необратимости и способы их снизить, по таблице 3 Ghannadzadeh и др. (2012)."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Done, with one warning (see the results). The settings are kept in the flowsheet; save the simulation file to keep them."
 msgid_plural "Done, with {0} warnings (see the results). The settings are kept in the flowsheet; save the simulation file to keep them."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Готово, {0} предупреждение (см. результаты). Настройки сохранены в схеме; сохраните файл моделирования, чтобы не потерять их."
+msgstr[1] "Готово, {0} предупреждения (см. результаты). Настройки сохранены в схеме; сохраните файл моделирования, чтобы не потерять их."
+msgstr[2] "Готово, {0} предупреждений (см. результаты). Настройки сохранены в схеме; сохраните файл моделирования, чтобы не потерять их."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Reference environment"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
-msgid "Zone"
-msgstr ""
+msgstr "Окружающая среда"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Waste streams"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
-msgid "Energy streams"
-msgstr ""
+msgstr "Отходящие потоки"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Desired effect"
-msgstr ""
+msgstr "Желаемый эффект"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Exergy is the work a stream could deliver on reaching equilibrium with this environment. The standard chemical exergies of the elements refer to 25 C and 101.325 kPa; a different T0 corrects them with eq. A.14 of Kotas, which is exact only for an ideal gas."
-msgstr ""
+msgstr "Эксергия это работа, которую поток мог бы совершить, придя в равновесие с этой средой. Стандартные химические эксергии элементов относятся к 25 C и 101,325 кПа; другое T0 корректирует их по ур. A.14 Котаса, которое точно только для идеального газа."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Tick the unit operations to analyze together. When none is ticked, the analysis covers the whole flowsheet."
-msgstr ""
+msgstr "Отметьте аппараты, которые анализируются вместе. Если ни один не отмечен, анализ охватывает всю схему."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Tick the streams that are rejected to the environment, such as flue gas, purges and vents. Their exergy counts as an external loss; every other outlet is useful. Heat that a unit rejects without sending it to another unit starts as waste."
-msgstr ""
+msgstr "Отметьте потоки, которые сбрасываются в окружающую среду, например дымовые газы, продувки и сдувки. Их эксергия считается внешней потерей; все остальные выходы полезные. Теплота, которую аппарат отводит, не передавая ее другому аппарату, изначально считается отходом."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Energy streams of pumps, compressors and turbines carry work; the others carry heat. Enter the temperature of the heating or cooling medium of each heat flow (0 = automatic). Without it, a heat flow between two units takes the mean temperature of the unit that gives the heat, and a heat flow from outside takes the mean temperature of the process stream it heats, which leaves out the heat transfer loss."
-msgstr ""
+msgstr "Энергетические потоки насосов, компрессоров и турбин переносят работу; остальные переносят теплоту. Введите температуру греющей или охлаждающей среды каждого теплового потока (0 = автоматически). Без нее тепловой поток между двумя аппаратами берет среднюю температуру аппарата, отдающего теплоту, а тепловой поток извне берет среднюю температуру технологического потока, который он нагревает; при этом потери на теплопередачу не учитываются."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "The rational efficiency compares what a unit is meant to produce with the exergy it uses. Automatic follows Kotas: the work of a turbine, the exergy gained by the fluid in a compressor, pump or heater, the gain of the heated stream in a heat exchanger and the gain of the products in a separation. Mixers and reactors don't have one."
-msgstr ""
+msgstr "Рациональный КПД сравнивает то, что аппарат должен производить, с эксергией, которую он использует. Автоматически следует Котасу: работа турбины, эксергия, полученная средой в компрессоре, насосе или нагревателе, прирост нагреваемого потока в теплообменнике и прирост продуктов при разделении. У смесителей и реакторов его нет."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Element table"
-msgstr ""
+msgstr "Таблица элементов"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Include the chemical exergy"
-msgstr ""
+msgstr "Учитывать химическую эксергию"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExergyAnalysisWindow.cs
 msgid "Exergy Analysis"
-msgstr ""
+msgstr "Эксергетический анализ"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs
 msgid "The flowsheet doesn't have anything to explain yet."
@@ -4263,7 +4279,7 @@ msgstr "_Многомерный оптимизатор..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Exer_gy Analysis..."
-msgstr ""
+msgstr "Эксергетический _анализ..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Mass and Energy _Balance Summary..."

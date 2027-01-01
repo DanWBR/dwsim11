@@ -841,162 +841,162 @@ msgstr "Die Grundoperationen nach Art, mit den Objekten in Spalten und ihren Eig
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the streams"
-msgstr ""
+msgstr "Exergie der Ströme"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy balance of the unit operations"
-msgstr ""
+msgstr "Exergiebilanz der Grundoperationen"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Chart of the exergy losses"
-msgstr ""
+msgstr "Diagramm der Exergieverluste"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings of the analysis"
-msgstr ""
+msgstr "Warnungen der Analyse"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The flowsheet does not have an exergy analysis."
-msgstr ""
+msgstr "Das Fließbild hat keine Exergieanalyse."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "The exergy analysis could not be calculated: {0}"
-msgstr ""
+msgstr "Die Exergieanalyse konnte nicht berechnet werden: {0}"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "Reference environment: T0 = {0} K, P0 = {1} kPa. Standard chemical exergy of the elements: {2}."
-msgstr ""
+msgstr "Referenzumgebung: T0 = {0} K, P0 = {1} kPa. Chemische Standardexergie der Elemente: {2}."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The analysis covers the whole flowsheet."
-msgstr ""
+msgstr "Die Analyse umfasst das ganze Fließbild."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "The analysis covers a zone of {0} unit operations."
-msgstr ""
+msgstr "Die Analyse umfasst eine Zone aus {0} Grundoperationen."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the Material Streams"
-msgstr ""
+msgstr "Exergie der Stoffströme"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Mass flow (kg/s)"
-msgstr ""
+msgstr "Massenstrom (kg/s)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Thermal (kW)"
-msgstr ""
+msgstr "Thermisch (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Mechanical (kW)"
-msgstr ""
+msgstr "Mechanisch (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Chemical (kW)"
-msgstr ""
+msgstr "Chemisch (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Total (kW)"
-msgstr ""
+msgstr "Gesamt (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the Energy Streams"
-msgstr ""
+msgstr "Exergie der Energieströme"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Carries"
-msgstr ""
+msgstr "Überträgt"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Energy (kW)"
-msgstr ""
+msgstr "Energie (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Temperature (K)"
-msgstr ""
+msgstr "Temperatur (K)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy (kW)"
-msgstr ""
+msgstr "Exergie (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Work"
-msgstr ""
+msgstr "Arbeit"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Heat"
-msgstr ""
+msgstr "Wärme"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy Balance of the Unit Operations"
-msgstr ""
+msgstr "Exergiebilanz der Grundoperationen"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Unit operation"
-msgstr ""
+msgstr "Grundoperation"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Input (kW)"
-msgstr ""
+msgstr "Eingang (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Useful output (kW)"
-msgstr ""
+msgstr "Nützlicher Ausgang (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "External loss (kW)"
-msgstr ""
+msgstr "Externer Verlust (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Irreversibility (kW)"
-msgstr ""
+msgstr "Irreversibilität (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Efficiency defect"
-msgstr ""
+msgstr "Wirkungsgraddefekt"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Simple efficiency"
-msgstr ""
+msgstr "Einfacher Wirkungsgrad"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Rational efficiency"
-msgstr ""
+msgstr "Rationaler Wirkungsgrad"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Zone"
-msgstr ""
+msgstr "Zone"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The efficiency defect is the fraction of the exergy input of the zone that the unit destroys. The rational efficiency compares the desired exergy effect of the unit with the exergy it uses; units without a desired effect, such as mixers and reactors, leave it blank."
-msgstr ""
+msgstr "Der Wirkungsgraddefekt ist der Anteil der Eingangsexergie der Zone, den die Einheit vernichtet. Der rationale Wirkungsgrad vergleicht den gewünschten Exergieeffekt der Einheit mit der Exergie, die sie nutzt; bei Einheiten ohne gewünschten Effekt, wie Mischern und Reaktoren, bleibt er leer."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy losses by unit operation"
-msgstr ""
+msgstr "Exergieverluste je Grundoperation"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Internal (irreversibility)"
-msgstr ""
+msgstr "Intern (Irreversibilität)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "External (waste streams)"
-msgstr ""
+msgstr "Extern (Abfallströme)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings"
-msgstr ""
+msgstr "Warnungen"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy Analysis"
-msgstr ""
+msgstr "Exergieanalyse"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The exergy of the streams and the exergy balance, losses and efficiencies of the unit operations."
-msgstr ""
+msgstr "Die Exergie der Ströme sowie die Exergiebilanz, Verluste und Wirkungsgrade der Grundoperationen."
 
 #: engine/DWSIM.Reports/Sections/FlowsheetDiagramSection.cs
 msgid "Turn 90 degrees to the left"

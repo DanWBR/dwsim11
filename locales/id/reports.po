@@ -841,162 +841,162 @@ msgstr "Operasi unit menurut jenis, dengan objek dalam kolom dan propertinya dal
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the streams"
-msgstr ""
+msgstr "Eksergi aliran"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy balance of the unit operations"
-msgstr ""
+msgstr "Neraca eksergi operasi unit"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Chart of the exergy losses"
-msgstr ""
+msgstr "Grafik kehilangan eksergi"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings of the analysis"
-msgstr ""
+msgstr "Peringatan analisis"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The flowsheet does not have an exergy analysis."
-msgstr ""
+msgstr "Diagram alir tidak memiliki analisis eksergi."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "The exergy analysis could not be calculated: {0}"
-msgstr ""
+msgstr "Analisis eksergi tidak dapat dihitung: {0}"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "Reference environment: T0 = {0} K, P0 = {1} kPa. Standard chemical exergy of the elements: {2}."
-msgstr ""
+msgstr "Lingkungan acuan: T0 = {0} K, P0 = {1} kPa. Eksergi kimia standar unsur: {2}."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The analysis covers the whole flowsheet."
-msgstr ""
+msgstr "Analisis mencakup seluruh diagram alir."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "The analysis covers a zone of {0} unit operations."
-msgstr ""
+msgstr "Analisis mencakup zona dengan {0} operasi unit."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the Material Streams"
-msgstr ""
+msgstr "Eksergi Aliran Material"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Mass flow (kg/s)"
-msgstr ""
+msgstr "Laju alir massa (kg/s)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Thermal (kW)"
-msgstr ""
+msgstr "Termal (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Mechanical (kW)"
-msgstr ""
+msgstr "Mekanis (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Chemical (kW)"
-msgstr ""
+msgstr "Kimia (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Total (kW)"
-msgstr ""
+msgstr "Total (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the Energy Streams"
-msgstr ""
+msgstr "Eksergi Aliran Energi"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Carries"
-msgstr ""
+msgstr "Membawa"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Energy (kW)"
-msgstr ""
+msgstr "Energi (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Temperature (K)"
-msgstr ""
+msgstr "Suhu (K)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy (kW)"
-msgstr ""
+msgstr "Eksergi (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Work"
-msgstr ""
+msgstr "Kerja"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Heat"
-msgstr ""
+msgstr "Panas"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy Balance of the Unit Operations"
-msgstr ""
+msgstr "Neraca Eksergi Operasi Unit"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Unit operation"
-msgstr ""
+msgstr "Operasi unit"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Input (kW)"
-msgstr ""
+msgstr "Masuk (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Useful output (kW)"
-msgstr ""
+msgstr "Keluaran berguna (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "External loss (kW)"
-msgstr ""
+msgstr "Kehilangan eksternal (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Irreversibility (kW)"
-msgstr ""
+msgstr "Ireversibilitas (kW)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Efficiency defect"
-msgstr ""
+msgstr "Defek efisiensi"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Simple efficiency"
-msgstr ""
+msgstr "Efisiensi sederhana"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Rational efficiency"
-msgstr ""
+msgstr "Efisiensi rasional"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Zone"
-msgstr ""
+msgstr "Zona"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The efficiency defect is the fraction of the exergy input of the zone that the unit destroys. The rational efficiency compares the desired exergy effect of the unit with the exergy it uses; units without a desired effect, such as mixers and reactors, leave it blank."
-msgstr ""
+msgstr "Defek efisiensi adalah fraksi eksergi masuk zona yang dimusnahkan unit. Efisiensi rasional membandingkan efek eksergi yang diinginkan dari unit dengan eksergi yang digunakannya; unit tanpa efek yang diinginkan, seperti mixer dan reaktor, membiarkannya kosong."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy losses by unit operation"
-msgstr ""
+msgstr "Kehilangan eksergi per operasi unit"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Internal (irreversibility)"
-msgstr ""
+msgstr "Internal (ireversibilitas)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "External (waste streams)"
-msgstr ""
+msgstr "Eksternal (aliran buangan)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings"
-msgstr ""
+msgstr "Peringatan"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy Analysis"
-msgstr ""
+msgstr "Analisis Eksergi"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The exergy of the streams and the exergy balance, losses and efficiencies of the unit operations."
-msgstr ""
+msgstr "Eksergi aliran serta neraca eksergi, kehilangan dan efisiensi operasi unit."
 
 #: engine/DWSIM.Reports/Sections/FlowsheetDiagramSection.cs
 msgid "Turn 90 degrees to the left"

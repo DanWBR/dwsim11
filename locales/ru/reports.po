@@ -841,162 +841,162 @@ msgstr "Операции по типам: объекты в столбцах, и
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the streams"
-msgstr ""
+msgstr "Эксергия потоков"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy balance of the unit operations"
-msgstr ""
+msgstr "Эксергетический баланс аппаратов"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Chart of the exergy losses"
-msgstr ""
+msgstr "Диаграмма потерь эксергии"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings of the analysis"
-msgstr ""
+msgstr "Предупреждения анализа"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The flowsheet does not have an exergy analysis."
-msgstr ""
+msgstr "В схеме нет эксергетического анализа."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "The exergy analysis could not be calculated: {0}"
-msgstr ""
+msgstr "Не удалось рассчитать эксергетический анализ: {0}"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "Reference environment: T0 = {0} K, P0 = {1} kPa. Standard chemical exergy of the elements: {2}."
-msgstr ""
+msgstr "Окружающая среда: T0 = {0} К, P0 = {1} кПа. Стандартная химическая эксергия элементов: {2}."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The analysis covers the whole flowsheet."
-msgstr ""
+msgstr "Анализ охватывает всю схему."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 #, csharp-format
 msgid "The analysis covers a zone of {0} unit operations."
-msgstr ""
+msgstr "Анализ охватывает зону из {0} аппаратов."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the Material Streams"
-msgstr ""
+msgstr "Эксергия материальных потоков"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Mass flow (kg/s)"
-msgstr ""
+msgstr "Массовый расход (кг/с)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Thermal (kW)"
-msgstr ""
+msgstr "Термическая (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Mechanical (kW)"
-msgstr ""
+msgstr "Механическая (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Chemical (kW)"
-msgstr ""
+msgstr "Химическая (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Total (kW)"
-msgstr ""
+msgstr "Всего (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy of the Energy Streams"
-msgstr ""
+msgstr "Эксергия энергетических потоков"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Carries"
-msgstr ""
+msgstr "Переносит"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Energy (kW)"
-msgstr ""
+msgstr "Энергия (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Temperature (K)"
-msgstr ""
+msgstr "Температура (К)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy (kW)"
-msgstr ""
+msgstr "Эксергия (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Work"
-msgstr ""
+msgstr "Работа"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Heat"
-msgstr ""
+msgstr "Теплота"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy Balance of the Unit Operations"
-msgstr ""
+msgstr "Эксергетический баланс аппаратов"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Unit operation"
-msgstr ""
+msgstr "Аппарат"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Input (kW)"
-msgstr ""
+msgstr "Вход (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Useful output (kW)"
-msgstr ""
+msgstr "Полезный выход (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "External loss (kW)"
-msgstr ""
+msgstr "Внешние потери (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Irreversibility (kW)"
-msgstr ""
+msgstr "Необратимость (кВт)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Efficiency defect"
-msgstr ""
+msgstr "Дефект КПД"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Simple efficiency"
-msgstr ""
+msgstr "Простой КПД"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Rational efficiency"
-msgstr ""
+msgstr "Рациональный КПД"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Zone"
-msgstr ""
+msgstr "Зона"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The efficiency defect is the fraction of the exergy input of the zone that the unit destroys. The rational efficiency compares the desired exergy effect of the unit with the exergy it uses; units without a desired effect, such as mixers and reactors, leave it blank."
-msgstr ""
+msgstr "Дефект КПД это доля входной эксергии зоны, которую уничтожает аппарат. Рациональный КПД сравнивает желаемый эксергетический эффект аппарата с эксергией, которую он использует; у аппаратов без желаемого эффекта, таких как смесители и реакторы, он остается пустым."
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy losses by unit operation"
-msgstr ""
+msgstr "Потери эксергии по аппаратам"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Internal (irreversibility)"
-msgstr ""
+msgstr "Внутренние (необратимость)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "External (waste streams)"
-msgstr ""
+msgstr "Внешние (отходящие потоки)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings"
-msgstr ""
+msgstr "Предупреждения"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Exergy Analysis"
-msgstr ""
+msgstr "Эксергетический анализ"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The exergy of the streams and the exergy balance, losses and efficiencies of the unit operations."
-msgstr ""
+msgstr "Эксергия потоков, а также эксергетический баланс, потери и КПД аппаратов."
 
 #: engine/DWSIM.Reports/Sections/FlowsheetDiagramSection.cs
 msgid "Turn 90 degrees to the left"
