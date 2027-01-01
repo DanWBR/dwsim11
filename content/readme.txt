@@ -59,6 +59,8 @@ Version 11.2.0
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA
 - [NEW] User Guide: sections on the fire fighting in 3D of the PrHA and of the fire scenarios of the network
+- [NEW] Sample Natural Gas Processing Unit with Turbo-Expansion: rigorous DWSIM columns in place of the ChemSep columns, with their solutions kept as initial estimates, so the sample doesn't need ChemSep
+- [NEW] Tutorials: five Process Safety pages on the fire protection of the natural gas processing unit (leak points and escalation, fire fighting in 3D, Fire Protection Assessment, Passive Fire Protection), with the example file and its script
 - [FIX] Pasting a copied Pipe Network or another block of a Plus extension failed in both interfaces
 - [FIX] Process Safety (Plus): two-phase jet fires sized by the hole burned the whole release in a gas-jet flame, so their surface emissive power was several times too high
 - [FIX] Process Safety (Plus): a point inside the solid flame of a jet or pool fire (DisperSim models) took no heat radiation
@@ -66,6 +68,10 @@ Version 11.2.0
 - [FIX] Process Safety (Plus): the rows of the PrHA Equipment escalation and Leak points tabs were 20 px high, and their buttons didn't have icons
 - [FIX] DWSIM 3D: a long title of a study picture ran across the whole window; it wraps now
 - [FIX] Biogas Holder, CHP Engine, Boiler and Flare (Plus): carbon dioxide and hydrogen sulfide named as in CoolProp ("CarbonDioxide", "HydrogenSulfide") were read as zero, so the H2S warning and the flare SO2 were missing
+- [FIX] Process Safety (Plus): a column with a liquid side draw, or a drum with two liquid outlets, gave its liquid points the same name, so the PrHA window failed when it opened and the leak frequencies of those points were mixed
+- [FIX] Process Safety (Plus): a jet that passes over a low item was reported as falling short ("falls 0 m short")
+- [FIX] Process Safety (Plus): the generated design scenarios of the Fire Protection Assessment checked their total flow delivered against 0 L/min
+- [FIX] Process Safety (Plus): a long tag was cut in the PrHA Equipment escalation and the Passive Fire Protection Vessels and lines tabs
 
 Version 11.1.1
 
