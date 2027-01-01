@@ -34,6 +34,11 @@
           <SolidColorBrush x:Key="DockTabForegroundSelected">#141414</SolidColorBrush>
           <SolidColorBrush x:Key="TabSelectedAccent">#2E7CD6</SolidColorBrush>
           <SolidColorBrush x:Key="LinkForeground">#1565C0</SolidColorBrush>
+          <!-- The folder tabs of the tab controls: the border, the tabs behind and the selected tab with its page. -->
+          <SolidColorBrush x:Key="FolderTabBorder">#D2D2D2</SolidColorBrush>
+          <SolidColorBrush x:Key="FolderTabBackground">#F4F4F4</SolidColorBrush>
+          <SolidColorBrush x:Key="FolderTabHoverBackground">#EAEEF4</SolidColorBrush>
+          <SolidColorBrush x:Key="FolderTabSelectedBackground">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="SplitterBrush">#C4C4C4</SolidColorBrush>
           <!-- Welcome screen details panel. -->
           <SolidColorBrush x:Key="DetailsCardBackground">#F7F9FC</SolidColorBrush>
@@ -84,6 +89,10 @@
           <SolidColorBrush x:Key="DockTabForegroundSelected">#F2F2F2</SolidColorBrush>
           <SolidColorBrush x:Key="TabSelectedAccent">#2E7CD6</SolidColorBrush>
           <SolidColorBrush x:Key="LinkForeground">#5AA9E6</SolidColorBrush>
+          <SolidColorBrush x:Key="FolderTabBorder">#4A4A4A</SolidColorBrush>
+          <SolidColorBrush x:Key="FolderTabBackground">#2B2B2E</SolidColorBrush>
+          <SolidColorBrush x:Key="FolderTabHoverBackground">#34383F</SolidColorBrush>
+          <SolidColorBrush x:Key="FolderTabSelectedBackground">#1E1E1E</SolidColorBrush>
           <SolidColorBrush x:Key="SplitterBrush">#3A3A3A</SolidColorBrush>
           <!-- Welcome screen details panel. -->
           <SolidColorBrush x:Key="DetailsCardBackground">#23272F</SolidColorBrush>
@@ -129,6 +138,65 @@
           <SolidColorBrush x:Key="AppButtonBorder" Color="#4A5261" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
+
+      <!-- The tab controls draw folder tabs, as the WinForms tab controls do: light bordered tabs with rounded top
+           corners, and the selected tab white, joined to the bordered page under it. -->
+      <ControlTheme x:Key="{x:Type TabControl}" TargetType="TabControl">
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="Background" Value="{DynamicResource FolderTabSelectedBackground}" />
+        <Setter Property="ItemsPanel">
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <DockPanel>
+              <ItemsPresenter Name="PART_ItemsPresenter" DockPanel.Dock="Top" ZIndex="1"
+                              ItemsPanel="{TemplateBinding ItemsPanel}" />
+              <Border Margin="0,-1,0,0" Background="{TemplateBinding Background}"
+                      BorderBrush="{DynamicResource FolderTabBorder}" BorderThickness="1" CornerRadius="0,4,4,4">
+                <ContentPresenter Name="PART_SelectedContentHost" Margin="{TemplateBinding Padding}"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  Content="{TemplateBinding SelectedContent}"
+                                  ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+              </Border>
+            </DockPanel>
+          </ControlTemplate>
+        </Setter>
+      </ControlTheme>
+      <ControlTheme x:Key="{x:Type TabItem}" TargetType="TabItem">
+        <Setter Property="Background" Value="{DynamicResource FolderTabBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource FolderTabBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,4,10,4" />
+        <Setter Property="Margin" Value="0,2,2,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeNormal}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border Name="PART_LayoutRoot" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="4,4,0,0" Padding="{TemplateBinding Padding}">
+              <ContentPresenter Name="PART_ContentPresenter" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" />
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+          <Setter Property="Background" Value="{DynamicResource FolderTabHoverBackground}" />
+        </Style>
+        <Style Selector="^:selected">
+          <Setter Property="Background" Value="{DynamicResource FolderTabSelectedBackground}" />
+          <Setter Property="BorderThickness" Value="1,1,1,0" />
+          <Setter Property="Margin" Value="0,0,2,0" />
+          <Setter Property="Padding" Value="10,5,10,7" />
+        </Style>
+        <Style Selector="^:disabled">
+          <Setter Property="Opacity" Value="0.5" />
+        </Style>
+      </ControlTheme>
 
       <!-- Unify the Dock active/selected header look under Semi: the active tool-dock grip and
            its title read white-on-accent, matching the centre document tab. These keys are the

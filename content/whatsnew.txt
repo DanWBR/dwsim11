@@ -21,6 +21,7 @@
 - [NEW] Sample Natural Gas Processing Unit with Turbo-Expansion: rigorous DWSIM columns in place of the ChemSep columns, with their solutions kept as initial estimates, so the sample doesn't need ChemSep and runs in both interfaces; its name drops (Classic UI - Windows only)
 - [NEW] Tutorials: five Process Safety pages on the fire protection of the natural gas processing unit (leak points and escalation, fire fighting in 3D, Fire Protection Assessment, Passive Fire Protection), with the example file and its script
 - [NEW] Process safety windows: tables in titled boxes stacked in a scrolling panel, explanations with an info icon, PrHA settings grouped, hints panel in boxes, taller foot lines with icons, and a progress window with the step, the time left and Cancel for the long tasks
+- [CHG] Cross-platform interface: the tab controls draw folder tabs with a border, and the selected tab joins its page, as in the classic interface
 - [FIX] Pasting a copied Pipe Network or another block of a Plus extension failed in both interfaces
 - [FIX] Process Safety (Plus): two-phase jet fires sized by the hole burned the whole release in a gas-jet flame, so their surface emissive power was several times too high
 - [FIX] Process Safety (Plus): a point inside the solid flame of a jet or pool fire (DisperSim models) took no heat radiation
