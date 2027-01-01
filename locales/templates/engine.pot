@@ -30219,6 +30219,50 @@ msgid "Height of the vessel bottom above grade; only wetted area below 7.6 m of 
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Fire on the outside of the wall by equation (A.1) of API 521 Annex A, q = sigma (alpha eps_f T_f^4 - eps_s T_s^4) + h (T_g - T_s), on the wetted and the dry wall; the wall conducts the heat to the content. It takes the place of the Fire Case (API 521)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Emissivity of the flame, eps_f in equation (A.1) of API 521 (0.75 for the surface average of an open pool fire, Table A.3)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Convective heat transfer coefficient between the fire gases and the wall, h in equation (A.1) of API 521, W/m2.K"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Temperature of the combustion gases flowing over the wall, T_g in equation (A.1) of API 521"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Temperature of the fire, T_f in equation (A.1) of API 521"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Emissivity and absorptivity of the outer surface, eps_s and alpha in equation (A.1) of API 521 (0.75 in Tables A.3 and A.5)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Fraction of the wall area inside the fire, 0 to 1; the rest of the wall exchanges heat with the ambient"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Thickness of the passive fire protection on the outside of the wall, m (0 = bare wall)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Thermal conductivity of the passive fire protection, W/m.K"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Unit mass of the passive fire protection, kg/m3"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
+msgid "Specific heat of the passive fire protection, J/kg.K"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Wall area in contact with liquid (read-only)"
 msgstr ""
 

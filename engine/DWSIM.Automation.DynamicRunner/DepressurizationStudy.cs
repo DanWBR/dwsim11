@@ -39,7 +39,9 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
         /// <summary>API 521 pool fire on the wetted wall, with an optional flux on the dry wall.</summary>
         Fire = 1,
         /// <summary>The content keeps its temperature (the legacy vessel model); pressure only follows the mass.</summary>
-        Isothermal = 2
+        Isothermal = 2,
+        /// <summary>The fire of API 521 Annex A, equation (A.1), on the outside of the wetted and the dry wall, which conducts it to the content.</summary>
+        AnnexAFire = 3
     }
 
     /// <summary>Everything the study needs. Values in SI: Pa, K, m, s, W/m2.</summary>
@@ -59,6 +61,8 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
         /// <summary>Tangent-to-tangent length (horizontal) or height (vertical), m.</summary>
         public double Length = 6.0;
         public string HeadType = "Ellipsoidal (2:1)";
+        /// <summary>A sphere of the given diameter: the length and the head type are ignored.</summary>
+        public bool Sphere = false;
         public double WallThickness = 0.010;
         public string WallMaterial = "Carbon Steel";
         /// <summary>Height of the top edge of the outlet nozzle above the vessel bottom, m (0 = at the top). Liquid leaves through it while the level is above it, a blend while the level is within the hole: a liquid-full vessel, or a pipe blown down through a hole at its end.</summary>
@@ -76,6 +80,24 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
         public double BackPressure = 101325.0;
         /// <summary>Time for the valve to open fully, s (0 = instant).</summary>
         public double ValveOpeningTime = 0.0;
+        /// <summary>Time before the valve starts to open, s: the delay to detect the fire and start the blowdown (API 521 A.3.5.3.2).</summary>
+        public double ValveOpeningDelay = 0.0;
+        /// <summary>The vessel doesn't have a blowdown valve: the valve stays closed and the content leaves only through the leak.</summary>
+        public bool NoBlowdownValve = false;
+
+        // leak
+        /// <summary>Bore of a leak in the wall, m (0 = no leak). The leak discharges to LeakBackPressure through the liquid outlet of the vessel.</summary>
+        public double LeakDiameter = 0.0;
+        public double LeakDischargeCoefficient = 0.62;
+        /// <summary>Height of the leak above the vessel bottom, m: liquid leaves while the level is above it, gas once it has dropped below.</summary>
+        public double LeakElevation = 0.0;
+        public double LeakBackPressure = 101325.0;
+
+        // relief valve
+        /// <summary>Set pressure of a relief valve on the vapor space, Pa (0 = none). The valve opens in proportion to the overpressure and is fully open at 10 % above the set pressure; it discharges to BackPressure.</summary>
+        public double ReliefSetPressure = 0.0;
+        /// <summary>Bore of the relief valve, m.</summary>
+        public double ReliefOrificeDiameter = 0.1;
 
         // heat
         public DepressurizationMode Mode = DepressurizationMode.Adiabatic;
@@ -88,6 +110,18 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
         public bool FireAdequateDrainage = true;
         public double FireDryWallHeatFlux = 0.0;
         public double VesselBottomElevation = 0.0;
+        /// <summary>Parameters of equation (A.1) of API 521 Annex A for the AnnexAFire mode: flame emissivity, convective coefficient (W/m2.K), gas and flame temperatures (K), surface emissivity and absorptivity, and the fraction of the wall inside the fire.</summary>
+        public double FireFlameEmissivity = 0.75;
+        public double FireConvectiveCoefficient = 20.0;
+        public double FireGasTemperature = 873.15;
+        public double FireFlameTemperature = 1023.15;
+        public double FireSurfaceEmissivity = 0.75;
+        public double FireExposedFraction = 1.0;
+        /// <summary>Passive fire protection on the outside of the wall: thickness (m, 0 = bare), conductivity (W/m.K), unit mass (kg/m3) and specific heat (J/kg.K).</summary>
+        public double FireproofingThickness = 0.0;
+        public double FireproofingConductivity = 0.1;
+        public double FireproofingDensity = 500.0;
+        public double FireproofingSpecificHeat = 1000.0;
 
         // integration
         public double TimeStep = 1.0;
@@ -169,7 +203,13 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
         public double WettedWallHeatTransferCoefficient; // W/m2.K, liquid film on the wetted wall
         public double DryWallHeatTransferCoefficient;    // W/m2.K, vapour film on the dry wall
         public double MassFlow;               // kg/s through the valve
-        public double CumulativeMass;         // kg released
+        public double CumulativeMass;         // kg released through the valve
+        public double LeakMassFlow;           // kg/s through the leak
+        public double CumulativeLeakMass;     // kg released through the leak
+        public double Inventory;              // kg in the vessel
+        public double VaporInventory;         // kg of vapor in the vessel
+        public double ReliefMassFlow;         // kg/s through the relief valve
+        public double CumulativeReliefMass;   // kg released through the relief valve
         public double LiquidLevel;            // m
         public double LiquidVolumeFraction;   // 0-1
         public double FireHeat;               // kW
@@ -181,6 +221,8 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
     {
         public List<DepressurizationPoint> Points = new List<DepressurizationPoint>();
         public double InitialMass, TotalMassReleased, PeakMassFlow, FinalPressure, FinalTemperature;
+        /// <summary>The mass that left through the leak and through the relief valve, kg.</summary>
+        public double TotalLeakMass, TotalReliefMass;
         public double MinimumFluidTemperature, MinimumWettedWallTemperature, MinimumDryWallTemperature, MaximumDryWallTemperature;
         /// <summary>Seconds to reach StopAtPressure, or null when it was not reached.</summary>
         public double? TimeToStopPressure;
@@ -211,7 +253,7 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
             if (!host.SimulationObjects.TryGetValue(input.SourceStreamName ?? "", out var srcObj) || !(srcObj is IMaterialStream source))
                 throw new ArgumentException("Pick a material stream of the flowsheet as the source of the composition.");
             if (input.TimeStep <= 0 || input.Duration <= 0) throw new ArgumentException("The time step and the duration must be positive.");
-            if (input.Diameter <= 0 || input.Length <= 0) throw new ArgumentException("The vessel needs a diameter and a length.");
+            if (input.Diameter <= 0 || (input.Length <= 0 && !input.Sphere)) throw new ArgumentException("The vessel needs a diameter and a length.");
             if (input.InitialPressure <= input.BackPressure) throw new ArgumentException("The initial pressure must be above the back pressure.");
 
             var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -257,6 +299,34 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
             fs.ConnectObjects(gasOut.GraphicObject, bdv.GraphicObject, 0, 0);
             fs.ConnectObjects(bdv.GraphicObject, flare.GraphicObject, 0, 0);
 
+            // a leak: an orifice on the liquid outlet of the vessel, at the height of the hole, to the atmosphere
+            bool leak = input.LeakDiameter > 0;
+            dynamic leakValve = null, atmosphere = null;
+            if (leak)
+            {
+                leakValve = fs.SimulationObjects[fs.AddObject(ObjectType.Valve, 0, 0, "Leak").Name];
+                leakValve.SetFlowsheet(fs);
+                leakValve.PropertyPackage = pp;
+                atmosphere = Stream("Atmosphere");
+                fs.ConnectObjects(liqOut.GraphicObject, leakValve.GraphicObject, 0, 0);
+                fs.ConnectObjects(leakValve.GraphicObject, atmosphere.GraphicObject, 0, 0);
+            }
+
+            // a relief valve on the vapor outlet of the vessel, to the flare header pressure
+            bool relief = input.ReliefSetPressure > 0;
+            dynamic reliefIn = null, psv = null, reliefOut = null;
+            if (relief)
+            {
+                reliefIn = Stream("To relief valve");
+                reliefOut = Stream("Relief header");
+                psv = fs.SimulationObjects[fs.AddObject(ObjectType.Valve, 0, 0, "PSV").Name];
+                psv.SetFlowsheet(fs);
+                psv.PropertyPackage = pp;
+                fs.ConnectObjects(vessel.GraphicObject, reliefIn.GraphicObject, 3, 0);
+                fs.ConnectObjects(reliefIn.GraphicObject, psv.GraphicObject, 0, 0);
+                fs.ConnectObjects(psv.GraphicObject, reliefOut.GraphicObject, 0, 0);
+            }
+
             // the composition of the source, at the study's own initial condition; a whisper of feed keeps the
             // steady-state solver happy and is far too small to matter
             double[] z = source.GetOverallComposition();
@@ -266,13 +336,17 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
             feed.SetMassFlow(1e-8);
             feed.DynamicsSpec = DynamicsSpecType.Flow;
             gasOut.DynamicsSpec = DynamicsSpecType.Pressure;
-            liqOut.DynamicsSpec = DynamicsSpecType.Flow;
+            liqOut.DynamicsSpec = leak ? DynamicsSpecType.Pressure : DynamicsSpecType.Flow;
             flare.DynamicsSpec = DynamicsSpecType.Pressure;
+            if (leak) atmosphere.DynamicsSpec = DynamicsSpecType.Pressure;
+            if (relief) { reliefIn.DynamicsSpec = DynamicsSpecType.Pressure; reliefOut.DynamicsSpec = DynamicsSpecType.Pressure; }
 
             // ---- blowdown valve: an orifice or a given Cv, ISA choked-flow forms in the valve's Kv mode
             Type valveType = ((object)bdv).GetType();
             SetEnum(bdv, "CalcMode", "Kv_General");
-            if (input.FlowCoefficientCv > 0)
+            // a vessel without a blowdown valve keeps a small closed one, so the flowsheet keeps its shape
+            double bore = input.NoBlowdownValve ? 0.005 : input.OrificeDiameter;
+            if (input.FlowCoefficientCv > 0 && !input.NoBlowdownValve)
             {
                 SetEnum(bdv, "FlowCoefficient", "Cv");
                 bdv.Kv = input.FlowCoefficientCv;
@@ -283,28 +357,59 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
                 // orifice equations (isentropic nozzle with choking) for the bore and Cd given
                 SetEnum(bdv, "FlowCoefficient", "Kv");
                 bdv.Kv = (double)valveType.GetMethod("KvFromOrifice", BindingFlags.Public | BindingFlags.Static)
-                    .Invoke(null, new object[] { input.OrificeDiameter, input.DischargeCoefficient });
+                    .Invoke(null, new object[] { bore, input.DischargeCoefficient });
                 bdv.UseOrificeFlow = true;
-                bdv.OrificeDiameter = input.OrificeDiameter;
+                bdv.OrificeDiameter = bore;
                 bdv.OrificeDischargeCoefficient = input.DischargeCoefficient;
             }
-            bdv.EnableOpeningKvRelationship = input.ValveOpeningTime > 0;
+            bool ramp = input.ValveOpeningTime > 0 || input.ValveOpeningDelay > 0 || input.NoBlowdownValve;
+            bdv.EnableOpeningKvRelationship = ramp;
             SetEnum(bdv, "DefinedOpeningKvRelationShipType", "Linear");
             bdv.OpeningPct = 100.0;   // for the steady-state pass; the ramp starts closed below
+            if (leak)
+            {
+                SetEnum(leakValve, "CalcMode", "Kv_General");
+                SetEnum(leakValve, "FlowCoefficient", "Kv");
+                leakValve.Kv = (double)valveType.GetMethod("KvFromOrifice", BindingFlags.Public | BindingFlags.Static)
+                    .Invoke(null, new object[] { input.LeakDiameter, input.LeakDischargeCoefficient });
+                leakValve.UseOrificeFlow = true;
+                leakValve.OrificeDiameter = input.LeakDiameter;
+                leakValve.OrificeDischargeCoefficient = input.LeakDischargeCoefficient;
+                leakValve.EnableOpeningKvRelationship = false;
+                leakValve.OpeningPct = 100.0;
+            }
+            if (relief)
+            {
+                // the steady pass only needs the relief path to carry what the vessel gives it: an outlet pressure; the
+                // orifice takes over for the dynamic run
+                SetEnum(psv, "CalcMode", "OutletPressure");
+                psv.OutletPressure = input.BackPressure;
+                SetEnum(psv, "FlowCoefficient", "Kv");
+                psv.Kv = (double)valveType.GetMethod("KvFromOrifice", BindingFlags.Public | BindingFlags.Static)
+                    .Invoke(null, new object[] { input.ReliefOrificeDiameter, input.DischargeCoefficient });
+                psv.UseOrificeFlow = true;
+                psv.OrificeDiameter = input.ReliefOrificeDiameter;
+                psv.OrificeDischargeCoefficient = input.DischargeCoefficient;
+                psv.EnableOpeningKvRelationship = true;
+                SetEnum(psv, "DefinedOpeningKvRelationShipType", "Linear");
+                psv.OpeningPct = 100.0;
+            }
 
             // ---- vessel geometry and heat model
-            vessel.SelectedEquipmentType = input.Horizontal ? "Horizontal" : "Vertical";
-            vessel.HeadType = input.HeadType;
+            bool horizontal = input.Horizontal && !input.Sphere;
+            double length = input.Sphere ? 0.0 : input.Length;
+            vessel.SelectedEquipmentType = horizontal ? "Horizontal" : "Vertical";
+            vessel.HeadType = input.Sphere ? "Hemispherical" : input.HeadType;
             vessel.WallThickness = input.WallThickness;
             vessel.WallMaterial = input.WallMaterial;
             vessel.CreateDimensionsList();
-            void SetDims() { vessel.Dimensions[0].Value = input.Diameter * 1000.0; vessel.Dimensions[1].Value = input.Length; }
+            void SetDims() { vessel.Dimensions[0].Value = input.Diameter * 1000.0; vessel.Dimensions[1].Value = length; }
             SetDims();
             vessel.CreateDynamicProperties();
-            vessel.SetDynamicProperty("Vessel Orientation", input.Horizontal ? 1 : 0);
+            vessel.SetDynamicProperty("Vessel Orientation", horizontal ? 1 : 0);
             vessel.SetDynamicProperty("Get Volume from Dimensions", true);
-            vessel.SetDynamicProperty("Get Height from Dimensions", !input.Horizontal);
-            vessel.SetDynamicProperty("Height", input.Horizontal ? input.Diameter : input.Length);
+            vessel.SetDynamicProperty("Get Height from Dimensions", !horizontal && !input.Sphere);
+            vessel.SetDynamicProperty("Height", horizontal || input.Sphere ? input.Diameter : length);
             vessel.SetDynamicProperty("Minimum Pressure", Math.Min(input.BackPressure, 101325.0) * 0.5);
             double volume = vessel.CalculateVolume();
             vessel.SetDynamicProperty("Volume", volume);
@@ -312,18 +417,35 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
 
             bool isothermal = input.Mode == DepressurizationMode.Isothermal;
             bool fire = input.Mode == DepressurizationMode.Fire;
-            vessel.CalculateRigorousHeatBalance = !isothermal && (input.IncludeWallHeatTransfer || fire);
+            bool annexA = input.Mode == DepressurizationMode.AnnexAFire;
+            vessel.CalculateRigorousHeatBalance = !isothermal && (input.IncludeWallHeatTransfer || fire || annexA);
             vessel.ThermalProperties.TipoPerfil = ThermalEditorDefinitions.ThermalProfileType.Estimar_CGTC;
             vessel.ThermalProperties.Temp_amb_estimar = input.AmbientTemperature;
             vessel.ThermalProperties.Temp_amb_definir = input.AmbientTemperature;
             vessel.SetDynamicProperty("Rigorous Energy Balance (UV)", !isothermal);
-            vessel.SetDynamicProperty("Split Wall (Wetted/Dry)", !isothermal && input.IncludeWallHeatTransfer);
+            vessel.SetDynamicProperty("Split Wall (Wetted/Dry)", !isothermal && (input.IncludeWallHeatTransfer || annexA));
             vessel.SetDynamicProperty("Internal Heat Transfer Factor", input.InternalHeatTransferFactor > 0.0 ? input.InternalHeatTransferFactor : 1.0);
             vessel.SetDynamicProperty("Fire Case (API 521)", fire);
             vessel.SetDynamicProperty("Fire Environment Factor", input.FireEnvironmentFactor);
             vessel.SetDynamicProperty("Fire Adequate Drainage", input.FireAdequateDrainage);
             vessel.SetDynamicProperty("Fire Dry Wall Heat Flux", input.FireDryWallHeatFlux);
             vessel.SetDynamicProperty("Vessel Bottom Elevation", input.VesselBottomElevation);
+            vessel.SetDynamicProperty("Fire Case (API 521 Annex A)", annexA);
+            vessel.SetDynamicProperty("Annex A Flame Emissivity", input.FireFlameEmissivity);
+            vessel.SetDynamicProperty("Annex A Convective Coefficient", input.FireConvectiveCoefficient);
+            vessel.SetDynamicProperty("Annex A Gas Temperature", input.FireGasTemperature);
+            vessel.SetDynamicProperty("Annex A Flame Temperature", input.FireFlameTemperature);
+            vessel.SetDynamicProperty("Annex A Surface Emissivity", input.FireSurfaceEmissivity);
+            vessel.SetDynamicProperty("Annex A Exposed Fraction", input.FireExposedFraction);
+            vessel.SetDynamicProperty("Fireproofing Thickness", Math.Max(0.0, input.FireproofingThickness));
+            vessel.SetDynamicProperty("Fireproofing Conductivity", input.FireproofingConductivity);
+            vessel.SetDynamicProperty("Fireproofing Density", input.FireproofingDensity);
+            vessel.SetDynamicProperty("Fireproofing Specific Heat", input.FireproofingSpecificHeat);
+            if (leak)
+            {
+                vessel.SetDynamicProperty("Liquid Outlet Nozzle Elevation", Math.Max(0.0, input.LeakElevation));
+                vessel.SetDynamicProperty("Liquid Outlet Transition Height", Math.Max(0.01, input.LeakDiameter));
+            }
             vessel.SetDynamicProperty("Gas Outlet Nozzle Elevation", input.OutletNozzleElevation);
             vessel.SetDynamicProperty("Gas Outlet Homogeneous", input.OutletHomogeneous);
             // a nozzle below the top is a hole in the wall: the outlet passes a blend while the level is
@@ -340,13 +462,15 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
                 throw new Exception("The study flowsheet did not solve: " + string.Join("; ", errors.Select(e => e.Message)));
             SetDims();   // the steady-state pass rewrites the dimensions from its own sizing
             flare.SetPressure(input.BackPressure);
-            liqOut.SetMassFlow(0.0);
-            if (input.ValveOpeningTime > 0) bdv.OpeningPct = 0.0;
+            if (leak) atmosphere.SetPressure(input.LeakBackPressure);
+            else liqOut.SetMassFlow(0.0);
+            if (relief) { SetEnum(psv, "CalcMode", "Kv_General"); reliefOut.SetPressure(input.BackPressure); psv.OpeningPct = 0.0; }
+            if (ramp) bdv.OpeningPct = input.NoBlowdownValve || input.ValveOpeningDelay > 0 || input.ValveOpeningTime > 0 ? 0.0 : 100.0;
 
             double liquidFraction = SetInitialContent(fs, vessel, feed, pp, z, input, volume, result);
             result.InitialMass = vessel.AccumulationStream.GetMassFlow();
-            double h0 = vessel.LiquidHeightFromFraction(liquidFraction, input.Diameter, input.Length);
-            result.WettedAreaAtStart = vessel.WettedArea(h0, input.Diameter, input.Diameter + input.WallThickness, input.Length);
+            double h0 = vessel.LiquidHeightFromFraction(liquidFraction, input.Diameter, length);
+            result.WettedAreaAtStart = vessel.WettedArea(h0, input.Diameter, input.Diameter + input.WallThickness, length);
 
             // ---- integrator
             var integrator = new DWSIM.DynamicsManager.Integrator
@@ -361,11 +485,11 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
             fs.DynamicsManager.ScheduleList["depressurization"] = schedule;
             fs.DynamicsManager.CurrentSchedule = "depressurization";
 
-            double t = 0.0, cumulative = 0.0, p0 = input.InitialPressure;
+            double t = 0.0, cumulative = 0.0, cumulativeLeak = 0.0, cumulativeRelief = 0.0, p0 = input.InitialPressure;
             double halfTarget = input.BackPressure + 0.5 * (p0 - input.BackPressure);
             bool stop = false;
 
-            result.Points.Add(Snapshot(vessel, gasOut, bdv, 0.0, 0.0));
+            result.Points.Add(Snapshot(vessel, gasOut, bdv, 0.0, 0.0, leak ? liqOut : null, 0.0, relief ? reliefIn : null, 0.0));
 
             var runner = new IntegratorRunner(fs);
             var run = runner.Run(new IntegratorRunOptions
@@ -377,14 +501,27 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
                 AbortRequested = () => stop,
                 PreStep = _ =>
                 {
-                    if (input.ValveOpeningTime > 0)
-                        bdv.OpeningPct = Math.Min(100.0, 100.0 * (t + input.TimeStep) / input.ValveOpeningTime);
+                    if (input.NoBlowdownValve) bdv.OpeningPct = 0.0;
+                    else if (ramp)
+                    {
+                        // closed through the delay, then open over the opening time
+                        double since = t + input.TimeStep - Math.Max(0.0, input.ValveOpeningDelay);
+                        bdv.OpeningPct = since <= 0 ? 0.0 : input.ValveOpeningTime > 0 ? Math.Min(100.0, 100.0 * since / input.ValveOpeningTime) : 100.0;
+                    }
+                    if (relief)
+                    {
+                        // opens in proportion to the overpressure, fully open at 10 % above the set pressure
+                        double p = result.Points[result.Points.Count - 1].Pressure;
+                        psv.OpeningPct = Math.Max(0.0, Math.Min(100.0, 100.0 * (p - input.ReliefSetPressure) / (0.1 * input.ReliefSetPressure)));
+                    }
                 },
                 PostStep = _ =>
                 {
                     t += input.TimeStep;
                     cumulative += (double)gasOut.GetMassFlow() * input.TimeStep;
-                    var pt = Snapshot(vessel, gasOut, bdv, t, cumulative);
+                    if (leak) cumulativeLeak += Math.Max(0.0, (double)liqOut.GetMassFlow()) * input.TimeStep;
+                    if (relief) cumulativeRelief += Math.Max(0.0, (double)reliefIn.GetMassFlow()) * input.TimeStep;
+                    var pt = Snapshot(vessel, gasOut, bdv, t, cumulative, leak ? liqOut : null, cumulativeLeak, relief ? reliefIn : null, cumulativeRelief);
                     result.Points.Add(pt);
                     if (result.TimeToHalfPressure == null && pt.Pressure <= halfTarget) result.TimeToHalfPressure = t;
                     if (input.StopAtPressure > 0 && result.TimeToStopPressure == null && pt.Pressure <= input.StopAtPressure)
@@ -403,6 +540,8 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
             // ---- summary
             var pts = result.Points;
             result.TotalMassReleased = cumulative;
+            result.TotalLeakMass = cumulativeLeak;
+            result.TotalReliefMass = cumulativeRelief;
             result.PeakMassFlow = pts.Max(p => p.MassFlow);
             result.FinalPressure = pts[pts.Count - 1].Pressure;
             result.FinalTemperature = pts[pts.Count - 1].Temperature;
@@ -429,7 +568,7 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
             pi.SetValue(target, Enum.Parse(pi.PropertyType, member));
         }
 
-        private static DepressurizationPoint Snapshot(dynamic vessel, dynamic gasOut, dynamic bdv, double t, double cumulative)
+        private static DepressurizationPoint Snapshot(dynamic vessel, dynamic gasOut, dynamic bdv, double t, double cumulative, dynamic leakOut, double cumulativeLeak, dynamic reliefIn, double cumulativeRelief)
         {
             double Dyn(string n) { object v = vessel.GetDynamicProperty(n); return v == null ? 0.0 : Convert.ToDouble(v); }
             dynamic acc = vessel.AccumulationStream;
@@ -446,6 +585,12 @@ namespace DWSIM.Automation.DynamicRunner.Depressurization
                 DryWallHeatTransferCoefficient = Dyn("Dry Wall Heat Transfer Coefficient"),
                 MassFlow = t == 0.0 ? 0.0 : (double)gasOut.GetMassFlow(),
                 CumulativeMass = cumulative,
+                LeakMassFlow = t == 0.0 || leakOut == null ? 0.0 : Math.Max(0.0, (double)leakOut.GetMassFlow()),
+                CumulativeLeakMass = cumulativeLeak,
+                Inventory = acc == null ? 0.0 : (double)acc.GetMassFlow(),
+                VaporInventory = acc == null ? 0.0 : N(acc.Phases[2].Properties.massflow),
+                ReliefMassFlow = t == 0.0 || reliefIn == null ? 0.0 : Math.Max(0.0, (double)reliefIn.GetMassFlow()),
+                CumulativeReliefMass = cumulativeRelief,
                 LiquidLevel = Dyn("Liquid Level"),
                 LiquidVolumeFraction = vol > 0 ? Math.Min(1.0, liqVol / vol) : 0.0,
                 FireHeat = Dyn("Fire Heat Input"),

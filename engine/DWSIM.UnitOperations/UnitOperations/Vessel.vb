@@ -265,6 +265,17 @@ Namespace UnitOperations
             AddDynamicProperty("Fire Adequate Drainage", L10n.T("True: adequate drainage and prompt firefighting, C = 43200 W/m2 basis. False: C = 70900"), True, UnitOfMeasure.none, True.GetType())
             AddDynamicProperty("Fire Dry Wall Heat Flux", L10n.T("Fire heat absorbed by the unwetted wall, W/m2 (0 = none). The dry metal heats up and passes heat to the vapor"), 0.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Vessel Bottom Elevation", L10n.T("Height of the vessel bottom above grade; only wetted area below 7.6 m of grade counts for the fire heat"), 0.0, UnitOfMeasure.distance, 1.0.GetType())
+            AddDynamicProperty("Fire Case (API 521 Annex A)", L10n.T("Fire on the outside of the wall by equation (A.1) of API 521 Annex A, q = sigma (alpha eps_f T_f^4 - eps_s T_s^4) + h (T_g - T_s), on the wetted and the dry wall; the wall conducts the heat to the content. It takes the place of the Fire Case (API 521)"), False, UnitOfMeasure.none, True.GetType())
+            AddDynamicProperty("Annex A Flame Emissivity", L10n.T("Emissivity of the flame, eps_f in equation (A.1) of API 521 (0.75 for the surface average of an open pool fire, Table A.3)"), 0.75, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Annex A Convective Coefficient", L10n.T("Convective heat transfer coefficient between the fire gases and the wall, h in equation (A.1) of API 521, W/m2.K"), 20.0, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Annex A Gas Temperature", L10n.T("Temperature of the combustion gases flowing over the wall, T_g in equation (A.1) of API 521"), 873.15, UnitOfMeasure.temperature, 1.0.GetType())
+            AddDynamicProperty("Annex A Flame Temperature", L10n.T("Temperature of the fire, T_f in equation (A.1) of API 521"), 1023.15, UnitOfMeasure.temperature, 1.0.GetType())
+            AddDynamicProperty("Annex A Surface Emissivity", L10n.T("Emissivity and absorptivity of the outer surface, eps_s and alpha in equation (A.1) of API 521 (0.75 in Tables A.3 and A.5)"), 0.75, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Annex A Exposed Fraction", L10n.T("Fraction of the wall area inside the fire, 0 to 1; the rest of the wall exchanges heat with the ambient"), 1.0, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Fireproofing Thickness", L10n.T("Thickness of the passive fire protection on the outside of the wall, m (0 = bare wall)"), 0.0, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Fireproofing Conductivity", L10n.T("Thermal conductivity of the passive fire protection, W/m.K"), 0.1, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Fireproofing Density", L10n.T("Unit mass of the passive fire protection, kg/m3"), 500.0, UnitOfMeasure.none, 1.0.GetType())
+            AddDynamicProperty("Fireproofing Specific Heat", L10n.T("Specific heat of the passive fire protection, J/kg.K"), 1000.0, UnitOfMeasure.none, 1.0.GetType())
             AddDynamicProperty("Wetted Area", L10n.T("Wall area in contact with liquid (read-only)"), 0.0, UnitOfMeasure.area, 1.0.GetType())
             AddDynamicProperty("Fire Heat Input", L10n.T("Heat from the fire absorbed by the liquid (read-only)"), 0.0, UnitOfMeasure.heatflow, 1.0.GetType())
             AddDynamicProperty("Wetted Wall Heat Transfer Coefficient", L10n.T("Liquid-side film coefficient used on the wetted wall (read-only)"), 0.0, UnitOfMeasure.heat_transf_coeff, 1.0.GetType())
@@ -620,7 +631,7 @@ Namespace UnitOperations
 
                 Cp_m = wfl * Cpl + (1 - wfl) * Cpv
 
-                If DynamicBool("Split Wall (Wetted/Dry)", False) OrElse DynamicBool("Fire Case (API 521)", False) Then
+                If DynamicBool("Split Wall (Wetted/Dry)", False) OrElse DynamicBool("Fire Case (API 521)", False) OrElse DynamicBool("Fire Case (API 521 Annex A)", False) Then
 
                     'two metal segments, wetted and dry, each with its own temperature; the fire case
                     'adds the API 521 heat to the liquid and the user flux to the dry metal
@@ -1225,6 +1236,15 @@ Namespace UnitOperations
         ''' </summary>
         Public Function LiquidHeightFromFraction(f As Double, D As Double, L As Double) As Double
             f = Math.Min(1.0, Math.Max(0.0, f))
+            If IsSphere(L) Then
+                'spherical cap of height h: V = pi h^2 (3R - h) / 3, so f = h^2 (3R - h) / (4 R^3)
+                Dim R = D / 2.0, hLo = 0.0, hHi = D
+                For i = 1 To 60
+                    Dim hm = 0.5 * (hLo + hHi)
+                    If hm * hm * (3.0 * R - hm) / (4.0 * R ^ 3) < f Then hLo = hm Else hHi = hm
+                Next
+                Return 0.5 * (hLo + hHi)
+            End If
             If SelectedEquipmentType <> "Horizontal" Then Return f * L
             'segment fraction g(phi) = (phi - sin(phi) cos(phi)) / pi with phi the half angle; h = D (1 - cos(phi)) / 2
             Dim lo = 0.0, hi = Math.PI
@@ -1239,6 +1259,8 @@ Namespace UnitOperations
         ''' <summary>Outside wall area (shell plus both heads) in contact with liquid up to height h, m2.</summary>
         Public Function WettedArea(h As Double, D As Double, DE As Double, L As Double) As Double
             If h <= 0.0 Then Return 0.0
+            'a spherical cap of height h has the area 2 pi R h; on the outer surface the cap height scales with DE / D
+            If IsSphere(L) Then Return Math.PI * DE * Math.Min(h, D) * DE / D
             Dim head = HeadArea(DE)
             If SelectedEquipmentType <> "Horizontal" Then
                 h = Math.Min(h, L)
@@ -1249,6 +1271,11 @@ Namespace UnitOperations
                 Dim f = (phi - Math.Sin(phi) * Math.Cos(phi)) / Math.PI
                 Return phi * DE * L + 2.0 * head * f
             End If
+        End Function
+
+        ''' <summary>A vertical vessel without a cylindrical shell and with hemispherical heads is a sphere.</summary>
+        Public Function IsSphere(L As Double) As Boolean
+            Return SelectedEquipmentType <> "Horizontal" AndAlso L <= 0.0 AndAlso HeadType = "Hemispherical"
         End Function
 
         ''' <summary>Total outside wall area (shell plus both heads), m2.</summary>
@@ -1277,8 +1304,27 @@ Namespace UnitOperations
             Return Math.Max(3, Math.Min(12, CInt(Math.Round(WallThickness / 0.0025))))
         End Function
 
+        ''' <summary>Thickness of the passive fire protection on the outside of the wall, m.</summary>
+        Private Function FireproofingThickness() As Double
+            Dim tp = DynamicDouble("Fireproofing Thickness", 0.0)
+            Return If(Double.IsNaN(tp) OrElse tp < 0.0, 0.0, tp)
+        End Function
+
+        ''' <summary>Number of conduction nodes across the fire protection, the one it shares with the steel included: about one per 2.5 mm, 3 to 12; 0 for a bare wall.</summary>
+        Private Function FireproofingNodeCount() As Integer
+            Dim tp = FireproofingThickness()
+            If tp <= 0.0 Then Return 0
+            Return Math.Max(3, Math.Min(12, CInt(Math.Round(tp / 0.0025))))
+        End Function
+
+        ''' <summary>The nodes of a wall profile: the steel first, inner surface first, then the fire protection outside it.</summary>
+        Private Function ProfileNodeCount() As Integer
+            Dim np = FireproofingNodeCount()
+            Return WallNodeCount() + If(np > 0, np - 1, 0)
+        End Function
+
         Private Function WallProfile(ByRef profile As Double(), surfaceTemperature As Double) As Double()
-            Dim n = WallNodeCount()
+            Dim n = ProfileNodeCount()
             If profile Is Nothing OrElse profile.Length <> n OrElse profile.Any(Function(x) Double.IsNaN(x)) Then
                 profile = Enumerable.Repeat(surfaceTemperature, n).ToArray()
             End If
@@ -1294,20 +1340,33 @@ Namespace UnitOperations
         ''' </summary>
         Private Function ConductWall(profile As Double(), dt As Double, hIn As Double, Tfluid As Double, hOut As Double, Tamb As Double, qOut As Double) As Double
             Dim n = profile.Length
-            Dim dx = WallThickness / (n - 1)
-            Dim k = Kwall(profile.Average())
-            Dim rc = WallDensity() * WallSpecificHeat()
-            Dim a(n - 1), b(n - 1), c(n - 1), d(n - 1) As Double
-            Dim cond = k / dx
-            'inner surface, half cell
-            Dim cap0 = rc * dx / 2.0 / dt
-            b(0) = cap0 + hIn + cond : c(0) = -cond : d(0) = cap0 * profile(0) + hIn * Tfluid
-            For i = 1 To n - 2
-                Dim cap = rc * dx / dt
-                a(i) = -cond : b(i) = cap + 2.0 * cond : c(i) = -cond : d(i) = cap * profile(i)
+            Dim ns = Math.Min(n, WallNodeCount())
+            Dim dxs = WallThickness / (ns - 1)
+            Dim ks = Kwall(profile.Take(ns).Average())
+            Dim rcs = WallDensity() * WallSpecificHeat()
+            'the fire protection outside the steel, when the wall has it: its own nodes from the steel's outer one
+            Dim dxp = 0.0, kp = 0.0, rcp = 0.0
+            If n > ns Then
+                dxp = FireproofingThickness() / (n - ns)
+                kp = Math.Max(0.0001, DynamicDouble("Fireproofing Conductivity", 0.1))
+                rcp = Math.Max(1.0, DynamicDouble("Fireproofing Density", 500.0)) * Math.Max(1.0, DynamicDouble("Fireproofing Specific Heat", 1000.0))
+            End If
+            'g(i): conductance between the nodes i and i + 1; cap(i): heat capacity of the half cells round the node i, per dt
+            Dim g(n - 1), cap(n - 1) As Double
+            For i = 0 To n - 2
+                g(i) = If(i < ns - 1, ks / dxs, kp / dxp)
             Next
-            Dim capN = rc * dx / 2.0 / dt
-            a(n - 1) = -cond : b(n - 1) = capN + hOut + cond : d(n - 1) = capN * profile(n - 1) + hOut * Tamb + qOut
+            For i = 0 To n - 1
+                Dim left = If(i = 0, 0.0, If(i <= ns - 1, rcs * dxs / 2.0, rcp * dxp / 2.0))
+                Dim right = If(i = n - 1, 0.0, If(i < ns - 1, rcs * dxs / 2.0, rcp * dxp / 2.0))
+                cap(i) = (left + right) / dt
+            Next
+            Dim a(n - 1), b(n - 1), c(n - 1), d(n - 1) As Double
+            b(0) = cap(0) + hIn + g(0) : c(0) = -g(0) : d(0) = cap(0) * profile(0) + hIn * Tfluid
+            For i = 1 To n - 2
+                a(i) = -g(i - 1) : b(i) = cap(i) + g(i - 1) + g(i) : c(i) = -g(i) : d(i) = cap(i) * profile(i)
+            Next
+            a(n - 1) = -g(n - 2) : b(n - 1) = cap(n - 1) + hOut + g(n - 2) : d(n - 1) = cap(n - 1) * profile(n - 1) + hOut * Tamb + qOut
             'Thomas algorithm
             For i = 1 To n - 1
                 Dim m = a(i) / b(i - 1)
@@ -1319,6 +1378,38 @@ Namespace UnitOperations
                 profile(i) = (d(i) - c(i) * profile(i + 1)) / b(i)
             Next
             Return hIn * (profile(0) - Tfluid)
+        End Function
+
+        ''' <summary>
+        ''' The outer boundary of a wall under the fire of API 521 Annex A, equation (A.1), linearized round the
+        ''' outer surface temperature of the last step: the part of the wall inside the fire gets the convection
+        ''' of the fire gases and the radiation of the flame less its own, the rest exchanges with the ambient.
+        ''' Returns the coefficient and the temperature of the equivalent film, W/m2.K and K.
+        ''' </summary>
+        Private Sub AnnexABoundary(Tsurf As Double, Uext As Double, Text As Double, ByRef hOut As Double, ByRef Tamb As Double)
+            Const sigma = 0.0000000567
+            Dim f = Math.Min(1.0, Math.Max(0.0, DynamicDouble("Annex A Exposed Fraction", 1.0)))
+            Dim epsF = DynamicDouble("Annex A Flame Emissivity", 0.75)
+            Dim h = DynamicDouble("Annex A Convective Coefficient", 20.0)
+            Dim Tg = DynamicDouble("Annex A Gas Temperature", 873.15)
+            Dim Tf = DynamicDouble("Annex A Flame Temperature", 1023.15)
+            Dim epsS = DynamicDouble("Annex A Surface Emissivity", 0.75)
+            Dim Ts = Math.Max(Tsurf, 1.0)
+            'sigma eps Ts^4 ~ sigma eps (4 To^3 Ts - 3 To^4)
+            Dim hr = 4.0 * epsS * sigma * Ts ^ 3
+            hOut = f * (h + hr) + (1.0 - f) * Uext
+            Dim rhs = f * (h * Tg + sigma * epsS * epsF * Tf ^ 4 + 3.0 * epsS * sigma * Ts ^ 4) + (1.0 - f) * Uext * Text
+            Tamb = If(hOut > 0.0, rhs / hOut, Text)
+        End Sub
+
+        ''' <summary>The heat that the fire of API 521 Annex A gives the wall, W per m2 of wall, at its outer surface temperature.</summary>
+        Private Function AnnexAAbsorbed(Tsurf As Double) As Double
+            Const sigma = 0.0000000567
+            Dim f = Math.Min(1.0, Math.Max(0.0, DynamicDouble("Annex A Exposed Fraction", 1.0)))
+            Dim epsF = DynamicDouble("Annex A Flame Emissivity", 0.75)
+            Dim epsS = DynamicDouble("Annex A Surface Emissivity", 0.75)
+            Return f * (sigma * (epsS * epsF * DynamicDouble("Annex A Flame Temperature", 1023.15) ^ 4 - epsS * Tsurf ^ 4) +
+                        DynamicDouble("Annex A Convective Coefficient", 20.0) * (DynamicDouble("Annex A Gas Temperature", 873.15) - Tsurf))
         End Function
 
         ''' <summary>
@@ -1335,7 +1426,8 @@ Namespace UnitOperations
                                        liquidVolumeFraction As Double, Cpl As Double, Cpv As Double, Kl As Double, Kv As Double,
                                        MUl As Double, MUv As Double, rhol As Double, rhov As Double, solarKW As Double) As Double
 
-            Dim fire = DynamicBool("Fire Case (API 521)", False)
+            Dim annexA = DynamicBool("Fire Case (API 521 Annex A)", False)
+            Dim fire = DynamicBool("Fire Case (API 521)", False) AndAlso Not annexA
             Dim rug = GetRugosity(WallMaterial)
             Dim Atot = TotalWallArea(DE, L)
             Dim h = LiquidHeightFromFraction(liquidVolumeFraction, D, L)
@@ -1370,7 +1462,21 @@ Namespace UnitOperations
             Dim Qfluid = 0.0 'W
             Dim Qfire = 0.0
 
-            If fire Then
+            Dim ns = WallNodeCount()
+            If annexA Then
+                'the fire of API 521 Annex A on the outer face of both segments, the steel or its fire protection
+                Dim hO, tA As Double
+                If Awet > 0.0 Then
+                    AnnexABoundary(wet(wet.Length - 1), Uext, Text, hO, tA)
+                    Qfluid += ConductWall(wet, timestep, Uwet, Tint, hO, tA, 0.0) * Awet
+                    Qfire += AnnexAAbsorbed(wet(wet.Length - 1)) * Awet
+                End If
+                If Adry > 0.0 Then
+                    AnnexABoundary(dry(dry.Length - 1), Uext, Text, hO, tA)
+                    Qfluid += ConductWall(dry, timestep, Udry, Tint, hO, tA, 0.0) * Adry
+                    Qfire += AnnexAAbsorbed(dry(dry.Length - 1)) * Adry
+                End If
+            ElseIf fire Then
                 Dim E0 = DynamicDouble("Vessel Bottom Elevation", 0.0)
                 Dim hFire = Math.Min(h, Math.Max(0.0, 7.6 - E0))
                 Dim AwetFire = WettedArea(hFire, D, DE, L)
@@ -1383,7 +1489,7 @@ Namespace UnitOperations
             End If
             SetDynamicProperty("Fire Heat Input", Qfire / 1000.0)
 
-            If Adry > 0.0 Then
+            If Adry > 0.0 AndAlso Not annexA Then
                 If fire Then
                     Qfluid += ConductWall(dry, timestep, Udry, Tint, 0.0, Text, DynamicDouble("Fire Dry Wall Heat Flux", 0.0)) * Adry
                 Else
@@ -1395,13 +1501,15 @@ Namespace UnitOperations
             If Adry <= 0.0 Then Array.Copy(wet, dry, dry.Length)
             WallTemperatureWetted = wet(0)
             WallTemperatureDry = dry(0)
-            WallTemperature = If(Atot > 0.0, (wet.Average() * Awet + dry.Average() * Adry) / Atot, wet.Average())
+            'the steel only: the fire protection outside it is a layer of its own
+            Dim wetSteel = wet.Take(ns).Average(), drySteel = dry.Take(ns).Average()
+            WallTemperature = If(Atot > 0.0, (wetSteel * Awet + drySteel * Adry) / Atot, wetSteel)
 
             SetDynamicProperty("Wetted Wall Temperature", WallTemperatureWetted)
             SetDynamicProperty("Dry Wall Temperature", WallTemperatureDry)
             TrackMin("Minimum Wetted Wall Temperature", WallTemperatureWetted)
             TrackMin("Minimum Dry Wall Temperature", WallTemperatureDry)
-            TrackMax("Maximum Dry Wall Temperature", dry.Max())
+            TrackMax("Maximum Dry Wall Temperature", dry.Take(ns).Max())
 
             If Double.IsNaN(Qfluid) Then Qfluid = 0.0
             Return Qfluid / 1000.0

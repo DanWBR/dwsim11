@@ -155,6 +155,93 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(r.FinalPressure, Is.LessThan(40e5));
         }
         [Test]
+        public void TheAnnexAFireHeatsTheWallAndTheFireproofingSlowsIt()
+        {
+            // the surface average of a large jet fire (API 521, Table A.5) on the whole wall, the BDV opening after 60 s
+            DepressurizationInput Fire(double pfp)
+            {
+                var input = Input();
+                input.Mode = DepressurizationMode.AnnexAFire;
+                input.FireFlameEmissivity = 0.33; input.FireConvectiveCoefficient = 40.0;
+                input.FireGasTemperature = 1173.0; input.FireFlameTemperature = 1373.0;
+                input.ValveOpeningDelay = 60.0;
+                input.Duration = 300.0;
+                input.FireproofingThickness = pfp;
+                input.FireproofingConductivity = 0.12; input.FireproofingDensity = 600.0; input.FireproofingSpecificHeat = 1000.0;
+                return input;
+            }
+            var bare = DepressurizationStudy.Run(_host, Fire(0.0));
+            var coated = DepressurizationStudy.Run(_host, Fire(0.010));
+            TestContext.WriteLine($"bare: wall max {bare.MaximumDryWallTemperature - 273.15:F0} C, P max {bare.Points.Max(p => p.Pressure) / 1e5:F1} bar, fire {bare.Points[1].FireHeat:F0} kW at the start");
+            TestContext.WriteLine($"10 mm: wall max {coated.MaximumDryWallTemperature - 273.15:F0} C, P max {coated.Points.Max(p => p.Pressure) / 1e5:F1} bar, fire {coated.Points[1].FireHeat:F0} kW at the start");
+            Assert.That(bare.Warnings.Where(w => w.StartsWith("The integration stopped")), Is.Empty);
+            Assert.That(coated.Warnings.Where(w => w.StartsWith("The integration stopped")), Is.Empty);
+            // the valve stays closed through its delay, so the fire raises the pressure first
+            var atDelay = bare.Points.First(p => p.Time >= 58.0);
+            Assert.That(atDelay.ValveOpening, Is.EqualTo(0.0));
+            Assert.That(atDelay.Pressure, Is.GreaterThan(40e5));
+            Assert.That(bare.Points.Last().ValveOpening, Is.EqualTo(100.0));
+            Assert.That(bare.MaximumDryWallTemperature, Is.GreaterThan(300.0 + 100.0), "the dry wall heats up in the fire");
+            Assert.That(coated.MaximumDryWallTemperature, Is.LessThan(bare.MaximumDryWallTemperature - 50.0), "the fireproofing slows the steel");
+            Assert.That(coated.Points.Max(p => p.Pressure), Is.LessThan(bare.Points.Max(p => p.Pressure)), "and the heat to the content");
+        }
+
+        [Test]
+        public void ALeakDrainsTheLiquidAndThenTheGas()
+        {
+            var input = Input();
+            input.NoBlowdownValve = true;
+            input.LeakDiameter = 0.025;
+            input.LeakElevation = 0.0;
+            input.Duration = 900.0;
+            var r = DepressurizationStudy.Run(_host, input);
+            var first = r.Points[1];
+            TestContext.WriteLine($"leak {first.LeakMassFlow:F1} kg/s at the start, {r.TotalLeakMass:F0} kg of {r.InitialMass:F0} kg; through the valve {r.TotalMassReleased:F1} kg; final P {r.FinalPressure / 1e5:F2} bar");
+            Assert.That(r.Warnings.Where(w => w.StartsWith("The integration stopped")), Is.Empty);
+            Assert.That(r.TotalMassReleased, Is.EqualTo(0.0).Within(1e-6), "the vessel doesn't have a valve");
+            Assert.That(first.LeakMassFlow, Is.GreaterThan(1.0), "liquid through a 25 mm hole at 40 bar");
+            Assert.That(r.TotalLeakMass, Is.GreaterThan(0.5 * r.InitialMass));
+            Assert.That(r.Points.Last().Inventory, Is.EqualTo(r.InitialMass - r.TotalLeakMass).Within(0.03 * r.InitialMass), "the mass balance closes");
+        }
+
+        [Test]
+        public void TheReliefValveHoldsAClosedVesselInTheFire()
+        {
+            // a closed vessel in the surface average of a pool fire (API 521, Table A.3): only the relief valve lets the vapor out
+            var input = Input();
+            input.Mode = DepressurizationMode.AnnexAFire;
+            input.NoBlowdownValve = true;
+            input.ReliefSetPressure = 45e5;
+            input.ReliefOrificeDiameter = 0.05;
+            input.Duration = 1800.0;
+            input.TimeStep = 5.0;
+            var r = DepressurizationStudy.Run(_host, input);
+            double pmax = r.Points.Max(p => p.Pressure);
+            TestContext.WriteLine($"P max {pmax / 1e5:F1} bar, relief {r.TotalReliefMass:F0} kg, final P {r.FinalPressure / 1e5:F1} bar, vapor {r.Points.Last().VaporInventory:F0} of {r.Points.Last().Inventory:F0} kg");
+            Assert.That(r.Warnings.Where(w => w.StartsWith("The integration stopped")), Is.Empty);
+            Assert.That(pmax, Is.GreaterThan(45e5), "the fire lifts the valve");
+            Assert.That(pmax, Is.LessThan(1.12 * 45e5), "and the valve holds the pressure near its set point");
+            Assert.That(r.TotalReliefMass, Is.GreaterThan(0.0));
+            Assert.That(r.Points.Last().VaporInventory, Is.GreaterThan(0.0).And.LessThanOrEqualTo(r.Points.Last().Inventory));
+        }
+
+        [Test]
+        public void ASphereTakesTheVolumeAndTheWettedAreaOfASphere()
+        {
+            var input = Input();
+            input.Sphere = true;
+            input.Diameter = 4.0;
+            input.InitialLiquidVolumeFraction = 0.5;
+            input.Duration = 60.0;
+            var r = DepressurizationStudy.Run(_host, input);
+            TestContext.WriteLine($"V {r.VesselVolume:F2} m3, wetted {r.WettedAreaAtStart:F2} m2");
+            Assert.That(r.VesselVolume, Is.EqualTo(Math.PI * 64.0 / 6.0).Within(1e-6), "pi D^3 / 6");
+            // half full: the liquid stands at the equator and wets half the outer area, pi DE^2 / 2
+            double de = 4.0 + input.WallThickness;
+            Assert.That(r.WettedAreaAtStart, Is.EqualTo(Math.PI * de * de / 2.0).Within(0.01));
+        }
+
+        [Test]
         public void ACaseRoundTripsThroughItsFile()
         {
             var input = new DepressurizationInput
@@ -164,7 +251,11 @@ namespace DWSIM.Engine.SmokeTests
                 OutletNozzleElevation = 0.8, OutletHomogeneous = true, OrificeDiameter = 0.0254, DischargeCoefficient = 0.62, FlowCoefficientCv = 0.0,
                 BackPressure = 1.5e5, ValveOpeningTime = 5.0, Mode = DepressurizationMode.Fire, AmbientTemperature = 303.15,
                 IncludeWallHeatTransfer = false, InternalHeatTransferFactor = 0.7, FireEnvironmentFactor = 0.3, FireAdequateDrainage = false,
-                FireDryWallHeatFlux = 20000.0, VesselBottomElevation = 1.2, TimeStep = 0.25, Duration = 900.0, StopAtPressure = 6.9e5
+                FireDryWallHeatFlux = 20000.0, VesselBottomElevation = 1.2, TimeStep = 0.25, Duration = 900.0, StopAtPressure = 6.9e5,
+                Sphere = false, ValveOpeningDelay = 30.0, NoBlowdownValve = false, LeakDiameter = 0.05, LeakDischargeCoefficient = 0.6, LeakElevation = 0.3,
+                LeakBackPressure = 1.1e5, FireFlameEmissivity = 0.33, FireConvectiveCoefficient = 40.0, FireGasTemperature = 1173.0, FireFlameTemperature = 1373.0,
+                FireSurfaceEmissivity = 0.7, FireExposedFraction = 0.4, FireproofingThickness = 0.012, FireproofingConductivity = 0.12, FireproofingDensity = 600.0,
+                FireproofingSpecificHeat = 1100.0
             };
             var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "case-" + Guid.NewGuid().ToString("N") + DepressurizationInput.FileExtension);
             try
