@@ -18,7 +18,7 @@
 - [NEW] User Guide: section on the Storage Sphere
 - [NEW] User Guide: section on the equipment escalation of the PrHA
 - [NEW] User Guide: sections on the fire fighting in 3D of the PrHA and of the fire scenarios of the network
-- [NEW] Sample Natural Gas Processing Unit with Turbo-Expansion: rigorous DWSIM columns in place of the ChemSep columns, with their solutions kept as initial estimates, so the sample doesn't need ChemSep
+- [NEW] Sample Natural Gas Processing Unit with Turbo-Expansion: rigorous DWSIM columns in place of the ChemSep columns, with their solutions kept as initial estimates, so the sample doesn't need ChemSep and runs in both interfaces; its name drops (Classic UI - Windows only)
 - [NEW] Tutorials: five Process Safety pages on the fire protection of the natural gas processing unit (leak points and escalation, fire fighting in 3D, Fire Protection Assessment, Passive Fire Protection), with the example file and its script
 - [FIX] Pasting a copied Pipe Network or another block of a Plus extension failed in both interfaces
 - [FIX] Process Safety (Plus): two-phase jet fires sized by the hole burned the whole release in a gas-jet flame, so their surface emissive power was several times too high
