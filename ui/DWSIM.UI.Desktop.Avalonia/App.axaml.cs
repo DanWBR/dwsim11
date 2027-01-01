@@ -63,6 +63,9 @@ public class App : Application
         // active simulation's log and keep running, as the classic edition does with its error form.
         global::Avalonia.Threading.Dispatcher.UIThread.UnhandledException += OnUIThreadException;
 
+        // the buttons of the windows' content get the soft border of the folder tabs (the "soft" style of App.axaml)
+        global::Avalonia.Controls.Control.LoadedEvent.AddClassHandler<global::Avalonia.Controls.Button>((b, _) => MarkSoft(b));
+
         // Persisted settings are written back on close, but were never read back at startup:
         // UIScalingFactor, DarkMode, UILanguage and the rest always came up at their defaults
         // (scaling reverted to 1.0 every restart). Load them before anything reads them.
@@ -134,6 +137,19 @@ public class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private static readonly string[] OwnButtonClasses = { "link", "toolbar", "subtoolbar", "compact", "panel", "dialog", "action", "tool", "wizard", "group" };
+
+    /// <summary>
+    /// Marks a button of a window's content with the "soft" class: not a button of a control's template (the Dock
+    /// chrome, a spinner, a scroll bar), not a repeat button, and without a class that gives it a look of its own.
+    /// </summary>
+    private static void MarkSoft(global::Avalonia.Controls.Button b)
+    {
+        if (b is global::Avalonia.Controls.RepeatButton || b.TemplatedParent != null) return;
+        if (b.Classes.Contains("soft") || b.Classes.Any(c => OwnButtonClasses.Contains(c))) return;
+        b.Classes.Add("soft");
     }
 
     /// <summary>
