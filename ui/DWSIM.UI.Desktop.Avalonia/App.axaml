@@ -172,8 +172,9 @@
         <Setter Property="Background" Value="{DynamicResource FolderTabBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource FolderTabBorder}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="10,4,10,4" />
-        <Setter Property="Margin" Value="0,2,2,0" />
+        <Setter Property="Padding" Value="8,2,8,2" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Margin" Value="0,2,1,0" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeNormal}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
@@ -192,8 +193,8 @@
         <Style Selector="^:selected">
           <Setter Property="Background" Value="{DynamicResource FolderTabSelectedBackground}" />
           <Setter Property="BorderThickness" Value="1,1,1,0" />
-          <Setter Property="Margin" Value="0,0,2,0" />
-          <Setter Property="Padding" Value="10,5,10,7" />
+          <Setter Property="Margin" Value="0,0,1,0" />
+          <Setter Property="Padding" Value="8,3,8,4" />
         </Style>
         <Style Selector="^:disabled">
           <Setter Property="Opacity" Value="0.5" />

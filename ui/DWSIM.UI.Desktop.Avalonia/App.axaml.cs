@@ -227,7 +227,7 @@ public class App : Application
         // stayed small).
         Resources["ControlMinHeight"] = 28.0 * scale;
         Resources["ControlPadding"] = new Thickness(12.0 * scale, 5.0 * scale);
-        Resources["TabHeaderMinHeight"] = 34.0 * scale;
+        Resources["TabHeaderMinHeight"] = 26.0 * scale;
         Resources["TabStripHeight"] = 28.0 * scale;
         Resources["DataGridRowHeight"] = 28.0 * scale;
         Resources["DataGridHeaderHeight"] = 24.0 * scale;
