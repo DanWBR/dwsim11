@@ -91,8 +91,10 @@ namespace DWSIM.Tools.L10n
             {
                 var names = string.Join("|", config.TextMembers.Select(Regex.Escape));
                 // C#: "DisplayText => ", "DisplayText { get { return ", "DisplayText { get; } = ",
-                // "DisplayText { get => "
-                _csMember = new Regex(@"(?<![\w.])(?:" + names + @")\s*(?:=>|\{\s*get\s*(?:=>|\{\s*return\b)|\{\s*get\s*;\s*(?:(?:private\s+|protected\s+|internal\s+)?set\s*;\s*)?\}\s*=)\s*", RegexOptions.Compiled);
+                // "DisplayText { get => ", the methods "GetDisplayName() => " and "GetDisplayName() { return ",
+                // and the constants "const string UnitName = "
+                _csMember = new Regex(@"(?<![\w.])(?:" + names + @")\s*(?:\(\s*\)\s*)?(?:=>|\{\s*return\b|\{\s*get\s*(?:=>|\{\s*return\b)|\{\s*get\s*;\s*(?:(?:private\s+|protected\s+|internal\s+)?set\s*;\s*)?\}\s*=)\s*"
+                    + @"|\bconst\s+string\s+(?:" + names + @")\s*=(?![=>])\s*", RegexOptions.Compiled);
                 // VB: the declaration; the scan takes the first Return of its getter
                 _vbMember = new Regex(@"\bProperty[ \t]+(?:" + names + @")\b(?:\(\))?[ \t]+As[ \t]+String\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
             }
