@@ -499,8 +499,10 @@ uniform int count = 0;
 uniform int which = 0;
 uniform float levels[8];
 uniform vec3 colors[8];
+uniform bool use_frame = false;
+uniform float frame_value = 0.0;
 void fragment() {
-	float v = which == 0 ? UV.x : UV.y;
+	float v = use_frame ? frame_value : (which == 0 ? UV.x : UV.y);
 	int band = -1;
 	for (int i = 0; i < 8; i++) {
 		if (i < count && v >= levels[i]) { band = i; }
@@ -592,6 +594,12 @@ func _surface(it: Dictionary) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 	_surfaces.append({"node": mi, "mat": mat, "views": views})
+	# a surface whose views carry "frames" (one value for the whole surface at each step of a run in time, the
+	# temperature of a steel part during a fire) plays them along the playback in "seconds"
+	for vw in views:
+		if vw is Dictionary and not (vw.get("frames", []) as Array).is_empty():
+			_anim.append({"node": mi, "kind": "frames", "mat": mat, "views": views, "dur": maxf(1.0, float(it.get("seconds", 20.0))), "cycle": _msg_cycle})
+			break
 
 
 ## Shows one view of the surfaces (0 the heat flux, 1 the wall temperature): their bands, the labels of that view and its
@@ -1549,10 +1557,22 @@ func _watercone(it: Dictionary) -> void:
 
 ## A label in space, in its colour.
 func _text_item(it: Dictionary) -> void:
+	var at := SceneBuilder.vec(it.get("at", [0, 0, 0]))
+	# a label whose text changes along the playback: one text for each equal step of "seconds"
+	var frames: Array = it.get("frames", [])
+	if not frames.is_empty():
+		var nodes: Array = []
+		for ft in frames:
+			var first := get_child_count()
+			_label(str(ft), at, _color(it, "#343a40"), int(it.get("size", 26)))
+			for i in range(first, get_child_count()):
+				nodes.append(get_child(i))
+		_anim.append({"node": self, "kind": "texts", "nodes": nodes, "dur": maxf(1.0, float(it.get("seconds", 20.0))), "cycle": _msg_cycle})
+		_keep(at)
+		return
 	var text := str(it.get("text", ""))
 	if text == "":
 		return
-	var at := SceneBuilder.vec(it.get("at", [0, 0, 0]))
 	_label(text, at, _color(it, "#343a40"), int(it.get("size", 26)))
 	_keep(at)
 
@@ -2060,6 +2080,32 @@ func _process(_delta: float) -> void:
 				for n in a["nodes"]:
 					if is_instance_valid(n):
 						n.visible = shown
+			"frames":
+				# the value of the whole surface at this moment of the run, in the view the legend shows
+				var vws: Array = a["views"]
+				var fr: Array = (vws[surface_view] as Dictionary).get("frames", []) if surface_view < vws.size() else []
+				var fmat := a["mat"] as ShaderMaterial
+				if fr.is_empty():
+					fmat.set_shader_parameter("use_frame", false)
+				else:
+					var cyc_f := float(a["cycle"])
+					var tf := fmod(t, cyc_f) if cyc_f > 0.0 else t
+					var kf := clampf(tf / float(a["dur"]), 0.0, 1.0) if animate else 1.0
+					var xf := kf * float(fr.size() - 1)
+					var i0 := mini(int(xf), fr.size() - 1)
+					var i1 := mini(i0 + 1, fr.size() - 1)
+					fmat.set_shader_parameter("use_frame", true)
+					fmat.set_shader_parameter("frame_value", lerpf(float(fr[i0]), float(fr[i1]), xf - float(i0)))
+			"texts":
+				# the label of this step of the run
+				var cyc_x := float(a["cycle"])
+				var tx := fmod(t, cyc_x) if cyc_x > 0.0 else t
+				var nodes_x: Array = a["nodes"]
+				var kx := clampf(tx / float(a["dur"]), 0.0, 1.0) if animate else 1.0
+				var ix := mini(int(kx * float(nodes_x.size())), nodes_x.size() - 1)
+				for j in nodes_x.size():
+					if is_instance_valid(nodes_x[j]):
+						(nodes_x[j] as Node3D).visible = j == ix
 			"reveal":
 				# a jet runs out from its nozzle along its path in "dur" seconds once its delay has passed
 				var cyc_r := float(a["cycle"])
@@ -2122,6 +2168,8 @@ func _animation_length(cycle: float) -> float:
 				length = maxf(length, float(a["grow"]) + float(a["hold"]))
 			"reveal":
 				length = maxf(length, float(a["delay"]) + float(a["dur"]) + 4.0)
+			"frames", "texts":
+				length = maxf(length, float(a["dur"]) + 2.0)
 			"fireball":
 				length = maxf(length, float(a["t"]) + 2.0)
 			"puff":
