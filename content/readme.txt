@@ -81,6 +81,7 @@ Version 11.2.0
 - [FIX] Process Safety (Plus): on a screen at 150 % or 200 %, the first column of a table could take most of the width (Passive Fire Protection tables)
 - [FIX] Process Safety (Plus): the list cells of the Passive Fire Protection Items tab cut their choices, the status line kept the text of a finished task, and the Equipment escalation buttons didn't have icons in the translated interfaces
 - [FIX] Object palette: the names and the tooltips of several Plus blocks stayed in English in the translated interfaces
+- [FIX] Entropy of mixtures: the ideal entropy of mixing was divided by the molar mass of each compound instead of the molar mass of the mixture
 
 Version 11.1.1
 
