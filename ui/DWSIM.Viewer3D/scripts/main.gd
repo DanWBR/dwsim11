@@ -214,7 +214,7 @@ var insulation_root: Node3D
 var rack_root: Node3D
 var labels_root: Node3D
 var ground: MeshInstance3D
-var grid: MeshInstance3D
+var grid: PlantGrid
 var sun: DirectionalLight3D
 
 ## id -> {node, data, kind ("item" or "line"), label}
@@ -637,13 +637,8 @@ func _build_world() -> void:
 	ground.material_override = gm
 	add_child(ground)
 
-	grid = MeshInstance3D.new()
-	var lm := StandardMaterial3D.new()
-	lm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	lm.albedo_color = Color(0.45, 0.47, 0.5, 0.55)
-	lm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	grid.material_override = lm
-	grid.visible = false
+	grid = PlantGrid.new(self)
+	grid.name = "plant_grid"
 	add_child(grid)
 
 
@@ -651,24 +646,10 @@ func _build_world() -> void:
 func _fit_ground() -> void:
 	var box := _bounds()
 	var c := box.get_center()
-	var size: float = max(box.size.x, box.size.z) + 40.0
 	var plane := ground.mesh as PlaneMesh
 	plane.size = Vector2(4000.0, 4000.0)
 	ground.position = Vector3(c.x, box.position.y - 0.005, c.z)
-	var step := 5.0
-	var half := ceilf(size / 2.0 / step) * step
-	var im := ImmediateMesh.new()
-	im.surface_begin(Mesh.PRIMITIVE_LINES)
-	var k := -half
-	while k <= half + 0.001:
-		im.surface_add_vertex(Vector3(c.x + k, 0, c.z - half))
-		im.surface_add_vertex(Vector3(c.x + k, 0, c.z + half))
-		im.surface_add_vertex(Vector3(c.x - half, 0, c.z + k))
-		im.surface_add_vertex(Vector3(c.x + half, 0, c.z + k))
-		k += step
-	im.surface_end()
-	grid.mesh = im
-	grid.position = Vector3(0, box.position.y + 0.002, 0)
+	grid.fit(box)
 	sun.directional_shadow_max_distance = rig.distance + box.size.length() * 1.5
 	if surroundings != null:
 		surroundings.fit(box)
@@ -2111,7 +2092,7 @@ func _unhandled_input(event: InputEvent) -> void:
 							envelopes.toggle()
 					elif spacing != null:
 						spacing.toggle()
-				KEY_G: grid.visible = not grid.visible
+				KEY_G: grid.toggle_user()
 				KEY_F3: set_edit_mode(not edit_mode)
 				KEY_F2:
 					if link != null and link.is_view():
@@ -2699,6 +2680,8 @@ func set_edit_mode(on: bool) -> void:
 		_show_toast("A field station, a screen or a console of the control room does not edit the plant.")
 		on = false
 	edit_mode = on
+	if grid != null:
+		grid.set_edit(on)
 	if on and toast != null and toast.text.begins_with("Simulation mode"):
 		toast.visible = false
 	if editor != null and editor._dragging and not on:
@@ -3055,6 +3038,9 @@ func _capture(view: String, width: int, height: int, fit := true) -> PackedByteA
 	# "--capture-clean": the pictures without the panels
 	if "--capture-clean" in OS.get_cmdline_user_args():
 		hud.visible = false
+	# "--capture-grid": the pictures with the grid and its coordinates on the ground
+	if "--capture-grid" in OS.get_cmdline_user_args() and grid != null and not grid.visible:
+		grid.toggle_user()
 	for i in 3:
 		await get_tree().process_frame
 	if view != "":
