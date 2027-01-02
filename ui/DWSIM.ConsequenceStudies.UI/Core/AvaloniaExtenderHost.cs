@@ -79,9 +79,8 @@ namespace DWSIM.ConsequenceStudies.UI.Core
             Dispatcher.UIThread.InvokeAsync(() => _window.SaveProjectFromExtenderAsync(path));
 
         /// <summary>
-        /// The GL view renders at its on-screen size only, so the requested size is
-        /// ignored. Null when no frame arrives within a few seconds — the window is
-        /// minimised, or the view is not being drawn.
+        /// The 3D view is DWSIM 3D, which takes its own pictures, so the window doesn't
+        /// return a frame (null).
         /// </summary>
         public async Task<byte[]?> CaptureViewportPngAsync(int width, int height)
         {
@@ -138,6 +137,9 @@ namespace DWSIM.ConsequenceStudies.UI.Core
                 Background = new SolidColorBrush(Color.Parse("#0078D4")),
                 Foreground = Brushes.White
             };
+            // a null foreground would hide the text, so only an error sets its color
+            var text = new SelectableTextBlock { Text = message, TextWrapping = TextWrapping.Wrap };
+            if (isError) text.Foreground = new SolidColorBrush(Color.Parse("#B00020"));
             var dialog = new Window
             {
                 Title = title,
@@ -151,12 +153,7 @@ namespace DWSIM.ConsequenceStudies.UI.Core
                     Spacing = 14,
                     Children =
                     {
-                        new SelectableTextBlock
-                        {
-                            Text = message,
-                            TextWrapping = TextWrapping.Wrap,
-                            Foreground = isError ? new SolidColorBrush(Color.Parse("#B00020")) : null
-                        },
+                        text,
                         ok
                     }
                 }
