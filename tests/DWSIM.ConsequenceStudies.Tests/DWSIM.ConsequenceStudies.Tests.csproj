@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\engine\DWSIM.ConsequenceStudies\DWSIM.ConsequenceStudies.csproj" />
     <ProjectReference Include="..\..\engine\DWSIM.FluentAPI\DWSIM.FluentAPI.csproj" />
+    <ProjectReference Include="..\..\extensions\DWSIM.Extensions.SolidCraft\DWSIM.Extensions.SolidCraft.csproj" />
   </ItemGroup>
 
 </Project>

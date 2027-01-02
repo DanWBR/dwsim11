@@ -84,6 +84,8 @@ namespace DWSIM.ConsequenceStudies.UI.Views
         {
             InitializeComponent();
             AddExtenderMenuItems();
+            // started by DWSIM for a flowsheet: the study comes from it and goes back to it
+            Opened += async (_, _) => await ConnectToDwsimAsync();
             StatusEnv.Text = BuildEnvLine();
             RefreshWorkDirStatus();
             StatusWorkDir.PointerPressed += (_, _) =>
@@ -359,7 +361,8 @@ namespace DWSIM.ConsequenceStudies.UI.Views
 
         private void UpdateTitle()
         {
-            string baseName = _projectPath is null ? "Untitled" : Path.GetFileName(_projectPath);
+            string baseName = _dwsim != null ? _dwsim.FlowsheetName : _projectPath is null ? "Untitled" : Path.GetFileName(_projectPath);
+            if (_isDirty) ScheduleDwsimPush();
             Title = "Consequence Studies: " + baseName + (_isDirty ? " *" : "");
             MenuFileSave.IsEnabled = _scene != null;
             MenuFileSaveAs.IsEnabled = _scene != null;
@@ -500,6 +503,15 @@ namespace DWSIM.ConsequenceStudies.UI.Views
 
         protected override async void OnClosing(WindowClosingEventArgs e)
         {
+            // a window of a flowsheet sends the study to it without asking
+            if (_dwsim != null && _isDirty && _scene != null)
+            {
+                e.Cancel = true;
+                await SaveToDwsimAsync();
+                _isDirty = false;
+                Close();
+                return;
+            }
             if (_isDirty && _scene != null)
             {
                 e.Cancel = true;
@@ -861,6 +873,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
         private async Task SaveAsync(string path)
         {
             if (_scene is null) return;
+            if (_dwsim != null && path == _dwsimProjectPath) { await SaveToDwsimAsync(); return; }
             StatusText.Text = "Saving " + Path.GetFileName(path) + "...";
             try
             {

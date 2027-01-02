@@ -63,6 +63,13 @@ namespace DWSIM.ConsequenceStudies.Core
                 doc = XDocument.Load(filePath);
             }
 
+            return Load(doc);
+        }
+
+        /// <summary>A scene from the XML of a project (the study a flowsheet keeps, or a file's project.xml).</summary>
+        public static Scene3D Load(XDocument doc)
+        {
+            var inv = CultureInfo.InvariantCulture;
             var root = doc.Root;
             if (root == null || (root.Name.LocalName != "Scene3D" && root.Name.LocalName != "Flowsheet3D"))
                 throw new InvalidOperationException("Invalid scene file format");
