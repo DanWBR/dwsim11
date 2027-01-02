@@ -51,4 +51,5 @@
 - [FIX] DWSIM 3D: a fire water network stands at the origin of the plant with its blocks at their plant positions, and the stream of its water isn't drawn as a process line across the site
 - [FIX] Process Safety (Plus): the axes of the Passive Fire Protection and Fire Protection Assessment charts show the decimals of short ranges
 - [FIX] Standalone thermodynamics library: CalcProp and CalcTwoPhaseProp with the name of a property package failed with a duplicate compound error
+- [FIX] Cross-platform edition: the Process Safety, Digital Twin and Operator Training tools could fail with a missing method error when they wrote JSON; the PrHA runs in DisperSim 3D stopped at the first request
 
