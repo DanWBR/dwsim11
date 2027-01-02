@@ -135,6 +135,22 @@ namespace DWSIM.ConsequenceStudies.UI.Views
             workDirTimer.Start();
         }
 
+        double _inspectorHeight = 340;
+
+        /// <summary>
+        /// The Inspector sits under the project tree only while something is selected, so the narrow window keeps the
+        /// tree tall; the height the user gives it with the splitter is kept for the next time.
+        /// </summary>
+        private void ShowInspector(bool show)
+        {
+            var row = MainGrid.RowDefinitions[2];
+            if (!show && InspectorPanel.IsVisible && InspectorPanel.Bounds.Height > 80)
+                _inspectorHeight = InspectorPanel.Bounds.Height;
+            InspectorPanel.IsVisible = show;
+            InspectorSplitter.IsVisible = show;
+            row.Height = show ? new GridLength(_inspectorHeight) : new GridLength(0);
+        }
+
         private static string BuildEnvLine()
         {
             string os = OperatingSystem.IsWindows() ? "Windows"
@@ -242,6 +258,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
             {
                 StatusSelection.Text = "";
                 Inspector.SetTarget(null);
+                ShowInspector(false);
                 return;
             }
 
@@ -250,14 +267,16 @@ namespace DWSIM.ConsequenceStudies.UI.Views
             int sep = node.NodeId.IndexOf(':');
             Viewport3D.Select(sep >= 0 ? node.NodeId.Substring(sep + 1) : null);
 
+            // a section doesn't have properties of its own, so the Inspector stays closed for it
             if (node.Tag is null)
             {
-                Inspector.SetTarget(null,
-                    "Section: " + node.Title + " (no properties; pick a child item).");
+                Inspector.SetTarget(null);
+                ShowInspector(false);
                 return;
             }
 
             Inspector.SetTarget(node.Tag);
+            ShowInspector(true);
 
             if (node.Tag is Simulation sim && sim.Status == SimulationStatus.Completed)
                 InitPlayback(sim);
@@ -670,6 +689,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 StatusText.Text = "Load failed";
                 Inspector.SetTarget(null,
                     "Failed to load " + path + "\n" + ex.GetType().Name + ": " + ex.Message);
+                ShowInspector(true);
             }
         }
 
@@ -789,6 +809,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 StatusText.Text = "Save failed";
                 Inspector.SetTarget(null,
                     "Failed to save " + path + "\n" + ex.GetType().Name + ": " + ex.Message);
+                ShowInspector(true);
             }
         }
 
@@ -1768,7 +1789,6 @@ namespace DWSIM.ConsequenceStudies.UI.Views
             {
                 _playbackThresholds = new List<DispersionThreshold>(dlg.Result);
                 _playbackEffectiveThresholds = BuildEffectiveThresholds(_playbackResult);
-                BuildLegend();
                 RenderPlaybackFrame(_playbackTimeS);
             }
 
@@ -2652,7 +2672,6 @@ namespace DWSIM.ConsequenceStudies.UI.Views
             if (result == null || !result.IsLoaded || result.TimeSteps.Count == 0)
             {
                 PlaybackPanel.IsVisible = false;
-                LegendPanel.IsVisible = false;
                 StatusText.Text = $"No result data found for '{sim.Name}'";
                 return;
             }
@@ -2667,7 +2686,6 @@ namespace DWSIM.ConsequenceStudies.UI.Views
 
             // Build effective thresholds: user-defined + built-in layers
             _playbackEffectiveThresholds = BuildEffectiveThresholds(result);
-            BuildLegend();
             RenderPlaybackFrame(_playbackTimeS);
         }
 
@@ -2795,63 +2813,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
             _lastRenderedThresholds = null;
             _playbackPlaying = false;
             PlaybackPanel.IsVisible = false;
-            LegendPanel.IsVisible = false;
             Viewport3D.ClearDispersionFrame();
-        }
-
-        private void BuildLegend()
-        {
-            LegendItems.Children.Clear();
-
-            var thresholds = _playbackEffectiveThresholds;
-            if (thresholds == null || thresholds.Count == 0)
-            {
-                LegendPanel.IsVisible = false;
-                return;
-            }
-
-            foreach (var th in thresholds)
-            {
-                if (!th.Visible) continue;
-
-                var swatch = new Border
-                {
-                    Width = 14, Height = 14,
-                    CornerRadius = new CornerRadius(2),
-                    BorderBrush = global::Avalonia.Media.Brushes.DarkGray,
-                    BorderThickness = new Thickness(0.5),
-                    Background = new global::Avalonia.Media.SolidColorBrush(
-                        global::Avalonia.Media.Color.FromArgb(
-                            (byte)(Math.Max(th.Opacity, 0.6) * 255),
-                            th.Color.R, th.Color.G, th.Color.B)),
-                    VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center,
-                    Margin = new Thickness(0, 0, 6, 0)
-                };
-
-                string valText;
-                double v = th.ConcentrationValue;
-                if (v >= 0.01) valText = v.ToString("F3", CultureInfo.InvariantCulture);
-                else if (v >= 1e-6) valText = v.ToString("E2", CultureInfo.InvariantCulture);
-                else valText = v.ToString("E1", CultureInfo.InvariantCulture);
-
-                var label = new TextBlock
-                {
-                    Text = $"{th.Name}: {valText}",
-                    FontSize = 11,
-                    VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center
-                };
-
-                var row = new StackPanel
-                {
-                    Orientation = global::Avalonia.Layout.Orientation.Horizontal,
-                    Margin = new Thickness(0, 2)
-                };
-                row.Children.Add(swatch);
-                row.Children.Add(label);
-                LegendItems.Children.Add(row);
-            }
-
-            LegendPanel.IsVisible = LegendItems.Children.Count > 0;
         }
 
         private void StopPlaybackTimer()

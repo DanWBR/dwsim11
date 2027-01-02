@@ -5,11 +5,11 @@
         xmlns:vm="using:DWSIM.ConsequenceStudies.UI.ViewModels"
         xmlns:views="using:DWSIM.ConsequenceStudies.UI.Views"
         xmlns:i="using:Projektanker.Icons.Avalonia"
-        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+        mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="860"
         x:Class="DWSIM.ConsequenceStudies.UI.Views.MainWindow"
         Title="Consequence Studies"
         Icon="/Assets/Air.ico"
-        Width="1280" Height="800"
+        Width="480" Height="860" MinWidth="380" MinHeight="500"
         WindowStartupLocation="CenterScreen"
 >
 
@@ -156,20 +156,21 @@
       </MenuItem>
     </Menu>
 
-    <!-- Bottom: status bar ──────────────────────────────────────────── -->
+    <!-- Bottom: status bar (the message on top, the indicators below it) -->
     <Border DockPanel.Dock="Bottom" Background="#F5F5F5" BorderBrush="#DDD" BorderThickness="0,1,0,0">
-      <Grid Margin="8,3" ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto">
-        <TextBlock Grid.Column="0" x:Name="StatusText"
-                   Text="Ready" VerticalAlignment="Center" />
-        <TextBlock Grid.Column="1" x:Name="StatusSelection"
-                   Margin="12,0" VerticalAlignment="Center" Foreground="#666" />
-        <Border Grid.Column="2" Width="1" Background="#DDD" Margin="6,2" />
-        <TextBlock Grid.Column="3" x:Name="StatusWorkDir"
-                   Margin="4,0" VerticalAlignment="Center" Foreground="#888"
+      <Grid Margin="8,3" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="5" x:Name="StatusText" MinHeight="20"
+                   Text="Ready" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                   ToolTip.Tip="{Binding $self.Text}" />
+        <TextBlock Grid.Row="1" Grid.Column="0" x:Name="StatusSelection" TextTrimming="CharacterEllipsis"
+                   VerticalAlignment="Center" Foreground="#666" FontSize="11" />
+        <Border Grid.Row="1" Grid.Column="1" Width="1" Background="#DDD" Margin="6,2" />
+        <TextBlock Grid.Row="1" Grid.Column="2" x:Name="StatusWorkDir"
+                   VerticalAlignment="Center" Foreground="#888"
                    FontSize="11" Cursor="Hand"
                    ToolTip.Tip="Click to open working directory" />
-        <Border Grid.Column="4" Width="1" Background="#DDD" Margin="6,2" />
-        <TextBlock Grid.Column="5" x:Name="StatusEnv"
+        <Border Grid.Row="1" Grid.Column="3" Width="1" Background="#DDD" Margin="6,2" />
+        <TextBlock Grid.Row="1" Grid.Column="4" x:Name="StatusEnv" FontSize="11"
                    VerticalAlignment="Center" Foreground="#666" />
       </Grid>
     </Border>
@@ -179,142 +180,119 @@
             IsVisible="False" BorderBrush="#CCC" BorderThickness="0,1,0,0"
             Height="220" />
 
-    <!-- Center: 3-pane split ────────────────────────────────────────── -->
-    <Grid ColumnDefinitions="280,4,*,4,360">
+    <!-- Playback bar: visible only when a transient simulation is selected; two rows, so it fits the narrow window -->
+    <Border DockPanel.Dock="Bottom" Background="#F0F0F0" BorderBrush="#CCC"
+            BorderThickness="0,1,0,0"
+            x:Name="PlaybackPanel" IsVisible="False">
+      <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Margin="6,4">
+        <Button Grid.Column="0" x:Name="BtnPlayPause" Click="BtnPlayPause_Click"
+                Width="32" Height="28" Padding="0"
+                ToolTip.Tip="Play / Pause">
+          <i:Icon Value="mdi-play" x:Name="PlayPauseIcon" FontSize="16" />
+        </Button>
+        <Button Grid.Column="1" x:Name="BtnStop" Click="BtnStop_Click"
+                Width="32" Height="28" Padding="0" Margin="2,0,6,0"
+                ToolTip.Tip="Stop (rewind)">
+          <i:Icon Value="mdi-stop" FontSize="16" />
+        </Button>
+        <TextBlock Grid.Column="2" x:Name="PlaybackTimeLabel"
+                   Text="0.0 s" VerticalAlignment="Center"
+                   Margin="0,0,8,0" MinWidth="52" />
+        <Slider Grid.Column="3" x:Name="PlaybackSlider"
+                Minimum="0" Maximum="1000"
+                Value="0" VerticalAlignment="Center"
+                PropertyChanged="PlaybackSlider_ValueChanged" />
+        <TextBlock Grid.Column="4" x:Name="PlaybackTotalLabel"
+                   Text="" VerticalAlignment="Center" Margin="6,0,0,0"
+                   Foreground="#666" />
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="5" Orientation="Horizontal" HorizontalAlignment="Right"
+                    Spacing="8" Margin="0,4,0,0">
+          <ComboBox x:Name="PlaybackSpeed"
+                    SelectedIndex="2" Width="76"
+                    VerticalAlignment="Center"
+                    SelectionChanged="PlaybackSpeed_Changed"
+                    ToolTip.Tip="Playback speed">
+            <ComboBoxItem Content="0.25x" />
+            <ComboBoxItem Content="0.5x" />
+            <ComboBoxItem Content="1x" />
+            <ComboBoxItem Content="2x" />
+            <ComboBoxItem Content="5x" />
+          </ComboBox>
+          <!-- the colour and opacity of the isosurface levels, where the user is looking at the playback -->
+          <Button x:Name="BtnPlaybackThresholds" VerticalAlignment="Center"
+                  Click="MenuToolsThresholds_Click"
+                  Padding="6,2" ToolTip.Tip="Edit colour / opacity of the dispersion isosurface layers">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <i:Icon Value="mdi-palette" FontSize="14" />
+              <TextBlock Text="Thresholds..." />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
 
-      <!-- Left dock: project tree -->
-      <Border Grid.Column="0" BorderBrush="#DDD" BorderThickness="0,0,1,0">
-        <DockPanel>
-          <Border DockPanel.Dock="Top" Background="#FAFAFA" BorderBrush="#DDD"
-                  BorderThickness="0,0,0,1" Padding="8,5">
-            <TextBlock Text="Project" FontWeight="Bold" />
-          </Border>
-          <TreeView x:Name="ProjectTree" BorderThickness="0"
-                    Background="Transparent"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    SelectionChanged="ProjectTree_SelectionChanged"
-                    ContextRequested="ProjectTree_ContextRequested"
-                    DoubleTapped="ProjectTree_DoubleTapped">
-            <TreeView.ItemTemplate>
-              <TreeDataTemplate DataType="vm:ProjectTreeNode" ItemsSource="{Binding Children}">
-                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                  <!-- Visibility checkbox — only shown for spatial objects -->
-                  <CheckBox IsChecked="{Binding IsVisible3D}"
-                            IsVisible="{Binding HasVisibilityToggle}"
-                            VerticalAlignment="Center"
-                            MinWidth="0" Margin="0,0,2,0"
-                            ToolTip.Tip="Toggle 3D visibility" />
-                  <!-- Material Design Icon resolved via Projektanker.Icons.Avalonia.
-                       The TreeNode.Icon property carries the "mdi-..." string. -->
-                  <i:Icon Value="{Binding Icon}" FontSize="14"
-                          VerticalAlignment="Center"
-                          Foreground="{Binding IconColor, Converter={x:Static views:HexColorToBrushConverter.Instance}}" />
-                  <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
-                  <Border Background="#EAEAEA" CornerRadius="6"
-                          Padding="6,1" VerticalAlignment="Center"
-                          IsVisible="{Binding Badge, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-                    <TextBlock Text="{Binding Badge}" FontSize="10" Foreground="#666" />
-                  </Border>
-                  <Border CornerRadius="4" Padding="5,1" Margin="4,0,0,0"
-                          VerticalAlignment="Center"
-                          IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                          Background="{Binding StatusColor, Converter={x:Static views:HexColorToBrushConverter.Instance}, ConverterParameter=0.15}">
-                    <TextBlock Text="{Binding StatusText}" FontSize="10" FontWeight="SemiBold"
-                               Foreground="{Binding StatusColor, Converter={x:Static views:HexColorToBrushConverter.Instance}}" />
-                  </Border>
-                </StackPanel>
-              </TreeDataTemplate>
-            </TreeView.ItemTemplate>
-          </TreeView>
-        </DockPanel>
-      </Border>
+    <!-- The project tree on top and the Inspector below it, which shows when something is selected; the plant, the
+         study and its results are drawn in DWSIM 3D, which takes the rest of the screen -->
+    <Grid x:Name="MainGrid" RowDefinitions="*,Auto,0">
 
-      <GridSplitter Grid.Column="1" Background="Transparent" />
-
-      <!-- Center dock: 3D viewport + playback bar -->
-      <DockPanel Grid.Column="2">
-        <!-- Playback bar — visible only when a transient simulation is selected -->
-        <Border DockPanel.Dock="Bottom" Background="#F0F0F0" BorderBrush="#CCC"
-                BorderThickness="0,1,0,0"
-                x:Name="PlaybackPanel" IsVisible="False">
-          <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto" Margin="6,4">
-            <Button Grid.Column="0" x:Name="BtnPlayPause" Click="BtnPlayPause_Click"
-                    Width="32" Height="28" Padding="0"
-                    ToolTip.Tip="Play / Pause">
-              <i:Icon Value="mdi-play" x:Name="PlayPauseIcon" FontSize="16" />
-            </Button>
-            <Button Grid.Column="1" x:Name="BtnStop" Click="BtnStop_Click"
-                    Width="32" Height="28" Padding="0" Margin="2,0,6,0"
-                    ToolTip.Tip="Stop (rewind)">
-              <i:Icon Value="mdi-stop" FontSize="16" />
-            </Button>
-            <TextBlock Grid.Column="2" x:Name="PlaybackTimeLabel"
-                       Text="0.0 s" VerticalAlignment="Center"
-                       Margin="0,0,8,0" MinWidth="60" />
-            <Slider Grid.Column="3" x:Name="PlaybackSlider"
-                    Minimum="0" Maximum="1000"
-                    Value="0" VerticalAlignment="Center"
-                    PropertyChanged="PlaybackSlider_ValueChanged" />
-            <ComboBox Grid.Column="4" x:Name="PlaybackSpeed"
-                      SelectedIndex="2" Width="70" Margin="6,0"
-                      VerticalAlignment="Center"
-                      SelectionChanged="PlaybackSpeed_Changed"
-                      ToolTip.Tip="Playback speed">
-              <ComboBoxItem Content="0.25x" />
-              <ComboBoxItem Content="0.5x" />
-              <ComboBoxItem Content="1x" />
-              <ComboBoxItem Content="2x" />
-              <ComboBoxItem Content="5x" />
-            </ComboBox>
-            <TextBlock Grid.Column="5" x:Name="PlaybackTotalLabel"
-                       Text="" VerticalAlignment="Center"
-                       Foreground="#666" />
-            <!-- Always-visible thresholds button. Editing the colour / opacity
-                 of the 3 LFL isosurface layers lives here, where the user is
-                 already looking at the rendering, instead of being buried in
-                 the Tools menu. -->
-            <Button Grid.Column="6" x:Name="BtnPlaybackThresholds"
-                    Click="MenuToolsThresholds_Click" Margin="8,0,0,0"
-                    Padding="6,2" ToolTip.Tip="Edit colour / opacity of the dispersion isosurface layers">
-              <StackPanel Orientation="Horizontal" Spacing="4">
-                <i:Icon Value="mdi-palette" FontSize="14" />
-                <TextBlock Text="Thresholds..." />
+      <DockPanel Grid.Row="0">
+        <Border DockPanel.Dock="Top" Background="#FAFAFA" BorderBrush="#DDD"
+                BorderThickness="0,0,0,1" Padding="8,4">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Text="Project" FontWeight="Bold" VerticalAlignment="Center" />
+            <Button Grid.Column="1" x:Name="BtnShow3D" Click="BtnShow3D_Click" IsVisible="False"
+                    Padding="8,2" VerticalAlignment="Center"
+                    ToolTip.Tip="Shows the plant, the study and its results in the DWSIM 3D window of the flowsheet">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <i:Icon Value="mdi-cube-outline" FontSize="14" />
+                <TextBlock Text="Show in DWSIM 3D" VerticalAlignment="Center" />
               </StackPanel>
             </Button>
           </Grid>
         </Border>
-        <Grid Background="#C8CDD4">
-          <!-- the plant and the study are drawn in DWSIM 3D -->
-          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" MaxWidth="420">
-            <TextBlock x:Name="ViewHint" TextWrapping="Wrap" TextAlignment="Center"
-                       Text="The plant, the study and its results are drawn in the DWSIM 3D window of the flowsheet." />
-            <Button x:Name="BtnShow3D" HorizontalAlignment="Center" Click="BtnShow3D_Click" IsVisible="False">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <i:Icon Value="mdi-cube-outline" FontSize="16" />
-                <TextBlock Text="Show in DWSIM 3D" />
+        <TreeView x:Name="ProjectTree" BorderThickness="0"
+                  Background="Transparent"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  SelectionChanged="ProjectTree_SelectionChanged"
+                  ContextRequested="ProjectTree_ContextRequested"
+                  DoubleTapped="ProjectTree_DoubleTapped">
+          <TreeView.ItemTemplate>
+            <TreeDataTemplate DataType="vm:ProjectTreeNode" ItemsSource="{Binding Children}">
+              <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                <!-- Visibility checkbox — only shown for spatial objects -->
+                <CheckBox IsChecked="{Binding IsVisible3D}"
+                          IsVisible="{Binding HasVisibilityToggle}"
+                          VerticalAlignment="Center"
+                          MinWidth="0" Margin="0,0,2,0"
+                          ToolTip.Tip="Toggle 3D visibility" />
+                <!-- Material Design Icon resolved via Projektanker.Icons.Avalonia.
+                     The TreeNode.Icon property carries the "mdi-..." string. -->
+                <i:Icon Value="{Binding Icon}" FontSize="14"
+                        VerticalAlignment="Center"
+                        Foreground="{Binding IconColor, Converter={x:Static views:HexColorToBrushConverter.Instance}}" />
+                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                <Border Background="#EAEAEA" CornerRadius="6"
+                        Padding="6,1" VerticalAlignment="Center"
+                        IsVisible="{Binding Badge, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <TextBlock Text="{Binding Badge}" FontSize="10" Foreground="#666" />
+                </Border>
+                <Border CornerRadius="4" Padding="5,1" Margin="4,0,0,0"
+                        VerticalAlignment="Center"
+                        IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                        Background="{Binding StatusColor, Converter={x:Static views:HexColorToBrushConverter.Instance}, ConverterParameter=0.15}">
+                  <TextBlock Text="{Binding StatusText}" FontSize="10" FontWeight="SemiBold"
+                             Foreground="{Binding StatusColor, Converter={x:Static views:HexColorToBrushConverter.Instance}}" />
+                </Border>
               </StackPanel>
-            </Button>
-          </StackPanel>
-          <!-- Concentration legend overlay (top-right) -->
-          <Border x:Name="LegendPanel" IsVisible="False"
-                  HorizontalAlignment="Right" VerticalAlignment="Top"
-                  Margin="0,10,10,0"
-                  Background="#D2FFFFFF" CornerRadius="6"
-                  BorderBrush="#BBBBBB" BorderThickness="1"
-                  Padding="10,8" MinWidth="120">
-            <StackPanel>
-              <TextBlock Text="Concentration (kg/m³)" FontWeight="Bold"
-                         FontSize="11" Margin="0,0,0,6" />
-              <StackPanel x:Name="LegendItems" />
-            </StackPanel>
-          </Border>
-        </Grid>
+            </TreeDataTemplate>
+          </TreeView.ItemTemplate>
+        </TreeView>
       </DockPanel>
 
-      <GridSplitter Grid.Column="3" Background="Transparent" />
+      <GridSplitter Grid.Row="1" x:Name="InspectorSplitter" Height="5" IsVisible="False"
+                    Background="#E4E4E4" ResizeDirection="Rows" />
 
-      <!-- Right dock: property grid -->
-      <Border Grid.Column="4" BorderBrush="#DDD" BorderThickness="1,0,0,0">
+      <Border Grid.Row="2" x:Name="InspectorPanel" IsVisible="False" BorderBrush="#DDD" BorderThickness="0,1,0,0">
         <DockPanel>
           <Border DockPanel.Dock="Top" Background="#FAFAFA" BorderBrush="#DDD"
                   BorderThickness="0,0,0,1" Padding="8,5">
