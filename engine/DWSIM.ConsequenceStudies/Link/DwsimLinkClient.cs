@@ -130,6 +130,21 @@ namespace DWSIM.ConsequenceStudies.Link
         /// <summary>Keeps the study in the flowsheet; it is written with the simulation when DWSIM saves it.</summary>
         public Task SaveProjectAsync(string projectXml) => RequestAsync("save", new JObject { ["project"] = projectXml });
 
+        /// <summary>The plant as an OBJ file (metres, z up, in the plant's frame), exported by DWSIM 3D; returns its path.</summary>
+        public async Task<string> PlantModelAsync()
+        {
+            var old = Timeout;
+            Timeout = Math.Max(Timeout, 330000); // the export runs the DWSIM 3D program, up to 300 s
+            try { return (string)(await RequestAsync("plantmodel").ConfigureAwait(false))["path"]; }
+            finally { Timeout = old; }
+        }
+
+        /// <summary>Shows the study's layers (a hazard message of DWSIM 3D, see <see cref="StudyLayers"/>) in DWSIM 3D.</summary>
+        public Task SendLayersAsync(JObject layers) => RequestAsync("layers", new JObject { ["layers"] = layers });
+
+        /// <summary>Opens the DWSIM 3D window of the flowsheet, or brings it to the front.</summary>
+        public Task Show3DAsync() => RequestAsync("show3d");
+
         public void Dispose()
         {
             try { client?.Close(); } catch (Exception) { }

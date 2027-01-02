@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -5,6 +6,8 @@ using DWSIM.Automation.FluentAPI;
 using DWSIM.ConsequenceStudies.Core;
 using DWSIM.ConsequenceStudies.Link;
 using DWSIM.Extensions.SolidCraft.ConsequenceStudies;
+using DWSIM.Extensions.SolidCraft.Viewer3D;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 namespace DWSIM.ConsequenceStudies.Tests
@@ -63,6 +66,40 @@ namespace DWSIM.ConsequenceStudies.Tests
                 await client.SaveProjectAsync("<Scene3D><Name>study</Name></Scene3D>");
                 Assert.That(ConsequenceLink.StoredProject(fs.Inner), Is.EqualTo("<Scene3D><Name>study</Name></Scene3D>"));
                 Assert.That(await client.LoadProjectAsync(), Is.EqualTo("<Scene3D><Name>study</Name></Scene3D>"));
+            }
+        }
+
+        [Test]
+        public async Task ClicksAndDragsInDwsim3DReachTheWindow()
+        {
+            var fs = Plant();
+            using (var link = new ConsequenceLink(fs.Inner))
+            using (var client = new DwsimLinkClient())
+            {
+                link.Start();
+                await client.ConnectAsync(link.Port, link.Token);
+                var got = new BlockingCollection<JObject>();
+                client.MessageReceived += m => got.Add(m);
+                var view = new FlowsheetLink(fs.Inner);
+
+                // a click on a surface with the study's point kind (mm in DWSIM 3D, m in the study)
+                var answer = view.Handle(new JObject { ["type"] = "hazard.add", ["kind"] = StudyLayers.PointKind, ["at"] = new JArray(12000.0, -3000.0, 4500.0), ["normal"] = new JArray(0.0, 1.0, 0.0) });
+                Assert.That(answer == null || answer["error"] == null, Is.True, answer?.ToString());
+                Assert.That(got.TryTake(out var placed, 5000), Is.True, "the window gets the point");
+                Assert.That((string)placed["type"], Is.EqualTo("placed"));
+                Assert.That(placed["at"].Select(v => (double)v), Is.EqualTo(new[] { 12.0, -3.0, 4.5 }));
+                Assert.That(placed["normal"].Select(v => (double)v), Is.EqualTo(new[] { 0.0, 1.0, 0.0 }));
+
+                // a detector dragged on the ground
+                view.Handle(new JObject { ["type"] = "hazard.move", ["id"] = StudyLayers.DetectorPrefix + "d1", ["at"] = new JArray(2000.0, 7000.0) });
+                Assert.That(got.TryTake(out var moved, 5000), Is.True, "the window gets the drag");
+                Assert.That((string)moved["type"], Is.EqualTo("moved"));
+                Assert.That((string)moved["id"], Is.EqualTo(StudyLayers.DetectorPrefix + "d1"));
+                Assert.That((double)moved["at"][0], Is.EqualTo(2.0));
+
+                // the kinds of other tools don't reach the window
+                view.Handle(new JObject { ["type"] = "hazard.move", ["id"] = "pha/leak1", ["at"] = new JArray(1.0, 1.0) });
+                Assert.That(got.TryTake(out _, 1000), Is.False);
             }
         }
 

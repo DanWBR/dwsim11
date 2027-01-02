@@ -22,6 +22,13 @@ namespace DWSIM.ConsequenceStudies.UI.Views
     public partial class MainWindow
     {
         DwsimLinkClient? _dwsim;
+        Dwsim3DView? _view;
+
+        /// <summary>The 3D view of the study: DWSIM 3D, through the link.</summary>
+        private Dwsim3DView Viewport3D => _view ??= new Dwsim3DView(() => _dwsim);
+
+        /// <summary>The name of the decoration that holds the plant exported by DWSIM 3D (the study's obstacles).</summary>
+        const string PlantDecorationName = "DWSIM plant";
         string? _dwsimProjectPath;
         DispatcherTimer? _dwsimPush;
 
@@ -40,6 +47,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 _dwsimProjectPath = (string?)welcome["projectpath"]
                     ?? Path.Combine(TempManager.GetWorkDir(), "Linked", client.FlowsheetName + ".dsproj");
                 client.MessageReceived += OnDwsimMessage;
+                client.MessageReceived += Viewport3D.OnDwsimMessage;
                 client.Closed += () => Dispatcher.UIThread.Post(() => { _dwsim = null; UpdateTitle(); });
 
                 // the flashes of the window use the flowsheet's property package
@@ -50,6 +58,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                     if (error != null) StatusText.Text = "The flowsheet's property package isn't available here: " + error;
                 }
                 MenuToolsStreamGas.IsVisible = true;
+                BtnShow3D.IsVisible = true;
 
                 var xml = await client.LoadProjectAsync();
                 Views.DecorationBounds.Clear();
@@ -62,6 +71,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 StatusText.Text = string.IsNullOrEmpty(xml)
                     ? "New study for " + client.FlowsheetName
                     : "Study of " + client.FlowsheetName;
+                _ = LoadPlantFromDwsimAsync();
             }
             catch (Exception ex)
             {
@@ -120,6 +130,63 @@ namespace DWSIM.ConsequenceStudies.UI.Views
             }
         }
     
+        /// <summary>
+        /// The plant as the study's obstacles: DWSIM 3D exports it (an OBJ in metres, in the plant's frame) and the study
+        /// keeps it as one decoration, which DWSIM 3D doesn't draw again.
+        /// </summary>
+        async Task LoadPlantFromDwsimAsync()
+        {
+            if (_dwsim == null || _scene == null) return;
+            var scene = _scene;
+            try
+            {
+                StatusText.Text = "Reading the plant from DWSIM 3D...";
+                var path = await _dwsim.PlantModelAsync();
+                if (string.IsNullOrEmpty(path) || !File.Exists(path) || _scene != scene) return;
+                var deco = scene.Decorations.FirstOrDefault(d => d.Name == PlantDecorationName);
+                if (deco == null)
+                {
+                    deco = new Decoration3D
+                    {
+                        Name = PlantDecorationName,
+                        Position = new Geometry.Point3D(0, 0, 0),
+                        Rotation = new Geometry.Vector3D(0, 0, 0),
+                        Scale = 1.0,
+                        IsObstacle = true,
+                    };
+                    scene.Decorations.Add(deco);
+                }
+                deco.FilePath = path;
+                Views.DecorationBounds.UpdateBoundingBox(deco);
+                Views.DecorationBounds.FitGrid(scene, deco);
+                MarkDirtyAndRefresh("The plant of " + _dwsim.FlowsheetName + " is the study's geometry.");
+            }
+            catch (Exception ex)
+            {
+                StatusText.Text = "Could not read the plant from DWSIM 3D: " + ex.Message;
+            }
+        }
+
+        private async void BtnShow3D_Click(object? sender, RoutedEventArgs e)
+        {
+            if (_dwsim == null) return;
+            try
+            {
+                await _dwsim.Show3DAsync();
+                Viewport3D.PopulateScene(_scene);
+            }
+            catch (Exception ex) { StatusText.Text = "Could not open DWSIM 3D: " + ex.Message; }
+        }
+
+        /// <summary>A gas detector the user dragged in DWSIM 3D takes its new place in the study.</summary>
+        void OnDetectorMovedIn3D(string id, System.Numerics.Vector3 at)
+        {
+            var det = _scene?.GasDetectors?.FirstOrDefault(d => d.Id == id);
+            if (det == null) return;
+            det.Position = new Geometry.Point3D(at.X, at.Y, det.Position.Z);
+            MarkDirtyAndRefresh("Moved " + det.Name + " in DWSIM 3D.");
+        }
+
         private async void MenuToolsStreamGas_Click(object? sender, RoutedEventArgs e) => await GasFromStreamAsync();
 
         /// <summary>A gas of the library from the fluid of a flowsheet stream: its compounds, mole fractions and molar masses.</summary>

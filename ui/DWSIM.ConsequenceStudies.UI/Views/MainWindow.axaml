@@ -284,15 +284,17 @@
           </Grid>
         </Border>
         <Grid Background="#C8CDD4">
-          <views:GlViewport x:Name="Viewport3D" />
-          <!-- FPS counter overlay (bottom-left) -->
-          <TextBlock x:Name="FpsLabel"
-                     HorizontalAlignment="Left" VerticalAlignment="Bottom"
-                     Margin="8,0,0,6"
-                     FontSize="11" FontFamily="Consolas,Courier New,monospace"
-                     Foreground="#88FFFFFF"
-                     IsHitTestVisible="False"
-                     Text="-- FPS" />
+          <!-- the plant and the study are drawn in DWSIM 3D -->
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" MaxWidth="420">
+            <TextBlock x:Name="ViewHint" TextWrapping="Wrap" TextAlignment="Center"
+                       Text="The plant, the study and its results are drawn in the DWSIM 3D window of the flowsheet." />
+            <Button x:Name="BtnShow3D" HorizontalAlignment="Center" Click="BtnShow3D_Click" IsVisible="False">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <i:Icon Value="mdi-cube-outline" FontSize="16" />
+                <TextBlock Text="Show in DWSIM 3D" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
           <!-- Concentration legend overlay (top-right) -->
           <Border x:Name="LegendPanel" IsVisible="False"
                   HorizontalAlignment="Right" VerticalAlignment="Top"

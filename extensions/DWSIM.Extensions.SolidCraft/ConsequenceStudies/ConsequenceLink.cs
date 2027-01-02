@@ -39,14 +39,21 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
     /// same id. DWSIM keeps the study in the flowsheet, so the window never writes the simulation file.
     /// </summary>
     /// <remarks>
-    /// Requests (type, then the fields): hello (token, version); plant; streams; fluid (id); load; save (project).
+    /// Requests (type, then the fields): hello (token, version); plant; streams; fluid (id); load; save (project);
+    /// plantmodel (the plant as an OBJ file in metres, z up, in the plant's frame); layers (a hazard message of DWSIM 3D
+    /// with the study's objects and results, mm in the plant's frame); show3d (opens the DWSIM 3D window).
     /// Replies: {"type":"reply","id":..,"ok":true,"data":{..}} or {"type":"reply","id":..,"ok":false,"error":".."}.
-    /// DWSIM may also send events: bye (the flowsheet closes).
+    /// DWSIM also sends events: bye (the flowsheet closes), raise, and, from DWSIM 3D, placed {kind, at, normal} and
+    /// moved {id, at, normal} for the items of the layers whose kind or id starts with <see cref="Prefix"/> (m in the
+    /// plant's frame; the normal is null for a place on the ground).
     /// </remarks>
     public sealed class ConsequenceLink : IDisposable
     {
         /// <summary>The version of the protocol.</summary>
         public const int Version = 1;
+
+        /// <summary>The prefix of the kinds and ids of the items the window draws in DWSIM 3D.</summary>
+        public const string Prefix = "cs:";
 
         /// <summary>The key of the study in the flowsheet's extra properties (the project XML, as a string).</summary>
         public const string StorageKey = "ConsequenceStudies.Project";
@@ -93,6 +100,9 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
             listener.Start();
             Port = ((IPEndPoint)listener.LocalEndpoint).Port;
             running = true;
+            Viewer3D.FlowsheetLink.HazardAdded += OnAdded;
+            Viewer3D.FlowsheetLink.HazardMoved += OnMoved;
+            Viewer3D.FlowsheetLink.HazardPlaced += OnPlaced;
             acceptThread = new Thread(AcceptLoop) { IsBackground = true, Name = "Consequence Studies link" };
             acceptThread.Start();
         }
@@ -101,6 +111,9 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
         {
             if (!running) return;
             running = false;
+            Viewer3D.FlowsheetLink.HazardAdded -= OnAdded;
+            Viewer3D.FlowsheetLink.HazardMoved -= OnMoved;
+            Viewer3D.FlowsheetLink.HazardPlaced -= OnPlaced;
             try { Send(new JObject { ["type"] = "bye" }); } catch (Exception) { }
             try { listener?.Stop(); } catch (Exception) { }
             DropClient();
@@ -199,6 +212,9 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
                     case "fluid": Reply(msg, OnUi(() => Fluid((string)msg["stream"]))); break;
                     case "load": Reply(msg, OnUi(Load)); break;
                     case "save": Reply(msg, OnUi(() => Save((string)msg["project"]))); Saved?.Invoke(this, EventArgs.Empty); break;
+                    case "plantmodel": Reply(msg, PlantModel()); break;
+                    case "layers": Reply(msg, OnUi(() => Layers(msg["layers"] as JObject))); break;
+                    case "show3d": Reply(msg, OnUi(Show3D)); break;
                     default: Fail(msg, "unknown request " + (string)msg["type"]); break;
                 }
             }
@@ -359,6 +375,60 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
             if (string.IsNullOrEmpty(project)) extra.Remove(StorageKey);
             else extra[StorageKey] = project;
             return new JObject { ["saved"] = true };
+        }
+
+        /// <summary>
+        /// The plant as an OBJ file (metres, z up, in the plant's frame, an object per item), exported by the DWSIM 3D
+        /// program without a window; the study takes it as its obstacles.
+        /// </summary>
+        JObject PlantModel()
+        {
+            var plant = OnUi(() => Viewer3D.Fluent.Plant3D.Of(fs));
+            var folder = Path.Combine(Path.GetTempPath(), "dwsim-consequence", Guid.NewGuid().ToString("N").Substring(0, 8));
+            var path = plant.Export(Path.Combine(folder, "plant.obj"));
+            return new JObject { ["path"] = path };
+        }
+
+        /// <summary>Shows the study's objects and results in DWSIM 3D (a hazard message), opening the window when it is closed.</summary>
+        JObject Layers(JObject layers)
+        {
+            if (Viewer3D.Viewer3DSession.Of(fs) == null) Viewer3D.Viewer3DSession.Open(fs, Viewer3D.Viewer3DSession.GuiOf(fs));
+            Viewer3D.FlowsheetLink.HazardFor(fs, layers ?? new JObject());
+            return new JObject();
+        }
+
+        JObject Show3D()
+        {
+            var session = Viewer3D.Viewer3DSession.Of(fs);
+            if (session == null) Viewer3D.Viewer3DSession.Open(fs, Viewer3D.Viewer3DSession.GuiOf(fs));
+            else session.Raise();
+            return new JObject();
+        }
+
+        void OnAdded(IFlowsheet flowsheet, string kind, double x, double y)
+        {
+            if (flowsheet != fs || kind == null || !kind.StartsWith(Prefix, StringComparison.Ordinal)) return;
+            Send(new JObject { ["type"] = "placed", ["kind"] = kind, ["at"] = new JArray(x, y, 0.0), ["normal"] = null });
+        }
+
+        void OnMoved(IFlowsheet flowsheet, string id, double x, double y)
+        {
+            if (flowsheet != fs || id == null || !id.StartsWith(Prefix, StringComparison.Ordinal)) return;
+            Send(new JObject { ["type"] = "moved", ["id"] = id, ["at"] = new JArray(x, y, 0.0), ["normal"] = null });
+        }
+
+        void OnPlaced(IFlowsheet flowsheet, string key, double x, double y, double z, double nx, double ny, double nz)
+        {
+            if (flowsheet != fs || key == null || !key.StartsWith(Prefix, StringComparison.Ordinal)) return;
+            // a kind of the legend places a new item; an id moves one that is there
+            bool isKind = key.IndexOf('/') < 0;
+            Send(new JObject
+            {
+                ["type"] = isKind ? "placed" : "moved",
+                [isKind ? "kind" : "id"] = key,
+                ["at"] = new JArray(x, y, z),
+                ["normal"] = new JArray(nx, ny, nz),
+            });
         }
 
         /// <summary>The study kept in a flowsheet, or null.</summary>

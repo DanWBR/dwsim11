@@ -97,11 +97,8 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 }
                 catch { }
             };
-            // ── Primitive draw completion handler ────────────────────────
-            // Fired when the user finishes a click-drag in draw-primitive
-            // mode. Turn the (kind, centre, halfXY, height) tuple into a
-            // Decoration3D and add it to the scene.
-            Viewport3D.DrawPrimitiveCompleted += OnDrawPrimitiveCompleted;
+            // the 3D view is DWSIM 3D: a detector dragged there comes back here
+            Viewport3D.DetectorMoved += OnDetectorMovedIn3D;
 
             Inspector.ValueChanged += (_, _) =>
             {
@@ -132,10 +129,6 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 }
             };
             RebuildTree();
-
-            var fpsTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
-            fpsTimer.Tick += (_, _) => FpsLabel.Text = $"{Viewport3D.CurrentFps:F0} FPS";
-            fpsTimer.Start();
 
             var workDirTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
             workDirTimer.Tick += (_, _) => RefreshWorkDirStatus();
@@ -189,6 +182,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                         var n = (ProjectTreeNode)s!;
                         SetSceneObjectsVisibility(n.NodeId, n.IsVisible3D);
                         SyncModelVisibility(n.Tag, n.IsVisible3D);
+                        Viewport3D.PopulateScene(_scene);
                         if (!_isDirty) { _isDirty = true; UpdateTitle(); }
                     };
                 }
@@ -198,149 +192,21 @@ namespace DWSIM.ConsequenceStudies.UI.Views
         }
 
         /// <summary>
-        /// Map a tree node id ("src:guid", "mon:guid", "deco:guid") to the
-        /// viewport's SceneObject tag ("source:0", "monitor:0", "deco:0").
-        /// </summary>
-        private SceneObject? FindSceneObjectForNode(string nodeId)
-        {
-            // nodeId = "src:guid", "fire:guid", "mon:guid", "det:guid", "deco:guid"
-            // SceneObject.Tag = "source:idx", "fire:idx", "monitor:idx", "detector:idx", "deco:idx"
-            int colon = nodeId.IndexOf(':');
-            if (colon < 0) return null;
-            string kind = nodeId.Substring(0, colon);
-            string guid = nodeId.Substring(colon + 1);
-
-            // Resolve the index by matching the GUID against the scene list
-            string? sceneTag = null;
-            if (_scene == null) return null;
-
-            switch (kind)
-            {
-                case "src":
-                    if (_scene.TopLevelSources != null)
-                        for (int i = 0; i < _scene.TopLevelSources.Count; i++)
-                            if (_scene.TopLevelSources[i].Id == guid) { sceneTag = "source:" + i; break; }
-                    break;
-                case "fire":
-                    if (_scene.FireScenario?.Sources != null)
-                        for (int i = 0; i < _scene.FireScenario.Sources.Count; i++)
-                            if (_scene.FireScenario.Sources[i].Id == guid) { sceneTag = "fire:" + i; break; }
-                    break;
-                case "mon":
-                    if (_scene.MonitorPoints != null)
-                        for (int i = 0; i < _scene.MonitorPoints.Count; i++)
-                            if (_scene.MonitorPoints[i].Id == guid) { sceneTag = "monitor:" + i; break; }
-                    break;
-                case "det":
-                    if (_scene.GasDetectors != null)
-                        for (int i = 0; i < _scene.GasDetectors.Count; i++)
-                            if (_scene.GasDetectors[i].Id == guid) { sceneTag = "detector:" + i; break; }
-                    break;
-                case "deco":
-                    if (_scene.Decorations != null)
-                        for (int i = 0; i < _scene.Decorations.Count; i++)
-                            if (_scene.Decorations[i].Id == guid) { sceneTag = "deco:" + i; break; }
-                    break;
-                case "wind":
-                    foreach (var obj in Viewport3D.SceneObjects)
-                        if (obj.Tag == "wind") return obj;
-                    return null;
-                case "view":
-                    foreach (var obj in Viewport3D.SceneObjects)
-                        if (obj.Tag != null && obj.Tag.EndsWith(guid)) return obj;
-                    return null;
-            }
-
-            if (sceneTag == null) return null;
-            foreach (var obj in Viewport3D.SceneObjects)
-                if (obj.Tag == sceneTag) return obj;
-            return null;
-        }
-
-        /// <summary>
-        /// Toggle visibility on ALL scene objects that belong to the given
-        /// tree node. Sources have a sphere + direction arrow; views may have
-        /// iso/contour variants.
+        /// A visibility toggle of the tree: DWSIM 3D draws what the model marks visible (the caller sets the flags and
+        /// sends the layers again); hiding the simulation that plays back stops the playback.
         /// </summary>
         private void SetSceneObjectsVisibility(string nodeId, bool visible)
         {
             int colon = nodeId.IndexOf(':');
-            if (colon < 0) return;
+            if (colon < 0 || _scene == null) return;
             string kind = nodeId.Substring(0, colon);
             string guid = nodeId.Substring(colon + 1);
-            if (_scene == null) return;
-
-            bool any = false;
-
-            switch (kind)
+            if (kind == "sim" && !visible && _playbackSim != null && _scene.Simulations != null)
             {
-                case "src":
-                    // Source has "source:N" + "sourcearrow:N"
-                    if (_scene.TopLevelSources != null)
-                    {
-                        for (int i = 0; i < _scene.TopLevelSources.Count; i++)
-                        {
-                            if (_scene.TopLevelSources[i].Id != guid) continue;
-                            string tagSphere = "source:" + i;
-                            string tagArrow  = "sourcearrow:" + i;
-                            foreach (var obj in Viewport3D.SceneObjects)
-                            {
-                                if (obj.Tag == tagSphere || obj.Tag == tagArrow)
-                                { obj.Visible = visible; any = true; }
-                            }
-                            break;
-                        }
-                    }
-                    break;
-
-                case "wind":
-                    foreach (var obj in Viewport3D.SceneObjects)
-                    {
-                        if (obj.Tag == "wind")
-                        { obj.Visible = visible; any = true; }
-                    }
-                    break;
-
-                case "sim":
-                    foreach (var obj in Viewport3D.SceneObjects)
-                    {
-                        if (obj.Tag != null && obj.Tag.StartsWith("dispersion:"))
-                        { obj.Visible = visible; any = true; }
-                    }
-                    if (!visible && _playbackSim != null)
-                    {
-                        // Also find matching sim to check if it's the active playback
-                        if (_scene?.Simulations != null)
-                        {
-                            var matchedSim = _scene.Simulations.FirstOrDefault(s => s.Id == guid);
-                            if (matchedSim == _playbackSim)
-                                StopAndHidePlayback();
-                        }
-                    }
-                    break;
-
-                case "view":
-                    foreach (var obj in Viewport3D.SceneObjects)
-                    {
-                        if (obj.Tag != null && obj.Tag.EndsWith(guid))
-                        { obj.Visible = visible; any = true; }
-                    }
-                    if (!any && visible)
-                    {
-                        Viewport3D.PopulateScene(_scene);
-                        return;
-                    }
-                    break;
-
-                default:
-                    // Single-object types: find and toggle
-                    var sceneObj = FindSceneObjectForNode(nodeId);
-                    if (sceneObj != null)
-                    { sceneObj.Visible = visible; any = true; }
-                    break;
+                var matchedSim = _scene.Simulations.FirstOrDefault(s => s.Id == guid);
+                if (matchedSim == _playbackSim)
+                    StopAndHidePlayback();
             }
-
-            if (any) Viewport3D.RequestNextFrameRendering();
         }
 
         private static void SyncModelVisibility(object? tag, bool visible)
@@ -380,6 +246,9 @@ namespace DWSIM.ConsequenceStudies.UI.Views
             }
 
             StatusSelection.Text = "Selected: " + node.NodeId;
+            // the object is marked in DWSIM 3D too
+            int sep = node.NodeId.IndexOf(':');
+            Viewport3D.Select(sep >= 0 ? node.NodeId.Substring(sep + 1) : null);
 
             if (node.Tag is null)
             {
@@ -1441,20 +1310,6 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                         (_, _) => AddPrimitiveDecoration("Pyramid",  "primitive:pyramid",
                             "mdi-pyramid"));
 
-                    // ── Click-drag drawing ─────────────────────────────────
-                    // Same primitives, but placed by clicking the ground and
-                    // dragging to size. Status hint tells the user how to
-                    // cancel (right-click) once they're in draw mode.
-                    AddItem("Draw Cube (drag)",     "mdi-cube",
-                        (_, _) => BeginDrawPrimitive(GlViewport.PrimitiveKind.Cube));
-                    AddItem("Draw Sphere (drag)",   "mdi-sphere",
-                        (_, _) => BeginDrawPrimitive(GlViewport.PrimitiveKind.Sphere));
-                    AddItem("Draw Cylinder (drag)", "mdi-cylinder",
-                        (_, _) => BeginDrawPrimitive(GlViewport.PrimitiveKind.Cylinder));
-                    AddItem("Draw Cone (drag)",     "mdi-cone",
-                        (_, _) => BeginDrawPrimitive(GlViewport.PrimitiveKind.Cone));
-                    AddItem("Draw Pyramid (drag)",  "mdi-pyramid",
-                        (_, _) => BeginDrawPrimitive(GlViewport.PrimitiveKind.Pyramid));
                     return;
                 case "windrose":
                     // The wind-rose section node IS the rose — there is at
@@ -1994,77 +1849,6 @@ namespace DWSIM.ConsequenceStudies.UI.Views
         /// </summary>
         /// <param name="iconKey">Material icon hint for the project tree (not
         /// rendered in 3D — purely a tree-view affordance).</param>
-        /// <summary>
-        /// Enter primitive-drawing mode on the viewport and surface a hint
-        /// in the status bar so the user knows how to use it. Cancel with
-        /// right-click.
-        /// </summary>
-        private void BeginDrawPrimitive(GlViewport.PrimitiveKind kind)
-        {
-            if (_scene is null) { StatusText.Text = "Open or create a project first."; return; }
-            Viewport3D.BeginDrawPrimitive(kind);
-            StatusText.Text = $"Draw {kind}: click on the ground and drag to size. Right-click to cancel.";
-        }
-
-        /// <summary>
-        /// Bridge from the viewport's draw-primitive event to the scene.
-        /// Builds a <c>primitive:&lt;kind&gt;?…</c> spec encoding the dragged
-        /// dimensions (so the .dsproj round-trips them exactly) and drops a
-        /// new Decoration3D at the centre. <c>Scale</c> stays 1 because the
-        /// dimensions are already baked into the spec — keeps the user's
-        /// later resizing in the Inspector intuitive.
-        /// </summary>
-        private void OnDrawPrimitiveCompleted(
-            GlViewport.PrimitiveKind kind, System.Numerics.Vector3 centre,
-            float halfXY, float height)
-        {
-            if (_scene is null) return;
-
-            string spec;
-            string label;
-            switch (kind)
-            {
-                case GlViewport.PrimitiveKind.Cube:
-                    spec = $"primitive:cube?w={halfXY * 2:0.###}&d={halfXY * 2:0.###}&h={height:0.###}";
-                    label = "Cube";
-                    break;
-                case GlViewport.PrimitiveKind.Sphere:
-                    spec = $"primitive:sphere?r={halfXY:0.###}";
-                    label = "Sphere";
-                    break;
-                case GlViewport.PrimitiveKind.Cylinder:
-                    spec = $"primitive:cylinder?r={halfXY:0.###}&h={height:0.###}";
-                    label = "Cylinder";
-                    break;
-                case GlViewport.PrimitiveKind.Cone:
-                    spec = $"primitive:cone?r={halfXY:0.###}&h={height:0.###}";
-                    label = "Cone";
-                    break;
-                case GlViewport.PrimitiveKind.Pyramid:
-                    spec = $"primitive:pyramid?s={halfXY * 2:0.###}&h={height:0.###}";
-                    label = "Pyramid";
-                    break;
-                default: return;
-            }
-
-            // Disambiguate name when the user drops several in a row.
-            int n = 1;
-            string finalName = label;
-            while (_scene.Decorations.Any(d => string.Equals(d.Name, finalName, StringComparison.OrdinalIgnoreCase)))
-                finalName = $"{label} {++n}";
-
-            var deco = new DWSIM.ConsequenceStudies.Models.Decoration3D
-            {
-                Name = finalName,
-                FilePath = spec,
-                Scale = 1.0,
-                Position = new DWSIM.ConsequenceStudies.Geometry.Point3D(centre.X, centre.Y, centre.Z),
-                UseCustomMaterial = true,
-                MaterialColor = DWSIM.ConsequenceStudies.Geometry.Colors.LightGray,
-            };
-            _scene.Decorations.Add(deco);
-            MarkDirtyAndRefresh($"Drew primitive: {finalName} ({halfXY:0.##} m × {height:0.##} m)");
-        }
 
         private void AddPrimitiveDecoration(string name, string filePath, string iconKey)
         {
@@ -2843,7 +2627,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 // Fall back to FluidX3D flat-bin layout
                 if (result == null || !result.IsLoaded || result.TimeSteps.Count == 0)
                 {
-                    result = GlViewport.TryLoadFlatBinCasePublic(
+                    result = OpenFoamResultReader.TryLoadFlatBinCase(
                         sim.CasePath, ref nx, ref ny, ref nz, half, false);
                 }
 
