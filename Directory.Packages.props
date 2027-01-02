@@ -1,4 +1,4 @@
-﻿<Project>
+<Project>
 
   <!--
     Every package version lives here, so the engine, the UI and the tests cannot drift apart.
@@ -51,6 +51,7 @@
   </ItemGroup>
 
   <ItemGroup Label="UI">
+    <PackageVersion Include="Equinor.RvmSharp" Version="1.0.3" />
     <PackageVersion Include="Avalonia" Version="11.3.15" />
     <PackageVersion Include="Avalonia.Desktop" Version="11.3.15" />
     <PackageVersion Include="WebView.Avalonia" Version="11.0.0.1" />
@@ -62,6 +63,8 @@
     <!-- the DataGrid ships on its own cadence: 11.3.13 is the newest of the 11.3 line -->
     <PackageVersion Include="Avalonia.Controls.DataGrid" Version="11.3.13" />
     <PackageVersion Include="Avalonia.Controls.ColorPicker" Version="11.3.15" />
+    <PackageVersion Include="Projektanker.Icons.Avalonia" Version="9.6.2" />
+    <PackageVersion Include="Projektanker.Icons.Avalonia.MaterialDesign" Version="9.6.2" />
     <PackageVersion Include="Avalonia.Diagnostics" Version="11.3.15" />
     <PackageVersion Include="Avalonia.Skia" Version="11.3.15" />
     <PackageVersion Include="Avalonia.AvaloniaEdit" Version="11.2.0" />

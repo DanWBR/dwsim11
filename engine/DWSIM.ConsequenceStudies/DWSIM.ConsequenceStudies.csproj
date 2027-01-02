@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The engine of Consequence Studies (formerly DisperSim 3D): the project model, the dispersion, fire
+    and explosion engines, the detector placement, the OpenFOAM and extender links and the validation
+    cases. The thermodynamics come from DWSIM's property packages.
+  -->
+  <PropertyGroup>
+    <RootNamespace>DWSIM.ConsequenceStudies</RootNamespace>
+    <AssemblyName>DWSIM.ConsequenceStudies</AssemblyName>
+    <Nullable>annotations</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Equinor.RvmSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DWSIM.ConsequenceStudies.Physics\DWSIM.ConsequenceStudies.Physics.csproj" />
+    <ProjectReference Include="..\DWSIM.Interfaces\DWSIM.Interfaces.vbproj" />
+    <ProjectReference Include="..\DWSIM.SharedClasses\DWSIM.SharedClasses.vbproj" />
+    <ProjectReference Include="..\DWSIM.Thermodynamics\DWSIM.Thermodynamics.vbproj" />
+  </ItemGroup>
+
+</Project>

@@ -12,6 +12,8 @@
     <Project Path="engine/DWSIM.GlobalSettings/DWSIM.GlobalSettings.vbproj" />
     <Project Path="engine/DWSIM.Localization/DWSIM.Localization.csproj" />
     <Project Path="engine/DWSIM.Logging/DWSIM.Logging.csproj" />
+    <Project Path="engine/DWSIM.ConsequenceStudies.Physics/DWSIM.ConsequenceStudies.Physics.csproj" />
+    <Project Path="engine/DWSIM.ConsequenceStudies/DWSIM.ConsequenceStudies.csproj" />
     <Project Path="engine/DWSIM.Reports/DWSIM.Reports.csproj" />
     <Project Path="engine/DWSIM.SharedClasses/DWSIM.SharedClasses.vbproj" />
     <Project Path="engine/DWSIM.SharedClassesCSharp/DWSIM.SharedClassesCSharp.csproj" />
@@ -63,6 +65,7 @@
     <Project Path="ui/DWSIM.UI.Shared.Avalonia/DWSIM.UI.Shared.Avalonia.csproj" />
     <Project Path="ui/DWSIM.UI.Desktop.Editors.Avalonia/DWSIM.UI.Desktop.Editors.Avalonia.csproj" />
     <Project Path="ui/DWSIM.UI.Desktop.Avalonia/DWSIM.UI.Desktop.Avalonia.csproj" />
+    <Project Path="ui/DWSIM.ConsequenceStudies.UI/DWSIM.ConsequenceStudies.UI.csproj" />
   </Folder>
   <Folder Name="/extensions/">
     <Project Path="extensions/DWSIM.Extensions.AI.Assistant/DWSIM.Extensions.AI.Assistant.vbproj" />
@@ -83,6 +86,7 @@
     <Project Path="tests/DWSIM.Localization.Tests/DWSIM.Localization.Tests.csproj" />
     <Project Path="tests/DWSIM.MathOps.Tests/DWSIM.MathOps.Tests.csproj" />
     <Project Path="tests/DWSIM.Reports.Tests/DWSIM.Reports.Tests.csproj" />
+    <Project Path="tests/DWSIM.ConsequenceStudies.Tests/DWSIM.ConsequenceStudies.Tests.csproj" />
     <Project Path="tests/DWSIM.Numerics.Ipopt.Core.Tests/DWSIM.Numerics.Ipopt.Core.Tests.csproj" />
     <Project Path="tests/DWSIM.Numerics.Ipopt.Sparse.Tests/DWSIM.Numerics.Ipopt.Sparse.Tests.csproj" />
     <Project Path="tests/DWSIM.Thermodynamics.Derivatives.Tests/DWSIM.Thermodynamics.Derivatives.Tests.csproj" />
