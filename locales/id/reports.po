@@ -856,6 +856,18 @@ msgid "Warnings of the analysis"
 msgstr "Peringatan analisis"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy losses by unit operation"
+msgstr "Kehilangan eksergi per operasi unit"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Internal (irreversibility)"
+msgstr "Internal (ireversibilitas)"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "External (waste streams)"
+msgstr "Eksternal (aliran buangan)"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The flowsheet does not have an exergy analysis."
 msgstr "Diagram alir tidak memiliki analisis eksergi."
 
@@ -973,18 +985,6 @@ msgstr "Zona"
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The efficiency defect is the fraction of the exergy input of the zone that the unit destroys. The rational efficiency compares the desired exergy effect of the unit with the exergy it uses; units without a desired effect, such as mixers and reactors, leave it blank."
 msgstr "Defek efisiensi adalah fraksi eksergi masuk zona yang dimusnahkan unit. Efisiensi rasional membandingkan efek eksergi yang diinginkan dari unit dengan eksergi yang digunakannya; unit tanpa efek yang diinginkan, seperti mixer dan reaktor, membiarkannya kosong."
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "Exergy losses by unit operation"
-msgstr "Kehilangan eksergi per operasi unit"
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "Internal (irreversibility)"
-msgstr "Internal (ireversibilitas)"
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "External (waste streams)"
-msgstr "Eksternal (aliran buangan)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings"

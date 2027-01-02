@@ -135,6 +135,22 @@ Namespace Streams
 
         Private _eflow As Double?
 
+        Private _temperature As Double
+
+        ''' <summary>
+        ''' Temperature at which the stream carries its heat (the temperature of the heating or cooling medium), in K;
+        ''' 0 when it isn't set. The exergy analysis uses it for the exergy of the heat, Q (1 - T0/T). A stream that
+        ''' carries work doesn't need it.
+        ''' </summary>
+        Public Property Temperature As Double Implements IEnergyStream.Temperature
+            Get
+                Return _temperature
+            End Get
+            Set(value As Double)
+                _temperature = If(Double.IsNaN(value) OrElse value < 0.0, 0.0, value)
+            End Set
+        End Property
+
         ''' <summary>
         ''' Power (energy) associated with this stream.
         ''' </summary>
@@ -168,6 +184,7 @@ Namespace Streams
             'Copy properties from the ASource stream.
 
             Me.EnergyFlow = ASource.EnergyFlow
+            Me.Temperature = ASource.Temperature
 
         End Sub
 
@@ -228,6 +245,9 @@ Namespace Streams
                         Case 0
                             'PROP_ES_0	Power
                             value = SystemsOfUnits.Converter.ConvertFromSI(su.heatflow, Me.EnergyFlow.GetValueOrDefault)
+                        Case 1
+                            'PROP_ES_1	Temperature of the heat; NaN when it isn't set
+                            value = If(Me.Temperature > 0.0, SystemsOfUnits.Converter.ConvertFromSI(su.temperature, Me.Temperature), Double.NaN)
 
                     End Select
 
@@ -253,19 +273,19 @@ Namespace Streams
             Dim proplist As New ArrayList
             Select Case proptype
                 Case PropertyType.RO
-                    For i = 0 To 0
+                    For i = 0 To 1
                         proplist.Add("PROP_ES_" + CStr(i))
                     Next
                 Case PropertyType.RW
-                    For i = 0 To 0
+                    For i = 0 To 1
                         proplist.Add("PROP_ES_" + CStr(i))
                     Next
                 Case PropertyType.WR
-                    For i = 0 To 0
+                    For i = 0 To 1
                         proplist.Add("PROP_ES_" + CStr(i))
                     Next
                 Case PropertyType.ALL
-                    For i = 0 To 0
+                    For i = 0 To 1
                         proplist.Add("PROP_ES_" + CStr(i))
                     Next
             End Select
@@ -289,6 +309,10 @@ Namespace Streams
                 Case 0
                     'PROP_ES_0	Power
                     Me.EnergyFlow = SystemsOfUnits.Converter.ConvertToSI(su.heatflow, propval)
+                Case 1
+                    'PROP_ES_1	Temperature of the heat; NaN clears it
+                    Dim t = Convert.ToDouble(propval)
+                    Me.Temperature = If(Double.IsNaN(t), 0.0, SystemsOfUnits.Converter.ConvertToSI(su.temperature, t))
             End Select
             Return 1
         End Function
@@ -309,6 +333,9 @@ Namespace Streams
                 Case 0
                     'PROP_ES_0	Power
                     value = su.heatflow
+                Case 1
+                    'PROP_ES_1	Temperature
+                    value = su.temperature
 
             End Select
 
@@ -441,6 +468,7 @@ Namespace Streams
             str.AppendLine(L10n.T("Energy Stream : {0}", Me.GraphicObject.Tag))
             str.AppendLine()
             str.AppendLine(L10n.T("Heat Flow: {0} {1}", SystemsOfUnits.Converter.ConvertFromSI(su.heatflow, Me.EnergyFlow.GetValueOrDefault).ToString(numberformat, ci), su.heatflow))
+            If Me.Temperature > 0.0 Then str.AppendLine(L10n.T("Temperature: {0} {1}", SystemsOfUnits.Converter.ConvertFromSI(su.temperature, Me.Temperature).ToString(numberformat, ci), su.temperature))
 
             Return str.ToString
 
@@ -465,6 +493,13 @@ Namespace Streams
                             EnergyFlow.GetValueOrDefault.ConvertFromSI(su.heatflow).ToString(nf),
                             su.heatflow}))
 
+            If Temperature > 0.0 Then
+                list.Add(New Tuple(Of ReportItemType, String())(ReportItemType.TripleColumn,
+                            New String() {L10n.T("Temperature"),
+                            Temperature.ConvertFromSI(su.temperature).ToString(nf),
+                            su.temperature}))
+            End If
+
             Return list
 
         End Function
@@ -475,6 +510,9 @@ Namespace Streams
         ''' <param name="p">The property identifier string.</param>
         ''' <returns>A description string for the property.</returns>
         Public Overrides Function GetPropertyDescription(p As String) As String
+            If p IsNot Nothing AndAlso p.EndsWith("_1") Then
+                Return L10n.T("Temperature at which this stream carries its heat, the temperature of the heating or cooling medium. The exergy analysis uses it for the exergy of the heat.")
+            End If
             Return L10n.T("Amount of heat flow carried by this stream.")
         End Function
 

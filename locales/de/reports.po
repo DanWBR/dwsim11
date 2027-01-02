@@ -856,6 +856,18 @@ msgid "Warnings of the analysis"
 msgstr "Warnungen der Analyse"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy losses by unit operation"
+msgstr "Exergieverluste je Grundoperation"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Internal (irreversibility)"
+msgstr "Intern (Irreversibilität)"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "External (waste streams)"
+msgstr "Extern (Abfallströme)"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The flowsheet does not have an exergy analysis."
 msgstr "Das Fließbild hat keine Exergieanalyse."
 
@@ -973,18 +985,6 @@ msgstr "Zone"
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The efficiency defect is the fraction of the exergy input of the zone that the unit destroys. The rational efficiency compares the desired exergy effect of the unit with the exergy it uses; units without a desired effect, such as mixers and reactors, leave it blank."
 msgstr "Der Wirkungsgraddefekt ist der Anteil der Eingangsexergie der Zone, den die Einheit vernichtet. Der rationale Wirkungsgrad vergleicht den gewünschten Exergieeffekt der Einheit mit der Exergie, die sie nutzt; bei Einheiten ohne gewünschten Effekt, wie Mischern und Reaktoren, bleibt er leer."
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "Exergy losses by unit operation"
-msgstr "Exergieverluste je Grundoperation"
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "Internal (irreversibility)"
-msgstr "Intern (Irreversibilität)"
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "External (waste streams)"
-msgstr "Extern (Abfallströme)"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings"

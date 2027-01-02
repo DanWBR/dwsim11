@@ -9402,6 +9402,12 @@ msgctxt "Properties/PROP_ES_0"
 msgid "Energy Flow"
 msgstr "Flux d'énergie"
 
+#. 1
+#: engine/DWSIM.FlowsheetBase/Strings/Properties.resx
+msgctxt "Properties/PROP_ES_1"
+msgid "Temperature"
+msgstr "Température"
+
 #: engine/DWSIM.FlowsheetBase/Strings/Properties.resx
 msgctxt "Properties/PROP_FT_0"
 msgid "Energy Balance"
@@ -15420,7 +15426,7 @@ msgstr "La pression critique est très faible. Vérifiez qu'elle est exprimée d
 msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
 msgstr "Le facteur acentrique et les paramètres de Chao-Seader découlent du point d'ébullition et du point critique, ils changent donc lorsque vous modifiez ces valeurs."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Temperature"
 msgstr "Température"
 
@@ -24744,12 +24750,21 @@ msgstr "Flux de chaleur: {0} {1}"
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 #, csharp-format
+msgid "Temperature: {0} {1}"
+msgstr "Température: {0} {1}"
+
+#: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
+#, csharp-format
 msgid "Results Report for Energy Stream '{0}'"
 msgstr "Rapport de résultats du courant d'énergie '{0}'"
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Energy Flow"
 msgstr "Flux d'énergie"
+
+#: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
+msgid "Temperature at which this stream carries its heat, the temperature of the heating or cooling medium. The exergy analysis uses it for the exergy of the heat."
+msgstr "Température à laquelle ce courant transporte sa chaleur, la température du fluide de chauffage ou de refroidissement. L'analyse d'exergie l'utilise pour l'exergie de la chaleur."
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Amount of heat flow carried by this stream."

@@ -856,6 +856,18 @@ msgid "Warnings of the analysis"
 msgstr "分析的警告"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Exergy losses by unit operation"
+msgstr "各单元操作的㶲损失"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "Internal (irreversibility)"
+msgstr "内部（不可逆性）"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
+msgid "External (waste streams)"
+msgstr "外部（废物流）"
+
+#: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The flowsheet does not have an exergy analysis."
 msgstr "该流程图没有㶲分析。"
 
@@ -973,18 +985,6 @@ msgstr "区域"
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "The efficiency defect is the fraction of the exergy input of the zone that the unit destroys. The rational efficiency compares the desired exergy effect of the unit with the exergy it uses; units without a desired effect, such as mixers and reactors, leave it blank."
 msgstr "效率缺陷是单元所破坏的㶲占区域输入㶲的比例。合理效率将单元期望的㶲效果与其所用的㶲进行比较；没有期望效果的单元（如混合器和反应器）留空。"
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "Exergy losses by unit operation"
-msgstr "各单元操作的㶲损失"
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "Internal (irreversibility)"
-msgstr "内部（不可逆性）"
-
-#: engine/DWSIM.Reports/Sections/ExergySection.cs
-msgid "External (waste streams)"
-msgstr "外部（废物流）"
 
 #: engine/DWSIM.Reports/Sections/ExergySection.cs
 msgid "Warnings"

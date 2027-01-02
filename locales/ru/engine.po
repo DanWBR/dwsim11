@@ -9402,6 +9402,12 @@ msgctxt "Properties/PROP_ES_0"
 msgid "Energy Flow"
 msgstr "Поток энергии"
 
+#. 1
+#: engine/DWSIM.FlowsheetBase/Strings/Properties.resx
+msgctxt "Properties/PROP_ES_1"
+msgid "Temperature"
+msgstr "Температура"
+
 #: engine/DWSIM.FlowsheetBase/Strings/Properties.resx
 msgctxt "Properties/PROP_FT_0"
 msgid "Energy Balance"
@@ -15423,7 +15429,7 @@ msgstr "Критическое давление очень низкое. Про�
 msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
 msgstr "Ацентрический фактор и параметры Chao-Seader вычисляются по температуре кипения и критической точке, поэтому они меняются, когда вы меняете эти значения."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Temperature"
 msgstr "Температура"
 
@@ -24781,12 +24787,21 @@ msgstr "Тепловой поток: {0} {1}"
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 #, csharp-format
+msgid "Temperature: {0} {1}"
+msgstr "Температура: {0} {1}"
+
+#: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
+#, csharp-format
 msgid "Results Report for Energy Stream '{0}'"
 msgstr "Отчет о результатах для энергетического потока '{0}'"
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Energy Flow"
 msgstr "Поток энергии"
+
+#: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
+msgid "Temperature at which this stream carries its heat, the temperature of the heating or cooling medium. The exergy analysis uses it for the exergy of the heat."
+msgstr "Температура, при которой этот поток переносит теплоту, то есть температура греющей или охлаждающей среды. Эксергетический анализ использует её для расчёта эксергии теплоты."
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Amount of heat flow carried by this stream."

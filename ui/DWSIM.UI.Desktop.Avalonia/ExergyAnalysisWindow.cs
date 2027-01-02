@@ -324,11 +324,13 @@ public sealed class ExergyAnalysisWindow : Window
                     if (dd.SelectedIndex <= 0) _study.EnergyStreamKinds.Remove(name);
                     else _study.EnergyStreamKinds[name] = dd.SelectedIndex == 1 ? EnergyStreamKind.Work : EnergyStreamKind.Heat;
                 });
-                var t = _study.HeatTemperatures.TryGetValue(name, out var tk) ? Show(_su.temperature, tk) : 0.0;
+                // the temperature is kept in the energy stream, which its editor also shows
+                var es = (IEnergyStream)e;
+                var t = es.Temperature > 0 ? Show(_su.temperature, es.Temperature) : 0.0;
                 p.CreateAndAddTextBoxRow(_nf, L10n.T("{0}: temperature ({1})", e.GraphicObject.Tag, _su.temperature), t, (tb, _) =>
                 {
-                    if (!UtilityHelpers.TryVal(tb.Text, out var v) || v == 0) _study.HeatTemperatures.Remove(name);
-                    else _study.HeatTemperatures[name] = cv.ConvertToSI(_su.temperature, v);
+                    if (!UtilityHelpers.TryVal(tb.Text, out var v) || v == 0) es.Temperature = 0;
+                    else es.Temperature = cv.ConvertToSI(_su.temperature, v);
                 });
             }
         }

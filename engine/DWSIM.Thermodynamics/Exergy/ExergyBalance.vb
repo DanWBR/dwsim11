@@ -68,7 +68,11 @@ Namespace Exergy
         ''' listed as useful.</summary>
         Public Property StreamRoles As New Dictionary(Of String, StreamRole)
 
-        ''' <summary>Temperatures of heat flows in K, by energy stream name (ID).</summary>
+        ''' <summary>
+        ''' Temperatures of heat flows in K, by energy stream name (ID), as files saved before the energy stream had its
+        ''' own temperature kept them. <see cref="Load"/> moves them onto the energy streams
+        ''' (<see cref="IEnergyStream.Temperature"/>), which hold the temperature from then on.
+        ''' </summary>
         Public Property HeatTemperatures As New Dictionary(Of String, Double)
 
         ''' <summary>The kind of energy streams whose kind the user set, by name (ID).</summary>
@@ -80,13 +84,29 @@ Namespace Exergy
         ''' <summary>The key under which the study is kept in the flowsheet's extra properties.</summary>
         Public Const StorageKey As String = "ExergyAnalysis.Study"
 
-        ''' <summary>The study kept in the flowsheet, or Nothing when it doesn't have one.</summary>
+        ''' <summary>
+        ''' The study kept in the flowsheet, or Nothing when it doesn't have one. The heat temperatures of a study saved
+        ''' before the energy stream had its own temperature go to the energy streams that don't have one yet, and the
+        ''' study is kept again without them.
+        ''' </summary>
         Public Shared Function Load(flowsheet As IFlowsheet) As ExergyStudy
             Try
                 Dim extra = DirectCast(flowsheet.ExtraProperties, IDictionary(Of String, Object))
                 Dim value As Object = Nothing
                 If extra.TryGetValue(StorageKey, value) AndAlso TypeOf value Is String Then
-                    Return Newtonsoft.Json.JsonConvert.DeserializeObject(Of ExergyStudy)(DirectCast(value, String))
+                    Dim study = Newtonsoft.Json.JsonConvert.DeserializeObject(Of ExergyStudy)(DirectCast(value, String))
+                    If study IsNot Nothing AndAlso study.HeatTemperatures IsNot Nothing AndAlso study.HeatTemperatures.Count > 0 Then
+                        For Each kv In study.HeatTemperatures
+                            Dim obj As ISimulationObject = Nothing
+                            If flowsheet.SimulationObjects.TryGetValue(kv.Key, obj) AndAlso TypeOf obj Is IEnergyStream Then
+                                Dim es = DirectCast(obj, IEnergyStream)
+                                If es.Temperature <= 0.0 AndAlso kv.Value > 0.0 Then es.Temperature = kv.Value
+                            End If
+                        Next
+                        study.HeatTemperatures.Clear()
+                        study.Save(flowsheet)
+                    End If
+                    Return study
                 End If
             Catch
             End Try
@@ -455,7 +475,10 @@ Namespace Exergy
                 ee.Rate = ee.Duty
             Else
                 Dim T As Double = Double.NaN
-                If study.HeatTemperatures.ContainsKey(obj.Name) Then
+                If es.Temperature > 0.0 Then
+                    T = es.Temperature
+                    ee.TemperatureSource = HeatTemperatureSource.UserEntered
+                ElseIf study.HeatTemperatures IsNot Nothing AndAlso study.HeatTemperatures.ContainsKey(obj.Name) Then
                     T = study.HeatTemperatures(obj.Name)
                     ee.TemperatureSource = HeatTemperatureSource.UserEntered
                 ElseIf sourceUnit IsNot Nothing AndAlso targetUnit IsNot Nothing Then

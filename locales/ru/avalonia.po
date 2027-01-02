@@ -768,7 +768,7 @@ msgstr "Извлечение компонента"
 msgid "Compound Fraction"
 msgstr "Доля компонента"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
 msgid "Temperature"
 msgstr "Температура"
 
@@ -10974,6 +10974,10 @@ msgstr "Привязки ступеней"
 msgid "Side Draw Specs"
 msgstr "Спецификации боковых отборов"
 
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "custom per-stage profile"
+msgstr "пользовательский профиль по ступеням"
+
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs
 msgid "The column converged with the current settings."
 msgstr "Колонна сошлась с текущими настройками."
@@ -11720,6 +11724,14 @@ msgstr "Дополнительно"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "Modes"
 msgstr "Режимы"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
+msgid "not set"
+msgstr "не задана"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
+msgid "Temperature at which this stream carries its heat, the temperature of the heating or cooling medium. The exergy analysis uses it for the exergy of the heat."
+msgstr "Температура, при которой этот поток переносит теплоту, то есть температура греющей или охлаждающей среды. Эксергетический анализ использует её для расчёта эксергии теплоты."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
 msgid "The energy flow comes from the object connected upstream."
@@ -12885,10 +12897,6 @@ msgstr "Текущий выход"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Column Type"
 msgstr "Тип колонны"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "custom per-stage profile"
-msgstr "пользовательский профиль по ступеням"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs
 msgid "Efficiency (0-100%)"

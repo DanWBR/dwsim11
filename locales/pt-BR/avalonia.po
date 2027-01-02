@@ -767,7 +767,7 @@ msgstr "Recuperação do Componente"
 msgid "Compound Fraction"
 msgstr "Fração do Componente"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
 msgid "Temperature"
 msgstr "Temperatura"
 
@@ -10963,6 +10963,10 @@ msgstr "Associações de Estágios"
 msgid "Side Draw Specs"
 msgstr "Especificações das Retiradas Laterais"
 
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "custom per-stage profile"
+msgstr "perfil personalizado por estágio"
+
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs
 msgid "The column converged with the current settings."
 msgstr "A coluna convergiu com as configurações atuais."
@@ -11709,6 +11713,14 @@ msgstr "Avançado"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "Modes"
 msgstr "Modos"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
+msgid "not set"
+msgstr "não definida"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
+msgid "Temperature at which this stream carries its heat, the temperature of the heating or cooling medium. The exergy analysis uses it for the exergy of the heat."
+msgstr "Temperatura na qual esta corrente transporta o seu calor, a temperatura do meio de aquecimento ou de resfriamento. A análise de exergia a usa para a exergia do calor."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/EnergyStreamEditor.cs
 msgid "The energy flow comes from the object connected upstream."
@@ -12874,10 +12886,6 @@ msgstr "Saída Atual"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Column Type"
 msgstr "Tipo de Coluna"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "custom per-stage profile"
-msgstr "perfil personalizado por estágio"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs
 msgid "Efficiency (0-100%)"

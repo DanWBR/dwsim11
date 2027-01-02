@@ -9402,6 +9402,12 @@ msgctxt "Properties/PROP_ES_0"
 msgid "Energy Flow"
 msgstr "Aliran Energi"
 
+#. 1
+#: engine/DWSIM.FlowsheetBase/Strings/Properties.resx
+msgctxt "Properties/PROP_ES_1"
+msgid "Temperature"
+msgstr "Suhu"
+
 #: engine/DWSIM.FlowsheetBase/Strings/Properties.resx
 msgctxt "Properties/PROP_FT_0"
 msgid "Energy Balance"
@@ -15417,7 +15423,7 @@ msgstr "Tekanan kritis sangat rendah. Pastikan nilainya dalam satuan tabel."
 msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
 msgstr "Faktor asentrik dan parameter Chao-Seader diturunkan dari titik didih dan titik kritis, sehingga keduanya berubah saat Anda mengubah nilai-nilai tersebut."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Temperature"
 msgstr "Suhu"
 
@@ -24707,12 +24713,21 @@ msgstr "Aliran Panas: {0} {1}"
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 #, csharp-format
+msgid "Temperature: {0} {1}"
+msgstr "Suhu: {0} {1}"
+
+#: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
+#, csharp-format
 msgid "Results Report for Energy Stream '{0}'"
 msgstr "Laporan Hasil untuk Aliran Energi '{0}'"
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Energy Flow"
 msgstr "Aliran Energi"
+
+#: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
+msgid "Temperature at which this stream carries its heat, the temperature of the heating or cooling medium. The exergy analysis uses it for the exergy of the heat."
+msgstr "Suhu saat aliran ini membawa panasnya, yaitu suhu media pemanas atau pendingin. Analisis eksergi menggunakannya untuk eksergi panas."
 
 #: engine/DWSIM.UnitOperations/EnergyStream/Streams.vb
 msgid "Amount of heat flow carried by this stream."

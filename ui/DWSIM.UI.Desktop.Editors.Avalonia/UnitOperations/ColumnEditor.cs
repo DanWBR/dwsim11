@@ -165,7 +165,7 @@ namespace DWSIM.UI.Desktop.Editors
                     if (!double.IsNaN(v) && column.Stages != null && column.Stages.Count > 0)
                         column.SetTopStagePressure(column.Stages[0].P);
                     pressuresChanged?.Invoke();
-                }, emptyHint: "custom per-stage profile");
+                }, emptyHint: L10n.T("custom per-stage profile"));
             panel.CreateAndAddDescriptionRow("Every stage runs at the top pressure plus its share of the column pressure drop. Leave the drop empty to use the stage pressures typed in the Stages tab as a custom profile; changing the top pressure then shifts every stage by the same amount.");
 
             refresh = () =>

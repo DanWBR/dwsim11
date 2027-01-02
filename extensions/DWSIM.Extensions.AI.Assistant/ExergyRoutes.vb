@@ -143,6 +143,7 @@ Public Class ExergyRoutes
                     Continue For
                 End If
                 Dim name = s.Name
+                Dim es = DirectCast(s, IEnergyStream)
                 Dim carries = If(tok.Value(Of String)("carries"), "").Trim().ToLowerInvariant()
                 If carries <> "" Then
                     Select Case carries
@@ -163,11 +164,11 @@ Public Class ExergyRoutes
                 End If
                 If given Then
                     If Double.IsNaN(t) OrElse t = 0.0 Then
-                        changes.Add(Sub() study.HeatTemperatures.Remove(name))
+                        changes.Add(Sub() es.Temperature = 0.0)
                     ElseIf t < 0.0 Then
                         errors.Add("The temperature of a heat flow must be above 0 K.")
                     Else
-                        changes.Add(Sub() study.HeatTemperatures(name) = t)
+                        changes.Add(Sub() es.Temperature = t)
                     End If
                 End If
             Next
@@ -256,8 +257,9 @@ Public Class ExergyRoutes
         For Each s In energy.OrderBy(Function(x) x.GraphicObject.Tag, StringComparer.CurrentCultureIgnoreCase)
             Dim kind As EnergyStreamKind
             Dim carries = If(study.EnergyStreamKinds.TryGetValue(s.Name, kind), If(kind = EnergyStreamKind.Work, "work", "heat"), "automatic")
-            Dim t As Double
-            Dim tk As JToken = If(study.HeatTemperatures.TryGetValue(s.Name, t), Num(t), JValue.CreateNull())
+            ' the temperature is kept in the energy stream
+            Dim te = DirectCast(s, IEnergyStream).Temperature
+            Dim tk As JToken = If(te > 0.0, Num(te), JValue.CreateNull())
             ea.Add(New JObject From {{"stream", s.GraphicObject.Tag}, {"carries", carries}, {"temperature_k", tk}})
         Next
         o("energy_streams") = ea

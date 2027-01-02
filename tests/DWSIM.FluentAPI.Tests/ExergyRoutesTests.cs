@@ -44,6 +44,51 @@ namespace DWSIM.FluentAPI.Tests
         static MaterialStream Stream(Flowsheet fs, string tag) =>
             (MaterialStream)fs.Inner.SimulationObjects.Values.First(o => o.GraphicObject.Tag == tag);
 
+        static DWSIM.UnitOperations.Streams.EnergyStream Energy(Flowsheet fs, string tag) =>
+            (DWSIM.UnitOperations.Streams.EnergyStream)fs.Inner.SimulationObjects.Values.First(o => o.GraphicObject.Tag == tag);
+
+        [Test]
+        public void TheEnergyStreamKeepsItsTemperature()
+        {
+            var fs = PumpHeaterValve();
+            var q = Energy(fs, "Q-1");
+            Assert.That(q.Temperature, Is.EqualTo(0.0), "a new energy stream doesn't have a temperature");
+            Assert.That(q.GetProperties(DWSIM.Interfaces.Enums.PropertyType.ALL), Does.Contain("PROP_ES_1"));
+            Assert.That((double)q.GetPropertyValue("PROP_ES_1"), Is.NaN);
+            var c = new DWSIM.SharedClasses.SystemsOfUnits.SIUnits_Custom1();
+            c.temperature = "C";
+            q.SetPropertyValue("PROP_ES_1", 150.0, c);
+            Assert.That(q.Temperature, Is.EqualTo(423.15).Within(1e-9));
+            Assert.That((double)q.GetPropertyValue("PROP_ES_1", c), Is.EqualTo(150.0).Within(1e-9));
+            Assert.That(q.GetPropertyUnit("PROP_ES_1", c), Is.EqualTo("C"));
+
+            // saved and loaded with the flowsheet
+            var copy = new DWSIM.UnitOperations.Streams.EnergyStream();
+            copy.LoadData(q.SaveData());
+            Assert.That(copy.Temperature, Is.EqualTo(423.15).Within(1e-9));
+
+            // the exergy of the heat uses it: Q (1 - T0/T)
+            var r = ExergyBalanceCalculator.Calculate(fs.Inner, new ExergyStudy());
+            var ee = r.EnergyStreams[q.Name];
+            Assert.That(ee.TemperatureSource, Is.EqualTo(HeatTemperatureSource.UserEntered));
+            Assert.That(ee.Rate, Is.EqualTo(ee.Duty * (1 - 298.15 / 423.15)).Within(1e-9));
+        }
+
+        [Test]
+        public void AStudySavedBeforeMovesItsHeatTemperaturesOntoTheEnergyStreams()
+        {
+            var fs = PumpHeaterValve();
+            var q = Energy(fs, "Q-1");
+            var old = new ExergyStudy();
+            old.HeatTemperatures[q.Name] = 480.0;
+            old.Save(fs.Inner);
+
+            var study = ExergyStudy.Load(fs.Inner);
+            Assert.That(q.Temperature, Is.EqualTo(480.0).Within(1e-9));
+            Assert.That(study.HeatTemperatures, Is.Empty);
+            Assert.That(ExergyStudy.Load(fs.Inner).HeatTemperatures, Is.Empty, "the study is kept again without them");
+        }
+
         [Test]
         public void TheAssistantExtensionAnswersTheExergyPrefix()
         {
@@ -90,7 +135,8 @@ namespace DWSIM.FluentAPI.Tests
             Assert.That(study.Environment.ElementTable, Is.EqualTo(ElementExergyTableSource.Kotas1995));
             var outName = Stream(fs, "out").Name;
             Assert.That(study.StreamRoles[outName], Is.EqualTo(StreamRole.Waste));
-            Assert.That(study.HeatTemperatures.Values.Single(), Is.EqualTo(450.0).Within(1e-9));
+            Assert.That(Energy(fs, heat).Temperature, Is.EqualTo(450.0).Within(1e-9), "the temperature is kept in the energy stream");
+            Assert.That(study.HeatTemperatures, Is.Empty);
             Assert.That(study.DesiredEffects.Values.Single(), Is.EqualTo(DesiredEffectRule.None));
             Assert.That(b["units"].First(u => (string)u["unit"] == "V-1")["desired_effect"].ToString(), Is.EqualTo("none"));
         }
