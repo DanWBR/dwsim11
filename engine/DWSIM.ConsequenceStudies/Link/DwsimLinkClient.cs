@@ -125,7 +125,13 @@ namespace DWSIM.ConsequenceStudies.Link
         public Task<JObject> FluidAsync(string streamIdOrTag) => RequestAsync("fluid", new JObject { ["stream"] = streamIdOrTag });
 
         /// <summary>The study kept in the flowsheet (the project XML), or null.</summary>
-        public async Task<string> LoadProjectAsync() => (string)(await RequestAsync("load").ConfigureAwait(false))["project"];
+        public async Task<string> LoadProjectAsync() => (string)(await LoadStudyAsync().ConfigureAwait(false))["project"];
+
+        /// <summary>
+        /// The study kept in the flowsheet ("project", with its field paths made full), the folder of its fields next to
+        /// the simulation file ("folder") and the items whose fields aren't found there ("missing": kind, id, name, path).
+        /// </summary>
+        public Task<JObject> LoadStudyAsync() => RequestAsync("load");
 
         /// <summary>Keeps the study in the flowsheet; it is written with the simulation when DWSIM saves it.</summary>
         public Task SaveProjectAsync(string projectXml) => RequestAsync("save", new JObject { ["project"] = projectXml });

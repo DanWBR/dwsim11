@@ -468,7 +468,9 @@ namespace DWSIM.ConsequenceStudies.UI.Views
 
         private async void MenuFileOpen_Click(object? sender, RoutedEventArgs e)
         {
-            if (_scene != null && _isDirty)
+            // linked to a flowsheet, a project file replaces the flowsheet's study (an import)
+            if (_dwsim != null && !await ConfirmImportAsync(_dwsim.FlowsheetName)) return;
+            if (_dwsim == null && _scene != null && _isDirty)
             {
                 var answer = await AskSaveIfDirtyAsync();
                 if (answer == SavePromptResult.Cancel) return;
@@ -633,6 +635,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 _scene = loaded;
                 _projectPath = path;
                 _isDirty = false;
+                bool import = _dwsim != null;
 
                 // Resolve any RELATIVE asset paths (decoration STL/OBJ files
                 // and per-decoration texture overrides) against the .dsproj
@@ -645,9 +648,18 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                 // user can see / fix them in the inspector.
                 ResolveSceneAssetPaths(_scene, path);
 
+                if (import)
+                {
+                    // the study of the flowsheet from now on: it goes to DWSIM, and the plant comes back as its geometry
+                    _projectPath = _dwsimProjectPath;
+                    _isDirty = true;
+                }
                 RebuildTree();
                 Viewport3D.PopulateScene(_scene);
-                StatusText.Text = "Loaded " + Path.GetFileName(path);
+                StatusText.Text = import
+                    ? string.Format(CultureInfo.InvariantCulture, "Imported {0} into the study of {1}.", Path.GetFileName(path), _dwsim!.FlowsheetName)
+                    : "Loaded " + Path.GetFileName(path);
+                if (import) { _ = LoadPlantFromDwsimAsync(); ScheduleDwsimPush(); }
             }
             catch (Exception ex)
             {

@@ -232,6 +232,10 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
     /// <summary>The Consequence Studies menu of the flowsheet (a collection filed under NewItem gets a top-level menu).</summary>
     public class ConsequenceStudiesMenu : IExtenderCollection, IExtenderCollection2
     {
+        // DWSIM creates the menu when it loads the extension: from then on, a simulation file that it writes takes the
+        // fields of its study along
+        public ConsequenceStudiesMenu() => ConsequenceFields.Hook();
+
         public string ID => "4f1c8e6a-2b9d-4a73-9e05-d8b7c1a6f342";
 
         public string Description => "Dispersion, fire and explosion studies on the plant, with the fluids of the flowsheet";

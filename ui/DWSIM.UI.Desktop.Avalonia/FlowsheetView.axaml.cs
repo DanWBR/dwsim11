@@ -1357,6 +1357,7 @@ public partial class FlowsheetView : UserControl
     /// </summary>
     private void WriteSimulationFile(string path, byte[]? preview, bool protectedCopy)
     {
+        if (!protectedCopy) DWSIM.SharedClasses.FlowsheetFileEvents.RaiseSaving(_flowsheet, path);
         var xdoc = _flowsheet.SaveToXML();
         DWSIM.SharedClasses.Utility.RemoveGatedSaveData(xdoc, _flowsheet);
 

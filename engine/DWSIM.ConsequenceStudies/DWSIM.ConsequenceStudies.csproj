@@ -13,6 +13,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- the file selection shared with DWSIM, which keeps the fields next to the simulation file -->
+    <Compile Include="..\..\extensions\DWSIM.Extensions.SolidCraft\ConsequenceStudies\FieldFiles.cs" Link="Core\FieldFiles.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Equinor.RvmSharp" />
     <PackageReference Include="Newtonsoft.Json" />
   </ItemGroup>

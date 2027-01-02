@@ -58,6 +58,9 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
         /// <summary>The key of the study in the flowsheet's extra properties (the project XML, as a string).</summary>
         public const string StorageKey = "ConsequenceStudies.Project";
 
+        /// <summary>Where DWSIM 3D exports the plant for the study (a folder per export).</summary>
+        public static readonly string PlantExportRoot = Path.Combine(Path.GetTempPath(), "dwsim-consequence");
+
         readonly IFlowsheet fs;
         readonly object sendLock = new object();
         TcpListener listener;
@@ -103,6 +106,8 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
             Viewer3D.FlowsheetLink.HazardAdded += OnAdded;
             Viewer3D.FlowsheetLink.HazardMoved += OnMoved;
             Viewer3D.FlowsheetLink.HazardPlaced += OnPlaced;
+            ConsequenceFields.Hook();
+            ConsequenceFields.Moved += OnFieldsMoved;
             acceptThread = new Thread(AcceptLoop) { IsBackground = true, Name = "Consequence Studies link" };
             acceptThread.Start();
         }
@@ -114,6 +119,7 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
             Viewer3D.FlowsheetLink.HazardAdded -= OnAdded;
             Viewer3D.FlowsheetLink.HazardMoved -= OnMoved;
             Viewer3D.FlowsheetLink.HazardPlaced -= OnPlaced;
+            ConsequenceFields.Moved -= OnFieldsMoved;
             try { Send(new JObject { ["type"] = "bye" }); } catch (Exception) { }
             try { listener?.Stop(); } catch (Exception) { }
             DropClient();
@@ -361,12 +367,20 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
             };
         }
 
+        /// <summary>The study kept in the flowsheet, with its field paths made full, the fields folder and the items whose fields aren't found.</summary>
         JObject Load()
         {
-            var extra = (IDictionary<string, object>)fs.ExtraProperties;
-            object value;
-            string project = extra.TryGetValue(StorageKey, out value) ? value as string : null;
-            return new JObject { ["project"] = project };
+            JArray missing;
+            string folder;
+            var project = ConsequenceFields.Resolve(fs, out missing, out folder);
+            return new JObject { ["project"] = project, ["folder"] = folder, ["missing"] = missing };
+        }
+
+        /// <summary>DWSIM wrote the simulation file and copied fields into its folder: the window takes their new paths.</summary>
+        void OnFieldsMoved(IFlowsheet flowsheet, JObject paths)
+        {
+            if (flowsheet != fs) return;
+            Send(new JObject { ["type"] = "fields", ["paths"] = paths, ["folder"] = ConsequenceFields.FolderFor(ConsequenceFields.SimulationPath(fs)) });
         }
 
         JObject Save(string project)
@@ -383,8 +397,13 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
         /// </summary>
         JObject PlantModel()
         {
+            // streams alone don't make a plant: without equipment there isn't any geometry to export
+            bool equipment = OnUi(() => fs.SimulationObjects.Values.Any(o => o.GraphicObject != null
+                && o.GraphicObject.ObjectType != ObjectType.MaterialStream
+                && o.GraphicObject.ObjectType != ObjectType.EnergyStream));
+            if (!equipment) return new JObject { ["path"] = null };
             var plant = OnUi(() => Viewer3D.Fluent.Plant3D.Of(fs));
-            var folder = Path.Combine(Path.GetTempPath(), "dwsim-consequence", Guid.NewGuid().ToString("N").Substring(0, 8));
+            var folder = Path.Combine(PlantExportRoot, Guid.NewGuid().ToString("N").Substring(0, 8));
             var path = plant.Export(Path.Combine(folder, "plant.obj"));
             return new JObject { ["path"] = path };
         }

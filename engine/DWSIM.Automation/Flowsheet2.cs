@@ -548,6 +548,7 @@ namespace DWSIM.Automation
         /// <param name="backup">Reserved for future use; currently has no effect.</param>
         public void SaveSimulation(string path, bool backup = false)
         {
+            DWSIM.SharedClasses.FlowsheetFileEvents.RaiseSaving(this, path);
 
             if (System.IO.Path.GetExtension(path).ToLower() == ".dwxmz")
             {
