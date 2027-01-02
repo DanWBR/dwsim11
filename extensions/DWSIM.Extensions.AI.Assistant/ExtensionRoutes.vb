@@ -134,6 +134,8 @@ Public Module ExtensionRoutes
         SyncLock ScanLock
             If Scanned AndAlso Not force Then Return
             Scanned = True
+            ' the routes of the assistant extension itself, which the scan below skips
+            Handlers(ExergyRoutes.RoutePrefix) = GetType(ExergyRoutes).GetMethod("Handle", BindingFlags.Public Or BindingFlags.Static)
             For Each asm In AppDomain.CurrentDomain.GetAssemblies()
                 If asm.IsDynamic Then Continue For
                 Dim name = asm.GetName().Name

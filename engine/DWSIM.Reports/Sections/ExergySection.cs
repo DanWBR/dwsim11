@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using DWSIM.Interfaces;
 using DWSIM.Localization;
 using DWSIM.Thermodynamics.Exergy;
+using SkiaSharp;
 
 namespace DWSIM.Reports.Sections
 {
@@ -40,6 +42,48 @@ namespace DWSIM.Reports.Sections
                 case ElementExergyTableSource.Kotas1995: return "Kotas (1995), Table A.2";
                 case ElementExergyTableSource.Szargut1989: return "Szargut (1989)";
                 default: return "Rivero and Garfias (2006), Table 3";
+            }
+        }
+
+        /// <summary>The height of the losses chart divided by its width.</summary>
+        public const double ChartAspect = 0.45;
+
+        /// <summary>
+        /// The chart of the exergy losses of the report: the internal loss (irreversibility) and the external loss (waste
+        /// streams) of the units that lose the most, in kW.
+        /// </summary>
+        /// <param name="r">The exergy balance.</param>
+        /// <param name="culture">The culture of the numbers.</param>
+        /// <param name="count">How many units the chart shows, the largest losses first.</param>
+        public static Chart LossesChart(ExergyBalanceResult r, CultureInfo culture, int count = 12)
+        {
+            var units = r.Units.OrderByDescending(x => x.Irreversibility + x.ExternalLoss).Take(Math.Max(1, count)).ToList();
+            var chart = new Chart { Kind = ChartKind.Bar, Title = ReportL10n.T("Exergy losses by unit operation"), YTitle = "kW", Culture = culture ?? CultureInfo.CurrentCulture };
+            chart.Categories.AddRange(units.Select(x => x.Tag));
+            chart.Add(ReportL10n.T("Internal (irreversibility)"), null, units.Select(x => x.Irreversibility));
+            chart.Add(ReportL10n.T("External (waste streams)"), null, units.Select(x => x.ExternalLoss));
+            return chart;
+        }
+
+        /// <summary>
+        /// The losses chart as a PNG on white, drawn as the report draws it on a page <paramref name="width"/> points
+        /// wide and scaled by <paramref name="scale"/>; null when the chart doesn't have any data.
+        /// </summary>
+        public static byte[] LossesPng(ExergyBalanceResult r, CultureInfo culture, int count = 12, float width = 760f, float scale = 2f)
+        {
+            var chart = LossesChart(r, culture, count);
+            if (!chart.HasData) return null;
+            var height = (float)(width * ChartAspect);
+            var info = new SKImageInfo((int)Math.Ceiling(width * scale), (int)Math.Ceiling(height * scale));
+            using (var surface = SKSurface.Create(info))
+            {
+                if (surface == null) return null;
+                surface.Canvas.Clear(SKColors.White);
+                surface.Canvas.Scale(scale);
+                chart.Draw(surface.Canvas, width, height);
+                using (var image = surface.Snapshot())
+                using (var data = image.Encode(SKEncodedImageFormat.Png, 100))
+                    return data.ToArray();
             }
         }
 
@@ -122,12 +166,8 @@ namespace DWSIM.Reports.Sections
 
             if (entry.Flag("Chart", true) && r.Units.Count > 0)
             {
-                var units = r.Units.OrderByDescending(x => x.Irreversibility + x.ExternalLoss).Take(12).ToList();
-                var chart = new Chart { Kind = ChartKind.Bar, Title = ReportL10n.T("Exergy losses by unit operation"), YTitle = "kW", Culture = context.Culture };
-                chart.Categories.AddRange(units.Select(x => x.Tag));
-                chart.Add(ReportL10n.T("Internal (irreversibility)"), null, units.Select(x => x.Irreversibility));
-                chart.Add(ReportL10n.T("External (waste streams)"), null, units.Select(x => x.ExternalLoss));
-                if (chart.HasData) document.Chart(chart, 0.45, 0.9);
+                var chart = LossesChart(r, context.Culture);
+                if (chart.HasData) document.Chart(chart, ChartAspect, 0.9);
             }
 
             if (entry.Flag("Warnings", true) && r.Warnings.Count > 0)
