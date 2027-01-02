@@ -68,7 +68,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                     // Box centred on origin in XY, sitting on the ground in Z
                     // (Z range 0..h) so dropping one at Position (0,0,0) lands
                     // it on the ground rather than half-buried.
-                    return GlMeshBuffer.GenerateBox(
+                    return MeshGenerator.GenerateBox(
                         new Vector3(0, 0, h * 0.5f), w, d, h, color);
                 }
                 case "sphere":
@@ -77,7 +77,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                     int slices = (int)Get("slices", 24);
                     int stacks = (int)Get("stacks", 16);
                     // Sit the sphere on the ground (centre at Z = r)
-                    return GlMeshBuffer.GenerateSphere(
+                    return MeshGenerator.GenerateSphere(
                         new Vector3(0, 0, r), r, color, slices, stacks);
                 }
                 case "cylinder":
@@ -85,7 +85,7 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                     float r = (float)Get("r", 1.0);
                     float h = (float)Get("h", 2.0);
                     int slices = (int)Get("slices", 24);
-                    return GlMeshBuffer.GenerateCylinder(
+                    return MeshGenerator.GenerateCylinder(
                         Vector3.Zero, r, h, color, slices);
                 }
                 case "cone":
@@ -93,14 +93,14 @@ namespace DWSIM.ConsequenceStudies.UI.Views
                     float r = (float)Get("r", 1.0);
                     float h = (float)Get("h", 2.0);
                     int slices = (int)Get("slices", 24);
-                    return GlMeshBuffer.GenerateCone(
+                    return MeshGenerator.GenerateCone(
                         Vector3.Zero, r, h, color, slices);
                 }
                 case "pyramid":
                 {
                     float s = (float)Get("s", 1.0);
                     float h = (float)Get("h", 1.0);
-                    return GlMeshBuffer.GeneratePyramid(
+                    return MeshGenerator.GeneratePyramid(
                         Vector3.Zero, s, h, color);
                 }
                 default:

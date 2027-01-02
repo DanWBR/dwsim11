@@ -42,7 +42,7 @@ namespace DWSIM.ConsequenceStudies.Link
         static string Hex(Geometry.Color c) => "#" + c.R.ToString("x2") + c.G.ToString("x2") + c.B.ToString("x2");
 
         /// <summary>The hazard message of the study. <paramref name="picking"/> adds a "place a point" kind to the legend.</summary>
-        public static JObject Build(Scene3D scene, DispersionFrame frame = null, bool picking = false, string selectedId = null)
+        public static JObject Build(Scene3D scene, DispersionFrame? frame = null, bool picking = false, string? selectedId = null)
         {
             var items = new JArray();
             var legend = new JArray();
@@ -52,7 +52,7 @@ namespace DWSIM.ConsequenceStudies.Link
 
             foreach (var s in scene.TopLevelSources ?? new List<ReleaseSource3D>())
             {
-                if (s == null || !s.IsVisible || s.Position == null) continue;
+                if (s == null || !s.IsVisible) continue;
                 var d = s.ReleaseDirection;
                 var sel = s.Id == selectedId;
                 items.Add(new JObject { ["kind"] = "spray", ["at"] = P(s.Position.X, s.Position.Y, s.Position.Z), ["dir"] = new JArray(d.X, d.Y, d.Z) });
@@ -63,7 +63,7 @@ namespace DWSIM.ConsequenceStudies.Link
             var fires = scene.FireScenario?.Sources ?? new List<FireSource>();
             foreach (var f in fires)
             {
-                if (f == null || !f.IsVisible || f.Position == null) continue;
+                if (f == null || !f.IsVisible) continue;
                 var sel = f.Id == selectedId;
                 if (f.Kind == FireKind.Pool && f.PoolDiameterM > 0)
                     items.Add(new JObject { ["kind"] = "ring", ["at"] = P(f.Position.X, f.Position.Y, 0), ["r"] = f.PoolDiameterM / 2 * MM, ["color"] = sel ? selColor : fireColor, ["text"] = f.Name ?? "" });
@@ -74,14 +74,14 @@ namespace DWSIM.ConsequenceStudies.Link
 
             foreach (var g in scene.Ignitions ?? new List<IgnitionEvent>())
             {
-                if (g == null || !g.IsVisible || g.Position == null) continue;
+                if (g == null || !g.IsVisible) continue;
                 items.Add(new JObject { ["kind"] = "label", ["at"] = P(g.Position.X, g.Position.Y, g.Position.Z + 1.0), ["text"] = g.Name ?? "", ["color"] = g.Id == selectedId ? selColor : ignColor });
             }
             if ((scene.Ignitions?.Count ?? 0) > 0) legend.Add(new JObject { ["color"] = ignColor, ["text"] = "Ignitions" });
 
             foreach (var det in scene.GasDetectors ?? new List<GasDetector3D>())
             {
-                if (det == null || det.Position == null) continue;
+                if (det == null) continue;
                 items.Add(new JObject
                 {
                     ["kind"] = "detector",
@@ -98,7 +98,7 @@ namespace DWSIM.ConsequenceStudies.Link
 
             foreach (var m in scene.MonitorPoints ?? new List<MonitorPoint3D>())
             {
-                if (m == null || m.Position == null) continue;
+                if (m == null) continue;
                 items.Add(new JObject { ["kind"] = "label", ["at"] = P(m.Position.X, m.Position.Y, m.Position.Z + 1.0), ["text"] = m.Name ?? "", ["color"] = m.Id == selectedId ? selColor : monColor });
             }
             if ((scene.MonitorPoints?.Count ?? 0) > 0) legend.Add(new JObject { ["color"] = monColor, ["text"] = "Monitors" });
