@@ -756,7 +756,7 @@ Namespace CalculatorInterface
 
             For Each c As String In compounds
                 Dim tmpcomp As ConstantProperties = pp._availablecomps(c)
-                pp._selectedcomps.Add(c, tmpcomp)
+                If Not pp._selectedcomps.ContainsKey(c) Then pp._selectedcomps.Add(c, tmpcomp)
             Next
 
             Dim dwp As PropertyPackages.Phase = PropertyPackages.Phase.Mixture
@@ -960,7 +960,7 @@ Namespace CalculatorInterface
 
             For Each c As String In compounds
                 Dim tmpcomp As ConstantProperties = pp._availablecomps(c)
-                pp._selectedcomps.Add(c, tmpcomp)
+                If Not pp._selectedcomps.ContainsKey(c) Then pp._selectedcomps.Add(c, tmpcomp)
             Next
 
             Dim dwp1 As PropertyPackages.Phase = PropertyPackages.Phase.Mixture

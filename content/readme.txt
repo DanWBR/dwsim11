@@ -91,6 +91,7 @@ Version 11.2.0
 - [FIX] Pipe Network (Plus): the note of the Fire Water System wizard gives 75% of the rated head at 150% of the rated flow, as its pump curves do
 - [FIX] DWSIM 3D: a fire water network stands at the origin of the plant with its blocks at their plant positions, and the stream of its water isn't drawn as a process line across the site
 - [FIX] Process Safety (Plus): the axes of the Passive Fire Protection and Fire Protection Assessment charts show the decimals of short ranges
+- [FIX] Standalone thermodynamics library: CalcProp and CalcTwoPhaseProp with the name of a property package failed with a duplicate compound error
 
 Version 11.1.1
 
