@@ -16,6 +16,9 @@ namespace DWSIM.ConsequenceStudies.Core
         private static Calculator _calc;
         private static List<string> _availableCompounds;
         private static string _propPackName = "Peng-Robinson 1978 (PR78)";
+        // the property package of the flowsheet a source points at, rebuilt from the simulation file; when it is
+        // set, every flash goes through it, with its interaction parameters and settings
+        private static DWSIM.Thermodynamics.PropertyPackages.PropertyPackage _flowsheetPackage;
         private static readonly Dictionary<string, CompoundInfo> _compoundCache =
             new Dictionary<string, CompoundInfo>(StringComparer.OrdinalIgnoreCase);
 
@@ -33,8 +36,49 @@ namespace DWSIM.ConsequenceStudies.Core
         public static DWSIM.Thermodynamics.PropertyPackages.PropertyPackage CreatePropertyPackageInstance()
         {
             if (_calc == null) return null;
+            if (_flowsheetPackage != null) return _flowsheetPackage;
             try { return _calc.GetPropPackInstance(_propPackName); } catch (Exception ex) { LastError = ex.Message; return null; }
         }
+
+        /// <summary>True while the flashes go through a property package of a flowsheet (<see cref="UsePropertyPackage"/>).</summary>
+        public static bool UsesFlowsheetPackage => _flowsheetPackage != null;
+
+        /// <summary>
+        /// Makes every later flash use the property package of a flowsheet, rebuilt from its element in the
+        /// simulation file (the &lt;PropertyPackage&gt; element that DWSIM writes, with its Type, ComponentName,
+        /// interaction parameters and settings). Returns null when it worked, or the reason it didn't; the
+        /// named package stays in use then.
+        /// </summary>
+        public static string UsePropertyPackage(System.Xml.Linq.XElement packageData)
+        {
+            if (!Initialize()) return LastError;
+            if (packageData == null) return "The property package data is empty.";
+            try
+            {
+                string name = (string)packageData.Element("ComponentName") ?? "";
+                string typeName = (string)packageData.Element("Type") ?? "";
+                DWSIM.Thermodynamics.PropertyPackages.PropertyPackage pp = null;
+                var type = typeof(DWSIM.Thermodynamics.PropertyPackages.PropertyPackage).Assembly.GetType(typeName)
+                    ?? AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(typeName)).FirstOrDefault(x => x != null);
+                if (type != null)
+                    pp = (DWSIM.Thermodynamics.PropertyPackages.PropertyPackage)Activator.CreateInstance(type, true);
+                if (pp == null) return "The property package " + name + " (" + typeName + ") isn't available here.";
+                pp.LoadData(packageData.Elements().ToList());
+                _calc.TransferCompounds(pp);
+                _flowsheetPackage = pp;
+                if (!string.IsNullOrEmpty(name)) _propPackName = name;
+                return null;
+            }
+            catch (Exception ex)
+            {
+                var root = ex;
+                while (root.InnerException != null) root = root.InnerException;
+                return root.GetType().Name + ": " + root.Message;
+            }
+        }
+
+        /// <summary>Goes back to the named property package (<see cref="SetPropertyPackage"/>).</summary>
+        public static void UseNamedPropertyPackage() => _flowsheetPackage = null;
 
         /// <summary>Last error message from a failed Initialize/Compute call.</summary>
         public static string LastError { get; private set; } = "";
@@ -100,7 +144,7 @@ namespace DWSIM.ConsequenceStudies.Core
         /// to enumerate the installed packages.</summary>
         public static void SetPropertyPackage(string name)
         {
-            if (!string.IsNullOrWhiteSpace(name)) _propPackName = name;
+            if (!string.IsNullOrWhiteSpace(name)) { _propPackName = name; _flowsheetPackage = null; }
         }
 
         /// <summary>Returns the list of available property package names from DWSIM.</summary>
@@ -192,58 +236,24 @@ namespace DWSIM.ConsequenceStudies.Core
                 var compounds = moleFractions.Keys.ToArray();
                 var fracs = compounds.Select(k => moleFractions[k] / sum).ToArray();
 
-                // PT flash returns Object(,) matrix:
-                //   row 0: phase labels (string)
-                //   row 1: phase fractions (mole)
-                //   rows 2..N+1: compound mole fractions per phase
-                var flashMatrix = _calc.PTFlash(_propPackName, 2, pressurePa, temperatureK,
-                    compounds, fracs);
-
-                // Sum vapor phase fraction (DWSIM may report it under "Vapor" label).
-                double xv = 0;
-                int nPhases = flashMatrix.GetLength(1);
-                for (int p = 0; p < nPhases; p++)
-                {
-                    var phaseLbl = flashMatrix[0, p] as string ?? "";
-                    if (phaseLbl.Equals("Vapor", StringComparison.OrdinalIgnoreCase))
-                    {
-                        if (flashMatrix[1, p] is double f) xv += f;
-                        else if (flashMatrix[1, p] != null) xv += Convert.ToDouble(flashMatrix[1, p]);
-                    }
-                }
+                // One stream flashed at (T, P) with the package, as DWSIM computes its streams: the phase
+                // properties depend on each other (the vapor viscosity is corrected with the phase density), so
+                // they are read from the same flash.
+                var ms = FlashStream(compounds, fracs, temperatureK, pressurePa);
+                double xv = ms.Phases[2].Properties.molarfraction.GetValueOrDefault();
                 result.VaporFraction = xv;
-
-                // Ask DWSIM for properties of the dominant phase (the one with
-                // the larger fraction). For single-phase mixtures CalcProp under the
-                // "Overall" label doesn't work — DWSIM requires the actual present
-                // phase label ("Vapor" or "Liquid"). Mass-basis where applicable.
-                string label = xv >= 0.5 ? "Vapor" : "Liquid";
-
-                // Molar mass is composition-only, doesn't depend on phase.
                 result.MolarMassKgMol = SumMolarMass(compounds, fracs);
 
-                result.DensityKgM3 = CalcProp("density", label, "Mass",
-                    compounds, fracs, temperatureK, pressurePa);
-                if (double.IsNaN(result.DensityKgM3) || result.DensityKgM3 <= 0)
-                {
-                    // Fall back to ideal-gas density for vapor / Rackett-ish estimate for liquid.
-                    if (xv >= 0.5)
-                        result.DensityKgM3 = pressurePa * result.MolarMassKgMol / (8.314 * Math.Max(temperatureK, 100.0));
-                    else
-                        result.DensityKgM3 = 1000.0; // crude liquid default
-                }
-                result.ViscosityPaS = CalcProp("viscosity", label, "Mass",
-                    compounds, fracs, temperatureK, pressurePa);
-                if (double.IsNaN(result.ViscosityPaS)) result.ViscosityPaS = 1e-5;
-
-                result.CpJPerKgK = CalcProp("heatCapacityCp", label, "Mass",
-                    compounds, fracs, temperatureK, pressurePa) * 1000.0;
-                if (double.IsNaN(result.CpJPerKgK) || result.CpJPerKgK <= 0) result.CpJPerKgK = 1000.0;
-
-                double cv = CalcProp("heatCapacityCv", label, "Mass",
-                    compounds, fracs, temperatureK, pressurePa) * 1000.0;
-                result.GammaCpCv = (cv > 0 && !double.IsNaN(cv)) ? result.CpJPerKgK / cv : 1.3;
-
+                // the dominant phase; DWSIM keeps cp and cv in kJ/(kg K) on the phase
+                var props = (xv >= 0.5 ? ms.Phases[2] : ms.Phases[3]).Properties;
+                result.DensityKgM3 = props.density.GetValueOrDefault();
+                result.ViscosityPaS = props.viscosity.GetValueOrDefault();
+                result.CpJPerKgK = props.heatCapacityCp.GetValueOrDefault() * 1000.0;
+                double cv = props.heatCapacityCv.GetValueOrDefault() * 1000.0;
+                result.GammaCpCv = cv > 0 ? result.CpJPerKgK / cv : double.NaN;
+                if (!(result.DensityKgM3 > 0) || !(result.CpJPerKgK > 0) || !(result.ViscosityPaS > 0) || double.IsNaN(result.GammaCpCv))
+                    result.Error = string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                        "The property package didn't give the properties of the mixture at {0:F2} K and {1:F0} Pa.", temperatureK, pressurePa);
                 return result;
             }
             catch (Exception ex)
@@ -291,8 +301,11 @@ namespace DWSIM.ConsequenceStudies.Core
                 //   row 1:        phase mole fractions
                 //   rows 2..N+1:  compound mole fractions per phase
                 //   row N+2 @ col 0: final temperature in K
-                var flash = _calc.PHFlash(_propPackName, 2, pressurePa, massEnthalpyKJPerKg,
-                    compounds, fracs, null, null, null, null, initialTKEstimate);
+                var flash = _flowsheetPackage != null
+                    ? _calc.PHFlash(_flowsheetPackage, 2, pressurePa, massEnthalpyKJPerKg,
+                        compounds, fracs, null, null, null, null, initialTKEstimate)
+                    : _calc.PHFlash(_propPackName, 2, pressurePa, massEnthalpyKJPerKg,
+                        compounds, fracs, null, null, null, null, initialTKEstimate);
 
                 int nPhases = flash.GetLength(1);
                 double xvMole = 0;
@@ -372,22 +385,54 @@ namespace DWSIM.ConsequenceStudies.Core
                 var compounds = moleFractions.Keys.ToArray();
                 var fracs = compounds.Select(k => moleFractions[k] / sum).ToArray();
 
-                // Probe vapor fraction via PT flash to pick the right phase label.
-                var props = ComputeMixtureProperties(moleFractions, temperatureK, pressurePa);
-                if (!string.IsNullOrEmpty(props.Error)) return double.NaN;
-                string label = props.VaporFraction >= 0.5 ? "Vapor" : "Liquid";
-
-                // CalcProp returns enthalpy in J/kg (SI mass basis) when basis="Mass".
-                // PHFlash takes kJ/kg, so divide by 1000.
-                double hJPerKg = CalcProp("enthalpy", label, "Mass",
-                    compounds, fracs, temperatureK, pressurePa);
-                if (double.IsNaN(hJPerKg)) return double.NaN;
-                return hJPerKg / 1000.0;
+                // the enthalpy of the whole mixture (both phases when the fluid is two-phase), in kJ/kg as DWSIM keeps it
+                var ms = FlashStream(compounds, fracs, temperatureK, pressurePa);
+                double h = ms.Phases[0].Properties.enthalpy.GetValueOrDefault(double.NaN);
+                return double.IsInfinity(h) ? double.NaN : h;
             }
             catch
             {
                 return double.NaN;
             }
+        }
+
+        /// <summary>
+        /// A material stream of the mixture at (T, P), flashed and with its phase properties computed by the property
+        /// package in use (the flowsheet's, or the named one), as DWSIM computes the streams of a flowsheet.
+        /// </summary>
+        private static DWSIM.Thermodynamics.Streams.MaterialStream FlashStream(string[] compounds, double[] fracs, double temperatureK, double pressurePa)
+        {
+            var pp = _flowsheetPackage ?? NamedPackage();
+            _calc.TransferCompounds(pp);
+            var ms = new DWSIM.Thermodynamics.Streams.MaterialStream("", "");
+            foreach (var phase in ms.Phases.Values)
+                foreach (var c in compounds)
+                    phase.Compounds.Add(c, new DWSIM.Thermodynamics.BaseClasses.Compound(c, "") { ConstantProperties = pp._availablecomps[c] });
+            pp._selectedcomps.Clear();
+            foreach (var c in compounds) pp._selectedcomps.Add(c, pp._availablecomps[c]);
+            for (int i = 0; i < compounds.Length; i++)
+                ms.Phases[0].Compounds[compounds[i]].MoleFraction = fracs[i];
+            ms.Phases[0].Properties.temperature = temperatureK;
+            ms.Phases[0].Properties.pressure = pressurePa;
+            ms.Phases[0].Properties.molarflow = 1.0;
+            ms.PropertyPackage = pp;
+            pp.CurrentMaterialStream = ms;
+            ms.Calculate(true, true);
+            return ms;
+        }
+
+        private static DWSIM.Thermodynamics.PropertyPackages.PropertyPackage _namedPackage;
+        private static string _namedPackageName;
+
+        /// <summary>An instance of the named package, kept between flashes.</summary>
+        private static DWSIM.Thermodynamics.PropertyPackages.PropertyPackage NamedPackage()
+        {
+            if (_namedPackage == null || _namedPackageName != _propPackName)
+            {
+                _namedPackage = _calc.GetPropPackInstance(_propPackName);
+                _namedPackageName = _propPackName;
+            }
+            return _namedPackage;
         }
 
         /// <summary>Returns the composition-weighted molar mass in kg/mol.</summary>
@@ -412,8 +457,11 @@ namespace DWSIM.ConsequenceStudies.Core
             if (!IsAvailable) return double.NaN;
             try
             {
-                var arr = _calc.CalcProp(_propPackName, prop, basis, phaseLabel,
-                    compounds, temperatureK, pressurePa, moleFractions);
+                var arr = _flowsheetPackage != null
+                    ? _calc.CalcProp(_flowsheetPackage, prop, basis, phaseLabel,
+                        compounds, temperatureK, pressurePa, moleFractions)
+                    : _calc.CalcProp(_propPackName, prop, basis, phaseLabel,
+                        compounds, temperatureK, pressurePa, moleFractions);
                 if (arr == null || arr.Length == 0) return double.NaN;
                 if (arr[0] is double d) return d;
                 return Convert.ToDouble(arr[0]);

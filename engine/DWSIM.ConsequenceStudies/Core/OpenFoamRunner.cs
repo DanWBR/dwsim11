@@ -255,11 +255,10 @@ namespace DWSIM.ConsequenceStudies.Core
                         try { RunStep("postProcess -func writeCellCentres"); } catch { }
                     }
 
-                    // rhoReactingBuoyantFoam writes the species mass-fraction
-                    // field. We use CH4 as the canonical concentration field —
-                    // gas-specific overrides can be added back if needed when
-                    // we re-enable multi-species cases.
-                    string fieldName = "CH4";
+                    // rhoReactingBuoyantFoam writes the mass fraction of each species; the
+                    // concentration field is the one of the species the first source releases
+                    string fieldName = OpenFoamCaseGenerator.ResolveOpenFoamSpecies(
+                        scenario.Sources.Count > 0 ? scenario.Sources[0] : null);
                     ReportProgress(0.95, "Reading results...", "");
                     var result = OpenFoamResultReader.ReadResults(_casePath, nx, ny, nz, domain,
                         (frac, msg) => ReportProgress(0.95 + frac * 0.04, msg, ""),

@@ -1740,7 +1740,7 @@ namespace DWSIM.ConsequenceStudies.Core
             WriteReactingFvSchemes(caseDir, config);
             WriteReactingFvSolution(caseDir, config);
             WriteBlockMeshDict(caseDir, xMin, xMax, yMin, yMax, zMax, nx, ny, nz);
-            WriteRhoReactingThermophysicalProperties(caseDir);
+            WriteRhoReactingThermophysicalProperties(caseDir, scenario.Sources);
             WriteRhoReactingChemistryProperties(caseDir);
             WriteReactingCombustionProperties(caseDir);
             WriteRhoReactingReactions(caseDir);
@@ -1800,7 +1800,7 @@ namespace DWSIM.ConsequenceStudies.Core
             return caseDir;
         }
 
-        private static void WriteRhoReactingThermophysicalProperties(string caseDir)
+        private static void WriteRhoReactingThermophysicalProperties(string caseDir, List<ReleaseSource3D> sources = null)
         {
             var sb = new StringBuilder();
             sb.Append(FoamHeader("dictionary", "thermophysicalProperties"));
@@ -1852,7 +1852,11 @@ namespace DWSIM.ConsequenceStudies.Core
             thermo.Append("        highCpCoeffs (12.4 0.00 0.00 0.00 0.00 -148000 -25.0);\n");
             thermo.Append("        lowCpCoeffs  ( 4.0 0.04 -3.0e-5 1.0e-8 0.0    -148000  -8.0); }\n");
             thermo.Append("    transport { As 1.5e-06; Ts 100; }\n");
-            thermo.Append("}\n");
+            thermo.Append("}\n\n");
+            // GAS: the released gas when it is neither methane nor SF6, with its own molar mass, heat capacity and
+            // viscosity (from DWSIM's data when the gas is a compound of its databases)
+            var released = sources?.FirstOrDefault(s => ResolveOpenFoamSpecies(s) == OpenFoamSpecies.ReleasedGas);
+            thermo.Append(OpenFoamSpecies.ForGas(released?.Gas).ThermoEntry());
             WriteFile(Path.Combine(caseDir, "constant", "thermo.compressibleGas"), thermo.ToString());
         }
 
@@ -1875,15 +1879,15 @@ namespace DWSIM.ConsequenceStudies.Core
             // experiments). Add more here when a new bench needs them, plus matching
             // thermo entries in WriteRhoReactingThermophysicalProperties.
             var sb = new StringBuilder();
-            sb.Append("species\n(\n    N2\n    O2\n    CH4\n    SF6\n);\n\n");
+            sb.Append("species\n(\n    N2\n    O2\n    CH4\n    SF6\n    " + OpenFoamSpecies.ReleasedGas + "\n);\n\n");
             sb.Append("reactions\n{\n}\n");
             WriteFile(Path.Combine(caseDir, "constant", "reactions"), sb.ToString());
         }
 
         /// <summary>
-        /// Picks the OpenFOAM species name to inject for a given release source. Reads the
-        /// source's Gas (or GasRefId in the upstream resolver) and matches its name against
-        /// the species the case writer declares. Defaults to "CH4".
+        /// Picks the OpenFOAM species name to inject for a given release source: CH4 for methane and LNG, SF6 for
+        /// the sulfur hexafluoride tracer, and GAS (<see cref="OpenFoamSpecies"/>) for any other gas, which the case
+        /// declares with its own molar mass, heat capacity and viscosity. A source without a gas injects CH4.
         /// </summary>
         public static string ResolveOpenFoamSpecies(ReleaseSource3D src)
         {
@@ -1891,9 +1895,8 @@ namespace DWSIM.ConsequenceStudies.Core
                 return "CH4";
             var n = src.Gas.Name.ToUpperInvariant();
             if (n.Contains("SF6") || n.Contains("HEXAFLUORID")) return "SF6";
-            // N2/O2 already exist in the inert mixture — refuse to inject more.
-            // For other gases the user should add a species to the writer block above.
-            return "CH4";
+            if (n == "CH4" || n.Contains("METHANE") || n.Contains("LNG")) return "CH4";
+            return OpenFoamSpecies.ReleasedGas;
         }
 
         // ────────────────────────────────────────────────────────────────────
@@ -2574,7 +2577,7 @@ namespace DWSIM.ConsequenceStudies.Core
             // linearUpwind both let the imbalance amplify until the solver aborts (which
             // is what the user just hit, three times).
             sb.Append("    div(phi,U)      Gauss upwind;\n");
-            sb.Append("    div(phi,Yi_h)   Gauss multivariateSelection { N2 upwind; O2 upwind; CH4 upwind; SF6 upwind; h upwind; };\n");
+            sb.Append("    div(phi,Yi_h)   Gauss multivariateSelection { N2 upwind; O2 upwind; CH4 upwind; SF6 upwind; " + OpenFoamSpecies.ReleasedGas + " upwind; h upwind; };\n");
             sb.Append("    div(phi,K)      Gauss upwind;\n");
             sb.Append("    div(phi,k)      Gauss upwind;\n");
             sb.Append("    div(phi,epsilon) Gauss upwind;\n");
@@ -2756,6 +2759,20 @@ namespace DWSIM.ConsequenceStudies.Core
                 AppendGasInletEntries(sb, sources, GasInletFieldKind.SpeciesPrimary, "SF6");
             sb.Append("}\n");
             WriteFile(Path.Combine(caseDir, "0", "SF6"), sb.ToString());
+
+            // GAS: the released gas that is neither methane nor SF6; zero everywhere unless injected.
+            string gas = OpenFoamSpecies.ReleasedGas;
+            sb.Clear();
+            sb.Append(FoamHeader("volScalarField", gas));
+            sb.Append("dimensions      [0 0 0 0 0 0 0];\n\n");
+            sb.Append("internalField   uniform 0;\n\n");
+            sb.Append("boundaryField\n{\n");
+            sb.Append("    atmosphere\n    {\n        type            inletOutlet;\n        inletValue      uniform 0;\n        value           uniform 0;\n    }\n");
+            sb.Append("    ground\n    {\n        type            zeroGradient;\n    }\n");
+            if (cryo)
+                AppendGasInletEntries(sb, sources, GasInletFieldKind.SpeciesPrimary, gas);
+            sb.Append("}\n");
+            WriteFile(Path.Combine(caseDir, "0", gas), sb.ToString());
         }
 
         private static void WriteReactingSetFieldsDict(string caseDir, List<ReleaseSource3D> sources,

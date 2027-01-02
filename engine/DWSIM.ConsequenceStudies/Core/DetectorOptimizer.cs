@@ -288,11 +288,10 @@ namespace DWSIM.ConsequenceStudies.Core
 
         private static string ResolveFieldName(Simulation sim)
         {
-            // After dropping the legacy OpenFOAM solver variants, only
-            // rhoReactingBuoyantFoam writes a species mass-fraction field
-            // (CH4). The FluidX3D paths use T as the concentration proxy.
+            // rhoReactingBuoyantFoam writes the mass fraction of the species the source
+            // releases; the other solvers use T as the concentration proxy.
             return sim.SolverType == CfdSolverType.RhoReactingBuoyantFoam
-                ? "CH4"
+                ? OpenFoamCaseGenerator.ResolveOpenFoamSpecies(sim.SnapshotSource)
                 : "T";
         }
 
