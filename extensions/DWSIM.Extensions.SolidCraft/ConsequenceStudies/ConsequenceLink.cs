@@ -123,7 +123,15 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
             try { Send(new JObject { ["type"] = "bye" }); } catch (Exception) { }
             try { listener?.Stop(); } catch (Exception) { }
             DropClient();
+            // the window is gone with the link, and with it the plants exported for it
+            lock (exports)
+            {
+                foreach (var folder in exports) try { Directory.Delete(folder, true); } catch (Exception) { }
+                exports.Clear();
+            }
         }
+
+        readonly List<string> exports = new List<string>();
 
         public void Dispose() => Stop();
 
@@ -403,7 +411,9 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
                 && o.GraphicObject.ObjectType != ObjectType.EnergyStream));
             if (!equipment) return new JObject { ["path"] = null };
             var plant = OnUi(() => Viewer3D.Fluent.Plant3D.Of(fs));
+            DeleteOldExports();
             var folder = Path.Combine(PlantExportRoot, Guid.NewGuid().ToString("N").Substring(0, 8));
+            lock (exports) exports.Add(folder);
             var path = plant.Export(Path.Combine(folder, "plant.obj"));
             return new JObject { ["path"] = path };
         }
@@ -448,6 +458,19 @@ namespace DWSIM.Extensions.SolidCraft.ConsequenceStudies
                 ["at"] = new JArray(x, y, z),
                 ["normal"] = new JArray(nx, ny, nz),
             });
+        }
+
+        /// <summary>Exports left behind by a DWSIM that didn't close its window (two days old or more).</summary>
+        static void DeleteOldExports()
+        {
+            try
+            {
+                if (!Directory.Exists(PlantExportRoot)) return;
+                foreach (var dir in Directory.GetDirectories(PlantExportRoot))
+                    if (Directory.GetLastWriteTimeUtc(dir) < DateTime.UtcNow.AddDays(-2))
+                        try { Directory.Delete(dir, true); } catch (Exception) { }
+            }
+            catch (Exception) { }
         }
 
         /// <summary>The study kept in a flowsheet, or null.</summary>
