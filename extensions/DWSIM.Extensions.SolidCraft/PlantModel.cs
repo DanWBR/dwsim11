@@ -334,6 +334,9 @@ namespace DWSIM.Extensions.SolidCraft
         /// <summary>The item has the size kept in the 3D window (<see cref="PlantSizes"/>) instead of the unit operation's.</summary>
         public bool SizeKept;
 
+        /// <summary>The item draws a model of its own in the coordinates of the plant (<see cref="PlantModel.InPlantFrame"/>), so it stands at the origin of the plant unless the user placed it.</summary>
+        public bool PlantFrame;
+
         /// <summary>The tag of the unit operation that holds the item, when the item is inner equipment (see <see cref="InnerEquipment"/>); null otherwise.</summary>
         public string OwnerTag;
 
@@ -483,6 +486,14 @@ namespace DWSIM.Extensions.SolidCraft
     public class PlantModel
     {
         public string Name;
+
+        /// <summary>
+        /// The model of a unit operation that draws itself (see <see cref="PlantModelBuilder"/>) is in the coordinates of
+        /// the plant, with its origin at the origin of the plant, as a fire water network whose blocks have plant
+        /// positions. Its item then stands at the origin of the plant unless the user placed it, so the layout doesn't
+        /// move it.
+        /// </summary>
+        public bool InPlantFrame;
         public List<EquipmentItem> Equipment = new List<EquipmentItem>();
         public List<PipeRun> Pipes = new List<PipeRun>();
         public List<string> Warnings = new List<string>();

@@ -78,8 +78,10 @@ namespace DWSIM.Extensions.SolidCraft
                     item.Properties["Size in the 3D model (m)"] = Fmt(kept.L / 1000, "0.##") + " x " + Fmt(kept.W / 1000, "0.##") + " x " + Fmt(kept.H / 1000, "0.##");
                 }
 
-                // an item placed in SolidCraft before keeps its place and turn
+                // an item placed in SolidCraft before keeps its place and turn; an item whose own model is in the
+                // coordinates of the plant stands at the origin of the plant otherwise
                 if (layout != null && layout.TryGetValue(obj.Name, out var placed)) placements.Add(item, placed);
+                else if (item.PlantFrame) placements.Add(item, new Placement());
 
                 model.Equipment.Add(item);
                 byGraphic[go.Name] = item;
@@ -403,7 +405,8 @@ namespace DWSIM.Extensions.SolidCraft
         /// <summary>
         /// A unit operation that draws itself, such as a pipe network: it has a method
         /// BuildPlant3DModel() that returns a <see cref="PlantModel"/> of its own (mm, centred on
-        /// it, the ground at zero), and this method finds it by reflection, so the extension does
+        /// it, the ground at zero, or in the coordinates of the plant when it says so with
+        /// <see cref="PlantModel.InPlantFrame"/>), and this method finds it by reflection, so the extension does
         /// not need this one to load. The model's items become the solids of one item and its lines
         /// become the item's own lines, so they move and turn with the item and nothing in them is
         /// edited here: the extension's editor changes them. Null when the operation doesn't draw
@@ -456,6 +459,7 @@ namespace DWSIM.Extensions.SolidCraft
             item.FootprintOffsetX = (x0 + x1) / 2;
             item.FootprintOffsetY = (y0 + y1) / 2;
             item.Properties["Own 3D model"] = own.Equipment.Count + " items, " + item.InternalPipes.Count + " lines (read-only; its editor changes them)";
+            item.PlantFrame = own.InPlantFrame;
             return item;
         }
 
@@ -1025,6 +1029,10 @@ namespace DWSIM.Extensions.SolidCraft
             }
 
             if (from == null && to == null) return null;
+            // a unit that draws itself in the coordinates of the plant, as a fire water network, draws its own piping at
+            // its blocks' plant positions; a line to the box of its item, such as the stream that gives a network its
+            // water, would be drawn where the unit doesn't have any pipe
+            if ((from != null && from.PlantFrame) || (to != null && to.PlantFrame)) return null;
 
             var run = SizePipe(ms, sgo.Tag);
             if (from != null) run.From = from.Tag;
